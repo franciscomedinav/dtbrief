@@ -1,6 +1,27 @@
 {
   "items": [
     {
+      "date": "2026-11-28",
+      "date_label": "Saturday, November 28, 2026",
+      "headline": "Cyberattack takes UK benefits and pensions services offline",
+      "summary": "Britain's pensions department confirmed a cyberattack forced its online benefits services offline, including Universal Credit, state pension and PIP portals. The services were still down on Saturday evening, with no new claims possible, as investigators work with GCHQ's cyber centre. Benefit and pension payments continue as normal, and officials say no customer data was compromised.",
+      "live": true,
+      "links": [
+        {
+          "href": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
+          "label": "DWP notice"
+        },
+        {
+          "href": "https://wtbx.com/2026/11/28/uk-pensions-department-says-it-was-targeted-in-cyberattack/",
+          "label": "Reuters report"
+        },
+        {
+          "href": "https://www.thetimes.com/uk/politics/article/deliberate-cyberattack-forced-benefits-system-offline-b5jph8wgq",
+          "label": "The Times coverage"
+        }
+      ]
+    },
+    {
       "date": "2026-11-27",
       "date_label": "Friday, November 27, 2026",
       "headline": "Hackers breach US Air Force's flagship Cloud One platform",
