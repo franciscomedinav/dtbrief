@@ -1,0 +1,464 @@
+#!/usr/bin/env python3
+"""Regenerate the Tech Events section (dtbrief.com/events/) from
+tools/events.json, plus the homepage "Coming up" strip (Pepe, Nov 29, 2026).
+
+Pages inherit the archive.html shell — the same inherit-the-shell pattern
+build-breaking-archive.py uses — with local links rewritten one level up
+(../) because the pages live in events/. The homepage strip lives between
+<!-- events-strip --> markers in index.html, right after the Breaking News
+card; it shows events that are live or start within 7 days and is empty
+otherwise. The strip's day counts go stale daily, so the weekday briefing
+run re-runs this script and pushes index.html with the day's post.
+
+Registry format: see the "note" field in tools/events.json. Times are UTC;
+pages render Eastern + the event's local time from its IANA tz.
+"""
+import html
+import json
+import os
+import re
+import sys
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REGISTRY = os.path.join(ROOT, "tools", "events.json")
+SHELL_SRC = os.path.join(ROOT, "archive.html")
+OUT_DIR = os.path.join(ROOT, "events")
+HOME = os.path.join(ROOT, "index.html")
+ET = ZoneInfo("America/New_York")
+NOW = datetime.now(timezone.utc)
+
+
+def _load_topnav():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "set_topnav", os.path.join(ROOT, "tools", "set-topnav.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+TOPNAV = _load_topnav()
+
+EXTRA_CSS = """
+      .ev-item {
+        border: 1px solid var(--rule);
+        border-left: 4px solid #0090C8;
+        background: var(--card);
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin: 0 0 16px;
+      }
+      .ev-meta {
+        display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+      }
+      .ev-kicker { color: #0090C8; font-weight: 600; }
+      .ev-date { color: var(--ink-faint); }
+      .ev-chip {
+        background: #0A0F1E; color: #fff; padding: 2px 8px;
+        border-radius: 999px; letter-spacing: .08em; font-weight: 600;
+      }
+      .ev-chip.live { background: #FF5A3C; }
+      .ev-item h2 {
+        font-family: "Sora", sans-serif; font-size: 24px;
+        line-height: 1.25; margin: 10px 0 8px;
+      }
+      .ev-item h2 a { color: var(--ink); text-decoration: none; }
+      .ev-item h2 a:hover { text-decoration: underline; }
+      .ev-item p { color: var(--ink-soft); line-height: 1.6; margin: 0 0 12px; }
+      .ev-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+      .ev-links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+      .ev-facts {
+        border: 1px solid var(--rule); background: var(--card);
+        border-radius: 14px; padding: 6px 20px; margin: 0 0 20px;
+      }
+      .ev-facts div {
+        display: flex; gap: 14px; padding: 10px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .ev-facts div:last-child { border-bottom: none; }
+      .ev-facts dt {
+        font-family: "IBM Plex Mono", monospace; font-size: 11px;
+        letter-spacing: .14em; text-transform: uppercase; color: #0090C8;
+        font-weight: 600; flex: 0 0 86px; padding-top: 3px;
+      }
+      .ev-facts dd { margin: 0; color: var(--ink-soft); line-height: 1.55; }
+      .ev-sec {
+        font-family: "Sora", sans-serif; font-size: 19px;
+        margin: 26px 0 8px; color: var(--ink);
+      }
+      .ev-body p { color: var(--ink-soft); line-height: 1.65; margin: 0 0 12px; }
+      .ev-body ul { color: var(--ink-soft); line-height: 1.65; margin: 0 0 12px; padding-left: 20px; }
+      .ev-verified { font-size: 13px; color: var(--ink-faint); margin-top: 22px; }
+"""
+
+BAND = """
+        <div style="margin:28px 0 8px;padding:22px 20px;background:#EDF1F8;border:1px solid #D8DEE7;border-radius:14px;">
+          <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:19px;color:#0A0F1E;">Get the Daily Tech Briefing in your inbox</div>
+          <p style="margin:6px 0 14px;color:#2E3A52;font-size:15px;line-height:1.5;">The day's top tech stories in plain English &mdash; every weekday morning. Free.</p>
+          <a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" style="display:block;text-align:center;background:#0A0F1E;color:#FFFFFF;font-family:'Sora',sans-serif;font-weight:700;font-size:16px;padding:13px 16px;border-radius:999px;text-decoration:none;">Subscribe</a>
+        </div>
+"""
+
+STRIP_START = "<!-- events-strip -->"
+STRIP_END = "<!-- /events-strip -->"
+
+
+def esc(s):
+    return html.escape(s or "")
+
+
+def parse(ts):
+    if not ts:
+        return None
+    return datetime.fromisoformat(ts.replace("Z", "+00:00"))
+
+
+def state(ev):
+    """(state, days_to_start) — days counted on Eastern dates."""
+    start = parse(ev.get("start_utc"))
+    if start is None:
+        return "expected", None
+    end = parse(ev.get("end_utc")) or start
+    if NOW >= end:
+        return "past", None
+    if NOW >= start:
+        return "live", 0
+    days = (start.astimezone(ET).date() - NOW.astimezone(ET).date()).days
+    return "upcoming", days
+
+
+def chip(ev):
+    st, days = state(ev)
+    if st == "live":
+        return '<span class="ev-chip live">Live now</span>'
+    if st == "expected":
+        return '<span class="ev-chip">Date to be announced</span>'
+    if st == "past":
+        return '<span class="ev-chip">Wrapped</span>'
+    if days == 0:
+        return '<span class="ev-chip">Today</span>'
+    if days == 1:
+        return '<span class="ev-chip">Tomorrow</span>'
+    return '<span class="ev-chip">In %d days</span>' % days
+
+
+def _fmt_day(dt):
+    return dt.strftime("%a, %b %-d")
+
+
+def _fmt_day_long(dt):
+    return dt.strftime("%A, %B %-d, %Y")
+
+
+def date_label(ev):
+    """Short range label in Eastern, e.g. 'Mon, Nov 30 - Fri, Dec 4, 2026'."""
+    start = parse(ev.get("start_utc"))
+    if start is None:
+        return "Date to be announced"
+    end = parse(ev.get("end_utc")) or start
+    s, e = start.astimezone(ET), end.astimezone(ET)
+    if s.date() == e.date():
+        return _fmt_day_long(s)
+    if s.year == e.year:
+        return "%s - %s, %d" % (_fmt_day(s), _fmt_day(e), e.year)
+    return "%s, %d - %s, %d" % (_fmt_day(s), s.year, _fmt_day(e), e.year)
+
+
+def when_label(ev):
+    """Full 'when' line: Eastern range + start time in local and Eastern."""
+    start = parse(ev.get("start_utc"))
+    if start is None:
+        return "Date to be announced - the organizer has not confirmed one yet."
+    local = start.astimezone(ZoneInfo(ev["tz"]))
+    et = start.astimezone(ET)
+    end = parse(ev.get("end_utc")) or start
+    if start.astimezone(ET).date() == end.astimezone(ET).date():
+        rng = _fmt_day_long(et)
+    else:
+        rng = "%s - %s" % (_fmt_day_long(start.astimezone(ET)),
+                           _fmt_day_long(end.astimezone(ET)))
+    t_local = local.strftime("%-I:%M %p ") + local.tzname()
+    if ev["tz"] == "America/New_York":
+        return "%s - starts %s Eastern." % (rng, t_local)
+    t_et = et.strftime("%-I:%M %p Eastern")
+    return "%s - starts %s local (%s)." % (rng, t_local, t_et)
+
+
+def shell(title, description, url, body_css=True):
+    shell_html = open(SHELL_SRC, encoding="utf-8").read()
+    marker = '    <div class="wrap">'
+    assert marker in shell_html, "wrap marker not found in archive.html shell"
+    top = shell_html.split(marker, 1)[0] + marker + "\n"
+    swaps = [
+        ("Archive — Daily Tech Briefing", title),
+        ('content="Every story from every Daily Tech Briefing, newest first — each linked to the original reporting."',
+         'content="%s"' % description),
+        ('content="https://dtbrief.com/archive.html"', 'content="%s"' % url),
+        ("<strong>Archive</strong>", "<strong>Events</strong>"),
+        ("Every story, newest first", "The dates worth circling"),
+    ]
+    for old, new in swaps:
+        assert old in top, "shell anchor missing: %r" % old
+        top = top.replace(old, new)
+    for old, new in (('href="favicon.svg"', 'href="../favicon.svg"'),
+                     ('<a class="brand" href="index.html"',
+                      '<a class="brand" href="../index.html"')):
+        assert old in top, "shell anchor missing: %s" % old
+        top = top.replace(old, new)
+    top = TOPNAV.apply_to_html(top, "../", "events")
+    assert "</style>" in top
+    top = top.replace("</style>", EXTRA_CSS + "    </style>", 1)
+    fmark = "    <!-- site-footer -->"
+    assert fmark in shell_html, "site footer not found in archive.html shell"
+    tail = fmark + shell_html.split(fmark, 1)[1]
+    tail = re.sub(r'href="(?!https?:|//|#|mailto:)([^"]+)"',
+                  r'href="../\1"', tail)
+    tail = tail.replace('  <script src="search.js" defer></script>\n', "")
+    return top, tail
+
+
+def coverage_html(ev, prefix_up=True):
+    cov = ev.get("coverage") or []
+    if not cov:
+        return ""
+    links = []
+    for ln in cov:
+        href = ln["href"]
+        if ln.get("site"):
+            links.append('<a href="../%s">%s</a>' % (href, esc(ln["label"])))
+        else:
+            links.append('<a href="%s" target="_blank" rel="noopener">%s</a>'
+                         % (html.escape(href, quote=True), esc(ln["label"])))
+    return "".join(links)
+
+
+def index_page(events):
+    title = "Tech Events — Daily Tech Briefing"
+    desc = ("The major tech events worth your time — dates, start times, "
+            "what to expect and how to watch, in plain English.")
+    top, tail = shell(title, desc, "https://dtbrief.com/events/")
+    dated = [e for e in events if e.get("start_utc")]
+    dated.sort(key=lambda e: e["start_utc"])
+    upcoming = [e for e in dated if state(e)[0] in ("live", "upcoming")]
+    past = [e for e in dated if state(e)[0] == "past"]
+    expected = [e for e in events if not e.get("start_utc")]
+    parts = [top]
+    parts.append('      <article>\n')
+    parts.append('        <div class="dateline-row">\n'
+                 '          <span class="kicker" style="color:#0090C8;">Tech Events</span>\n'
+                 '        </div>\n')
+    parts.append('        <h1>Tech events, <span class="money">without the noise.</span></h1>\n')
+    parts.append('        <p class="deck">The handful of tech events each year that are '
+                 'actually worth your time — when they are, what they are, what to expect '
+                 'and how to watch, in plain English. Dates are checked against the '
+                 'organizer every week.</p>\n')
+    n = len(events)
+    parts.append('        <div class="byline">\n'
+                 '          <span class="who">Daily Tech Briefing</span>\n'
+                 '          <span class="dot" aria-hidden="true"></span>\n'
+                 '          <span>%d %s on the calendar</span>\n'
+                 '        </div>\n' % (n, "event" if n == 1 else "events"))
+    for ev in upcoming:
+        links = ['<a href="%s.html">Full guide</a>' % ev["slug"]]
+        if ev.get("watch_url"):
+            links.append('<a href="%s" target="_blank" rel="noopener">How to watch</a>'
+                         % html.escape(ev["watch_url"], quote=True))
+        parts.append(
+            '        <section class="ev-item">\n'
+            '          <div class="ev-meta"><span class="ev-kicker">%s</span>'
+            '<span class="ev-date">%s</span>%s</div>\n'
+            '          <h2><a href="%s.html">%s</a></h2>\n'
+            '          <p>%s</p>\n'
+            '          <div class="ev-links">%s</div>\n'
+            '        </section>\n'
+            % (esc(ev["organizer"]), esc(date_label(ev)), chip(ev),
+               ev["slug"], esc(ev["name"]), esc(ev["short"]),
+               "".join(links)))
+    if expected:
+        parts.append('        <h2 class="ev-sec">Announced season, date still to come</h2>\n')
+        for ev in expected:
+            parts.append(
+                '        <section class="ev-item">\n'
+                '          <div class="ev-meta"><span class="ev-kicker">%s</span>'
+                '<span class="ev-date">Date to be announced</span>%s</div>\n'
+                '          <h2><a href="%s.html">%s</a></h2>\n'
+                '          <p>%s</p>\n'
+                '          <div class="ev-links"><a href="%s.html">Full guide</a></div>\n'
+                '        </section>\n'
+                % (esc(ev["organizer"]), chip(ev), ev["slug"],
+                   esc(ev["name"]), esc(ev["short"]), ev["slug"]))
+    if past:
+        parts.append('        <h2 class="ev-sec">Recently covered</h2>\n')
+        for ev in reversed(past):
+            links = coverage_html(ev)
+            if not links:
+                links = '<a href="%s.html">Full guide</a>' % ev["slug"]
+            parts.append(
+                '        <section class="ev-item">\n'
+                '          <div class="ev-meta"><span class="ev-kicker">%s</span>'
+                '<span class="ev-date">%s</span>%s</div>\n'
+                '          <h2><a href="%s.html">%s</a></h2>\n'
+                '          <p>%s</p>\n'
+                '          <div class="ev-links">%s</div>\n'
+                '        </section>\n'
+                % (esc(ev["organizer"]), esc(date_label(ev)), chip(ev),
+                   ev["slug"], esc(ev["name"]), esc(ev["short"]), links))
+    parts.append(BAND)
+    parts.append('      </article>\n    </div>\n\n')
+    parts.append(tail)
+    page = "".join(parts)
+    assert "cloudflareinsights" in page, "analytics beacon missing"
+    return page
+
+
+def event_page(ev):
+    title = "%s — DTBrief Tech Events" % ev["name"]
+    desc = esc(ev["short"])
+    url = "https://dtbrief.com/events/%s.html" % ev["slug"]
+    top, tail = shell(title, desc, url)
+    parts = [top]
+    parts.append('      <article class="ev-body">\n')
+    parts.append('        <div class="dateline-row">\n'
+                 '          <span class="kicker" style="color:#0090C8;">Tech Events</span>\n'
+                 '        </div>\n')
+    parts.append('        <h1>%s</h1>\n' % esc(ev["name"]))
+    parts.append('        <p class="deck">%s</p>\n' % esc(ev["short"]))
+    parts.append('        <dl class="ev-facts">\n')
+    parts.append('          <div><dt>When</dt><dd>%s</dd></div>\n'
+                 % esc(when_label(ev)))
+    where = ev.get("city", "")
+    if ev.get("venue"):
+        where = "%s — %s" % (ev["venue"], where) if where else ev["venue"]
+    parts.append('          <div><dt>Where</dt><dd>%s</dd></div>\n' % esc(where))
+    parts.append('          <div><dt>Organizer</dt><dd>%s</dd></div>\n'
+                 % esc(ev["organizer"]))
+    if ev.get("official_url"):
+        parts.append('          <div><dt>Official</dt><dd><a href="%s" '
+                     'target="_blank" rel="noopener">%s</a></dd></div>\n'
+                     % (html.escape(ev["official_url"], quote=True),
+                        esc(ev["official_url"].replace("https://", "")
+                            .replace("www.", "").rstrip("/"))))
+    parts.append('        </dl>\n')
+    parts.append('        <h2 class="ev-sec">What it is</h2>\n')
+    parts.append('        <p>%s</p>\n' % esc(ev["what"]))
+    conf = ev.get("expect_confirmed") or []
+    rep = ev.get("expect_reported") or []
+    if conf or rep:
+        parts.append('        <h2 class="ev-sec">What to expect</h2>\n')
+        if conf:
+            parts.append('        <p><strong>Confirmed:</strong></p>\n        <ul>\n')
+            for item in conf:
+                parts.append('          <li>%s</li>\n' % esc(item))
+            parts.append('        </ul>\n')
+        if rep:
+            parts.append('        <p><strong>Widely reported — not confirmed:</strong></p>\n'
+                         '        <ul>\n')
+            for item in rep:
+                parts.append('          <li>%s</li>\n' % esc(item))
+            parts.append('        </ul>\n')
+    parts.append('        <h2 class="ev-sec">How to watch</h2>\n')
+    parts.append('        <p>%s</p>\n' % esc(ev.get("watch_note", "")))
+    if ev.get("watch_url"):
+        parts.append('        <p><a href="%s" target="_blank" rel="noopener">'
+                     'Official watch page</a></p>\n'
+                     % html.escape(ev["watch_url"], quote=True))
+    cov = coverage_html(ev)
+    if cov:
+        parts.append('        <h2 class="ev-sec">DTBrief coverage</h2>\n')
+        parts.append('        <div class="ev-links">%s</div>\n' % cov)
+    parts.append('        <p class="ev-verified">Dates last checked against the '
+                 'official source: %s. <a href="index.html">All tech events</a></p>\n'
+                 % esc(ev.get("last_verified", "")))
+    parts.append(BAND)
+    parts.append('      </article>\n    </div>\n\n')
+    parts.append(tail)
+    page = "".join(parts)
+    assert "cloudflareinsights" in page, "analytics beacon missing"
+    return page
+
+
+def strip_html(events):
+    soon = []
+    for ev in events:
+        st, days = state(ev)
+        if st == "live" or (st == "upcoming" and days is not None and days <= 7):
+            soon.append((ev["start_utc"] or "", ev, st, days))
+    soon.sort()
+    if not soon:
+        return STRIP_START + "\n" + STRIP_END
+    rows = []
+    for _, ev, st, days in soon[:3]:
+        when = "Live now" if st == "live" else (
+            "Today" if days == 0 else
+            "Tomorrow" if days == 1 else "In %d days" % days)
+        rows.append(
+            '          <div style="display:flex;gap:10px;align-items:baseline;'
+            'padding:7px 0;border-bottom:1px solid #D8DEE7;">'
+            '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:11.5px;'
+            'font-weight:600;letter-spacing:.08em;text-transform:uppercase;'
+            'color:#0090C8;white-space:nowrap;">%s</span>'
+            '<a href="events/%s.html" style="font-family:\'Sora\',sans-serif;'
+            'font-weight:700;font-size:16.5px;color:#0A0F1E;text-decoration:none;">%s</a>'
+            '<span style="font-size:13.5px;color:#5A6478;">%s</span></div>'
+            % (when, ev["slug"], esc(ev["name"]), esc(date_label(ev))))
+    rows[-1] = rows[-1].replace("border-bottom:1px solid #D8DEE7;", "border-bottom:none;")
+    block = (
+        STRIP_START + "\n"
+        '      <section aria-label="Coming up" style="margin:26px 0 6px;'
+        'padding:18px 22px 12px;background:#EDF1F8;border:1px solid #D8DEE7;'
+        'border-radius:14px;">\n'
+        '        <div style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;'
+        'font-weight:600;letter-spacing:.14em;text-transform:uppercase;'
+        'color:#0090C8;margin-bottom:6px;">Coming up — Tech Events</div>\n'
+        + "\n".join(rows) +
+        '\n        <div style="padding:8px 0 4px;font-size:13.5px;">'
+        '<a href="events/" style="color:#0090C8;font-weight:600;text-decoration:none;">'
+        'See all tech events</a></div>\n'
+        '      </section>\n'
+        + STRIP_END)
+    return block
+
+
+def update_homepage(events):
+    home = open(HOME, encoding="utf-8").read()
+    block = strip_html(events)
+    if STRIP_START in home:
+        pat = re.compile(re.escape(STRIP_START) + r".*?" + re.escape(STRIP_END),
+                         re.S)
+        new, n = pat.subn(lambda _: block, home, count=1)
+        assert n == 1, "events strip replace failed"
+    else:
+        anchor = '<section class="breaking"'
+        assert anchor in home, "breaking section not found on homepage"
+        start = home.index(anchor)
+        end = home.index("</section>", start) + len("</section>")
+        new = home[:end] + "\n" + block + home[end:]
+    if new != home:
+        open(HOME, "w", encoding="utf-8").write(new)
+        print("index.html: events strip updated")
+    else:
+        print("index.html: events strip unchanged")
+
+
+def main():
+    data = json.load(open(REGISTRY, encoding="utf-8"))
+    events = data["events"]
+    os.makedirs(OUT_DIR, exist_ok=True)
+    page = index_page(events)
+    open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8").write(page)
+    print("events/index.html written: %d events, %d bytes" % (len(events), len(page)))
+    for ev in events:
+        p = event_page(ev)
+        out = os.path.join(OUT_DIR, ev["slug"] + ".html")
+        open(out, "w", encoding="utf-8").write(p)
+        print("events/%s.html written: %d bytes" % (ev["slug"], len(p)))
+    update_homepage(events)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

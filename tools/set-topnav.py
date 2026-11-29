@@ -52,6 +52,7 @@ NAV_ITEMS = [
     ("business", "Business", "sections/business.html"),
     ("security", "Security", "sections/security.html"),
     ("learn", "Learn", "learn/"),
+    ("events", "Events", "events/"),
     ("breaking", "Breaking", "breaking/"),
 ]
 
@@ -326,6 +327,8 @@ def active_for(rel, topics):
         return "learn"
     if parts[0] == "breaking":
         return "breaking"
+    if parts[0] == "events":
+        return "events"
     if parts[0] == "sections":
         key = parts[1][:-len(".html")]
         return key if key in dict((k, None) for k, _, _ in NAV_ITEMS) else None
@@ -335,7 +338,7 @@ def active_for(rel, topics):
 def targets():
     out = []
     for pat in ["*.html", "breaking/index.html", "posts/*.html",
-                "learn/*.html", "sections/*.html"]:
+                "learn/*.html", "sections/*.html", "events/*.html"]:
         out.extend(glob.glob(os.path.join(ROOT, pat)))
     # 404.html is a standalone page (no masthead/nav) — same exclusion as
     # tools/add-footer.py.

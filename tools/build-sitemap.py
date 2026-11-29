@@ -22,6 +22,11 @@ for p in lessons:
     entries.append(("/learn/" + os.path.basename(p), date_of(p), "monthly", "0.7"))
 entries.append(("/archive.html", newest, "daily", "0.5"))
 entries.append(("/breaking/", newest, "weekly", "0.6"))
+# Events section (Nov 29, 2026): index + one page per event.
+entries.append(("/events/", newest, "weekly", "0.6"))
+for p in sorted(glob.glob(os.path.join(ROOT, "events", "*.html"))):
+    if os.path.basename(p) != "index.html":
+        entries.append(("/events/" + os.path.basename(p), newest, "weekly", "0.6"))
 # Professional pack (Nov 14, 2026): sections + trust pages.
 entries.append(("/sections/", newest, "weekly", "0.6"))
 for slug in ["ai", "chips", "big-tech", "business", "security"]:
