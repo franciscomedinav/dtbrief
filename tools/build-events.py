@@ -382,6 +382,12 @@ def event_page(ev):
 
 
 def strip_html(events):
+    """Slim dark events bar (homepage redesign, Nov 30, 2026).
+
+    The bar's CSS (.events-bar) lives in index.html; this function only
+    emits the markup between the events-strip markers. Shows events that
+    are live or start within 7 days; empty between the markers otherwise.
+    """
     soon = []
     for ev in events:
         st, days = state(ev)
@@ -390,35 +396,23 @@ def strip_html(events):
     soon.sort()
     if not soon:
         return STRIP_START + "\n" + STRIP_END
-    rows = []
+    items = []
     for _, ev, st, days in soon[:3]:
-        when = "Live now" if st == "live" else (
-            "Today" if days == 0 else
-            "Tomorrow" if days == 1 else "In %d days" % days)
-        rows.append(
-            '          <div style="display:flex;gap:10px;align-items:baseline;'
-            'padding:7px 0;border-bottom:1px solid #D8DEE7;">'
-            '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:11.5px;'
-            'font-weight:600;letter-spacing:.08em;text-transform:uppercase;'
-            'color:#0090C8;white-space:nowrap;">%s</span>'
-            '<a href="events/%s.html" style="font-family:\'Sora\',sans-serif;'
-            'font-weight:700;font-size:16.5px;color:#0A0F1E;text-decoration:none;">%s</a>'
-            '<span style="font-size:13.5px;color:#5A6478;">%s</span></div>'
-            % (when, ev["slug"], esc(ev["name"]), esc(date_label(ev))))
-    rows[-1] = rows[-1].replace("border-bottom:1px solid #D8DEE7;", "border-bottom:none;")
+        link = '<a href="events/%s.html">%s</a> <span>%s</span>' % (
+            ev["slug"], esc(ev["name"]), esc(date_label(ev)))
+        if st == "live":
+            link = '<span class="live">&#9679; Live now</span> ' + link
+        elif days == 0:
+            link = '<span class="live">Today</span> ' + link
+        items.append(link)
+    items.append('<a href="events/">All events &rarr;</a>')
     block = (
         STRIP_START + "\n"
-        '      <section aria-label="Coming up" style="margin:26px 0 6px;'
-        'padding:18px 22px 12px;background:#EDF1F8;border:1px solid #D8DEE7;'
-        'border-radius:14px;">\n'
-        '        <div style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;'
-        'font-weight:600;letter-spacing:.14em;text-transform:uppercase;'
-        'color:#0090C8;margin-bottom:6px;">Coming up — Tech Events</div>\n'
-        + "\n".join(rows) +
-        '\n        <div style="padding:8px 0 4px;font-size:13.5px;">'
-        '<a href="events/" style="color:#0090C8;font-weight:600;text-decoration:none;">'
-        'See all tech events</a></div>\n'
-        '      </section>\n'
+        '      <div class="events-bar" aria-label="Upcoming tech events">\n'
+        '        <div class="wrap">'
+        + ' <span class="sep" aria-hidden="true">&middot;</span> '.join(items)
+        + '</div>\n'
+        '      </div>\n'
         + STRIP_END)
     return block
 
