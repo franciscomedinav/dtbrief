@@ -1,10 +1,10 @@
 {
   "items": [
     {
-      "date": "2026-11-28",
-      "date_label": "Saturday, November 28, 2026",
+      "date": "2026-11-29",
+      "date_label": "Sunday, November 29, 2026",
       "headline": "Cyberattack takes UK benefits and pensions services offline",
-      "summary": "Britain's pensions department confirmed a cyberattack forced its online benefits services offline, including Universal Credit, state pension and PIP portals. The services were still down on Saturday evening, with no new claims possible, as investigators work with GCHQ's cyber centre. Benefit and pension payments continue as normal, and officials say no customer data was compromised.",
+      "summary": "Britain's pensions department says its benefits services are still offline on Sunday after a cyberattack, with Universal Credit, state pension and PIP portals down and no date for their return. Internal systems are back up and extra phone staff arrive Monday, while investigators work with GCHQ's cyber centre. Payments continue as normal, and officials say no customer data was compromised.",
       "live": true,
       "links": [
         {
