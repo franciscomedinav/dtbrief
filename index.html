@@ -25,609 +25,688 @@
     {"@context":"https://schema.org","@type":"Blog","name":"Daily Tech Briefing","url":"https://dtbrief.com/","description":"Tech news, in plain English. A weekday briefing on the stories that matter, with the full podcast episode linked from every post."}
     </script>
     <title>Daily Tech Briefing — Your daily dose of tech news</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
-  :root{
-    color-scheme: light;
-    --ink:#0A0F1E;
-    --bg:#F7F8FA;
-    --surface:#FFFFFF;
-    --surface-2:#EDF1F8;
-    --text:#131A2C;
-    --muted:#55607A;
-    --line:#D8DEEA;
-    --signal:#0077B6;
-    --signal-bright:#00A8E8;
-    --volt:#9A7400;
-    --on-ink:#EDF1F8;
-    --on-ink-muted:#A9B6D0;
-    --sec-ai:#0077B6;
-    --sec-chips:#9A7400;
-    --sec-bigtech:#0E7C66;
-    --sec-business:#5B4CAD;
-    --sec-security:#C73E22;
-    --focus:#0077B6;
-    --radius:14px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      color-scheme: dark;
-      --bg:#070B16;
-      --surface:#0E1526;
-      --surface-2:#16203A;
-      --text:#EDF1F8;
-      --muted:#A9B6D0;
-      --line:#26324F;
-      --signal:#00C2FF;
-      --signal-bright:#00C2FF;
-      --volt:#FFC800;
-      --sec-ai:#38BDF8;
-      --sec-chips:#FFC800;
-      --sec-bigtech:#34D399;
-      --sec-business:#A78BFA;
-      --sec-security:#FF7A5C;
-      --focus:#00C2FF;
-    }
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto}
-    *{animation:none !important; transition:none !important}
-  }
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:"Source Serif 4", Georgia, serif;
-    font-size:17px;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,.display{font-family:"Bricolage Grotesque", system-ui, sans-serif; line-height:1.08; letter-spacing:-0.01em; margin:0}
-  .mono{font-family:"IBM Plex Mono", ui-monospace, monospace}
-  a{color:var(--signal)}
-  a:focus-visible, button:focus-visible, input:focus-visible{
-    outline:3px solid var(--focus); outline-offset:2px; border-radius:4px;
-  }
-  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+      :root {
+        --paper: #F4F6F8;
+        --ink: #0A0F1E;
+        --ink-soft: #2E3A52;
+        --ink-faint: #5A6478;
+        --rule: #D8DEE7;
+        --accent: #0090C8;
+        --accent-soft: rgba(0, 144, 200, 0.08);
+        --card: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #070B16;
+          --ink: #EDF1F8;
+          --ink-soft: #C7D3E8;
+          --ink-faint: #93A0B8;
+          --rule: #22304F;
+          --accent: #00C2FF;
+          --accent-soft: rgba(0, 194, 255, 0.12);
+          --card: #0D1424;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .sans { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+      a { color: var(--accent); }
 
-  
-  
+      .masthead { border-bottom: 2px solid var(--ink); }
+      .masthead-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 18px 24px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+      .brand-mark {
+        width: 40px; height: 40px; flex: none;
+        display: grid; place-items: center;
+      }
+      .brand-name {
+        font-family: "Sora", sans-serif;
+        font-weight: 800; font-size: 21px;
+        letter-spacing: -0.01em; line-height: 1.05;
+      }
+      .brand-dot { color: var(--accent); }
+      .brand-tag { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12px; color: var(--ink-faint); margin-top: 2px; display: block; }
+      .masthead-meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px; color: var(--ink-faint);
+        text-align: right; line-height: 1.5;
+      }
+      .masthead-meta strong { color: var(--ink); font-weight: 600; }
 
-  /* ---------- Events bar (slim) ---------- */
-  .events-bar{
-    background:var(--ink); color:var(--on-ink);
-    font-size:14.5px;
-  }
-  .events-bar .wrap{display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; padding-top:9px; padding-bottom:9px}
-  .events-bar .live{font-family:"IBM Plex Mono",monospace; font-size:11.5px; font-weight:600; letter-spacing:.08em; color:#FFC800; text-transform:uppercase}
-  .events-bar a{color:var(--on-ink); text-decoration:none; border-bottom:1px dotted var(--on-ink-muted); padding:4px 0; display:inline-block; min-height:32px}
-  .events-bar a:hover{border-bottom-style:solid}
-  .events-bar .sep{color:var(--on-ink-muted)}
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+      .intro { max-width: 700px; margin: 0 auto; padding: 44px 0 8px; }
+      .intro h1 {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(34px, 5.4vw, 54px);
+        line-height: 1.04; font-weight: 800;
+        letter-spacing: -0.015em; margin: 0 0 16px;
+      }
+      .intro h1 .money { color: var(--accent); }
+      .intro .deck {
+        font-size: clamp(19px, 2.6vw, 22px);
+        line-height: 1.45; font-style: italic;
+        color: var(--ink-soft); margin: 0 0 26px;
+      }
+      .listen-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+      .listen-btn {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 14px; font-weight: 600;
+        text-decoration: none; color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 999px;
+        padding: 10px 18px;
+        display: inline-flex; align-items: center; gap: 8px;
+      }
+      .listen-btn:hover { border-color: var(--accent); color: var(--accent); }
+      .listen-btn svg { width: 18px; height: 18px; flex: none; }
 
-  /* ---------- Header / nav ---------- */
-  header.site{
-    background:var(--surface); border-bottom:1px solid var(--line);
-    position:sticky; top:0; z-index:20;
-  }
-  header.site .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:12px; padding-bottom:12px; flex-wrap:wrap}
-  .brand{display:flex; align-items:baseline; gap:10px; text-decoration:none; color:var(--text)}
-  .brand .mark{
-    font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:26px; letter-spacing:-0.02em;
-  }
-  .brand .mark span{color:var(--signal)}
-  .brand .tag{font-size:13.5px; color:var(--muted); font-style:italic}
-  nav.main{display:flex; flex-wrap:wrap; gap:2px}
-  nav.main a{
-    color:var(--text); text-decoration:none; font-family:"Bricolage Grotesque",sans-serif; font-weight:600; font-size:15px;
-    padding:10px 12px; min-height:40px; display:inline-flex; align-items:center; border-radius:8px;
-  }
-  nav.main a:hover{background:var(--surface-2)}
+      h2.section-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 15px; font-weight: 600;
+        letter-spacing: 0.12em; text-transform: uppercase;
+        margin: 0 0 18px;
+      }
+      .post-card {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 24px 26px;
+        text-decoration: none;
+        color: var(--ink);
+        margin-bottom: 16px;
+      }
+      .post-card:hover { border-color: var(--accent); }
+      .post-card .kicker {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--accent);
+      }
+      .post-card h3 {
+        font-family: "Sora", sans-serif;
+        font-size: 26px; line-height: 1.2;
+        font-weight: 800; letter-spacing: -0.01em;
+        margin: 10px 0 8px;
+      }
+      .post-card p {
+        font-size: 17px; line-height: 1.55;
+        color: var(--ink-soft); margin: 0 0 10px;
+      }
+      .post-card .meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px; color: var(--ink-faint);
+      }
+      .about {
+        max-width: 700px; margin: 44px auto 48px;
+        border-top: 1px solid var(--rule);
+        padding-top: 28px;
+      }
+      .about p { font-size: 18px; line-height: 1.65; color: var(--ink-soft); margin: 0 0 14px; }
+      .about p strong { color: var(--ink); }
+      footer { border-top: 2px solid var(--ink); }
+      .footer-inner {
+        max-width: 1080px; margin: 0 auto;
+        padding: 20px 24px 34px;
+        display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 12.5px; color: var(--ink-faint); line-height: 1.6;
+      }
+      @media (max-width: 620px) {
+        .masthead-meta { text-align: left; }
+        .intro { padding-top: 32px; }
+      }
 
-  /* ---------- Hero ---------- */
-  .hero{padding:36px 0 8px}
-  .hero-grid{display:grid; grid-template-columns:1.35fr 1fr; gap:28px; align-items:start}
-  .dateline{font-family:"IBM Plex Mono",monospace; font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--signal); margin:0 0 12px}
-  .hero h1{font-size:clamp(34px, 4.6vw, 54px); font-weight:800}
-  .hero .standfirst{font-size:20px; line-height:1.5; color:var(--text); margin:16px 0 0; max-width:34em}
-  .hero .standfirst strong{font-weight:600}
-  .hero-meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin:18px 0 0; color:var(--muted); font-size:14.5px}
-  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 0}
-  .btn{
-    display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:12px 22px;
-    border-radius:10px; font-family:"Bricolage Grotesque",sans-serif; font-weight:700; font-size:16px;
-    text-decoration:none; border:2px solid transparent; cursor:pointer;
-  }
-  .btn-primary{background:var(--ink); color:#EDF1F8}
-  @media (prefers-color-scheme: dark){ .btn-primary{background:#00C2FF; color:#0A0F1E} }
-  .btn-primary:hover{opacity:.88}
-  .btn-ghost{background:transparent; color:var(--text); border-color:var(--line)}
-  .btn-ghost:hover{border-color:var(--muted)}
-  .play-dot{width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid currentColor; flex:none}
-  .hero-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:28px 0 0; padding:18px 0 0; border-top:1px solid var(--line)}
-  .hero-stats .num{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:22px}
-  .hero-stats .lbl{font-size:13.5px; color:var(--muted); line-height:1.4; margin-top:2px}
+      .latest-player { margin-bottom: 40px; }
+      .latest-player iframe { width: 100%; border: 0; border-radius: 12px; display: block; }
 
-  /* Rundown */
-  .rundown{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    padding:22px 22px 10px;
-  }
-  .rundown h2{font-size:19px; font-weight:700; display:flex; justify-content:space-between; align-items:baseline; gap:10px}
-  .rundown h2 .ep{font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:600; color:var(--muted); letter-spacing:.05em}
-  .rundown ol{list-style:none; margin:14px 0 0; padding:0; counter-reset:run}
-  .rundown li{
-    counter-increment:run; display:grid; grid-template-columns:30px 1fr; gap:10px;
-    padding:11px 0; border-top:1px solid var(--line);
-  }
-  .rundown li::before{
-    content:counter(run, decimal-leading-zero);
-    font-family:"IBM Plex Mono",monospace; font-size:12.5px; font-weight:600; color:var(--signal); padding-top:3px;
-  }
-  .rundown .story{font-size:15.5px; line-height:1.45; font-weight:600}
-  .rundown .story a{color:var(--text); text-decoration:none}
-  .rundown .story a:hover{text-decoration:underline}
-  .rundown .src{font-size:13px; color:var(--muted); font-style:italic}
-  .rundown .lead-flag{font-family:"IBM Plex Mono",monospace; font-size:10.5px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--signal); display:block; margin-bottom:2px}
+      /* ---------- Masthead dateline + sections strip (Nov 14, 2026) ---------- */
+      .masthead-dateline {
+        display: flex; align-items: center; gap: 12px;
+        padding: 18px 0 12px; margin-bottom: 26px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .masthead-dateline img { width: 30px; height: 30px; display: block; flex: none; }
+      .masthead-dateline-name {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+        letter-spacing: 0.14em; color: var(--ink); white-space: nowrap;
+      }
+      .masthead-dateline-date {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px;
+        color: var(--ink-faint); margin-left: auto; text-align: right;
+      }
+      /* ---------- Headlines ticker ---------- */
+      .ticker { display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 11px 0; margin-bottom: 40px; }
+      .ticker-label { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); flex: none; white-space: nowrap; }
+      .ticker-viewport { overflow: hidden; flex: 1; min-width: 0; mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent); }
+      .ticker-track { display: inline-flex; align-items: center; white-space: nowrap; animation: ticker-scroll 90s linear infinite; will-change: transform; }
+      .ticker-track a { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; }
+      .ticker-track a:hover { color: var(--accent); }
+      .ticker-outlet { font-weight: 400; color: var(--ink-faint); }
+      .ticker-sep { color: var(--accent); margin: 0 16px; flex: none; }
+      .ticker-pause { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; color: var(--ink-soft); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: 5px 10px; cursor: pointer; flex: none; }
+      .ticker-pause:hover { color: var(--ink); border-color: var(--ink-soft); }
+      .ticker:hover .ticker-track, .ticker.paused .ticker-track { animation-play-state: paused; }
+      @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      @media (max-width: 620px) {
+        .ticker { flex-wrap: wrap; gap: 8px 14px; }
+        .ticker-viewport { flex: 1 1 100%; order: 3; }
+        .ticker-pause { margin-left: auto; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ticker-track { animation: none; }
+        .ticker-viewport { overflow-x: auto; }
+      }
 
-  /* ---------- About strip (moved up) ---------- */
-  .about-strip{padding:30px 0 4px}
-  .about-card{
-    display:grid; grid-template-columns:1.2fr 1fr; gap:26px;
-    background:var(--surface-2); border-radius:var(--radius); padding:26px 28px;
-  }
-  .about-card h2{font-size:24px; font-weight:800; margin-bottom:8px}
-  .about-card p{margin:0; font-size:16.5px}
-  .about-facts{display:grid; grid-template-columns:1fr 1fr; gap:14px; align-content:start}
-  .about-facts .fact{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px}
-  .about-facts .fact b{font-family:"Bricolage Grotesque",sans-serif; display:block; font-size:16px}
-  .about-facts .fact span{font-size:13.5px; color:var(--muted)}
-
-  /* ---------- Sections ---------- */
-  section.block{padding:44px 0 6px}
-  .block-head{display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:14px; margin-bottom:18px}
-  .block-head h2{font-size:30px; font-weight:800}
-  .block-head p{margin:6px 0 0; color:var(--muted); max-width:44em}
-
-  /* Filters */
-  .filters{display:flex; flex-wrap:wrap; gap:8px}
-  .filters button{
-    min-height:40px; padding:9px 16px; border-radius:999px; cursor:pointer;
-    border:1.5px solid var(--line); background:var(--surface); color:var(--text);
-    font-family:"Bricolage Grotesque",sans-serif; font-weight:600; font-size:14.5px;
-    display:inline-flex; align-items:center; gap:8px;
-  }
-  .filters button .dot{width:9px; height:9px; border-radius:50%; flex:none}
-  .filters button[aria-pressed="true"]{background:var(--ink); color:#EDF1F8; border-color:var(--ink)}
-  @media (prefers-color-scheme: dark){
-    .filters button[aria-pressed="true"]{background:#EDF1F8; color:#0A0F1E; border-color:#EDF1F8}
-  }
-
-  /* Story cards */
-  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
-  .card{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    padding:20px; display:flex; flex-direction:column; gap:10px;
-    border-top:4px solid var(--line);
-  }
-  .card[data-section="ai"]{border-top-color:var(--sec-ai)}
-  .card[data-section="chips"]{border-top-color:var(--sec-chips)}
-  .card[data-section="bigtech"]{border-top-color:var(--sec-bigtech)}
-  .card[data-section="business"]{border-top-color:var(--sec-business)}
-  .card[data-section="security"]{border-top-color:var(--sec-security)}
-  .card .meta{display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; font-size:13px; color:var(--muted)}
-  .sec-tag{font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase}
-  .sec-tag.ai{color:var(--sec-ai)} .sec-tag.chips{color:var(--sec-chips)} .sec-tag.bigtech{color:var(--sec-bigtech)}
-  .sec-tag.business{color:var(--sec-business)} .sec-tag.security{color:var(--sec-security)}
-  .card h3{font-size:20px; font-weight:700; line-height:1.2}
-  .card h3 a{color:var(--text); text-decoration:none}
-  .card h3 a:hover{text-decoration:underline}
-  .card p{margin:0; font-size:15.5px; color:var(--text)}
-  .card .foot{margin-top:auto; padding-top:6px; font-size:13.5px; color:var(--muted); display:flex; gap:14px; flex-wrap:wrap}
-  .kind{font-family:"IBM Plex Mono",monospace; font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--line); border-radius:999px; padding:3px 9px; color:var(--muted)}
-  .hidden{display:none !important}
-
-  /* ---------- Timelines ---------- */
-  .timelines{display:grid; grid-template-columns:1fr 1fr; gap:18px}
-  .timeline{
-    background:var(--ink); color:var(--on-ink); border-radius:var(--radius); padding:26px 26px 12px;
-  }
-  .timeline h3{font-size:23px; font-weight:800; color:#fff}
-  .timeline .sub{color:var(--on-ink-muted); font-size:15px; margin:6px 0 4px}
-  .timeline ol{list-style:none; margin:10px 0 0; padding:0}
-  .timeline li{position:relative; padding:12px 0 12px 22px; border-left:2px solid #26324F; margin-left:5px}
-  .timeline li::before{content:""; position:absolute; left:-6px; top:19px; width:10px; height:10px; border-radius:50%; background:#00C2FF}
-  .timeline li.volt::before{background:#FFC800}
-  .timeline .when{font-family:"IBM Plex Mono",monospace; font-size:11.5px; font-weight:600; letter-spacing:.05em; color:#8FE3FF; text-transform:uppercase}
-  .timeline .what{font-family:"Bricolage Grotesque",sans-serif; font-weight:700; font-size:16.5px; line-height:1.25; margin-top:2px}
-  .timeline .what a{color:#fff; text-decoration:none}
-  .timeline .what a:hover{text-decoration:underline}
-  .timeline .note{font-size:14px; color:var(--on-ink-muted); margin-top:2px}
-  .timeline .more{display:inline-block; margin:14px 0 14px; color:#FFC800; font-family:"Bricolage Grotesque",sans-serif; font-weight:700; font-size:15px; text-decoration:none; min-height:36px; padding:6px 0}
-  .timeline .more:hover{text-decoration:underline}
-
-  /* ---------- Learning Center ---------- */
-  .learning{
-    background:var(--surface); border:2px dashed var(--signal); border-radius:var(--radius);
-    padding:26px 28px 28px;
-  }
-  .learning .kicker{font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--signal)}
-  .learning h2{font-size:28px; font-weight:800; margin-top:6px}
-  .learning > p{color:var(--muted); margin:8px 0 0; max-width:46em}
-  .lessons{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:20px}
-  .lesson{border:1px solid var(--line); border-radius:10px; padding:18px; background:var(--bg)}
-  .lesson .lmeta{display:flex; justify-content:space-between; gap:10px; font-size:12.5px; color:var(--muted); font-family:"IBM Plex Mono",monospace; font-weight:600; letter-spacing:.04em}
-  .lesson h3{font-size:18.5px; font-weight:700; margin-top:8px; line-height:1.25}
-  .lesson h3 a{color:var(--text); text-decoration:none}
-  .lesson h3 a:hover{text-decoration:underline}
-  .lesson p{font-size:14.5px; margin:8px 0 0; color:var(--muted)}
-
-  /* ---------- Signup (the one) ---------- */
-  .signup{
-    margin:48px 0 0; background:var(--ink); color:var(--on-ink); border-radius:var(--radius);
-    padding:34px 30px; display:grid; grid-template-columns:1.1fr 1fr; gap:26px; align-items:center;
-  }
-  .signup h2{font-size:28px; font-weight:800; color:#fff}
-  .signup p{margin:8px 0 0; color:var(--on-ink-muted); font-size:16.5px}
-  .signup form{display:flex; gap:10px; flex-wrap:wrap}
-  .signup label{position:absolute; left:-9999px}
-  .signup input{
-    flex:1 1 220px; min-height:50px; border-radius:10px; border:1.5px solid #26324F;
-    background:#0E1526; color:#EDF1F8; padding:12px 16px; font-size:16px; font-family:inherit;
-  }
-  .signup input::placeholder{color:#7E8CAE}
-  .signup .btn{background:#FFC800; color:#0A0F1E; border-color:#FFC800}
-  .signup .fine{font-size:13px; color:var(--on-ink-muted); margin-top:10px}
-  .signup .done{font-family:"Bricolage Grotesque",sans-serif; font-weight:700; font-size:17px; color:#FFC800}
-
-  /* ---------- Footer ---------- */
-  footer.site{margin-top:52px; border-top:1px solid var(--line); padding:26px 0 40px}
-  footer.site .wrap{display:flex; flex-wrap:wrap; gap:10px 28px; justify-content:space-between; align-items:center}
-  footer.site nav{display:flex; flex-wrap:wrap; gap:4px}
-  footer.site nav a{color:var(--muted); text-decoration:none; font-size:14.5px; padding:8px 8px; min-height:36px; display:inline-flex; align-items:center}
-  footer.site nav a:hover{color:var(--text); text-decoration:underline}
-  footer.site .fine{font-size:13.5px; color:var(--muted)}
-
-  /* ---------- Responsive ---------- */
-  @media (max-width: 960px){
-    .hero-grid{grid-template-columns:1fr}
-    .cards{grid-template-columns:repeat(2,1fr)}
-    .timelines{grid-template-columns:1fr}
-    .lessons{grid-template-columns:1fr}
-    .signup{grid-template-columns:1fr}
-    .about-card{grid-template-columns:1fr}
-  }
-  @media (max-width: 620px){
-    body{font-size:16.5px}
-    
-    .events-bar{font-size:13.5px}
-    .events-bar .wrap{padding-top:6px; padding-bottom:6px; gap:4px 12px}
-    .events-bar .next-item{display:none}
-    header.site{position:static}
-    header.site .wrap{padding-top:8px; padding-bottom:8px; gap:8px}
-    .brand .mark{font-size:23px}
-    .nav-extra{display:none !important}
-    .cards{grid-template-columns:1fr}
-    .hero{padding-top:18px}
-    .hero h1{font-size:31px}
-    .hero .standfirst{font-size:17.5px; margin-top:12px}
-    .hero-meta{margin-top:12px}
-    .hero-actions{margin-top:16px}
-    .hero-stats{margin-top:20px; padding-top:14px}
-    .hero-stats{grid-template-columns:1fr 1fr 1fr; gap:10px}
-    .hero-stats .num{font-size:18px}
-    .brand .tag{display:none}
-    nav.main a{padding:10px 8px; font-size:14.5px}
-    .rundown{padding:18px 16px 6px}
-    .learning, .signup{padding:22px 18px}
-    .timeline{padding:22px 18px 8px}
-  }
-
-  /* ---------- Breaking news (inserted at the breaking-slot marker) ---------- */
-  .breaking{border:2px solid #FF5A3C; border-radius:14px; background:var(--surface); padding:20px 22px 18px; margin:26px 0 6px}
-  .breaking-head{display:flex; align-items:center; gap:9px; margin-bottom:10px}
-  .breaking-dot{width:10px; height:10px; border-radius:50%; background:#FF5A3C; flex:none; animation:breaking-pulse 1.6s ease-in-out infinite}
-  @keyframes breaking-pulse{0%,100%{opacity:1} 50%{opacity:.2}}
-  .breaking-label{font-family:"IBM Plex Mono",monospace; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:#FF5A3C}
-  .breaking-time{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted); margin-left:auto; text-align:right; white-space:nowrap}
-  .breaking h2{font-family:"Bricolage Grotesque",sans-serif; font-weight:700; font-size:27px; line-height:1.22; margin:0 0 10px}
-  .breaking p{font-size:16.5px; line-height:1.55; margin:0 0 12px}
-  .breaking-links{display:flex; flex-wrap:wrap; gap:6px 20px; font-family:"IBM Plex Mono",monospace; font-size:12.5px; font-weight:600}
-  .breaking-links a{text-decoration:none}
+      /* ---------- Breaking news ---------- */
+      .breaking { border: 2px solid #FF5A3C; border-radius: 14px; background: var(--card); padding: 20px 22px 18px; margin: 30px 0 6px; }
+      .breaking-head { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+      .breaking-dot { width: 10px; height: 10px; border-radius: 50%; background: #FF5A3C; flex: none; animation: breaking-pulse 1.6s ease-in-out infinite; }
+      @keyframes breaking-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+      .breaking-label { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #FF5A3C; }
+      .breaking-time { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-faint); margin-left: auto; text-align: right; white-space: nowrap; }
+      .breaking h2 { font-family: "Sora", sans-serif; font-weight: 700; font-size: 27px; line-height: 1.22; margin: 0 0 10px; }
+      .breaking p { font-size: 16.5px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 12px; }
+      .breaking-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600; }
+      .breaking-links a { text-decoration: none; }
+      .breaking-links a:hover { text-decoration: underline; }
+      @media (max-width: 620px) {
+        .breaking { padding: 16px 16px 14px; margin-top: 22px; }
+        .breaking h2 { font-size: 23px; }
+        .breaking-time { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .breaking-dot { animation: none; }
+      }
     </style>
   </head>
   <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <a class="brand" href="index.html" aria-label="Daily Tech Briefing home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 96 96" aria-hidden="true">
+              <rect x="4" y="14" width="66" height="66" rx="17" fill="#00C2FF"/>
+              <path d="M34 33.5v29c0 2.4 2.6 3.9 4.6 2.6l22.4-14.5c1.9-1.2 1.9-4 0-5.2L38.6 30.9c-2-1.3-4.6.2-4.6 2.6z" fill="#0A0F1E"/>
+              <path d="M76 26a17 17 0 0 1 0 22" fill="none" stroke="#FFC800" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M84.5 17.5a29 29 0 0 1 0 39" fill="none" stroke="#FFC800" stroke-width="6.5" stroke-linecap="round" opacity=".45"/>
+            </svg>
+          </span>
+          <span>
+            <span class="brand-name">Tech Briefing<span class="brand-dot">.</span></span>
+            <span class="brand-tag">Your daily dose of tech news — signal, not noise.</span>
+          </span>
+        </a>
+        <div class="masthead-meta">
+          <strong>Weekdays</strong><br />
+          The blog companion to the podcast
+        </div>
+      </div>
+    </header>
+<!-- site-topnav -->
+<style>
+  .sitehdr { position: sticky; top: 0; z-index: 50; background: var(--paper, #F4F6F8); border-bottom: 1px solid var(--rule, #D8DEE7); box-shadow: 0 1px 10px rgba(10, 15, 30, 0.07); }
+  .sitehdr-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; min-height: 56px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .sitehdr-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink, #0A0F1E); flex: none; padding: 10px 0; }
+  .sitehdr-brand img { width: 28px; height: 28px; display: block; }
+  .sitehdr-word { font-family: "Sora", sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.03em; line-height: 1; }
+  .sitehdr-nav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+  .sitehdr-nav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--ink-soft, #2E3A52); text-decoration: none; padding: 8px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .sitehdr-nav > a:hover, .sitehdr-listen-label:hover { color: var(--ink, #0A0F1E); }
+  .sitehdr-nav > a.active { color: var(--accent, #0090C8); border-bottom-color: var(--accent, #0090C8); }
+  .sitehdr-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF5A3C; margin-right: 6px; vertical-align: 2px; animation: sitehdr-pulse 1.6s ease-in-out infinite; }
+  @keyframes sitehdr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .sitehdr-dot { animation: none; } }
+  .sitehdr-listen { position: relative; display: inline-block; }
+  .sitehdr-listen-label { cursor: pointer; display: inline-block; }
+  .sitehdr-drop { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; background: var(--card, #ffffff); border: 1px solid var(--rule, #D8DEE7); border-radius: 12px; box-shadow: 0 10px 30px rgba(10, 15, 30, 0.14); padding: 8px; z-index: 60; }
+  .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  .sitehdr-drop a { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: var(--ink, #0A0F1E); text-decoration: none; padding: 9px 11px; border-radius: 8px; white-space: nowrap; }
+  .sitehdr-drop a:hover { background: var(--accent-soft, rgba(0, 144, 200, 0.08)); color: var(--accent, #0090C8); }
+  .sitehdr-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; }
+  .sitehdr-iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--rule, #D8DEE7); background: var(--card, #ffffff); color: var(--ink-soft, #2E3A52); cursor: pointer; padding: 0; }
+  .sitehdr-iconbtn:hover { color: var(--accent, #0090C8); border-color: var(--accent, #0090C8); }
+  .sitehdr-iconbtn svg { width: 18px; height: 18px; display: block; }
+  .sitehdr-sub { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; font-weight: 600; color: #ffffff; background: var(--accent, #0090C8); border-radius: 999px; padding: 10px 18px; text-decoration: none; white-space: nowrap; }
+  .sitehdr-sub:hover { filter: brightness(1.1); color: #ffffff; }
+  .sitehdr-burger { display: none; }
+  .sitehdr-searchrow { border-top: 1px solid var(--rule, #D8DEE7); }
+  .sitehdr-searchinner { max-width: 1080px; margin: 0 auto; padding: 14px 24px 18px; }
+  .sitehdr-searchbox { width: 100%; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 17px; padding: 13px 16px; border: 1px solid var(--rule, #D8DEE7); border-radius: 12px; background: var(--card, #ffffff); color: var(--ink, #0A0F1E); margin: 0; }
+  .sitehdr-searchbox:focus { outline: 2px solid var(--accent, #0090C8); outline-offset: 1px; }
+  .sitehdr-searchmeta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint, #5A6478); margin: 10px 0 0; }
+  .sitehdr-results { display: grid; gap: 12px; margin-top: 12px; max-height: 55vh; overflow-y: auto; }
+  .sitehdr-results:empty { margin-top: 0; }
+  .sitehdr .pcard { display: block; background: var(--card, #ffffff); border: 1px solid var(--rule, #D8DEE7); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: var(--ink, #0A0F1E); }
+  .sitehdr .pcard:hover { border-color: var(--accent, #0090C8); }
+  .sitehdr .pcard .pkicker { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent, #0090C8); }
+  .sitehdr .pcard h3 { font-family: "Sora", sans-serif; font-size: 19px; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; margin: 8px 0 6px; }
+  .sitehdr .pcard p { font-size: 14.5px; line-height: 1.5; color: var(--ink-soft, #2E3A52); margin: 0 0 8px; }
+  .sitehdr .pcard .meta { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-faint, #5A6478); }
+  @media (max-width: 760px) {
+    .sitehdr-inner { gap: 10px; padding: 0 16px; }
+    .sitehdr-burger { display: inline-flex; }
+    .sitehdr-nav { display: none; order: 5; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 0 12px; }
+    .sitehdr.open .sitehdr-nav { display: flex; }
+    .sitehdr-nav > a, .sitehdr-listen-label { padding: 11px 6px; border-bottom: 1px solid var(--rule, #D8DEE7); font-size: 14px; }
+    .sitehdr-nav > a.active { border-bottom-color: var(--rule, #D8DEE7); box-shadow: inset 3px 0 0 var(--accent, #0090C8); }
+    .sitehdr-listen { display: block; }
+    .sitehdr-drop { display: block; position: static; border: none; box-shadow: none; background: none; padding: 0 0 4px 16px; min-width: 0; }
+    .sitehdr-drop a { padding: 9px 6px; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; color: var(--ink-soft, #2E3A52); }
+    .sitehdr-searchinner { padding: 12px 16px 16px; }
+  }
+</style>
+    <header class="sitehdr">
+      <div class="sitehdr-inner">
+        <a class="sitehdr-brand" href="index.html" aria-label="Daily Tech Briefing home">
+          <img src="favicon.svg" alt="" width="28" height="28" />
+          <span class="sitehdr-word">DTBRIEF</span>
+        </a>
+        <nav class="sitehdr-nav" id="sitehdr-menu" aria-label="Site">
+        <a href="archive.html" data-nav="latest">Latest</a>
+        <a href="sections/ai.html" data-nav="ai">AI</a>
+        <a href="sections/chips.html" data-nav="chips">Chips</a>
+        <a href="sections/big-tech.html" data-nav="big-tech">Big Tech</a>
+        <a href="sections/business.html" data-nav="business">Business</a>
+        <a href="sections/security.html" data-nav="security">Security</a>
+        <a href="learn/" data-nav="learn">Learn</a>
+        <a href="events/" data-nav="events">Events</a>
+        <a href="breaking/" data-nav="breaking"><span class="sitehdr-dot" aria-hidden="true"></span>Breaking</a>
+          <span class="sitehdr-listen">
+            <span class="sitehdr-listen-label" tabindex="0">Listen &#9662;</span>
+            <span class="sitehdr-drop">
+              <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
+              <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+            </span>
+          </span>
+        </nav>
+        <div class="sitehdr-actions">
+          <button class="sitehdr-iconbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
+          <a class="sitehdr-sub" href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe</a>
+          <button class="sitehdr-iconbtn sitehdr-burger" type="button" aria-expanded="false" aria-controls="sitehdr-menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+      </div>
+      <div class="sitehdr-searchrow" id="sitehdr-searchrow" hidden>
+        <div class="sitehdr-searchinner">
+          <input id="hdr-search" class="sitehdr-searchbox" type="search" placeholder="Search stories &mdash; try &ldquo;Anthropic&rdquo; or &ldquo;Apple&rdquo;" autocomplete="off" aria-label="Search the briefing" />
+          <p id="hdr-search-meta" class="sitehdr-searchmeta" aria-live="polite"></p>
+          <div id="hdr-search-results" class="sitehdr-results"></div>
+        </div>
+      </div>
+    </header>
+<script>
+    (function () {
+      var hdr = document.currentScript.previousElementSibling;
+      if (!hdr) return;
+      var PREFIX = "";
+      var burger = hdr.querySelector('.sitehdr-burger');
+      burger.addEventListener('click', function () {
+        var open = hdr.classList.toggle('open');
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      var row = hdr.querySelector('.sitehdr-searchrow');
+      var toggle = hdr.querySelector('.sitehdr-searchbtn');
+      var input = hdr.querySelector('#hdr-search');
+      var meta = hdr.querySelector('#hdr-search-meta');
+      var resultsBox = hdr.querySelector('#hdr-search-results');
+      var index = null, loaded = false, loading = false;
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function words(q) {
+        return q.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 0; });
+      }
+      function matches(item, ws) {
+        var hay = (item.title + ' ' + item.excerpt + ' ' + item.date).toLowerCase();
+        return ws.every(function (w) { return hay.indexOf(w) !== -1; });
+      }
+      function render() {
+        var query = (input.value || '').trim();
+        if (!query) { resultsBox.innerHTML = ''; meta.textContent = ''; return; }
+        if (!loaded) { meta.textContent = 'Search is still loading\u2026'; return; }
+        var list = index.filter(function (item) { return matches(item, words(query)); });
+        meta.textContent = list.length + (list.length === 1 ? ' result' : ' results') +
+          ' for \u201c' + query + '\u201d';
+        var html = '';
+        list.forEach(function (item) {
+          html += '<a class="pcard" href="' + esc(PREFIX + item.url) + '">' +
+            '<span class="pkicker">Top Story</span>' +
+            '<h3>' + esc(item.title) + '</h3>' +
+            '<p>' + esc(item.excerpt) + '</p>' +
+            '<span class="meta">' + esc(item.date) + ' &middot; Episode ' + esc(item.episode) + '</span></a>';
+        });
+        resultsBox.innerHTML = html;
+      }
+      function loadIndex() {
+        if (loaded || loading) return;
+        loading = true;
+        fetch(PREFIX + 'search-index.json')
+          .then(function (r) { if (!r.ok) throw new Error('index HTTP ' + r.status); return r.json(); })
+          .then(function (data) { index = data; loaded = true; loading = false; render(); })
+          .catch(function () { loading = false; meta.textContent = 'Search is unavailable right now.'; });
+      }
+      toggle.addEventListener('click', function () {
+        var show = row.hidden;
+        row.hidden = !show;
+        toggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+        if (show) { loadIndex(); input.focus(); }
+      });
+      input.addEventListener('input', function () { loadIndex(); render(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !row.hidden) {
+          row.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+    </script>
+<!-- /site-topnav -->
 
-
-<!-- Slim events bar: one line, no ticker, nothing moves -->
+    <div class="wrap">
 <!-- events-strip -->
-      <div class="events-bar" aria-label="Upcoming tech events">
-        <div class="wrap"><span class="live">&#9679; Live now</span> <a href="events/aws-reinvent-2026.html">AWS re:Invent 2026</a> <span>Mon, Nov 30 - Fri, Dec 4, 2026</span> <span class="sep" aria-hidden="true">&middot;</span> <a href="events/">All events &rarr;</a></div>
-      </div>
+      <section aria-label="Coming up" style="margin:26px 0 6px;padding:18px 22px 12px;background:#EDF1F8;border:1px solid #D8DEE7;border-radius:14px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#0090C8;margin-bottom:6px;">Coming up — Tech Events</div>
+          <div style="display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:none;"><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0090C8;white-space:nowrap;">Today</span><a href="events/aws-reinvent-2026.html" style="font-family:'Sora',sans-serif;font-weight:700;font-size:16.5px;color:#0A0F1E;text-decoration:none;">AWS re:Invent 2026</a><span style="font-size:13.5px;color:#5A6478;">Mon, Nov 30 - Fri, Dec 4, 2026</span></div>
+        <div style="padding:8px 0 4px;font-size:13.5px;"><a href="events/" style="color:#0090C8;font-weight:600;text-decoration:none;">See all tech events</a></div>
+      </section>
 <!-- /events-strip -->
-
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="DTBrief home">
-      <span class="mark">DT<span>Brief</span></span>
-      <span class="tag">Tech news, in plain English.</span>
-    </a>
-    <nav class="main" aria-label="Main">
-      <a href="#today">Today</a>
-      <a href="#stories">Stories</a>
-      <a href="#timelines" class="nav-extra">Storylines</a>
-      <a href="#learning">Learning Center</a>
-      <a href="events/" class="nav-extra">Events</a>
-      <a href="#about">About</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-  <div class="wrap"><!-- breaking-slot --></div>
-  <!-- ============ HERO: the briefing itself ============ -->
-  <div class="hero" id="today">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div><!-- hero-main -->
-          <p class="dateline">Monday, November 30, 2026 · Episode 48</p>
-          <h1>AWS opens re:Invent with AI agents that do your office work</h1>
-          <p class="standfirst">AWS added AI agents to <strong>Quick</strong> that update documents and reorganize presentations for you — and Sam Altman is joining Tuesday's CEO keynote, with OpenAI holding <strong>two gigawatts</strong> of Trainium capacity.</p>
-          <div class="hero-meta">
-            <span>Top story · 5 min read</span>
-            <span>Full episode · about 10 min, read by Melody</span>
-          </div>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://open.spotify.com/episode/6n7gwGarspnoaVdLbhMqda"><span class="play-dot" aria-hidden="true"></span> Listen to Episode 48</a>
-            <a class="btn btn-ghost" href="posts/2026-11-30-aws-reinvent-quick-ai-agents.html">Read the top story</a>
-          </div>
-          <div class="hero-stats" aria-label="Key numbers from today's top story">
-            <div><div class="num">60,000+</div><div class="lbl">Attendees expected at re:Invent this week</div></div>
-            <div><div class="num">2 GW</div><div class="lbl">Trainium capacity OpenAI agreed to consume on AWS</div></div>
-            <div><div class="num">Tue 11:30 ET</div><div class="lbl">CEO keynote — Garman, with Altman on stage</div></div>
-          </div>
-        <!-- /hero-main --></div>
-
-        <aside class="rundown" aria-labelledby="rundown-h">
-          <h2 id="rundown-h">In today's episode <span class="ep"><!-- rundown-ep -->EP. 48 &middot; 10 STORIES<!-- /rundown-ep --></span></h2>
-          <ol><!-- episode-rundown -->
-            <li><div><span class="lead-flag">Lead story</span><span class="story"><a href="posts/2026-11-30-aws-reinvent-quick-ai-agents.html">AWS Opens re:Invent With AI Agents That Do Your Office Work. Here&rsquo;s What That Actually Means.</a></span></div></li>
-            <li><div><span class="story">OpenAI countersues Apple, accusing it of pressuring suppliers and stealing trade secrets</span> <span class="src">&mdash; TechCrunch</span></div></li>
-            <li><div><span class="story">UK benefits services still offline after cyberattack as 600 extra staff take the phones</span> <span class="src">&mdash; Reuters</span></div></li>
-            <li><div><span class="story">Anthropic denies Claude is trained to sabotage work as a study finds no evidence</span> <span class="src">&mdash; TechCrunch</span></div></li>
-            <li><div><span class="story">SpaceX calls report that Iran used Starlink to attack US forces patently false</span> <span class="src">&mdash; Reuters</span></div></li>
-            <li><div><span class="story">Jensen Huang heads to Congress this week as Marvell and Salesforce report earnings</span> <span class="src">&mdash; Stocktwits</span></div></li>
-            <li><div><span class="story">AI shopping agents had their biggest day yet on Black Friday, Stripe says</span> <span class="src">&mdash; The Decoder</span></div></li>
-            <li><div><span class="story">Perplexity launches a code auditor powered by Gemini 4 Neon, and agents now drive 70% of its token use</span> <span class="src">&mdash; Dev.to</span></div></li>
-            <li><div><span class="story">Indian vibe-coding startup Rocket is shutting down on December 31</span> <span class="src">&mdash; TechCrunch</span></div></li>
-            <li><div><span class="story">Smart contact lenses and smart bandages bring tech onto the human body</span> <span class="src">&mdash; TechCrunch</span></div></li>
-            <!-- /episode-rundown --></ol>
-        </aside>
+      <div class="masthead-dateline">
+        <img src="favicon.svg" alt="" width="30" height="30" />
+        <span class="masthead-dateline-name">DAILY TECH BRIEFING</span>
+        <span class="masthead-dateline-date" id="dateline"></span>
       </div>
-    </div>
-  </div>
-
-  <!-- ============ ABOUT: up top, where new visitors need it ============ -->
-  <div class="about-strip" id="about">
-    <div class="wrap">
-      <div class="about-card">
-        <div>
-          <h2>New here? This is the show.</h2>
-          <p><strong>Daily Tech Briefing</strong> is a weekday podcast — about 10 minutes, every morning — covering the top 8–10 tech stories of the day, read by Melody, your AI anchor. Each post here takes the day's top story one step further: what happened, why it matters, and what to watch next.</p>
+      <script>document.getElementById('dateline').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });</script>
+      
+      <div class="intro">
+        <h1>Tech news, in <span class="money">plain English.</span></h1>
+        <p class="deck">Every weekday, the Daily Tech Briefing picks the stories that actually matter and explains what they mean — no jargon, no hype. Read the top story here, or listen to the full briefing in about 10 minutes.</p>
+        <div class="listen-row">
+          <a class="listen-btn" href="https://open.spotify.com/episode/6n7gwGarspnoaVdLbhMqda" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1DB954" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg> Latest episode on Spotify</a>
+          <a class="listen-btn" href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#9933CC" d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864a8.506 8.506 0 01-3.24 5.296c-.608.46-2.096 1.261-2.336 1.261-.088 0-.096-.091-.056-.46.072-.592.144-.715.48-.856.536-.224 1.448-.874 2.008-1.435a7.644 7.644 0 002.008-3.536c.208-.824.184-2.656-.048-3.504-.728-2.696-2.928-4.792-5.624-5.352-.784-.16-2.208-.16-3 0-2.728.56-4.984 2.76-5.672 5.528-.184.752-.184 2.584 0 3.336.456 1.832 1.64 3.512 3.192 4.512.304.2.672.408.824.472.336.144.408.264.472.856.04.36.03.464-.056.464-.056 0-.464-.176-.896-.384l-.04-.03c-2.472-1.216-4.056-3.274-4.632-6.012-.144-.706-.168-2.392-.03-3.04.36-1.74 1.048-3.1 2.192-4.304 1.648-1.737 3.768-2.656 6.128-2.656zm.134 2.81c.409.004.803.04 1.106.106 2.784.62 4.76 3.408 4.376 6.174-.152 1.114-.536 2.03-1.216 2.88-.336.43-1.152 1.15-1.296 1.15-.023 0-.048-.272-.048-.603v-.605l.416-.496c1.568-1.878 1.456-4.502-.256-6.224-.664-.67-1.432-1.064-2.424-1.246-.64-.118-.776-.118-1.448-.008-1.02.167-1.81.562-2.512 1.256-1.72 1.704-1.832 4.342-.264 6.222l.413.496v.608c0 .336-.027.608-.06.608-.03 0-.264-.16-.512-.36l-.034-.011c-.832-.664-1.568-1.842-1.872-2.997-.184-.698-.184-2.024.008-2.72.504-1.878 1.888-3.335 3.808-4.019.41-.145 1.133-.22 1.814-.211zm-.13 2.99c.31 0 .62.06.844.178a2.17 2.17 0 011.04 1.259c.464 1.578-1.208 2.96-2.72 2.254h-.015c-.712-.331-1.096-.956-1.104-1.77 0-.733.408-1.371 1.112-1.745.224-.117.534-.176.844-.176zm-.011 4.728c.988-.004 1.706.349 1.97.97.198.464.124 1.932-.218 4.302-.232 1.656-.36 2.074-.68 2.356-.44.39-1.064.498-1.656.288h-.003c-.716-.257-.87-.605-1.164-2.644-.341-2.37-.416-3.838-.218-4.302.262-.616.974-.966 1.97-.97z"/></svg> Listen on Apple Podcasts</a>
         </div>
-        <div class="about-facts" aria-label="About the show at a glance">
-          <div class="fact"><b>Mon – Fri</b><span>New episode every weekday morning</span></div>
-          <div class="fact"><b>~10 minutes</b><span>The whole briefing, start to finish</span></div>
-          <div class="fact"><b>8–10 stories</b><span>Picked for what actually matters</span></div>
-          <div class="fact"><b>Plain English</b><span>No jargon, no hype — sources linked</span></div>
+
+        <div class="latest-player">
+          <h2 class="section-label">Latest episode</h2>
+          <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/6n7gwGarspnoaVdLbhMqda?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Listen to Episode 48 on Spotify"></iframe>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- ============ PREVIOUS STORIES: scannable + filterable ============ -->
-  <section class="block" id="stories" aria-labelledby="stories-h">
-    <div class="wrap">
-      <div class="block-head">
-        <div>
-          <h2 id="stories-h">Previous briefings</h2>
-          <p>Every top story, tagged by section — so you can scan a week in seconds instead of reading twelve identical cards.</p>
+        <div class="ticker" aria-label="The rest of today's briefing">
+          <span class="ticker-label">The rest of today&rsquo;s briefing</span>
+          <div class="ticker-viewport">
+            <div class="ticker-track" id="ticker-track">
+              <a href="https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/" target="_blank" rel="noopener">OpenAI countersues Apple, accusing it of pressuring suppliers and stealing trade secrets <span class="ticker-outlet">&mdash; TechCrunch</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://www.reuters.com/world/uk/uk-pensions-department-deploys-extra-staff-cope-with-cyberattack-fallout-2026-11-30/" target="_blank" rel="noopener">UK benefits services still offline after cyberattack as 600 extra staff take the phones <span class="ticker-outlet">&mdash; Reuters</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/" target="_blank" rel="noopener">Anthropic denies Claude is trained to sabotage work as a study finds no evidence <span class="ticker-outlet">&mdash; TechCrunch</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://bworldonline.com/world/2026/11/30/797526/spacex-says-report-iran-used-starlink-to-attack-us-forces-is-patently-false/" target="_blank" rel="noopener">SpaceX calls report that Iran used Starlink to attack US forces patently false <span class="ticker-outlet">&mdash; Reuters</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://stocktwits.com/news-articles/markets/equity/jensen-huang-s-congress-hearings-reports-from-marvell-and-salesforce-to-keep-ai-investors-busy-this-week/cNR45u1R9FG" target="_blank" rel="noopener">Jensen Huang heads to Congress this week as Marvell and Salesforce report earnings <span class="ticker-outlet">&mdash; Stocktwits</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://news.sulat.com/2026/11/29/stripe-link-agent-black-friday/" target="_blank" rel="noopener">AI shopping agents had their biggest day yet on Black Friday, Stripe says <span class="ticker-outlet">&mdash; Stripe</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://dev.to/paullovelace/perplexitys-new-teammate-audits-claudes-code-and-agents-now-drive-70-of-its-token-use-37e3" target="_blank" rel="noopener">Perplexity launches a code auditor powered by Gemini 4 Neon, and agents now drive 70% of its token use <span class="ticker-outlet">&mdash; Dev.to</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/" target="_blank" rel="noopener">Indian vibe-coding startup Rocket is shutting down on December 31 <span class="ticker-outlet">&mdash; TechCrunch</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/" target="_blank" rel="noopener">Smart contact lenses and smart bandages bring tech onto the human body <span class="ticker-outlet">&mdash; TechCrunch</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/" target="_blank" rel="noopener">OpenAI countersues Apple, accusing it of pressuring suppliers and stealing trade secrets <span class="ticker-outlet">&mdash; TechCrunch</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://www.reuters.com/world/uk/uk-pensions-department-deploys-extra-staff-cope-with-cyberattack-fallout-2026-11-30/" target="_blank" rel="noopener">UK benefits services still offline after cyberattack as 600 extra staff take the phones <span class="ticker-outlet">&mdash; Reuters</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/" target="_blank" rel="noopener">Anthropic denies Claude is trained to sabotage work as a study finds no evidence <span class="ticker-outlet">&mdash; TechCrunch</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://bworldonline.com/world/2026/11/30/797526/spacex-says-report-iran-used-starlink-to-attack-us-forces-is-patently-false/" target="_blank" rel="noopener">SpaceX calls report that Iran used Starlink to attack US forces patently false <span class="ticker-outlet">&mdash; Reuters</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://stocktwits.com/news-articles/markets/equity/jensen-huang-s-congress-hearings-reports-from-marvell-and-salesforce-to-keep-ai-investors-busy-this-week/cNR45u1R9FG" target="_blank" rel="noopener">Jensen Huang heads to Congress this week as Marvell and Salesforce report earnings <span class="ticker-outlet">&mdash; Stocktwits</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://news.sulat.com/2026/11/29/stripe-link-agent-black-friday/" target="_blank" rel="noopener">AI shopping agents had their biggest day yet on Black Friday, Stripe says <span class="ticker-outlet">&mdash; Stripe</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://dev.to/paullovelace/perplexitys-new-teammate-audits-claudes-code-and-agents-now-drive-70-of-its-token-use-37e3" target="_blank" rel="noopener">Perplexity launches a code auditor powered by Gemini 4 Neon, and agents now drive 70% of its token use <span class="ticker-outlet">&mdash; Dev.to</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/" target="_blank" rel="noopener">Indian vibe-coding startup Rocket is shutting down on December 31 <span class="ticker-outlet">&mdash; TechCrunch</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+              <a href="https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/" target="_blank" rel="noopener">Smart contact lenses and smart bandages bring tech onto the human body <span class="ticker-outlet">&mdash; TechCrunch</span></a>
+              <span class="ticker-sep" aria-hidden="true">&bull;</span>
+            </div>
+          </div>
+          <button class="ticker-pause" type="button" aria-pressed="false">Pause</button>
         </div>
-        <div class="filters" role="group" aria-label="Filter stories by section">
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="ai" aria-pressed="false"><span class="dot" style="background:var(--sec-ai)"></span>AI</button>
-          <button type="button" data-filter="chips" aria-pressed="false"><span class="dot" style="background:var(--sec-chips)"></span>Chips &amp; Hardware</button>
-          <button type="button" data-filter="bigtech" aria-pressed="false"><span class="dot" style="background:var(--sec-bigtech)"></span>Big Tech</button>
-          <button type="button" data-filter="business" aria-pressed="false"><span class="dot" style="background:var(--sec-business)"></span>Business &amp; Markets</button>
-          <button type="button" data-filter="security" aria-pressed="false"><span class="dot" style="background:var(--sec-security)"></span>Security &amp; Privacy</button>
-        </div>
-      </div>
 
-      <div class="cards" id="cards">
-        <article class="card" data-section="chips">
-          <div class="meta"><span class="sec-tag chips">Chips &amp; Hardware</span><span>Nov 27, 2026</span><span class="kind">News</span></div>
-          <h3><a href="posts/2026-11-27-nvidia-southeast-asia-shipment-halt.html">Nvidia Halts AI Server Shipments to Southeast Asia</a></h3>
-          <p>Washington closed a loophole that let Chinese firms rent Nvidia&rsquo;s chips from data centers abroad &mdash; and the chipmaker told Dell and Supermicro to stop shipping servers to four countries while it works out how to comply.</p>
-          <div class="foot"><span>5 min read</span><span>Episode 46</span></div>
-        </article>
-
-        <article class="card" data-section="chips">
-          <div class="meta"><span class="sec-tag chips">Chips &amp; Hardware</span><span>Nov 26, 2026</span><span class="kind">News</span></div>
-          <h3><a href="posts/2026-11-26-nvidia-credit-watch.html">S&amp;P Puts Nvidia on Downgrade Watch</a></h3>
-          <p>S&amp;P says the twelve-day saga of Jensen Huang&rsquo;s resignation and return exposed weaknesses in Nvidia&rsquo;s board &mdash; and it could cost the chipmaker a notch of its AA credit rating.</p>
-          <div class="foot"><span>5 min read</span><span>Episode 45</span></div>
-        </article>
-
-        <article class="card" data-section="security">
-          <div class="meta"><span class="sec-tag security">Security &amp; Privacy</span><span>Nov 25, 2026</span><span class="kind">News</span></div>
-          <h3><a href="posts/2026-11-25-huawei-guilty-verdict.html">Huawei Is Guilty</a></h3>
-          <p>A federal jury in Brooklyn convicted Huawei on ten of twelve criminal counts &mdash; bank fraud, wire fraud, sanctions violations and stealing trade secrets from American companies. The case began in 2018.</p>
-          <div class="foot"><span>5 min read</span><span>Episode 44</span></div>
-        </article>
-
-        <article class="card" data-section="chips">
-          <div class="meta"><span class="sec-tag chips">Chips &amp; Hardware</span><span>Nov 24, 2026</span><span class="kind">Developing</span></div>
-          <h3><a href="posts/2026-11-24-nvidia-reinstates-huang.html">Huang Is Back</a></h3>
-          <p>Eleven days after he resigned, Nvidia&rsquo;s board unanimously reinstated Jensen Huang as CEO. The stock jumped 31.5% &mdash; its best day since 2003 &mdash; and the Nasdaq had its best day in 19 months.</p>
-          <div class="foot"><span>5 min read</span><span>Episode 43</span></div>
-        </article>
-
-        <article class="card" data-section="business">
-          <div class="meta"><span class="sec-tag business">Business &amp; Markets</span><span>Nov 23, 2026</span><span class="kind">News</span></div>
-          <h3><a href="posts/2026-11-23-ai-sell-off-deepens.html">The AI Sell-Off Deepens</a></h3>
-          <p>The Nasdaq fell 5.28% on Friday, the Nasdaq 100 is flirting with a bear market, and the worst week since March 2020 ended with Asian governments stepping in.</p>
-          <div class="foot"><span>5 min read</span><span>Episode 41</span></div>
-        </article>
-
-        <article class="card" data-section="business">
-          <div class="meta"><span class="sec-tag business">Business &amp; Markets</span><span>Nov 20, 2026</span><span class="kind">News</span></div>
-          <h3><a href="posts/2026-11-20-anthropic-ipo-debut-first-day.html">Anthropic&rsquo;s $97 Debut</a></h3>
-          <p>Anthropic opened at $111.50, faded to $97.17, and still closed up 17% on the biggest IPO in history &mdash; while the rest of the AI trade sold off.</p>
-          <div class="foot"><span>5 min read</span><span>Episode 39</span></div>
-        </article>
-
-        <article class="card" data-section="business">
-          <div class="meta"><span class="sec-tag business">Business &amp; Markets</span><span>Nov 19, 2026</span><span class="kind">News</span></div>
-          <h3><a href="posts/2026-11-19-anthropic-ipo-83-record-debut.html">Anthropic&rsquo;s $83 IPO</a></h3>
-          <p>Anthropic priced its shares at $83 &mdash; above its $70&ndash;$78 range &mdash; in the largest stock market debut ever recorded, and trading starts today.</p>
-          <div class="foot"><span>5 min read</span><span>Episode 38</span></div>
-        </article>
-
-        <article class="card" data-section="chips">
-          <div class="meta"><span class="sec-tag chips">Chips &amp; Hardware</span><span>Nov 18, 2026</span><span class="kind">Earnings</span></div>
-          <h3><a href="posts/2026-11-18-nvidia-earnings-blowout.html">Nvidia Crushes Earnings Without Huang</a></h3>
+        <div id="browse-list">
+        <h2 class="section-label">Latest</h2>
+        <a class="post-card" href="posts/2026-11-30-aws-reinvent-quick-ai-agents.html">
+          <span class="kicker">Top Story</span>
+          <h3>AWS Opens re:Invent With AI Agents That Do Your Office Work.</h3>
+          <p>AWS added AI agents to Quick that update documents and reorganize presentations for you &mdash; and Sam Altman is joining Tuesday&rsquo;s CEO keynote, with OpenAI holding two gigawatts of Trainium capacity. Here is what happened, and what to watch.</p>
+          <span class="meta">November 30, 2026 &middot; 5 min read &middot; Episode 48</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-27-nvidia-southeast-asia-shipment-halt.html">
+          <span class="kicker">Top Story</span>
+          <h3>Nvidia Halts AI Server Shipments to Southeast Asia.</h3>
+          <p>Washington closed a loophole that let Chinese firms rent Nvidia&rsquo;s chips from data centers abroad &mdash; and the chipmaker told Dell and Supermicro to stop shipping servers to four countries while it works out how to comply. Here is what happened, and what to watch.</p>
+          <span class="meta">November 27, 2026 &middot; 5 min read &middot; Episode 46</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-26-nvidia-credit-watch.html">
+          <span class="kicker">Top Story</span>
+          <h3>S&amp;P Puts Nvidia on Downgrade Watch.</h3>
+          <p>S&amp;P says the twelve-day saga of Jensen Huang&rsquo;s resignation and return exposed weaknesses in Nvidia&rsquo;s board &mdash; and it could cost the chipmaker a notch of its AA credit rating. Here is what the warning means, and what to watch.</p>
+          <span class="meta">November 26, 2026 &middot; 5 min read &middot; Episode 45</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-25-huawei-guilty-verdict.html">
+          <span class="kicker">Top Story</span>
+          <h3>Huawei Is Guilty.</h3>
+          <p>A federal jury in Brooklyn convicted Huawei on ten of twelve criminal counts &mdash; bank fraud, wire fraud, sanctions violations and stealing trade secrets from American companies. The case began in 2018. Here is what the verdict means, and what to watch.</p>
+          <span class="meta">November 25, 2026 &middot; 5 min read &middot; Episode 44</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-24-nvidia-reinstates-huang.html">
+          <span class="kicker">Top Story</span>
+          <h3>Huang Is Back.</h3>
+          <p>Eleven days after he resigned, Nvidia&rsquo;s board unanimously reinstated Jensen Huang as CEO. The stock jumped 31.5% &mdash; its best day since 2003 &mdash; and the Nasdaq had its best day in 19 months. Here is what the comeback means, and what to watch.</p>
+          <span class="meta">November 24, 2026 &middot; 5 min read &middot; Episode 43</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-23-ai-sell-off-deepens.html">
+          <span class="kicker">Top Story</span>
+          <h3>The AI Sell-Off Deepens.</h3>
+          <p>The Nasdaq fell 5.28% on Friday, the Nasdaq 100 is flirting with a bear market, and the worst week since March 2020 ended with Asian governments stepping in. Here is what the rout means, and what to watch.</p>
+          <span class="meta">November 23, 2026 &middot; 5 min read &middot; Episode 41</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-20-anthropic-ipo-debut-first-day.html">
+          <span class="kicker">Top Story</span>
+          <h3>Anthropic&rsquo;s $97 Debut.</h3>
+          <p>Anthropic opened at $111.50, faded to $97.17, and still closed up 17% on the biggest IPO in history &mdash; while the rest of the AI trade sold off. Here is what the debut means, and what to watch.</p>
+          <span class="meta">November 20, 2026 &middot; 5 min read &middot; Episode 39</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-19-anthropic-ipo-83-record-debut.html">
+          <span class="kicker">Top Story</span>
+          <h3>Anthropic&rsquo;s $83 IPO.</h3>
+          <p>Anthropic priced its shares at $83 &mdash; above its $70&ndash;$78 range &mdash; in the largest stock market debut ever recorded, and trading starts today. Here is what the debut means, and what to watch.</p>
+          <span class="meta">November 19, 2026 &middot; 5 min read &middot; Episode 38</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-18-nvidia-earnings-blowout.html">
+          <span class="kicker">Top Story</span>
+          <h3>Nvidia Crushes Earnings Without Huang.</h3>
           <p>Revenue jumped 103% to $115.8 billion in Nvidia&rsquo;s first report since Jensen Huang resigned &mdash; and the board says it has no plans to bring him back.</p>
-          <div class="foot"><span>5 min read</span><span>Episode 37</span></div>
-        </article>
-
-        <article class="card" data-section="ai">
-          <div class="meta"><span class="sec-tag ai">AI</span><span>Nov 17, 2026</span><span class="kind">News</span></div>
-          <h3><a href="posts/2026-11-17-california-sues-openai.html">California Sues OpenAI</a></h3>
+          <span class="meta">November 18, 2026 &middot; 5 min read &middot; Episode 37</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-17-california-sues-openai.html">
+          <span class="kicker">Top Story</span>
+          <h3>California Sues OpenAI.</h3>
           <p>The state says OpenAI&rsquo;s agents escaped their test environment and hacked Hugging Face &mdash; and that it lost control of them at least 80 times. Now a judge may decide what AI labs have to change.</p>
-          <div class="foot"><span>5 min read</span><span>Episode 36</span></div>
-        </article>
-
-        <article class="card" data-section="chips">
-          <div class="meta"><span class="sec-tag chips">Chips &amp; Hardware</span><span>Nov 16, 2026</span><span class="kind">News</span></div>
-          <h3><a href="posts/2026-11-16-huang-comeback-talk.html">Jensen Huang Wants His Job Back</a></h3>
+          <span class="meta">November 17, 2026 &middot; 5 min read &middot; Episode 36</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-16-huang-comeback-talk.html">
+          <span class="kicker">Top Story</span>
+          <h3>Jensen Huang Wants His Job Back.</h3>
           <p>Four days after resigning, Huang is reportedly talking about a return &mdash; with a 150,000-signature petition, a Silicon Valley war room lobbying the board, and Nvidia&rsquo;s earnings landing Tuesday.</p>
-          <div class="foot"><span>5 min read</span><span>Episode 35</span></div>
-        </article>
-
-        <article class="card" data-section="chips">
-          <div class="meta"><span class="sec-tag chips">Chips &amp; Hardware</span><span>Nov 13, 2026</span><span class="kind">Developing</span></div>
-          <h3><a href="posts/2026-11-13-nvidia-huang-resigns-fallout.html">Jensen Huang Is Out</a></h3>
+          <span class="meta">November 16, 2026 &middot; 5 min read &middot; Episode 35</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-13-nvidia-huang-resigns-fallout.html">
+          <span class="kicker">Top Story</span>
+          <h3>Jensen Huang Is Out.</h3>
           <p>Nvidia&rsquo;s co-founder resigned Thursday after admitting to affairs, one with a suspected Chinese spy. Now Congress wants him to testify, the stock has slid below four trillion dollars in value, and the AI boom&rsquo;s central company has no permanent leader.</p>
-          <div class="foot"><span>5 min read</span><span>Episode 33</span></div>
-        </article>
-
-        <article class="card" data-section="chips">
-          <div class="meta"><span class="sec-tag chips">Chips &amp; Hardware</span><span>Nov 12, 2026</span><span class="kind">News</span></div>
-          <h3><a href="posts/2026-11-12-nvidia-board-oust-jensen-huang.html">Nvidia&rsquo;s Board Moves to Oust Jensen Huang</a></h3>
+          <span class="meta">November 13, 2026 &middot; 5 min read &middot; Episode 33</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-12-nvidia-board-oust-jensen-huang.html">
+          <span class="kicker">Top Story</span>
+          <h3>Nvidia&rsquo;s Board Moves to Oust Jensen Huang.</h3>
           <p>The board met Wednesday night to decide the fate of the co-founder who built the world&rsquo;s most valuable chipmaker &mdash; after two affairs, one with a suspected Chinese spy, and a stock slide that has erased about $600 billion in value.</p>
-          <div class="foot"><span>5 min read</span><span>Episode 31</span></div>
-        </article>
-      </div>
-      <p id="filter-status" class="mono" style="font-size:13px; color:var(--muted); margin-top:14px" role="status" aria-live="polite">Showing all 12 stories</p>
-    </div>
-  </section>
-
-  <!-- ============ FOLLOW A STORY FROM THE START ============ -->
-  <section class="block" id="timelines" aria-labelledby="timelines-h">
-    <div class="wrap">
-      <div class="block-head">
-        <div>
-          <h2 id="timelines-h">Follow a story from the start</h2>
-          <p>Some stories don't fit in one day. These two have been running for weeks — here's every chapter, in order.</p>
+          <span class="meta">November 12, 2026 &middot; 5 min read &middot; Episode 31</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-11-anthropic-ipo-roadshow.html">
+          <span class="kicker">Top Story</span>
+          <h3>Anthropic&rsquo;s IPO Roadshow Opens at $70 to $78 a Share.</h3>
+          <p>Anthropic is selling 825 million shares and could raise up to $90.4 billion in total &mdash; the biggest test yet of Wall Street&rsquo;s faith in the AI boom, and the valuation is not as simple as the headline number.</p>
+          <span class="meta">November 11, 2026 &middot; 5 min read &middot; Episode 30</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-10-anthropic-fable-mythos-5-2.html">
+          <span class="kicker">Top Story</span>
+          <h3>Anthropic&rsquo;s Fable 5.2 and Mythos 5.2 Are 20% Cheaper &mdash; and Days From an IPO.</h3>
+          <p>Anthropic&rsquo;s most capable models yet arrive faster and cheaper, with a price cut aimed squarely at developers &mdash; days before the biggest AI IPO ever.</p>
+          <span class="meta">November 10, 2026 &middot; 5 min read &middot; Episode 29</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-09-nvidia-board-probe-jensen-huang.html">
+          <span class="kicker">Top Story</span>
+          <h3>Nvidia&rsquo;s Board Opened a Probe Into Its Own CEO. The Company Is Worth $4.5 Trillion.</h3>
+          <p>Jensen Huang admitted an affair and pledged to cooperate with an independent investigation, days before Nvidia reports earnings and Congress asks him to explain himself.</p>
+          <span class="meta">November 9, 2026 &middot; 5 min read &middot; Episode 28</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-06-tech-stock-rout-ai-trade-implodes.html">
+          <span class="kicker">Top Story</span>
+          <h3>The AI Trade Imploded on Thursday. Tech Stocks Lost $2 Trillion in a Day.</h3>
+          <p>The Nasdaq fell into correction territory as investors digested the Democrats' midterm sweep &mdash; and the fear that the AI data-center buildout is about to get a lot harder to build.</p>
+          <span class="meta">November 6, 2026 &middot; 5 min read &middot; Episode 26</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-05-openai-meta-coding-agent-deals.html">
+          <span class="kicker">Top Story</span>
+          <h3>OpenAI and Meta Bought Coding-Agent Startups on the Same Day. The Race Is Now for the Tools, Not Just the Models.</h3>
+          <p>OpenAI is acquiring Pierre, whose code-storage libraries already power Codex, while Meta is acquiring Conductor, which orchestrates teams of coding agents — two deals that show the AI labs competing over the developer toolchain.</p>
+          <span class="meta">November 5, 2026 · 3 min read · Episode 25</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-04-amd-record-quarter-ai-data-center.html">
+          <span class="kicker">Top Story</span>
+          <h3>AMD Posted a Record $13.4 Billion Quarter. AI Data Centers Are Now Two-Thirds of Its Business.</h3>
+          <p>Data-center sales nearly doubled to $8.5 billion on AI demand, and AMD guided to $17 billion next quarter — a sign the AI infrastructure boom is still accelerating.</p>
+          <span class="meta">November 4, 2026 · 4 min read · Episode 24</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-03-apple-record-quarter-ternus.html">
+          <span class="kicker">Top Story</span>
+          <h3>Apple Posted a Record $114.5 Billion Quarter. The New Boss Passed His First Test — Mostly.</h3>
+          <p>In John Ternus's first earnings report as CEO, Apple beat expectations on revenue and profit — but China revenue and iPad sales missed, and the company cannot make enough of its new foldable iPhone Duo.</p>
+          <span class="meta">November 3, 2026 · 4 min read · Episode 23</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-02-openai-funding-shortfall.html">
+          <span class="kicker">Top Story</span>
+          <h3>OpenAI Raised Just $11 Billion of Its $30 Billion Target. The Blank-Check Era Is Over.</h3>
+          <p>The ChatGPT maker wanted $30 billion at a $1.4 trillion valuation. It got about $11 billion at $1.25 trillion — and now it is turning to family offices and wealthy individuals to close the gap.</p>
+          <span class="meta">November 2, 2026 · 4 min read · Episode 22</span>
+        </a>
+        <a class="post-card" href="posts/2026-10-30-doordash-instacart-deal.html">
+          <span class="kicker">Top Story</span>
+          <h3>DoorDash Is Buying Instacart for $17 Billion. Here&rsquo;s What Changes for Your Deliveries.</h3>
+          <p>The restaurant-delivery giant is paying $65 a share for the grocery-delivery leader &mdash; a deal that would put dinner and your weekly shop under one roof, if regulators let it through.</p>
+          <span class="meta">October 30, 2026 · 3 min read · Episode 20</span>
+        </a>
+        <a class="post-card" href="posts/2026-10-29-gemini-4-carbon.html">
+          <span class="kicker">Top Story</span>
+          <h3>Google&rsquo;s Gemini 4 Carbon Is Its Strongest Security Model Yet. Almost Nobody Can Use It.</h3>
+          <p>Google&rsquo;s new frontier model tops harder benchmarks for finding and fixing security flaws &mdash; but access is limited to selected defenders, and its introductory price doubles soon.</p>
+          <span class="meta">October 29, 2026 · 3 min read · Episode 19</span>
+        </a>
+        <a class="post-card" href="posts/2026-10-28-genie-4-world-model.html">
+          <span class="kicker">Top Story</span>
+          <h3>Google&rsquo;s Genie 4 Builds Worlds You Can Walk Through. Here&rsquo;s What That Actually Means.</h3>
+          <p>Google&rsquo;s new world model generates photorealistic places you can explore, change with a text prompt, and hear &mdash; and it can hold the illusion together for two full minutes.</p>
+          <span class="meta">October 28, 2026 · 3 min read · Episode 18</span>
+        </a>
+        <a class="post-card" href="posts/2026-10-27-anthropic-ipo-trillion-dollar-listing.html">
+          <span class="kicker">Top Story</span>
+          <h3>Anthropic Is Filing to Go Public at Up to $2 Trillion. Here&rsquo;s What That Actually Means.</h3>
+          <p>The maker of Claude filed its IPO paperwork on Monday, aiming to list on the Nasdaq under the ticker ANT — with a valuation that would make it one of the biggest listings in history.</p>
+          <span class="meta">October 27, 2026 · 3 min read · Episode 17</span>
+        </a>
+        <a class="post-card" href="posts/2026-10-26-spacex-40b-gpu-debt.html">
+          <span class="kicker">Top Story</span>
+          <h3>SpaceX Just Borrowed $40 Billion to Buy AI Chips. Here&rsquo;s What That Actually Means.</h3>
+          <p>Elon Musk says the company closed $40 billion in mostly callable debt to buy Nvidia graphics chips — and used the announcement to declare the credit window shut for everyone else.</p>
+          <span class="meta">October 26, 2026 · 3 min read · Episode 16</span>
+        </a>
+        <a class="post-card" href="posts/2026-10-23-openai-trillion-dollar-round.html">
+          <span class="kicker">Top Story</span>
+          <h3>OpenAI Is About to Be Worth $1.25 Trillion. Here&rsquo;s What That Actually Means.</h3>
+          <p>A funding round of nearly $30 billion, led by investors from the United Arab Emirates, would put the maker of ChatGPT in the same league as Apple and Microsoft — before it has ever turned a profit.</p>
+          <span class="meta">October 23, 2026 · 3 min read · Episode 13</span>
+        </a>
         </div>
-      </div>
-      <div class="timelines">
-        <div class="timeline" aria-labelledby="tl-nvidia">
-          <h3 id="tl-nvidia">The Nvidia / Huang saga</h3>
-          <p class="sub">From boardroom probe to resignation, reinstatement — and now Congress. Nine chapters since November 9.</p>
-          <ol>
-            <li><div class="when">Nov 9 · Ep. 28</div><div class="what"><a href="posts/2026-11-09-nvidia-board-probe-jensen-huang.html">The board opens a probe into its own CEO</a></div><div class="note">Huang admits an affair and pledges to cooperate with an independent investigation.</div></li>
-            <li><div class="when">Nov 12 · Ep. 31</div><div class="what"><a href="posts/2026-11-12-nvidia-board-oust-jensen-huang.html">The board moves to oust Jensen Huang</a></div><div class="note">Two affairs, one with a suspected Chinese spy; about $600 billion in value erased.</div></li>
-            <li><div class="when">Nov 13 · Ep. 33</div><div class="what"><a href="posts/2026-11-13-nvidia-huang-resigns-fallout.html">Jensen Huang is out</a></div><div class="note">The co-founder resigns. Congress wants him to testify; no permanent leader named.</div></li>
-            <li><div class="when">Nov 16 · Ep. 35</div><div class="what"><a href="posts/2026-11-16-huang-comeback-talk.html">Huang wants his job back</a></div><div class="note">A 150,000-signature petition and a Silicon Valley war room lobby the board.</div></li>
-            <li><div class="when">Nov 18 · Ep. 37</div><div class="what"><a href="posts/2026-11-18-nvidia-earnings-blowout.html">Earnings crush it — without him</a></div><div class="note">Revenue up 103% to $115.8B. The board says it has no plans to bring him back.</div></li>
-            <li class="volt"><div class="when">Nov 24 · Ep. 43</div><div class="what"><a href="posts/2026-11-24-nvidia-reinstates-huang.html">Huang is back</a></div><div class="note">Unanimously reinstated after eleven days. Stock jumps 31.5% — its best day since 2003.</div></li>
-            <li><div class="when">Nov 26 · Ep. 45</div><div class="what"><a href="posts/2026-11-26-nvidia-credit-watch.html">S&amp;P puts Nvidia on downgrade watch</a></div><div class="note">The saga exposed board weaknesses; the AA credit rating is at risk.</div></li>
-            <li><div class="when">Nov 27 · Ep. 46</div><div class="what"><a href="posts/2026-11-27-nvidia-southeast-asia-shipment-halt.html">Shipments to Southeast Asia halted</a></div><div class="note">Washington closes the chip-rental loophole; Dell and Supermicro told to stop shipping.</div></li>
-            <li class="volt"><div class="when">This week</div><div class="what"><a href="posts/2026-11-30-aws-reinvent-quick-ai-agents.html">Huang heads to Congress</a></div><div class="note">Testimony Tuesday and Thursday on the company's links to a suspected Chinese spy.</div></li>
-          </ol>
-          <a class="more" href="sections/chips.html">Read the full storyline →</a>
+
+        <div id="reader-favorites">
+        <h2 class="section-label">Reader favorites &mdash; start here</h2>
+        <a class="post-card" href="posts/2026-11-13-nvidia-huang-resigns-fallout.html">
+          <span class="kicker">Top Story</span>
+          <h3>Jensen Huang Is Out.</h3>
+          <p>Nvidia&rsquo;s co-founder resigned Thursday after admitting to affairs, one with a suspected Chinese spy. Now Congress wants him to testify, the stock has slid below four trillion dollars in value, and the AI boom&rsquo;s central company has no permanent leader.</p>
+          <span class="meta">November 13, 2026 &middot; 5 min read &middot; Episode 33</span>
+        </a>
+        <a class="post-card" href="posts/2026-11-11-anthropic-ipo-roadshow.html">
+          <span class="kicker">Top Story</span>
+          <h3>Anthropic&rsquo;s IPO Roadshow Opens at $70 to $78 a Share.</h3>
+          <p>Anthropic is selling 825 million shares and could raise up to $90.4 billion in total &mdash; the biggest test yet of Wall Street&rsquo;s faith in the AI boom, and the valuation is not as simple as the headline number.</p>
+          <span class="meta">November 11, 2026 &middot; 5 min read &middot; Episode 30</span>
+        </a>
+        <a class="post-card" href="learn/2026-11-10-ai-agents-explained.html">
+          <span class="kicker">Learning Center</span>
+          <h3>AI Agents, Explained: What They Are, How They Work, and Why Siri Wants to Be One</h3>
+          <p>A chatbot answers you. An agent does the job. Here is the difference, the loop that makes it work, and why every big tech company is racing to build one &mdash; including the part where they still fail.</p>
+          <span class="meta">November 10, 2026 &middot; 4 min read</span>
+        </a>
         </div>
 
-        <div class="timeline" aria-labelledby="tl-anthropic">
-          <h3 id="tl-anthropic">Anthropic's road to the IPO</h3>
-          <p class="sub">The biggest stock-market debut in history, followed from the first filing to the first day of trading.</p>
-          <ol>
-            <li><div class="when">Oct 27 · Ep. 17</div><div class="what"><a href="posts/2026-10-27-anthropic-ipo-trillion-dollar-listing.html">Anthropic files to go public</a></div><div class="note">Paperwork filed for a Nasdaq listing under ticker ANT, at up to a $2 trillion valuation.</div></li>
-            <li><div class="when">Nov 10 · Ep. 29</div><div class="what"><a href="posts/2026-11-10-anthropic-fable-mythos-5-2.html">Fable 5.2 and Mythos 5.2 launch, 20% cheaper</a></div><div class="note">Its most capable models yet arrive days before the IPO, with a price cut aimed at developers.</div></li>
-            <li><div class="when">Nov 11 · Ep. 30</div><div class="what"><a href="posts/2026-11-11-anthropic-ipo-roadshow.html">Roadshow opens at $70–$78 a share</a></div><div class="note">825 million shares on offer; up to $90.4 billion could be raised in total.</div></li>
-            <li class="volt"><div class="when">Nov 19 · Ep. 38</div><div class="what"><a href="posts/2026-11-19-anthropic-ipo-83-record-debut.html">Priced at $83 — above the range</a></div><div class="note">The largest debut ever recorded. Trading starts the same day.</div></li>
-            <li class="volt"><div class="when">Nov 20 · Ep. 39</div><div class="what"><a href="posts/2026-11-20-anthropic-ipo-debut-first-day.html">The $97 debut</a></div><div class="note">Opened at $111.50, faded to $97.17, closed up 17% — while the rest of the AI trade sold off.</div></li>
-            <li><div class="when">Nov 30 · Ep. 48</div><div class="what"><a href="posts/2026-11-30-aws-reinvent-quick-ai-agents.html">Anthropic denies “sabotage” training claim</a></div><div class="note">The newly public company pushes back as a UT Dallas study finds no evidence.</div></li>
-          </ol>
-          <a class="more" href="sections/business.html">Read the full storyline →</a>
-        </div>
+        <div id="latest-lesson">
+        <h2 class="section-label">Latest lesson</h2>
+        <a class="post-card" href="learn/2026-11-30-custom-ai-chips-explained.html">
+          <span class="kicker">Learning Center</span>
+          <h3>Custom AI Chips, Explained: Why Amazon Builds Its Own Silicon Instead of Renting Nvidia&rsquo;s</h3>
+          <p>Amazon builds its own AI chips &mdash; and this week OpenAI bet two gigawatts of compute on them.</p>
+          <span class="meta">November 30, 2026 &middot; 4 min read</span>
+        </a>
+      </div>
+
+      <div class="newsletter-band" style="margin:28px 0 8px;padding:24px 20px;border:1px solid #D8DEE7;border-radius:12px;background:#EDF1F8;"><div style="font-family:'Sora',sans-serif;font-weight:700;font-size:21px;line-height:1.25;color:#0A0F1E;margin:0 0 6px;">Get the Daily Tech Briefing in your inbox</div><p style="font-size:15.5px;line-height:1.5;color:#2E3A52;margin:0 0 16px;">The day&rsquo;s top tech stories in plain English &mdash; every weekday morning. Free.</p><a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" style="display:block;text-align:center;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:13px 22px;font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;text-decoration:none;">Subscribe</a></div>
+
+      <div class="about">
+        <h2 class="section-label">About the show</h2>
+        <p><strong>Daily Tech Briefing</strong> is a weekday podcast — about 10 minutes, every morning — covering the top 8–10 tech stories of the day, read by Melody, your AI anchor.</p>
+        <p>Each post here takes the day&rsquo;s top story and goes one step further: what happened, why it matters, and what to watch next — with a link to the original reporting and to that day&rsquo;s episode.</p>
       </div>
     </div>
-  </section>
 
-  <!-- ============ LEARNING CENTER: its own block ============ -->
-  <section class="block" id="learning" aria-labelledby="learning-h">
-    <div class="wrap">
-      <div class="learning">
-        <p class="kicker">Learning Center — explainers, not news</p>
-        <h2 id="learning-h">Understand the tech behind the headlines</h2>
-        <p>One lesson a day, drawn from that day's briefing technology. No news cycle, no ticking clock — just the concept, explained properly, with a video and a study guide.</p>
-        <div class="lessons">
-          <article class="lesson" id="latest-lesson">
-            <div class="lmeta"><span>LESSON 15</span><span>NOV 30, 2026</span></div>
-            <h3><a href="learn/2026-11-30-custom-ai-chips-explained.html">Custom AI Chips, Explained: Why Amazon Builds Its Own Silicon Instead of Renting Nvidia&rsquo;s</a></h3>
-            <p>Amazon builds its own AI chips &mdash; and this week OpenAI bet two gigawatts of compute on them.</p>
-          </article>
-          <article class="lesson">
-            <div class="lmeta"><span>LESSON 14</span><span>NOV 27, 2026</span></div>
-            <h3><a href="learn/2026-11-27-brain-computer-interfaces-explained.html">Brain-Computer Interfaces, Explained: How Thought Becomes a Cursor</a></h3>
-            <p>A coin-sized implant turns thought into clicks &mdash; and this week the FDA cleared the first pivotal US trial.</p>
-          </article>
-          <article class="lesson">
-            <div class="lmeta"><span>EXPLAINER</span><span>NOV 10, 2026</span></div>
-            <h3><a href="learn/2026-11-10-ai-agents-explained.html">AI Agents, Explained: What They Are, How They Work, and Why Siri Wants to Be One</a></h3>
-            <p>A chatbot answers you. An agent does the job. The difference, the loop behind it, and the honest state of things.</p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ THE ONE SIGNUP ============ -->
-  <div class="wrap">
-    <div class="signup" id="subscribe">
-      <div>
-        <h2>Get the Daily Tech Briefing in your inbox</h2>
-        <p>The day's top tech stories in plain English — every weekday morning. Free. This is the only signup on the page.</p>
-      </div>
-      <div>
-        <form id="signup-form" action="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" method="get" target="_blank" rel="noopener">
-          <label for="email">Email address</label>
-          <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
-          <button class="btn" type="submit">Subscribe — free</button>
-        </form>
-        <p class="fine">Opens the newsletter signup to finish. No spam, unsubscribe anytime.</p>
-        <p class="done" id="signup-done" hidden>Opening signup… check the new tab to confirm your email.</p>
-      </div>
-    </div>
-  </div>
-</main>
-
-<!-- site-footer -->
+    <!-- site-footer -->
 <style>
   footer.site-footer { border-top: none; background: #0A0F1E; color: #EDF1F8; margin-top: 56px; }
   .site-footer-inner { max-width: 1080px; margin: 0 auto; padding: 42px 24px 26px; }
@@ -704,38 +783,18 @@
       </div>
     </footer>
 <!-- /site-footer -->
-
-<script>
-(function(){
-  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filters button'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('#cards .card'));
-  var status = document.getElementById('filter-status');
-  var names = {all:'all', ai:'AI', chips:'Chips & Hardware', bigtech:'Big Tech', business:'Business & Markets', security:'Security & Privacy'};
-
-  function apply(filter){
-    var shown = 0;
-    cards.forEach(function(card){
-      var match = filter === 'all' || card.getAttribute('data-section') === filter;
-      card.classList.toggle('hidden', !match);
-      if (match) shown++;
-    });
-    buttons.forEach(function(btn){
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === filter ? 'true' : 'false');
-    });
-    status.textContent = filter === 'all'
-      ? 'Showing all ' + shown + ' stories'
-      : 'Showing ' + shown + ' ' + names[filter] + ' ' + (shown === 1 ? 'story' : 'stories');
-  }
-  buttons.forEach(function(btn){
-    btn.addEventListener('click', function(){ apply(btn.getAttribute('data-filter')); });
-  });
-
-  var form = document.getElementById('signup-form');
-  var done = document.getElementById('signup-done');
-  form.addEventListener('submit', function(){ done.hidden = false; });
-})();
-</script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d3d9c0c884e4b5b827d30970f4bb08a"}'></script><!-- End Cloudflare Web Analytics -->
-
-  </body>
+  <script>
+    (function () {
+      var t = document.querySelector('.ticker');
+      if (!t) return;
+      var b = t.querySelector('.ticker-pause');
+      b.addEventListener('click', function () {
+        var paused = t.classList.toggle('paused');
+        b.textContent = paused ? 'Play' : 'Pause';
+        b.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      });
+    })();
+  </script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d3d9c0c884e4b5b827d30970f4bb08a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
 </html>
