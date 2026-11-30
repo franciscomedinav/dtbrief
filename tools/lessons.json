@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-11-30",
+    "date_long": "November 30, 2026",
+    "slug": "2026-11-30-custom-ai-chips-explained",
+    "title": "Custom AI Chips, Explained: Why Amazon Builds Its Own Silicon Instead of Renting Nvidia&rsquo;s",
+    "deck_short": "Amazon builds its own AI chips &mdash; and this week OpenAI bet two gigawatts of compute on them.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "A glowing custom AI chip the size of a postage stamp, surrounded by rings of light and rows of server racks fading into darkness, on a deep navy background with cyan and warm yellow accents",
+      "caption": "One Trainium chip is small. The trick is wiring thousands of them together into a single machine.",
+      "index_alt": "A glowing AI chip surrounded by server racks",
+      "index_caption": "Today&rsquo;s lesson: custom AI chips &mdash; why Amazon builds its own silicon instead of renting Nvidia&rsquo;s.",
+      "src": "assets/custom-ai-chips-hero.webp"
+    }
+  },
+  {
     "date": "2026-11-27",
     "date_long": "November 27, 2026",
     "slug": "2026-11-27-brain-computer-interfaces-explained",
