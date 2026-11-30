@@ -5,7 +5,7 @@
       "date_label": "Sunday, November 29, 2026",
       "headline": "Cyberattack takes UK benefits and pensions services offline",
       "summary": "Britain's pensions department has put 600 extra staff on its helplines as benefits services stay offline on Monday, more than 48 hours after a cyberattack. Universal Credit, state pension and PIP portals are still down with no date for their return, while investigators work with GCHQ's cyber centre. Payments continue as normal, and officials say no customer data was compromised.",
-      "live": true,
+      "live": false,
       "links": [
         {
           "href": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
@@ -30,7 +30,7 @@
       "date": "2026-11-27",
       "date_label": "Friday, November 27, 2026",
       "headline": "Hackers breach US Air Force's flagship Cloud One platform",
-      "summary": "Hackers breached Cloud One, the US Air Force's flagship cloud platform, reaching its control plane \u2014 the layer that manages the system. The intrusion, found during an upgrade in the past month, has paused app migrations and blocked software updates, and US Cyber Command is assessing the damage. Who did it and whether data was stolen is still unknown.",
+      "summary": "Hackers breached Cloud One, the US Air Force's flagship cloud platform, reaching its control plane — the layer that manages the system. The intrusion, found during an upgrade in the past month, has paused app migrations and blocked software updates, and US Cyber Command is assessing the damage. Who did it and whether data was stolen is still unknown.",
       "live": false,
       "links": [
         {
@@ -47,7 +47,7 @@
       "date": "2026-11-23",
       "date_label": "Monday, November 23, 2026",
       "headline": "Nvidia reinstates Jensen Huang as CEO, 11 days after his resignation",
-      "summary": "Nvidia's board unanimously reinstated Jensen Huang as president, CEO and board member, effective immediately \u2014 11 days after he resigned amid an affair scandal and a foreign-spying investigation that continues. The stock jumped 31.5%, its best day since 2003, the Nasdaq surged 6.5%, and the rally spread across Asia on Tuesday. The SEC probe and a Senate hearing lie ahead.",
+      "summary": "Nvidia's board unanimously reinstated Jensen Huang as president, CEO and board member, effective immediately — 11 days after he resigned amid an affair scandal and a foreign-spying investigation that continues. The stock jumped 31.5%, its best day since 2003, the Nasdaq surged 6.5%, and the rally spread across Asia on Tuesday. The SEC probe and a Senate hearing lie ahead.",
       "live": false,
       "links": [
         {
@@ -73,7 +73,7 @@
       "date": "2026-11-21",
       "date_label": "Saturday, November 21, 2026",
       "headline": "FBI probes breach of its nationwide crime database",
-      "summary": "The FBI is investigating an apparent breach of its National Crime Information Center, the database police nationwide use to check warrants and run background checks, CNN first reported Friday. President Trump called the news \u201cnot good\u201d on Saturday. The FBI has not confirmed the breach or said what was taken.",
+      "summary": "The FBI is investigating an apparent breach of its National Crime Information Center, the database police nationwide use to check warrants and run background checks, CNN first reported Friday. President Trump called the news “not good” on Saturday. The FBI has not confirmed the breach or said what was taken.",
       "live": false,
       "links": [
         {
@@ -106,7 +106,7 @@
         }
       ],
       "live": false,
-      "summary": "The rule closing the AI chip cloud loophole takes effect when published in the Federal Register, scheduled for November 19. It requires licences for advanced chips sent to data centres in Singapore, Malaysia, Indonesia, Thailand and Brazil, and for remote access above roughly 750 Nvidia chips\u2019 worth of compute. Existing data centres get 90 days to comply, days before Trump meets Xi Jinping in Shenzhen."
+      "summary": "The rule closing the AI chip cloud loophole takes effect when published in the Federal Register, scheduled for November 19. It requires licences for advanced chips sent to data centres in Singapore, Malaysia, Indonesia, Thailand and Brazil, and for remote access above roughly 750 Nvidia chips’ worth of compute. Existing data centres get 90 days to comply, days before Trump meets Xi Jinping in Shenzhen."
     },
     {
       "date": "2026-11-13",
@@ -123,7 +123,7 @@
         }
       ],
       "live": false,
-      "summary": "The Federal Aviation Administration has grounded departing flights across the US after a communications failure hit the air-traffic control centers that guide planes between airports. More than 13,000 flights were delayed or canceled Friday evening, and the stop \u2014 the first nationwide ground stop since January 2023 \u2014 is still in effect. Officials say there is no sign of an attack."
+      "summary": "The Federal Aviation Administration has grounded departing flights across the US after a communications failure hit the air-traffic control centers that guide planes between airports. More than 13,000 flights were delayed or canceled Friday evening, and the stop — the first nationwide ground stop since January 2023 — is still in effect. Officials say there is no sign of an attack."
     },
     {
       "date": "2026-11-13",
@@ -145,7 +145,7 @@
         }
       ],
       "live": false,
-      "summary": "A worldwide Microsoft 365 outage that began Thursday afternoon is still not fully fixed Friday morning. Outlook email for work and school accounts went down \u2014 about 130,000 problem reports at Thursday's peak. Microsoft is restoring service in phases, says there is no sign of a cyberattack, and has given no time for full recovery."
+      "summary": "A worldwide Microsoft 365 outage that began Thursday afternoon is still not fully fixed Friday morning. Outlook email for work and school accounts went down — about 130,000 problem reports at Thursday's peak. Microsoft is restoring service in phases, says there is no sign of a cyberattack, and has given no time for full recovery."
     },
     {
       "date": "2026-11-12",
@@ -167,7 +167,7 @@
         }
       ],
       "live": false,
-      "summary": "Nvidia announced that Jensen Huang \u2014 its co-founder and chief executive for 33 years \u2014 had resigned as president, CEO and board member, effective immediately. CFO Colette Kress stepped in as interim CEO, and Harvey C. Jones became the board's first-ever chair. The shock exit followed a week of turmoil, including a board investigation, and Nvidia shares fell about 12% in premarket trading; Q3 earnings are still due November 17."
+      "summary": "Nvidia announced that Jensen Huang — its co-founder and chief executive for 33 years — had resigned as president, CEO and board member, effective immediately. CFO Colette Kress stepped in as interim CEO, and Harvey C. Jones became the board's first-ever chair. The shock exit followed a week of turmoil, including a board investigation, and Nvidia shares fell about 12% in premarket trading; Q3 earnings are still due November 17."
     }
   ]
 }
