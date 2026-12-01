@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-11-30T13:06:44+00:00",
+ "generated_at": "2026-12-01T13:06:41+00:00",
  "latest_run": "2026-11-25-daily",
  "today": {
-  "date": "2026-11-30",
-  "ep": 48,
+  "date": "2026-12-01",
+  "ep": 49,
   "kind": "daily",
-  "title": "AWS opens re:Invent, OpenAI countersues Apple & AI agents' biggest shopping day",
-  "duration": "10:43",
-  "qc_dev": 6.5,
-  "spotify": "https://open.spotify.com/episode/6n7gwGarspnoaVdLbhMqda",
-  "post": "https://dtbrief.com/posts/2026-11-30-aws-reinvent-quick-ai-agents.html",
+  "title": "AWS re:Invent's new developer tools, Anthropic's quantum encryption crack & the AI slowdown calls",
+  "duration": "10:37",
+  "qc_dev": 2.0,
+  "spotify": "https://open.spotify.com/episode/4y9JZfquDRdiGTYrSxf9iY",
+  "post": "https://dtbrief.com/posts/2026-12-01-aws-reinvent-developer-keynote.html",
   "lesson": {
-   "title": "Custom AI Chips, Explained: Why Amazon Builds Its Own Silicon Instead of Renting Nvidia&rsquo;s",
-   "url": "https://dtbrief.com/learn/2026-11-30-custom-ai-chips-explained.html"
+   "title": "Post-Quantum Cryptography, Explained: The New Math Protecting Your Data From Quantum Computers",
+   "url": "https://dtbrief.com/learn/2026-12-01-post-quantum-cryptography-explained.html"
   }
  },
  "floor": [
@@ -439,6 +439,20 @@
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-01",
+   "ep": 49,
+   "kind": "daily",
+   "title": "AWS re:Invent's new developer tools, Anthropic's quantum encryption crack & the AI slowdown calls",
+   "duration": "10:37",
+   "qc_dev": 2.0,
+   "spotify": "https://open.spotify.com/episode/4y9JZfquDRdiGTYrSxf9iY",
+   "post": "https://dtbrief.com/posts/2026-12-01-aws-reinvent-developer-keynote.html",
+   "lesson": {
+    "title": "Post-Quantum Cryptography, Explained: The New Math Protecting Your Data From Quantum Computers",
+    "url": "https://dtbrief.com/learn/2026-12-01-post-quantum-cryptography-explained.html"
+   }
+  },
   {
    "date": "2026-11-30",
    "ep": 48,
@@ -998,6 +1012,28 @@
   }
  ],
  "breaking": [
+  {
+   "date": "2026-12-01",
+   "date_label": "Tuesday, December 1, 2026",
+   "headline": "Allstate\u2019s tech outage enters a second week with no cause given",
+   "summary": "Allstate\u2019s technology outage has entered its second week. Customers can log in again, but the agent system used to quote and bind policies is still entirely down, and the insurer has not said what caused the failure. The outage began November 23, just before Thanksgiving, and Allstate has filed nothing with regulators about a cyberattack.",
+   "live": true,
+   "links": [
+    {
+     "href": "https://techcrunch.com/2026/11/30/allstates-tech-outage-enters-second-week-as-some-systems-come-back-online/",
+     "label": "TechCrunch report"
+    },
+    {
+     "href": "https://amp.insurancejournal.com/news/national/2026/11/27/893817.htm",
+     "label": "Insurance Journal coverage"
+    },
+    {
+     "href": "posts/2026-12-01-aws-reinvent-developer-keynote.html",
+     "label": "Background: this morning\u2019s briefing",
+     "site": true
+    }
+   ]
+  },
   {
    "date": "2026-11-29",
    "date_label": "Sunday, November 29, 2026",
