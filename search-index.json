@@ -1,5 +1,14 @@
 [
   {
+    "title": "AWS Opens re:Invent With a Rebuilt Amplify, Shared Coding Crews and a Bug-Hunting Tool.",
+    "excerpt": "The developer keynote took aim at everything that comes after writing code: hosting it, keeping a team’s AI agents in sync, and finding bugs in code nobody typed by hand.",
+    "date": "December 1, 2026",
+    "date_iso": "2026-12-01",
+    "episode": 46,
+    "spotify": null,
+    "url": "posts/2026-12-01-aws-reinvent-developer-keynote.html"
+  },
+  {
     "title": "AWS Opens re:Invent With AI Agents That Do Your Office Work. Here’s What That Actually Means.",
     "excerpt": "AWS added AI agents to Quick that update documents and reorganize presentations for you — and Sam Altman is joining Tuesday’s CEO keynote, with OpenAI holding two gigawatts of Trainium capacity.",
     "date": "November 30, 2026",

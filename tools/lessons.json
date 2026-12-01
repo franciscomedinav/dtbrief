@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-01",
+    "date_long": "December 1, 2026",
+    "slug": "2026-12-01-post-quantum-cryptography-explained",
+    "title": "Post-Quantum Cryptography, Explained: The New Math Protecting Your Data From Quantum Computers",
+    "deck_short": "Quantum computers could one day break today\u2019s encryption. The replacement is already here \u2014 and this week an AI found a crack in it.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "A glowing padlock built from a lattice grid of light, with a quantum computer silhouette behind it, on a deep navy background with cyan and warm yellow accents",
+      "caption": "The lock is changing before the thief arrives. Post-quantum cryptography rebuilds encryption on math a quantum computer cannot crack.",
+      "index_alt": "A padlock made of a glowing lattice grid",
+      "index_caption": "Today\u2019s lesson: post-quantum cryptography \u2014 the new math protecting your data from quantum computers.",
+      "src": "assets/post-quantum-cryptography-hero.webp"
+    }
+  },
+  {
     "date": "2026-11-30",
     "date_long": "November 30, 2026",
     "slug": "2026-11-30-custom-ai-chips-explained",
