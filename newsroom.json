@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-01T13:06:41+00:00",
+ "generated_at": "2026-12-02T13:06:43+00:00",
  "latest_run": "2026-11-25-daily",
  "today": {
-  "date": "2026-12-01",
-  "ep": 49,
+  "date": "2026-12-02",
+  "ep": 50,
   "kind": "daily",
-  "title": "AWS re:Invent's new developer tools, Anthropic's quantum encryption crack & the AI slowdown calls",
-  "duration": "10:37",
-  "qc_dev": 2.0,
-  "spotify": "https://open.spotify.com/episode/4y9JZfquDRdiGTYrSxf9iY",
-  "post": "https://dtbrief.com/posts/2026-12-01-aws-reinvent-developer-keynote.html",
+  "title": "Amazon's open-weight Ergo, Buffett dies at 96 & Huang's 12-hour grilling",
+  "duration": "10:40",
+  "qc_dev": 3.7,
+  "spotify": "https://open.spotify.com/episode/6OvwYCeo3q2tm8wAhkJ0me",
+  "post": "https://dtbrief.com/posts/2026-12-02-aws-reinvent-ceo-keynote.html",
   "lesson": {
-   "title": "Post-Quantum Cryptography, Explained: The New Math Protecting Your Data From Quantum Computers",
-   "url": "https://dtbrief.com/learn/2026-12-01-post-quantum-cryptography-explained.html"
+   "title": "Open-Weight AI Models, Explained: What You Get When You Download the Model",
+   "url": "https://dtbrief.com/learn/2026-12-02-open-weight-models-explained.html"
   }
  },
  "floor": [
@@ -439,6 +439,20 @@
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-02",
+   "ep": 50,
+   "kind": "daily",
+   "title": "Amazon's open-weight Ergo, Buffett dies at 96 & Huang's 12-hour grilling",
+   "duration": "10:40",
+   "qc_dev": 3.7,
+   "spotify": "https://open.spotify.com/episode/6OvwYCeo3q2tm8wAhkJ0me",
+   "post": "https://dtbrief.com/posts/2026-12-02-aws-reinvent-ceo-keynote.html",
+   "lesson": {
+    "title": "Open-Weight AI Models, Explained: What You Get When You Download the Model",
+    "url": "https://dtbrief.com/learn/2026-12-02-open-weight-models-explained.html"
+   }
+  },
   {
    "date": "2026-12-01",
    "ep": 49,
@@ -1017,7 +1031,7 @@
    "date_label": "Tuesday, December 1, 2026",
    "headline": "Allstate\u2019s tech outage enters a second week with no cause given",
    "summary": "Allstate\u2019s technology outage has entered its second week. Customers can log in again, but the agent system used to quote and bind policies is still entirely down, and the insurer has not said what caused the failure. The outage began November 23, just before Thanksgiving, and Allstate has filed nothing with regulators about a cyberattack.",
-   "live": true,
+   "live": false,
    "links": [
     {
      "href": "https://techcrunch.com/2026/11/30/allstates-tech-outage-enters-second-week-as-some-systems-come-back-online/",
