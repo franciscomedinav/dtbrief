@@ -5,7 +5,7 @@
    "date_label": "Tuesday, December 1, 2026",
    "headline": "Allstate’s tech outage enters a second week with no cause given",
    "summary": "Allstate’s technology outage has entered its second week. Customers can log in again, but the agent system used to quote and bind policies is still entirely down, and the insurer has not said what caused the failure. The outage began November 23, just before Thanksgiving, and Allstate has filed nothing with regulators about a cyberattack.",
-   "live": true,
+   "live": false,
    "links": [
     {
      "href": "https://techcrunch.com/2026/11/30/allstates-tech-outage-enters-second-week-as-some-systems-come-back-online/",
