@@ -74,53 +74,24 @@
       }
 
       /* ---------- Masthead ---------- */
-      .masthead {
-        border-bottom: 2px solid var(--ink);
-      }
+      .masthead { border-bottom: 3px solid var(--ink); }
       .masthead-inner {
         max-width: 1080px;
         margin: 0 auto;
-        padding: 18px 24px 14px;
+        padding: 26px 24px 16px;
         display: flex;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        flex-wrap: wrap;
+        text-align: center;
+        gap: 10px;
       }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        text-decoration: none;
-        color: var(--ink);
-      }
-      .brand-mark {
-        width: 40px; height: 40px;
-        flex: none;
-        display: grid;
-        place-items: center;
-      }
-      .brand-name {
-        font-family: "Sora", sans-serif;
-        font-weight: 800;
-        font-size: 21px;
-        letter-spacing: -0.01em;
-        line-height: 1.05;
-      }
+      .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); }
+      .brand-mark { width: 46px; height: 46px; flex: none; display: grid; place-items: center; }
+      .brand-mark svg { width: 46px; height: 46px; }
+      .brand-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 31px; letter-spacing: -0.015em; line-height: 1.02; display: block; text-align: left; }
       .brand-dot { color: var(--accent); }
-      .brand-tag {
-        font-family: "IBM Plex Sans", system-ui, sans-serif;
-        font-size: 12px;
-        color: var(--ink-faint);
-        margin-top: 2px;
-      }
-      .masthead-meta {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 12.5px;
-        color: var(--ink-faint);
-        text-align: right;
-        line-height: 1.5;
-      }
+      .brand-tag { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12.5px; color: var(--ink-faint); margin-top: 3px; display: block; text-align: left; }
+      .masthead-meta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint); text-align: center; line-height: 1.5; }
       .masthead-meta strong { color: var(--ink); font-weight: 600; }
 
       /* ---------- Layout ---------- */
@@ -446,13 +417,13 @@
     </header>
 <!-- site-topnav -->
 <style>
-  .sitehdr { position: sticky; top: 0; z-index: 50; background: var(--paper, #F4F6F8); border-bottom: 1px solid var(--rule, #D8DEE7); box-shadow: 0 1px 10px rgba(10, 15, 30, 0.07); }
+  .sitehdr { position: sticky; top: 0; z-index: 50; background: var(--paper, #F4F6F8); border-bottom: 2px solid var(--ink, #0A0F1E); box-shadow: none; }
   .sitehdr-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; min-height: 56px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .sitehdr-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink, #0A0F1E); flex: none; padding: 10px 0; }
   .sitehdr-brand img { width: 28px; height: 28px; display: block; }
   .sitehdr-word { font-family: "Sora", sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.03em; line-height: 1; }
   .sitehdr-nav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
-  .sitehdr-nav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--ink-soft, #2E3A52); text-decoration: none; padding: 8px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .sitehdr-nav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; letter-spacing: .03em; color: var(--ink-soft, #2E3A52); text-decoration: none; padding: 8px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
   .sitehdr-nav > a:hover, .sitehdr-listen-label:hover { color: var(--ink, #0A0F1E); }
   .sitehdr-nav > a.active { color: var(--accent, #0090C8); border-bottom-color: var(--accent, #0090C8); }
   .sitehdr-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF5A3C; margin-right: 6px; vertical-align: 2px; animation: sitehdr-pulse 1.6s ease-in-out infinite; }
@@ -504,12 +475,12 @@
           <span class="sitehdr-word">DTBRIEF</span>
         </a>
         <nav class="sitehdr-nav" id="sitehdr-menu" aria-label="Site">
-        <a href="../archive.html" data-nav="latest">Latest</a>
+        <a href="../archive.html" data-nav="latest">Today</a>
         <a href="../sections/ai.html" data-nav="ai">AI</a>
-        <a href="../sections/chips.html" data-nav="chips">Chips</a>
+        <a href="../sections/chips.html" data-nav="chips">Chips & Hardware</a>
         <a href="../sections/big-tech.html" data-nav="big-tech">Big Tech</a>
-        <a href="../sections/business.html" data-nav="business">Business</a>
-        <a href="../sections/security.html" data-nav="security">Security</a>
+        <a href="../sections/business.html" data-nav="business">Business & Markets</a>
+        <a href="../sections/security.html" data-nav="security">Security & Privacy</a>
         <a href="../learn/" data-nav="learn">Learn</a>
         <a href="../events/" data-nav="events">Events</a>
         <a href="../breaking/" data-nav="breaking"><span class="sitehdr-dot" aria-hidden="true"></span>Breaking</a>

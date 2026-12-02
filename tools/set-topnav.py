@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Install the professional two-part site header on every dtbrief.com page
-(Nov 14, 2026, Pepe's approved design).
+(Nov 14, 2026, Pepe's approved design; restyled Dec 2, 2026 for Pepe's
+approved "A+B Mix" newspaper design: the bar now sits under the centered
+masthead with a 2px Ink bottom rule and no shadow, and the section labels
+use the full names — Today / AI / Chips & Hardware / Big Tech /
+Business & Markets / Security & Privacy / Learn / Events / Breaking).
 
 The block (marked <!-- site-topnav --> ... <!-- /site-topnav -->) carries its
 own <style> and <script>, in the same self-contained style as the site
 footer: a sticky bar with the DTBRIEF mark + wordmark, section links
-(Latest / AI / Chips / Big Tech / Business / Security / Learn / Breaking
+(Today / AI / Chips & Hardware / Big Tech / Business & Markets /
+Security & Privacy / Learn / Events / Breaking
 with a Pulse-red dot), a Listen dropdown (Spotify + Apple Podcasts), a
 search button that expands a search row driving search-index.json from any
 page (depth-correct relative fetch + result links), and a Subscribe pill.
@@ -45,25 +50,25 @@ APPLE = "https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922"
 SUBSCRIBE = "https://franciscos-newsletter-df7908.beehiiv.com/subscribe"
 
 NAV_ITEMS = [
-    ("latest", "Latest", "archive.html"),
+    ("latest", "Today", "archive.html"),
     ("ai", "AI", "sections/ai.html"),
-    ("chips", "Chips", "sections/chips.html"),
+    ("chips", "Chips & Hardware", "sections/chips.html"),
     ("big-tech", "Big Tech", "sections/big-tech.html"),
-    ("business", "Business", "sections/business.html"),
-    ("security", "Security", "sections/security.html"),
+    ("business", "Business & Markets", "sections/business.html"),
+    ("security", "Security & Privacy", "sections/security.html"),
     ("learn", "Learn", "learn/"),
     ("events", "Events", "events/"),
     ("breaking", "Breaking", "breaking/"),
 ]
 
 CSS = """<style>
-  .sitehdr { position: sticky; top: 0; z-index: 50; background: var(--paper, #F4F6F8); border-bottom: 1px solid var(--rule, #D8DEE7); box-shadow: 0 1px 10px rgba(10, 15, 30, 0.07); }
+  .sitehdr { position: sticky; top: 0; z-index: 50; background: var(--paper, #F4F6F8); border-bottom: 2px solid var(--ink, #0A0F1E); box-shadow: none; }
   .sitehdr-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; min-height: 56px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .sitehdr-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink, #0A0F1E); flex: none; padding: 10px 0; }
   .sitehdr-brand img { width: 28px; height: 28px; display: block; }
   .sitehdr-word { font-family: "Sora", sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.03em; line-height: 1; }
   .sitehdr-nav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
-  .sitehdr-nav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; color: var(--ink-soft, #2E3A52); text-decoration: none; padding: 8px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .sitehdr-nav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; letter-spacing: .03em; color: var(--ink-soft, #2E3A52); text-decoration: none; padding: 8px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
   .sitehdr-nav > a:hover, .sitehdr-listen-label:hover { color: var(--ink, #0A0F1E); }
   .sitehdr-nav > a.active { color: var(--accent, #0090C8); border-bottom-color: var(--accent, #0090C8); }
   .sitehdr-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF5A3C; margin-right: 6px; vertical-align: 2px; animation: sitehdr-pulse 1.6s ease-in-out infinite; }
