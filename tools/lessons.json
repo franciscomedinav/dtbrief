@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-02",
+    "date_long": "December 2, 2026",
+    "slug": "2026-12-02-open-weight-models-explained",
+    "title": "Open-Weight AI Models, Explained: What You Get When You Download the Model",
+    "deck_short": "Amazon published a trillion-parameter model anyone can download. What \u201copen-weight\u201d really means \u2014 and what it doesn\u2019t.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "An open glowing crate spilling luminous cubes that represent a neural network's learned weights, with a laptop downloading them, on a deep navy background with cyan and warm yellow accents",
+      "caption": "Open weights mean the trained model itself is yours to download. The recipe that made it usually stays behind.",
+      "index_alt": "An open crate of glowing cubes \u2014 a model's weights \u2014 being downloaded onto a laptop",
+      "index_caption": "Today\u2019s lesson: open-weight AI models \u2014 the weights are yours, the recipe usually isn\u2019t.",
+      "src": "assets/open-weight-models-hero.webp"
+    }
+  },
+  {
     "date": "2026-12-01",
     "date_long": "December 1, 2026",
     "slug": "2026-12-01-post-quantum-cryptography-explained",

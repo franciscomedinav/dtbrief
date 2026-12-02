@@ -1,11 +1,20 @@
 [
   {
+    "title": "AWS Rebuilds Its Cloud for AI Agents and Releases Its First Open-Weight Model.",
+    "excerpt": "Matt Garman’s keynote rebuilt AWS around a new primary customer — the AI agent — with a 1.1-trillion-parameter open-weight model, new silicon, and a bet on DuckDB.",
+    "date": "December 2, 2026",
+    "date_iso": "2026-12-02",
+    "episode": 50,
+    "spotify": "6OvwYCeo3q2tm8wAhkJ0me",
+    "url": "posts/2026-12-02-aws-reinvent-ceo-keynote.html"
+  },
+  {
     "title": "AWS Opens re:Invent With a Rebuilt Amplify, Shared Coding Crews and a Bug-Hunting Tool.",
     "excerpt": "The developer keynote took aim at everything that comes after writing code: hosting it, keeping a team’s AI agents in sync, and finding bugs in code nobody typed by hand.",
     "date": "December 1, 2026",
     "date_iso": "2026-12-01",
     "episode": 46,
-    "spotify": null,
+    "spotify": "4y9JZfquDRdiGTYrSxf9iY",
     "url": "posts/2026-12-01-aws-reinvent-developer-keynote.html"
   },
   {
