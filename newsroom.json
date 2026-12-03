@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-02T13:06:43+00:00",
+ "generated_at": "2026-12-03T13:06:48+00:00",
  "latest_run": "2026-11-25-daily",
  "today": {
-  "date": "2026-12-02",
-  "ep": 50,
+  "date": "2026-12-03",
+  "ep": 51,
   "kind": "daily",
-  "title": "Amazon's open-weight Ergo, Buffett dies at 96 & Huang's 12-hour grilling",
-  "duration": "10:40",
-  "qc_dev": 3.7,
-  "spotify": "https://open.spotify.com/episode/6OvwYCeo3q2tm8wAhkJ0me",
-  "post": "https://dtbrief.com/posts/2026-12-02-aws-reinvent-ceo-keynote.html",
+  "title": "Huang's Senate showdown, Dean's $1.2B seed & OpenAI's SpaceX U-turn",
+  "duration": "10:28",
+  "qc_dev": 8.7,
+  "spotify": "https://open.spotify.com/episode/2Wipb75BOUETJpEWxIjq29",
+  "post": "https://dtbrief.com/posts/2026-12-03-huang-senate-testimony.html",
   "lesson": {
-   "title": "Open-Weight AI Models, Explained: What You Get When You Download the Model",
-   "url": "https://dtbrief.com/learn/2026-12-02-open-weight-models-explained.html"
+   "title": "AI Scientists, Explained: How AI Runs the Whole Research Loop",
+   "url": "https://dtbrief.com/learn/2026-12-03-ai-scientists-explained.html"
   }
  },
  "floor": [
@@ -439,6 +439,20 @@
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-03",
+   "ep": 51,
+   "kind": "daily",
+   "title": "Huang's Senate showdown, Dean's $1.2B seed & OpenAI's SpaceX U-turn",
+   "duration": "10:28",
+   "qc_dev": 8.7,
+   "spotify": "https://open.spotify.com/episode/2Wipb75BOUETJpEWxIjq29",
+   "post": "https://dtbrief.com/posts/2026-12-03-huang-senate-testimony.html",
+   "lesson": {
+    "title": "AI Scientists, Explained: How AI Runs the Whole Research Loop",
+    "url": "https://dtbrief.com/learn/2026-12-03-ai-scientists-explained.html"
+   }
+  },
   {
    "date": "2026-12-02",
    "ep": 50,
