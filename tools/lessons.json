@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-03",
+    "date_long": "December 3, 2026",
+    "slug": "2026-12-03-ai-scientists-explained",
+    "title": "AI Scientists, Explained: How AI Runs the Whole Research Loop",
+    "deck_short": "Jeff Dean raised $1.2B to build AI that does science itself. What the discovery loop is \u2014 and where it still needs a human.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "A small glowing AI brain directing robotic arms at a laboratory bench, running experiments in beakers while data screens fill with charts, on a deep navy background with cyan and warm yellow accents",
+      "caption": "An AI scientist does not answer science questions. It asks its own \u2014 then runs the experiment.",
+      "index_alt": "A glowing AI brain directing robot arms running lab experiments",
+      "index_caption": "Today\u2019s lesson: AI scientists \u2014 the systems that run experiments while you sleep.",
+      "src": "assets/ai-scientists-hero.webp"
+    }
+  },
+  {
     "date": "2026-12-02",
     "date_long": "December 2, 2026",
     "slug": "2026-12-02-open-weight-models-explained",

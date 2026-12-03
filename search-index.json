@@ -1,5 +1,14 @@
 [
   {
+    "title": "Jensen Huang Heads to the Senate After His Top Lawyer Contradicted Him.",
+    "excerpt": "Nvidia’s chief testifies publicly at 10 a.m. after a nearly 12-hour closed-door grilling — with fresh revelations about Alibaba, ByteDance and the chips reaching China.",
+    "date": "December 3, 2026",
+    "date_iso": "2026-12-03",
+    "episode": 51,
+    "spotify": "2Wipb75BOUETJpEWxIjq29",
+    "url": "posts/2026-12-03-huang-senate-testimony.html"
+  },
+  {
     "title": "AWS Rebuilds Its Cloud for AI Agents and Releases Its First Open-Weight Model.",
     "excerpt": "Matt Garman’s keynote rebuilt AWS around a new primary customer — the AI agent — with a 1.1-trillion-parameter open-weight model, new silicon, and a bet on DuckDB.",
     "date": "December 2, 2026",
