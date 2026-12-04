@@ -98,9 +98,8 @@ def shell_for(title, desc, url, meta_strong, meta_sub):
                   f'<meta property="og:url" content="{url}" />')
     p = p.replace('<link rel="icon" type="image/svg+xml" href="favicon.svg" />',
                   '<link rel="icon" type="image/svg+xml" href="../favicon.svg" />')
-    p = p.replace('<a class="brand" href="index.html"', '<a class="brand" href="../index.html"')
-    p = re.sub(r"<strong>Archive</strong><br />\s*Every story, newest first",
-               f"<strong>{meta_strong}</strong><br />\n          {meta_sub}", p)
+    p = re.sub(r"<strong>Archive</strong><span>Every story, newest first</span>",
+               f"<strong>{meta_strong}</strong><span>{meta_sub}</span>", p)
     # Header: the set-topnav.py block is regenerated per page in
     # write_page (prefix ../, the section's own active state) — the old
     # .topnav string swaps are gone.

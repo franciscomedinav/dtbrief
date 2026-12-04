@@ -107,11 +107,11 @@ def main():
         assert old in top, "shell anchor missing: %r" % old
         top = top.replace(old, new)
 
-    # Local links outside the header block, one level up: the head favicon
-    # and the masthead brand. (The old blanket nav-href rewrite is gone.)
-    for old, new in (('href="favicon.svg"', 'href="../favicon.svg"'),
-                     ('<a class="brand" href="index.html"',
-                      '<a class="brand" href="../index.html"')):
+    # Local links outside the header block: the head favicon. (The
+    # masthead brand lives inside the set-topnav block since the Dec 4,
+    # 2026 fix pass and is regenerated with this page's prefix by
+    # apply_to_html below.)
+    for old, new in (('href="favicon.svg"', 'href="../favicon.svg"'),):
         assert old in top, "shell anchor missing: %s" % old
         top = top.replace(old, new)
 

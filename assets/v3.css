@@ -143,8 +143,13 @@ body.sr-home button { font-family: inherit; cursor: pointer; }
 }
 .sr-statusbar .sr-sep { color: var(--sr-air-faint); }
 .sr-statusbar .sr-ok { color: var(--sr-volt-text); }
-.sr-statusbar a { color: var(--sr-air); text-decoration: none; }
-.sr-statusbar a:hover { color: var(--sr-signal); text-decoration: underline; }
+/* NOTE: `body.sr-home a` (specificity 0-1-2) beats any single-class link
+   rule (0-1-0), so links that carry their own color MUST be written with
+   the `body.sr-home a.` prefix below — a bare `.sr-explain` color rule
+   silently loses to the generic link color and the label renders in the
+   fill color (invisible). Keep every own-color link rule prefixed. */
+body.sr-home .sr-statusbar a { color: var(--sr-air); text-decoration: none; }
+body.sr-home .sr-statusbar a:hover { color: var(--sr-signal); text-decoration: underline; }
 
 /* ---------- 2. masthead ---------- */
 .sr-masthead { padding: 26px 0 0; }
@@ -232,7 +237,7 @@ body.sr-home section { padding: 44px 0 6px; }
 /* chapters */
 .sr-chapters { margin-top: 26px; }
 .sr-chapters-head { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--sr-air-faint); margin-bottom: 8px; }
-.sr-chapters-head a { color: var(--sr-air-dim); }
+body.sr-home .sr-chapters-head a { color: var(--sr-air-dim); }
 .sr-chapter { display: flex; align-items: center; gap: 16px; width: 100%; background: transparent; border: none; text-align: left; border-top: 1px solid var(--sr-line-soft); padding: 13px 10px; min-height: 52px; color: var(--sr-air); font-size: 15.5px; transition: background .15s; }
 .sr-chapter:last-child { border-bottom: 1px solid var(--sr-line-soft); }
 .sr-chapter:hover { background: var(--sr-hover-tint); }
@@ -287,8 +292,8 @@ body.sr-home section { padding: 44px 0 6px; }
 .sr-card p { margin: 0; color: var(--sr-air-dim); font-size: 14.5px; }
 .sr-why { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--sr-line-soft); font-size: 13.5px; color: var(--sr-air-dim); }
 .sr-why b { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--sr-volt-text); font-weight: 600; display: block; margin-bottom: 3px; }
-.sr-explain { align-self: flex-start; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-on-signal); background: var(--sr-signal); text-decoration: none; font-weight: 600; padding: 7px 12px; border-radius: 6px; min-height: 36px; display: inline-flex; align-items: center; gap: 6px; }
-.sr-explain:hover { background: var(--sr-volt); color: var(--sr-on-volt); }
+body.sr-home a.sr-explain { align-self: flex-start; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-on-signal); background: var(--sr-signal); text-decoration: none; font-weight: 600; padding: 7px 12px; border-radius: 6px; min-height: 36px; display: inline-flex; align-items: center; gap: 6px; }
+body.sr-home a.sr-explain:hover { background: var(--sr-volt); color: var(--sr-on-volt); }
 
 /* ---------- 6. learning center ---------- */
 .sr-learn-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; }
@@ -296,11 +301,11 @@ body.sr-home section { padding: 44px 0 6px; }
 .sr-lesson-main .sr-prov .sr-src { color: var(--sr-volt-text); border-color: var(--sr-volt-line); }
 .sr-lesson-main h3 { font-family: "Sora", sans-serif; font-weight: 700; font-size: clamp(22px, 3vw, 30px); margin: 10px 0 8px; line-height: 1.25; }
 .sr-lesson-main p { color: var(--sr-air-dim); margin: 0 0 18px; max-width: 52ch; }
-.sr-btn-signal { display: inline-flex; align-items: center; background: var(--sr-signal); color: var(--sr-on-signal); border: none; font-weight: 600; font-size: 15px; padding: 12px 22px; border-radius: 9px; min-height: 48px; text-decoration: none; font-family: "IBM Plex Sans", system-ui, sans-serif; }
-.sr-btn-signal:hover { background: var(--sr-volt); color: var(--sr-on-volt); }
+body.sr-home a.sr-btn-signal { display: inline-flex; align-items: center; background: var(--sr-signal); color: var(--sr-on-signal); border: none; font-weight: 600; font-size: 15px; padding: 12px 22px; border-radius: 9px; min-height: 48px; text-decoration: none; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+body.sr-home a.sr-btn-signal:hover { background: var(--sr-volt); color: var(--sr-on-volt); }
 .sr-lesson-tiles { display: flex; flex-direction: column; gap: 12px; }
-.sr-lesson-tile { background: var(--sr-panel); border: 1px solid var(--sr-line-soft); border-radius: var(--sr-radius); padding: 16px 18px; text-decoration: none; color: var(--sr-air); display: flex; align-items: center; gap: 14px; min-height: 64px; }
-.sr-lesson-tile:hover { border-color: var(--sr-line); }
+body.sr-home a.sr-lesson-tile { background: var(--sr-panel); border: 1px solid var(--sr-line-soft); border-radius: var(--sr-radius); padding: 16px 18px; text-decoration: none; color: var(--sr-air); display: flex; align-items: center; gap: 14px; min-height: 64px; }
+body.sr-home a.sr-lesson-tile:hover { border-color: var(--sr-line); }
 .sr-lesson-tile .sr-n { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sr-signal); border: 1px solid var(--sr-line); border-radius: 6px; padding: 5px 8px; flex: none; }
 .sr-lesson-tile .sr-t { font-weight: 600; font-size: 15px; line-height: 1.35; }
 .sr-lesson-tile .sr-arr { margin-left: auto; color: var(--sr-air-faint); flex: none; }

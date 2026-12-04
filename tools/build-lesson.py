@@ -267,11 +267,11 @@ def build_lesson(lesson):
     h = sub_once(h, r'<title>[^<]*</title>',
                  '<title>%s &mdash; Learning Center &mdash; Daily Tech Briefing</title>'
                  % lesson["title_short"], "title")
-    h = sub_once(h, r'<div class="masthead-meta">.*?</div>',
-                 '<div class="masthead-meta">\n'
-                 '          <strong>Learning Center</strong><br />\n'
-                 '          One technology, explained in plain English\n'
-                 '        </div>', "masthead meta")
+    h = sub_once(h, r'<div class="sr-mast-date">.*?</div>',
+                 '<div class="sr-mast-date">'
+                 '<strong>Learning Center</strong>'
+                 '<span>One technology, explained in plain English</span>'
+                 '</div>', "masthead meta")
     h = sub_once(h, r'<span class="kicker">[^<]*</span>',
                  '<span class="kicker">Learning Center &middot; Lesson %d</span>'
                  % lesson["lesson_no"], "kicker")
@@ -335,11 +335,11 @@ def build_index(registry):
     h = sub_once(h, r'<title>[^<]*</title>',
                  '<title>Learning Center &mdash; Daily Tech Briefing</title>',
                  "idx title")
-    h = sub_once(h, r'<div class="masthead-meta">.*?</div>',
-                 '<div class="masthead-meta">\n'
-                 '          <strong>Learning Center</strong><br />\n'
-                 '          One technology, explained in plain English\n'
-                 '        </div>', "idx masthead meta")
+    h = sub_once(h, r'<div class="sr-mast-date">.*?</div>',
+                 '<div class="sr-mast-date">'
+                 '<strong>Learning Center</strong>'
+                 '<span>One technology, explained in plain English</span>'
+                 '</div>', "idx masthead meta")
 
     def watch_item(e):
         return ('            <li>\n'
