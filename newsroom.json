@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-03T13:06:48+00:00",
+ "generated_at": "2026-12-04T13:06:57+00:00",
  "latest_run": "2026-11-25-daily",
  "today": {
-  "date": "2026-12-03",
-  "ep": 51,
+  "date": "2026-12-04",
+  "ep": 52,
   "kind": "daily",
-  "title": "Huang's Senate showdown, Dean's $1.2B seed & OpenAI's SpaceX U-turn",
-  "duration": "10:28",
-  "qc_dev": 8.7,
-  "spotify": "https://open.spotify.com/episode/2Wipb75BOUETJpEWxIjq29",
-  "post": "https://dtbrief.com/posts/2026-12-03-huang-senate-testimony.html",
+  "title": "Huang grilled by the Senate, the post-quantum alarm & DeepSeek holds back",
+  "duration": "10:31",
+  "qc_dev": 5.3,
+  "spotify": "https://open.spotify.com/episode/12Pv9TQR6fqgZKzQkXuWRg",
+  "post": "https://dtbrief.com/posts/2026-12-04-huang-senate-grilling.html",
   "lesson": {
-   "title": "AI Scientists, Explained: How AI Runs the Whole Research Loop",
-   "url": "https://dtbrief.com/learn/2026-12-03-ai-scientists-explained.html"
+   "title": "AI Inference, Explained: How the Answer Gets Made",
+   "url": "https://dtbrief.com/learn/2026-12-04-ai-inference-explained.html"
   }
  },
  "floor": [
@@ -439,6 +439,20 @@
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-04",
+   "ep": 52,
+   "kind": "daily",
+   "title": "Huang grilled by the Senate, the post-quantum alarm & DeepSeek holds back",
+   "duration": "10:31",
+   "qc_dev": 5.3,
+   "spotify": "https://open.spotify.com/episode/12Pv9TQR6fqgZKzQkXuWRg",
+   "post": "https://dtbrief.com/posts/2026-12-04-huang-senate-grilling.html",
+   "lesson": {
+    "title": "AI Inference, Explained: How the Answer Gets Made",
+    "url": "https://dtbrief.com/learn/2026-12-04-ai-inference-explained.html"
+   }
+  },
   {
    "date": "2026-12-03",
    "ep": 51,
