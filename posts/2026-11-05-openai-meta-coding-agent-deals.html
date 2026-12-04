@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -30,32 +30,31 @@
       rel="stylesheet"
     />
     <style>
-      :root {
-        --paper: #F4F6F8;
+      :root, :root[data-theme="dark"] {
+        --paper: #0A0F1E;
+        --ink: #EDF1F8;
+        --ink-soft: #C7D3E8;
+        --ink-faint: #93A0B8;
+        --rule: #263350;
+        --accent: #00C2FF;
+        --accent-soft: rgba(0, 194, 255, 0.12);
+        --card: #101A30;
+        --chip-bg: #EDF1F8;
+        --chip-ink: #0A0F1E;
+      }
+      :root[data-theme="light"] {
+        --paper: #EDF1F8;
         --ink: #0A0F1E;
         --ink-soft: #2E3A52;
         --ink-faint: #5A6478;
-        --rule: #D8DEE7;
+        --rule: #D3DAE6;
         --accent: #0090C8;
         --accent-soft: rgba(0, 144, 200, 0.08);
         --card: #ffffff;
         --chip-bg: #0A0F1E;
         --chip-ink: #F4F6F8;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --paper: #070B16;
-          --ink: #EDF1F8;
-          --ink-soft: #C7D3E8;
-          --ink-faint: #93A0B8;
-          --rule: #22304F;
-          --accent: #00C2FF;
-          --accent-soft: rgba(0, 194, 255, 0.12);
-          --card: #0D1424;
-          --chip-bg: #EDF1F8;
-          --chip-ink: #070B16;
-        }
-      }
+      
 
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
@@ -371,7 +370,10 @@
         article { padding-top: 32px; }
       }
     </style>
-  </head>
+  <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/assets/v3.css" />
+    <script src="/assets/v3.js" defer></script>
+    </head>
   <body>
     <div id="progress" aria-hidden="true"></div>
 
@@ -663,7 +665,7 @@
           <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/5Cmn4t9sMHoHQHtIbLcBjM?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Listen to Episode 25 on Spotify"></iframe>
           </div>
         </div>
-        <div class="newsletter-band" style="margin:28px 0 8px;padding:24px 20px;border:1px solid #D8DEE7;border-radius:12px;background:#EDF1F8;"><div style="font-family:'Sora',sans-serif;font-weight:700;font-size:21px;line-height:1.25;color:#0A0F1E;margin:0 0 6px;">Get the Daily Tech Briefing in your inbox</div><p style="font-size:15.5px;line-height:1.5;color:#2E3A52;margin:0 0 16px;">The day&rsquo;s top tech stories in plain English &mdash; every weekday morning. Free.</p><a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" style="display:block;text-align:center;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:13px 22px;font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;text-decoration:none;">Subscribe</a></div>
+        <div class="newsletter-band nl-band"><div class="nl-h">Get the Daily Tech Briefing in your inbox</div><p class="nl-p">The day&rsquo;s top tech stories in plain English &mdash; every weekday morning. Free.</p><a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" class="nl-btn">Subscribe</a></div>
         <div class="share-row" style="margin:28px 0 8px;padding-top:18px;border-top:1px solid #D8DEE7;">
           <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5A6478;">Share this story</span>
           <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">

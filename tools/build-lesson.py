@@ -225,22 +225,15 @@ def newsletter_block():
     embed, whose live rendering ignored the builder's width settings on
     phones). Same copy as the beehiiv form; the button links to the
     publication's beehiiv subscribe page (which does not support email
-    prefill — verified Nov 13, 2026)."""
+    prefill — verified Nov 13, 2026). v3 (Dec 4, 2026): class-based
+    markup styled by /assets/v3.css (.nl-band — black in both themes)."""
     return (
-        '        <div class="newsletter-band" style="margin:28px 0 8px;'
-        'padding:24px 20px;border:1px solid #D8DEE7;border-radius:12px;'
-        'background:#EDF1F8;">'
-        '<div style="font-family:\'Sora\',sans-serif;font-weight:700;'
-        'font-size:21px;line-height:1.25;color:#0A0F1E;margin:0 0 6px;">'
-        'Get the Daily Tech Briefing in your inbox</div>'
-        '<p style="font-size:15.5px;line-height:1.5;color:#2E3A52;'
-        'margin:0 0 16px;">The day&rsquo;s top tech stories in plain '
+        '<div class="newsletter-band nl-band">'
+        '<div class="nl-h">Get the Daily Tech Briefing in your inbox</div>'
+        '<p class="nl-p">The day&rsquo;s top tech stories in plain '
         'English &mdash; every weekday morning. Free.</p>'
         '<a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" '
-        'target="_blank" rel="noopener" style="display:block;text-align:center;'
-        'background:#0A0F1E;color:#F4F6F8;border-radius:999px;'
-        'padding:13px 22px;font-family:\'IBM Plex Mono\',monospace;'
-        'font-size:15px;font-weight:600;text-decoration:none;">Subscribe</a>'
+        'target="_blank" rel="noopener" class="nl-btn">Subscribe</a>'
         '</div>')
 
 

@@ -45,7 +45,7 @@ FOOTER = _load_footer()
 topics = json.load(open(os.path.join(HERE, "topics.json"), encoding="utf-8"))
 shell = open(os.path.join(ROOT, "archive.html"), encoding="utf-8").read()
 home = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-NEWSLETTER = re.search(r'<div class="newsletter-band".*?</div>\s*\n', home, re.S).group(0).strip()
+NEWSLETTER = re.search(r'<div class="newsletter-band[^"]*".*?</div>\s*\n', home, re.S).group(0).strip()
 
 
 def plain(fragment):

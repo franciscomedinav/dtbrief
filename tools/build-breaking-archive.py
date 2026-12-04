@@ -71,10 +71,10 @@ EXTRA_CSS = """
 """
 
 BAND = """
-        <div style="margin:28px 0 8px;padding:22px 20px;background:#EDF1F8;border:1px solid #D8DEE7;border-radius:14px;">
-          <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:19px;color:#0A0F1E;">Get the Daily Tech Briefing in your inbox</div>
-          <p style="margin:6px 0 14px;color:#2E3A52;font-size:15px;line-height:1.5;">The day's top tech stories in plain English &mdash; every weekday morning. Free.</p>
-          <a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" style="display:block;text-align:center;background:#0A0F1E;color:#FFFFFF;font-family:'Sora',sans-serif;font-weight:700;font-size:16px;padding:13px 16px;border-radius:999px;text-decoration:none;">Subscribe</a>
+        <div class="nl-band">
+          <div class="nl-h nl-h-sm">Get the Daily Tech Briefing in your inbox</div>
+          <p class="nl-p">The day's top tech stories in plain English &mdash; every weekday morning. Free.</p>
+          <a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" class="nl-btn">Subscribe</a>
         </div>
 """
 

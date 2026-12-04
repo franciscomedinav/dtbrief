@@ -96,10 +96,10 @@ EXTRA_CSS = """
 """
 
 BAND = """
-        <div style="margin:28px 0 8px;padding:22px 20px;background:#EDF1F8;border:1px solid #D8DEE7;border-radius:14px;">
-          <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:19px;color:#0A0F1E;">Get the Daily Tech Briefing in your inbox</div>
-          <p style="margin:6px 0 14px;color:#2E3A52;font-size:15px;line-height:1.5;">The day's top tech stories in plain English &mdash; every weekday morning. Free.</p>
-          <a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" style="display:block;text-align:center;background:#0A0F1E;color:#FFFFFF;font-family:'Sora',sans-serif;font-weight:700;font-size:16px;padding:13px 16px;border-radius:999px;text-decoration:none;">Subscribe</a>
+        <div class="nl-band">
+          <div class="nl-h nl-h-sm">Get the Daily Tech Briefing in your inbox</div>
+          <p class="nl-p">The day's top tech stories in plain English &mdash; every weekday morning. Free.</p>
+          <a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" class="nl-btn">Subscribe</a>
         </div>
 """
 
@@ -391,33 +391,25 @@ def strip_html(events):
     if not soon:
         return STRIP_START + "\n" + STRIP_END
     rows = []
-    for _, ev, st, days in soon[:3]:
+    items = soon[:3]
+    for i, (_, ev, st, days) in enumerate(items):
         when = "Live now" if st == "live" else (
             "Today" if days == 0 else
             "Tomorrow" if days == 1 else "In %d days" % days)
         rows.append(
-            '          <div style="display:flex;gap:10px;align-items:baseline;'
-            'padding:7px 0;border-bottom:1px solid #D8DEE7;">'
-            '<span style="font-family:\'IBM Plex Mono\',monospace;font-size:11.5px;'
-            'font-weight:600;letter-spacing:.08em;text-transform:uppercase;'
-            'color:#0090C8;white-space:nowrap;">%s</span>'
-            '<a href="events/%s.html" style="font-family:\'Sora\',sans-serif;'
-            'font-weight:700;font-size:16.5px;color:#0A0F1E;text-decoration:none;">%s</a>'
-            '<span style="font-size:13.5px;color:#5A6478;">%s</span></div>'
-            % (when, ev["slug"], esc(ev["name"]), esc(date_label(ev))))
-    rows[-1] = rows[-1].replace("border-bottom:1px solid #D8DEE7;", "border-bottom:none;")
+            '          <div class="ev-row%s">'
+            '<span class="ev-when">%s</span>'
+            '<a class="ev-name" href="events/%s.html">%s</a>'
+            '<span class="ev-date">%s</span></div>'
+            % (" last" if i == len(items) - 1 else "", when,
+               ev["slug"], esc(ev["name"]), esc(date_label(ev))))
     block = (
         STRIP_START + "\n"
-        '      <section aria-label="Coming up" style="margin:26px 0 6px;'
-        'padding:18px 22px 12px;background:#EDF1F8;border:1px solid #D8DEE7;'
-        'border-radius:14px;">\n'
-        '        <div style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;'
-        'font-weight:600;letter-spacing:.14em;text-transform:uppercase;'
-        'color:#0090C8;margin-bottom:6px;">Coming up — Tech Events</div>\n'
+        '      <section class="ev-strip" aria-label="Coming up">\n'
+        '        <div class="ev-strip-h">Coming up \u2014 Tech Events</div>\n'
         + "\n".join(rows) +
-        '\n        <div style="padding:8px 0 4px;font-size:13.5px;">'
-        '<a href="events/" style="color:#0090C8;font-weight:600;text-decoration:none;">'
-        'See all tech events</a></div>\n'
+        '\n        <div class="ev-all">'
+        '<a href="events/">See all tech events</a></div>\n'
         '      </section>\n'
         + STRIP_END)
     return block

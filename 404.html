@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -13,8 +13,31 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <style>
-      :root { --paper: #F4F6F8; --ink: #0A0F1E; --ink-soft: #2E3A52; --ink-faint: #5A6478; --rule: #D8DEE7; --accent: #0090C8; --card: #ffffff; }
-      @media (prefers-color-scheme: dark) { :root { --paper: #070B16; --ink: #EDF1F8; --ink-soft: #C7D3E8; --ink-faint: #93A0B8; --rule: #22304F; --accent: #00C2FF; --card: #0D1424; } }
+      :root, :root[data-theme="dark"] {
+        --paper: #0A0F1E;
+        --ink: #EDF1F8;
+        --ink-soft: #C7D3E8;
+        --ink-faint: #93A0B8;
+        --rule: #263350;
+        --accent: #00C2FF;
+        --accent-soft: rgba(0, 194, 255, 0.12);
+        --card: #101A30;
+        --chip-bg: #EDF1F8;
+        --chip-ink: #0A0F1E;
+      }
+      :root[data-theme="light"] {
+        --paper: #EDF1F8;
+        --ink: #0A0F1E;
+        --ink-soft: #2E3A52;
+        --ink-faint: #5A6478;
+        --rule: #D3DAE6;
+        --accent: #0090C8;
+        --accent-soft: rgba(0, 144, 200, 0.08);
+        --card: #ffffff;
+        --chip-bg: #0A0F1E;
+        --chip-ink: #F4F6F8;
+      }
+      
       * { box-sizing: border-box; }
       body { margin: 0; background: var(--paper); color: var(--ink); font-family: "IBM Plex Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
       .wrap { max-width: 700px; margin: 0 auto; padding: 72px 24px 40px; text-align: center; }
@@ -27,7 +50,10 @@
       .links a:hover { border-color: var(--accent); color: var(--accent); }
       .foot { border-top: 1px solid var(--rule); margin-top: 64px; padding-top: 20px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint); }
     </style>
-  </head>
+  <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/assets/v3.css" />
+    <script src="/assets/v3.js" defer></script>
+    </head>
   <body>
     <div class="wrap">
       <div class="mark"><svg width="40" height="40" viewBox="0 0 96 96" aria-hidden="true">

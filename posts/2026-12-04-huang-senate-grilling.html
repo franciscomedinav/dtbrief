@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -30,32 +30,31 @@
       rel="stylesheet"
     />
     <style>
-      :root {
-        --paper: #F4F6F8;
+      :root, :root[data-theme="dark"] {
+        --paper: #0A0F1E;
+        --ink: #EDF1F8;
+        --ink-soft: #C7D3E8;
+        --ink-faint: #93A0B8;
+        --rule: #263350;
+        --accent: #00C2FF;
+        --accent-soft: rgba(0, 194, 255, 0.12);
+        --card: #101A30;
+        --chip-bg: #EDF1F8;
+        --chip-ink: #0A0F1E;
+      }
+      :root[data-theme="light"] {
+        --paper: #EDF1F8;
         --ink: #0A0F1E;
         --ink-soft: #2E3A52;
         --ink-faint: #5A6478;
-        --rule: #D8DEE7;
+        --rule: #D3DAE6;
         --accent: #0090C8;
         --accent-soft: rgba(0, 144, 200, 0.08);
         --card: #ffffff;
         --chip-bg: #0A0F1E;
         --chip-ink: #F4F6F8;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --paper: #070B16;
-          --ink: #EDF1F8;
-          --ink-soft: #C7D3E8;
-          --ink-faint: #93A0B8;
-          --rule: #22304F;
-          --accent: #00C2FF;
-          --accent-soft: rgba(0, 194, 255, 0.12);
-          --card: #0D1424;
-          --chip-bg: #EDF1F8;
-          --chip-ink: #070B16;
-        }
-      }
+      
 
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
@@ -371,7 +370,10 @@
         article { padding-top: 32px; }
       }
     </style>
-  </head>
+  <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/assets/v3.css" />
+    <script src="/assets/v3.js" defer></script>
+    </head>
   <body>
     <div id="progress" aria-hidden="true"></div>
 
@@ -602,7 +604,7 @@
           <audio src="../audio/2026-12-04-huang-senate-grilling.mp3" preload="none"></audio>
         </div>
 
-        <section aria-labelledby="s1">
+        <section id="story-1" aria-labelledby="s1">
           <h2 id="s1"><span class="num">1</span> What happened</h2>
           <p>Nvidia chief executive Jensen Huang spent <strong>three and a half hours</strong> before the Senate Banking Committee on Thursday, in a hearing called <strong>Protecting America&rsquo;s AI Advantage: Oversight of US Export Controls</strong> &mdash; his first public testimony since resigning on November 12 and being reinstated eleven days later. Under questioning, Huang admitted for the first time that he believes <strong>computers containing Nvidia chips are being smuggled into China</strong>, blaming &ldquo;leakages&rdquo; somewhere down the supply chain. He insisted Nvidia has not sold restricted chips to any customer it believed would divert them, and pointed to new safeguards: a voluntary halt on H200 shipments to China.</p>
           <p>The questioning was a strikingly bipartisan pile-on. Elizabeth Warren said Huang had repeatedly lied to the American people and his investors, and said he should be prosecuted if he lied about China sales. Republican Pete Ricketts told him &ldquo;I don&rsquo;t believe a single word that you&rsquo;re saying.&rdquo; Raphael Warnock said Huang should resign &ldquo;for good.&rdquo; Chairman Tim Scott opened by saying the hearing was called because national security was jeopardized.</p>
@@ -646,14 +648,14 @@
 
         <section aria-labelledby="s4">
           <h2 id="s4">The rest of today&rsquo;s briefing</h2>
-          <p><a href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank" rel="noopener"><strong>Eight tech giants and the NSA tell the world to switch encryption &mdash; now</strong></a> &mdash; Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle urged an urgent move to post-quantum cryptography standards. Cloudflare pulled its own deadline forward to 2027, and its CEO hinted that RSA and elliptic-curve encryption may already be broken. Bitcoin fell as much as 13% below $52,000. &mdash; Cloudflare</p>
-          <p><a href="https://www.reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03/" target="_blank" rel="noopener"><strong>DeepSeek will now hold back its most powerful models if the risks are too high</strong></a> &mdash; The Chinese startup published a policy setting three risk levels: for models matching the world&rsquo;s best in cyberattacks, chemical and biological threats, manipulation or loss of control, public downloads may not proceed without a documented margin of safety. &mdash; Reuters</p>
-          <p><a href="https://www.reuters.com/business/ai-startup-cognition-valued-78-billion-3-billion-funding-round-2026-12-03/" target="_blank" rel="noopener"><strong>Cognition hits a $78 billion valuation, triple May&rsquo;s</strong></a> &mdash; The maker of the Devin coding agent raised more than $3 billion at a $78 billion valuation, its third round of 2026. Its annualized revenue run rate has grown from nearly $900 million in September to more than $1.4 billion. &mdash; Reuters</p>
-          <p><a href="https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/" target="_blank" rel="noopener"><strong>Baseten raises $3 billion at a $30 billion valuation</strong></a> &mdash; The AI inference startup&rsquo;s Series G came in two tranches at $26 billion and $30 billion, led by Sands Capital and Altimeter, with Nvidia among more than 20 participants. Annual recurring revenue has tripled since its last fundraise. &mdash; TechCrunch</p>
-          <p><a href="https://techcrunch.com/2026/12/03/us-banks-are-sharing-social-security-numbers-with-advertising-giants-reddit-and-x/" target="_blank" rel="noopener"><strong>US banks were sending applicants&rsquo; Social Security numbers to Reddit and X</strong></a> &mdash; Researchers found more than half a dozen banks sharing applicants&rsquo; personal data through tracking code, even on forms never submitted. Northwest Bank sent Social Security and driver&rsquo;s license numbers to Reddit; CIT Bank sent applicant data to X. Only one of eight banks has removed the code. &mdash; TechCrunch</p>
-          <p><a href="https://bair.berkeley.edu/blog/2026/12/02/fcs2/" target="_blank" rel="noopener"><strong>Claude Opus 5.5 beats the authors on Berkeley&rsquo;s brutal new research benchmark</strong></a> &mdash; FrontierCS 2 deletes the key contribution from 48 published papers and asks agents to rebuild it better than the authors. Opus 5.5 passed 28 of 48 tasks, ahead of Gemini 4 at 26 &mdash; but 16 tasks were solved by no agent at all. &mdash; Berkeley AI Research</p>
-          <p><a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/columbia-county-georgia" target="_blank" rel="noopener"><strong>Google puts $17 billion into a Georgia data center campus</strong></a> &mdash; The Columbia County campus near Augusta is expected to create thousands of construction jobs and 450 permanent positions, with an estimated $12.1 billion in net fiscal benefit to the county and its schools. &mdash; Google</p>
-          <p><a href="https://techcrunch.com/2026/12/03/youtube-tvs-base-plan-price-is-increasing-by-7/" target="_blank" rel="noopener"><strong>YouTube TV&rsquo;s base plan jumps $7 to $90 a month</strong></a> &mdash; The base plan rises from $82.99 to $89.99 a month, the first increase in two years and the sixth since the 2017 launch at $35. New subscribers pay now; existing members see it from January 6, 2027. &mdash; TechCrunch</p>
+          <p id="story-2"><a href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank" rel="noopener"><strong>Eight tech giants and the NSA tell the world to switch encryption &mdash; now</strong></a> &mdash; Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle urged an urgent move to post-quantum cryptography standards. Cloudflare pulled its own deadline forward to 2027, and its CEO hinted that RSA and elliptic-curve encryption may already be broken. Bitcoin fell as much as 13% below $52,000. &mdash; Cloudflare</p>
+          <p id="story-3"><a href="https://www.reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03/" target="_blank" rel="noopener"><strong>DeepSeek will now hold back its most powerful models if the risks are too high</strong></a> &mdash; The Chinese startup published a policy setting three risk levels: for models matching the world&rsquo;s best in cyberattacks, chemical and biological threats, manipulation or loss of control, public downloads may not proceed without a documented margin of safety. &mdash; Reuters</p>
+          <p id="story-4"><a href="https://www.reuters.com/business/ai-startup-cognition-valued-78-billion-3-billion-funding-round-2026-12-03/" target="_blank" rel="noopener"><strong>Cognition hits a $78 billion valuation, triple May&rsquo;s</strong></a> &mdash; The maker of the Devin coding agent raised more than $3 billion at a $78 billion valuation, its third round of 2026. Its annualized revenue run rate has grown from nearly $900 million in September to more than $1.4 billion. &mdash; Reuters</p>
+          <p id="story-5"><a href="https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/" target="_blank" rel="noopener"><strong>Baseten raises $3 billion at a $30 billion valuation</strong></a> &mdash; The AI inference startup&rsquo;s Series G came in two tranches at $26 billion and $30 billion, led by Sands Capital and Altimeter, with Nvidia among more than 20 participants. Annual recurring revenue has tripled since its last fundraise. &mdash; TechCrunch</p>
+          <p id="story-6"><a href="https://techcrunch.com/2026/12/03/us-banks-are-sharing-social-security-numbers-with-advertising-giants-reddit-and-x/" target="_blank" rel="noopener"><strong>US banks were sending applicants&rsquo; Social Security numbers to Reddit and X</strong></a> &mdash; Researchers found more than half a dozen banks sharing applicants&rsquo; personal data through tracking code, even on forms never submitted. Northwest Bank sent Social Security and driver&rsquo;s license numbers to Reddit; CIT Bank sent applicant data to X. Only one of eight banks has removed the code. &mdash; TechCrunch</p>
+          <p id="story-7"><a href="https://bair.berkeley.edu/blog/2026/12/02/fcs2/" target="_blank" rel="noopener"><strong>Claude Opus 5.5 beats the authors on Berkeley&rsquo;s brutal new research benchmark</strong></a> &mdash; FrontierCS 2 deletes the key contribution from 48 published papers and asks agents to rebuild it better than the authors. Opus 5.5 passed 28 of 48 tasks, ahead of Gemini 4 at 26 &mdash; but 16 tasks were solved by no agent at all. &mdash; Berkeley AI Research</p>
+          <p id="story-8"><a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/columbia-county-georgia" target="_blank" rel="noopener"><strong>Google puts $17 billion into a Georgia data center campus</strong></a> &mdash; The Columbia County campus near Augusta is expected to create thousands of construction jobs and 450 permanent positions, with an estimated $12.1 billion in net fiscal benefit to the county and its schools. &mdash; Google</p>
+          <p id="story-9"><a href="https://techcrunch.com/2026/12/03/youtube-tvs-base-plan-price-is-increasing-by-7/" target="_blank" rel="noopener"><strong>YouTube TV&rsquo;s base plan jumps $7 to $90 a month</strong></a> &mdash; The base plan rises from $82.99 to $89.99 a month, the first increase in two years and the sixth since the 2017 launch at $35. New subscribers pay now; existing members see it from January 6, 2027. &mdash; TechCrunch</p>
         </section>
 
         <div class="source-card">
@@ -687,7 +689,7 @@
           </div>
         </div>
 
-        <div class="newsletter-band" style="margin:28px 0 8px;padding:24px 20px;border:1px solid #D8DEE7;border-radius:12px;background:#EDF1F8;"><div style="font-family:'Sora',sans-serif;font-weight:700;font-size:21px;line-height:1.25;color:#0A0F1E;margin:0 0 6px;">Get the Daily Tech Briefing in your inbox</div><p style="font-size:15.5px;line-height:1.5;color:#2E3A52;margin:0 0 16px;">The day&rsquo;s top tech stories in plain English &mdash; every weekday morning. Free.</p><a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" style="display:block;text-align:center;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:13px 22px;font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;text-decoration:none;">Subscribe</a></div>
+        <div class="newsletter-band nl-band"><div class="nl-h">Get the Daily Tech Briefing in your inbox</div><p class="nl-p">The day&rsquo;s top tech stories in plain English &mdash; every weekday morning. Free.</p><a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" class="nl-btn">Subscribe</a></div>
         <div class="share-row" style="margin:28px 0 8px;padding-top:18px;border-top:1px solid #D8DEE7;">
           <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5A6478;">Share this story</span>
           <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
