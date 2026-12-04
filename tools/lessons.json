@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-04",
+    "date_long": "December 4, 2026",
+    "slug": "2026-12-04-ai-inference-explained",
+    "title": "AI Inference, Explained: How the Answer Gets Made",
+    "deck_short": "Baseten just raised $3B to run AI models. What inference is \u2014 and why it is now the money layer.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "A row of glowing server racks on a factory line, prompts flowing in on one side and finished answers streaming out the other, on a deep navy background with cyan and warm yellow accents",
+      "caption": "Training builds the model once. Inference runs it a billion times a day \u2014 that is the whole job.",
+      "index_alt": "Server racks turning prompts into answers on a factory line",
+      "index_caption": "Today\u2019s lesson: AI inference \u2014 the moment a trained model actually does its job.",
+      "src": "assets/ai-inference-hero.webp"
+    }
+  },
+  {
     "date": "2026-12-03",
     "date_long": "December 3, 2026",
     "slug": "2026-12-03-ai-scientists-explained",
