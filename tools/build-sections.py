@@ -45,7 +45,32 @@ FOOTER = _load_footer()
 topics = json.load(open(os.path.join(HERE, "topics.json"), encoding="utf-8"))
 shell = open(os.path.join(ROOT, "archive.html"), encoding="utf-8").read()
 home = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-NEWSLETTER = re.search(r'<div class="newsletter-band[^"]*".*?</div>\s*\n', home, re.S).group(0).strip()
+
+
+def _extract_newsletter(html_text):
+    """Balanced-div scan for the homepage's newsletter band — the band's
+    beehiiv form contains nested divs, so a flat regex to the first
+    </div> truncates it."""
+    start = html_text.find('<div class="newsletter-band')
+    if start < 0:
+        return ""
+    depth, i = 0, start
+    while True:
+        open_at = html_text.find("<div", i)
+        close_at = html_text.find("</div>", i)
+        if close_at < 0:
+            return ""
+        if 0 <= open_at < close_at:
+            depth += 1
+            i = open_at + 4
+        else:
+            depth -= 1
+            i = close_at + 6
+            if depth == 0:
+                return html_text[start:i]
+
+
+NEWSLETTER = _extract_newsletter(home).strip()
 
 
 def plain(fragment):

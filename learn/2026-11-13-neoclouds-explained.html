@@ -388,64 +388,76 @@
     </header>
 <!-- site-topnav -->
 <style>
-  .sitehdr { position: sticky; top: 0; z-index: 50; background: var(--paper, #F4F6F8); border-bottom: 2px solid var(--ink, #0A0F1E); box-shadow: none; }
-  .sitehdr-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; min-height: 56px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .sitehdr-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink, #0A0F1E); flex: none; padding: 10px 0; }
-  .sitehdr-brand img { width: 28px; height: 28px; display: block; }
-  .sitehdr-word { font-family: "Sora", sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.03em; line-height: 1; }
-  .sitehdr-nav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
-  .sitehdr-nav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; letter-spacing: .03em; color: var(--ink-soft, #2E3A52); text-decoration: none; padding: 8px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
-  .sitehdr-nav > a:hover, .sitehdr-listen-label:hover { color: var(--ink, #0A0F1E); }
-  .sitehdr-nav > a.active { color: var(--accent, #0090C8); border-bottom-color: var(--accent, #0090C8); }
+  /* Signal Room header (v3 fidelity pass, Dec 4, 2026): tile + wordmark,
+     mono nav row, theme pill injected by /assets/v3.js. Colors come from
+     the --sr-* variables in /assets/v3.css (dark values as fallbacks). */
+  .sitehdr { position: sticky; top: 0; z-index: 50; background: var(--sr-ink, #0A0F1E); border-bottom: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); }
+  .sitehdr-inner { max-width: 1080px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .sitehdr-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--sr-air, #EDF1F8); flex: none; }
+  .sitehdr-tile { width: 34px; height: 34px; border-radius: 8px; flex: none; background: var(--sr-signal, #00C2FF); display: flex; align-items: center; justify-content: center; }
+  .sitehdr-tile svg { display: block; }
+  .sitehdr-word { font-family: "Sora", sans-serif; font-weight: 800; font-size: 19px; letter-spacing: -.01em; line-height: 1; }
+  .sitehdr-word span { color: var(--sr-signal, #00C2FF); }
+  .sitehdr-nav { max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 2px; flex-wrap: wrap; border-top: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); }
+  .sitehdr-nav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-air-dim, #A9B4CC); text-decoration: none; padding: 11px 10px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .sitehdr-nav > a:hover, .sitehdr-listen-label:hover { color: var(--sr-signal, #00C2FF); }
+  .sitehdr-nav > a.active { color: var(--sr-signal, #00C2FF); border-bottom-color: var(--sr-signal, #00C2FF); }
   .sitehdr-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF5A3C; margin-right: 6px; vertical-align: 2px; animation: sitehdr-pulse 1.6s ease-in-out infinite; }
   @keyframes sitehdr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
   @media (prefers-reduced-motion: reduce) { .sitehdr-dot { animation: none; } }
   .sitehdr-listen { position: relative; display: inline-block; }
   .sitehdr-listen-label { cursor: pointer; display: inline-block; }
-  .sitehdr-drop { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; background: var(--card, #ffffff); border: 1px solid var(--rule, #D8DEE7); border-radius: 12px; box-shadow: 0 10px 30px rgba(10, 15, 30, 0.14); padding: 8px; z-index: 60; }
+  .sitehdr-drop { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 12px; box-shadow: 0 10px 30px rgba(10, 15, 30, .14); padding: 8px; z-index: 60; }
   .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
-  .sitehdr-drop a { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: var(--ink, #0A0F1E); text-decoration: none; padding: 9px 11px; border-radius: 8px; white-space: nowrap; }
-  .sitehdr-drop a:hover { background: var(--accent-soft, rgba(0, 144, 200, 0.08)); color: var(--accent, #0090C8); }
+  .sitehdr-drop a { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: var(--sr-air, #EDF1F8); text-decoration: none; padding: 9px 11px; border-radius: 8px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+  .sitehdr-drop a:hover { background: var(--sr-step-on-bg, rgba(0, 194, 255, .1)); color: var(--sr-signal, #00C2FF); }
   .sitehdr-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; }
-  .sitehdr-iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--rule, #D8DEE7); background: var(--card, #ffffff); color: var(--ink-soft, #2E3A52); cursor: pointer; padding: 0; }
-  .sitehdr-iconbtn:hover { color: var(--accent, #0090C8); border-color: var(--accent, #0090C8); }
+  .sitehdr-iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); background: var(--sr-panel, #101830); color: var(--sr-air-dim, #A9B4CC); cursor: pointer; padding: 0; }
+  .sitehdr-iconbtn:hover { color: var(--sr-signal, #00C2FF); border-color: var(--sr-signal, #00C2FF); }
   .sitehdr-iconbtn svg { width: 18px; height: 18px; display: block; }
-  .sitehdr-sub { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; font-weight: 600; color: #ffffff; background: var(--accent, #0090C8); border-radius: 999px; padding: 10px 18px; text-decoration: none; white-space: nowrap; }
-  .sitehdr-sub:hover { filter: brightness(1.1); color: #ffffff; }
+  .sitehdr-sub { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--sr-on-signal, #0A0F1E); background: var(--sr-signal, #00C2FF); border-radius: 999px; padding: 10px 18px; text-decoration: none; white-space: nowrap; }
+  .sitehdr-sub:hover { filter: brightness(1.08); }
   .sitehdr-burger { display: none; }
-  .sitehdr-searchrow { border-top: 1px solid var(--rule, #D8DEE7); }
+  .sitehdr-searchrow { border-top: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); }
   .sitehdr-searchinner { max-width: 1080px; margin: 0 auto; padding: 14px 24px 18px; }
-  .sitehdr-searchbox { width: 100%; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 17px; padding: 13px 16px; border: 1px solid var(--rule, #D8DEE7); border-radius: 12px; background: var(--card, #ffffff); color: var(--ink, #0A0F1E); margin: 0; }
-  .sitehdr-searchbox:focus { outline: 2px solid var(--accent, #0090C8); outline-offset: 1px; }
-  .sitehdr-searchmeta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint, #5A6478); margin: 10px 0 0; }
+  .sitehdr-searchbox { width: 100%; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 17px; padding: 13px 16px; border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 12px; background: var(--sr-panel, #101830); color: var(--sr-air, #EDF1F8); margin: 0; }
+  .sitehdr-searchbox:focus { outline: 2px solid var(--sr-signal, #00C2FF); outline-offset: 1px; }
+  .sitehdr-searchmeta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--sr-air-faint, #6E7B99); margin: 10px 0 0; }
   .sitehdr-results { display: grid; gap: 12px; margin-top: 12px; max-height: 55vh; overflow-y: auto; }
   .sitehdr-results:empty { margin-top: 0; }
-  .sitehdr .pcard { display: block; background: var(--card, #ffffff); border: 1px solid var(--rule, #D8DEE7); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: var(--ink, #0A0F1E); }
-  .sitehdr .pcard:hover { border-color: var(--accent, #0090C8); }
-  .sitehdr .pcard .pkicker { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent, #0090C8); }
+  .sitehdr .pcard { display: block; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: var(--sr-air, #EDF1F8); }
+  .sitehdr .pcard:hover { border-color: var(--sr-line, rgba(0, 194, 255, .22)); }
+  .sitehdr .pcard .pkicker { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-signal, #00C2FF); }
   .sitehdr .pcard h3 { font-family: "Sora", sans-serif; font-size: 19px; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; margin: 8px 0 6px; }
-  .sitehdr .pcard p { font-size: 14.5px; line-height: 1.5; color: var(--ink-soft, #2E3A52); margin: 0 0 8px; }
-  .sitehdr .pcard .meta { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-faint, #5A6478); }
-  @media (max-width: 760px) {
-    .sitehdr-inner { gap: 10px; padding: 0 16px; }
+  .sitehdr .pcard p { font-size: 14.5px; line-height: 1.5; color: var(--sr-air-dim, #A9B4CC); margin: 0 0 8px; }
+  .sitehdr .pcard .meta { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--sr-air-faint, #6E7B99); }
+  @media (max-width: 860px) {
+    .sitehdr-inner { gap: 10px; padding: 10px 16px; }
     .sitehdr-burger { display: inline-flex; }
-    .sitehdr-nav { display: none; order: 5; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 0 12px; }
+    .sitehdr-nav { display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 16px 12px; }
     .sitehdr.open .sitehdr-nav { display: flex; }
-    .sitehdr-nav > a, .sitehdr-listen-label { padding: 11px 6px; border-bottom: 1px solid var(--rule, #D8DEE7); font-size: 14px; }
-    .sitehdr-nav > a.active { border-bottom-color: var(--rule, #D8DEE7); box-shadow: inset 3px 0 0 var(--accent, #0090C8); }
+    .sitehdr-nav > a, .sitehdr-listen-label { padding: 11px 6px; border-bottom: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); font-size: 13px; }
+    .sitehdr-nav > a.active { border-bottom-color: var(--sr-line-soft, rgba(237, 241, 248, .09)); box-shadow: inset 3px 0 0 var(--sr-signal, #00C2FF); }
     .sitehdr-listen { display: block; }
     .sitehdr-drop { display: block; position: static; border: none; box-shadow: none; background: none; padding: 0 0 4px 16px; min-width: 0; }
-    .sitehdr-drop a { padding: 9px 6px; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; color: var(--ink-soft, #2E3A52); }
+    .sitehdr-drop a { padding: 9px 6px; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--sr-air-dim, #A9B4CC); }
     .sitehdr-searchinner { padding: 12px 16px 16px; }
+    .sitehdr-sub { display: none; }
   }
 </style>
     <header class="sitehdr">
       <div class="sitehdr-inner">
         <a class="sitehdr-brand" href="../index.html" aria-label="Daily Tech Briefing home">
-          <img src="../favicon.svg" alt="" width="28" height="28" />
-          <span class="sitehdr-word">DTBRIEF</span>
+          <span class="sitehdr-tile" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+          <span class="sitehdr-word">DT<span>Brief</span></span>
         </a>
-        <nav class="sitehdr-nav" id="sitehdr-menu" aria-label="Site">
+        <div class="sitehdr-actions">
+          <button class="sitehdr-iconbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
+          <a class="sitehdr-sub" href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe</a>
+          <button class="sitehdr-iconbtn sitehdr-burger" type="button" aria-expanded="false" aria-controls="sitehdr-menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+      </div>
+      <nav class="sitehdr-nav" id="sitehdr-menu" aria-label="Site">
         <a href="../archive.html" data-nav="latest">Today</a>
         <a href="../sections/ai.html" data-nav="ai">AI</a>
         <a href="../sections/chips.html" data-nav="chips">Chips & Hardware</a>
@@ -462,13 +474,7 @@
               <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
             </span>
           </span>
-        </nav>
-        <div class="sitehdr-actions">
-          <button class="sitehdr-iconbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
-          <a class="sitehdr-sub" href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener">Subscribe</a>
-          <button class="sitehdr-iconbtn sitehdr-burger" type="button" aria-expanded="false" aria-controls="sitehdr-menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-        </div>
-      </div>
+      </nav>
       <div class="sitehdr-searchrow" id="sitehdr-searchrow" hidden>
         <div class="sitehdr-searchinner">
           <input id="hdr-search" class="sitehdr-searchbox" type="search" placeholder="Search stories &mdash; try &ldquo;Anthropic&rdquo; or &ldquo;Apple&rdquo;" autocomplete="off" aria-label="Search the briefing" />
@@ -687,46 +693,51 @@
 
     <!-- site-footer -->
 <style>
-  footer.site-footer { border-top: none; background: #0A0F1E; color: #EDF1F8; margin-top: 56px; }
-  .site-footer-inner { max-width: 1080px; margin: 0 auto; padding: 42px 24px 26px; }
-  .site-footer-cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 30px; }
+  /* Signal Room footer (v3 fidelity pass, Dec 4, 2026): theme-following,
+     tile + wordmark, mono micro-labels; colors from the --sr-* variables
+     in /assets/v3.css (dark values as fallbacks). */
+  footer.site-footer { border-top: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); background: transparent; color: var(--sr-air, #EDF1F8); margin-top: 56px; }
+  .site-footer-inner { max-width: 1080px; margin: 0 auto; padding: 34px 24px 30px; }
+  .site-footer-top { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start; }
+  .site-footer-brand { display: flex; gap: 13px; align-items: center; text-decoration: none; color: inherit; }
+  .site-footer-tile { width: 40px; height: 40px; border-radius: 9px; background: var(--sr-signal, #00C2FF); display: flex; align-items: center; justify-content: center; flex: none; }
+  .site-footer-tile svg { display: block; }
+  .site-footer-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 21px; line-height: 1; display: block; }
+  .site-footer-name span { color: var(--sr-signal, #00C2FF); }
+  .site-footer-tag { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--sr-air-faint, #6E7B99); display: block; margin-top: 5px; letter-spacing: .04em; }
+  .site-footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+  .site-footer-links a { color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14px; padding: 8px 2px; display: inline-flex; align-items: center; }
+  .site-footer-links a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 32px; }
   @media (max-width: 860px) { .site-footer-cols { grid-template-columns: 1fr 1fr; } }
-  .site-footer h4 { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #93A0B8; margin: 0 0 13px; }
-  .site-footer-cols a { display: block; color: #EDF1F8; text-decoration: none; font-size: 14.5px; line-height: 1.5; margin-bottom: 9px; }
-  .site-footer-cols a:hover { color: #00C2FF; text-decoration: underline; }
-  .site-footer-brand { display: flex; gap: 13px; align-items: flex-start; }
-  .site-footer-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 19px; line-height: 1.15; }
-  .site-footer-tag { color: #93A0B8; font-size: 13.5px; line-height: 1.55; margin-top: 5px; max-width: 300px; }
-  .site-footer-bottom { border-top: 1px solid #22304F; margin-top: 34px; padding-top: 18px; display: flex; justify-content: space-between; gap: 10px 18px; flex-wrap: wrap; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: #93A0B8; }
-  .site-footer-follow { margin-top: 22px; }
-  .site-footer-social { display: flex; gap: 10px; flex-wrap: wrap; }
-  .site-footer-social a.social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #22304F; border-radius: 999px; color: #EDF1F8; font-size: 13.5px; font-weight: 600; line-height: 1.2; text-decoration: none; margin-bottom: 0; }
-  .site-footer-social a.social-btn:hover { border-color: #00C2FF; color: #00C2FF; text-decoration: none; }
-  .site-footer-social a.social-btn svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
+  .site-footer h4 { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); margin: 0 0 13px; }
+  .site-footer-cols a { display: block; color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14.5px; line-height: 1.5; margin-bottom: 9px; }
+  .site-footer-cols a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-bottom { border-top: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); margin-top: 30px; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px 18px; flex-wrap: wrap; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sr-air-faint, #6E7B99); }
+  .site-footer-social a.social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 999px; color: var(--sr-air-dim, #A9B4CC); font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: none; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  .site-footer-social a.social-btn:hover { border-color: var(--sr-signal, #00C2FF); color: var(--sr-signal, #00C2FF); }
+  .site-footer-social a.social-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
 </style>
     <footer class="site-footer">
       <div class="site-footer-inner">
+        <div class="site-footer-top">
+          <a class="site-footer-brand" href="../index.html" aria-label="Daily Tech Briefing home">
+            <span class="site-footer-tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+            <span>
+              <span class="site-footer-name">DT<span>Brief</span></span>
+              <span class="site-footer-tag">Your daily dose of tech news &mdash; signal, not noise.</span>
+            </span>
+          </a>
+          <nav class="site-footer-links" aria-label="Footer">
+            <a href="../index.html">Briefing</a>
+            <a href="../learn/">Learning Center</a>
+            <a href="../events/">Events</a>
+            <a href="../newsroom/">Newsroom</a>
+            <a href="../archive.html">Archive</a>
+            <a href="mailto:info@dtbrief.com">info@dtbrief.com</a>
+          </nav>
+        </div>
         <div class="site-footer-cols">
-          <div>
-            <div class="site-footer-brand">
-              <span aria-hidden="true"><svg width="38" height="38" viewBox="0 0 96 96" aria-hidden="true">
-            <rect x="4" y="14" width="66" height="66" rx="17" fill="#00C2FF"/>
-            <path d="M34 33.5v29c0 2.4 2.6 3.9 4.6 2.6l22.4-14.5c1.9-1.2 1.9-4 0-5.2L38.6 30.9c-2-1.3-4.6.2-4.6 2.6z" fill="#0A0F1E"/>
-            <path d="M76 26a17 17 0 0 1 0 22" fill="none" stroke="#FFC800" stroke-width="6.5" stroke-linecap="round"/>
-            <path d="M84.5 17.5a29 29 0 0 1 0 39" fill="none" stroke="#FFC800" stroke-width="6.5" stroke-linecap="round" opacity=".45"/>
-          </svg></span>
-              <div>
-                <div class="site-footer-name">Daily Tech Briefing</div>
-                <div class="site-footer-tag">Your daily dose of tech news &mdash; signal, not noise.</div>
-              </div>
-            </div>
-            <div class="site-footer-follow">
-              <h4>Follow us</h4>
-              <div class="site-footer-social">
-                <a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>@dtbrief</span></a>
-              </div>
-            </div>
-          </div>
           <div>
             <h4>Sections</h4>
             <a href="../sections/ai.html">AI</a>
@@ -756,8 +767,11 @@
           </div>
         </div>
         <div class="site-footer-bottom">
-          <span>&copy; 2026 Daily Tech Briefing &middot; dtbrief.com</span>
+          <span>&copy; 2026 DTBrief &middot; Daily Tech Briefing</span>
           <span>AI-assisted and human-directed.</span>
+          <span class="site-footer-social">
+            <a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>@dtbrief</span></a>
+          </span>
         </div>
       </div>
     </footer>

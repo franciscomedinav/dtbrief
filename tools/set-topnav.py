@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Install the professional two-part site header on every dtbrief.com page
-(Nov 14, 2026, Pepe's approved design; restyled Dec 2, 2026 for Pepe's
-approved "A+B Mix" newspaper design: the bar now sits under the centered
-masthead with a 2px Ink bottom rule and no shadow, and the section labels
-use the full names — Today / AI / Chips & Hardware / Big Tech /
-Business & Markets / Security & Privacy / Learn / Events / Breaking).
+"""Install the Signal Room site header on every dtbrief.com page
+(originally Nov 14, 2026; restyled Dec 4, 2026 for Pepe's approved
+"Signal Room" v3 design: Signal tile + DTBrief wordmark, mono uppercase
+nav row, Listen dropdown, expanding search row, Subscribe pill, and the
+Dark/Light theme pill that /assets/v3.js injects into the header actions.
+The homepage is NOT covered here — it carries its own Signal Room
+masthead from tools/build-homepage-v3.py.
 
 The block (marked <!-- site-topnav --> ... <!-- /site-topnav -->) carries its
 own <style> and <script>, in the same self-contained style as the site
@@ -62,55 +63,61 @@ NAV_ITEMS = [
 ]
 
 CSS = """<style>
-  .sitehdr { position: sticky; top: 0; z-index: 50; background: var(--paper, #F4F6F8); border-bottom: 2px solid var(--ink, #0A0F1E); box-shadow: none; }
-  .sitehdr-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; min-height: 56px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .sitehdr-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink, #0A0F1E); flex: none; padding: 10px 0; }
-  .sitehdr-brand img { width: 28px; height: 28px; display: block; }
-  .sitehdr-word { font-family: "Sora", sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.03em; line-height: 1; }
-  .sitehdr-nav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
-  .sitehdr-nav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; letter-spacing: .03em; color: var(--ink-soft, #2E3A52); text-decoration: none; padding: 8px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
-  .sitehdr-nav > a:hover, .sitehdr-listen-label:hover { color: var(--ink, #0A0F1E); }
-  .sitehdr-nav > a.active { color: var(--accent, #0090C8); border-bottom-color: var(--accent, #0090C8); }
+  /* Signal Room header (v3 fidelity pass, Dec 4, 2026): tile + wordmark,
+     mono nav row, theme pill injected by /assets/v3.js. Colors come from
+     the --sr-* variables in /assets/v3.css (dark values as fallbacks). */
+  .sitehdr { position: sticky; top: 0; z-index: 50; background: var(--sr-ink, #0A0F1E); border-bottom: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); }
+  .sitehdr-inner { max-width: 1080px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .sitehdr-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--sr-air, #EDF1F8); flex: none; }
+  .sitehdr-tile { width: 34px; height: 34px; border-radius: 8px; flex: none; background: var(--sr-signal, #00C2FF); display: flex; align-items: center; justify-content: center; }
+  .sitehdr-tile svg { display: block; }
+  .sitehdr-word { font-family: "Sora", sans-serif; font-weight: 800; font-size: 19px; letter-spacing: -.01em; line-height: 1; }
+  .sitehdr-word span { color: var(--sr-signal, #00C2FF); }
+  .sitehdr-nav { max-width: 1080px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 2px; flex-wrap: wrap; border-top: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); }
+  .sitehdr-nav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-air-dim, #A9B4CC); text-decoration: none; padding: 11px 10px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .sitehdr-nav > a:hover, .sitehdr-listen-label:hover { color: var(--sr-signal, #00C2FF); }
+  .sitehdr-nav > a.active { color: var(--sr-signal, #00C2FF); border-bottom-color: var(--sr-signal, #00C2FF); }
   .sitehdr-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF5A3C; margin-right: 6px; vertical-align: 2px; animation: sitehdr-pulse 1.6s ease-in-out infinite; }
   @keyframes sitehdr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
   @media (prefers-reduced-motion: reduce) { .sitehdr-dot { animation: none; } }
   .sitehdr-listen { position: relative; display: inline-block; }
   .sitehdr-listen-label { cursor: pointer; display: inline-block; }
-  .sitehdr-drop { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; background: var(--card, #ffffff); border: 1px solid var(--rule, #D8DEE7); border-radius: 12px; box-shadow: 0 10px 30px rgba(10, 15, 30, 0.14); padding: 8px; z-index: 60; }
+  .sitehdr-drop { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 12px; box-shadow: 0 10px 30px rgba(10, 15, 30, .14); padding: 8px; z-index: 60; }
   .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
-  .sitehdr-drop a { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: var(--ink, #0A0F1E); text-decoration: none; padding: 9px 11px; border-radius: 8px; white-space: nowrap; }
-  .sitehdr-drop a:hover { background: var(--accent-soft, rgba(0, 144, 200, 0.08)); color: var(--accent, #0090C8); }
+  .sitehdr-drop a { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: var(--sr-air, #EDF1F8); text-decoration: none; padding: 9px 11px; border-radius: 8px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+  .sitehdr-drop a:hover { background: var(--sr-step-on-bg, rgba(0, 194, 255, .1)); color: var(--sr-signal, #00C2FF); }
   .sitehdr-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; }
-  .sitehdr-iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--rule, #D8DEE7); background: var(--card, #ffffff); color: var(--ink-soft, #2E3A52); cursor: pointer; padding: 0; }
-  .sitehdr-iconbtn:hover { color: var(--accent, #0090C8); border-color: var(--accent, #0090C8); }
+  .sitehdr-iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); background: var(--sr-panel, #101830); color: var(--sr-air-dim, #A9B4CC); cursor: pointer; padding: 0; }
+  .sitehdr-iconbtn:hover { color: var(--sr-signal, #00C2FF); border-color: var(--sr-signal, #00C2FF); }
   .sitehdr-iconbtn svg { width: 18px; height: 18px; display: block; }
-  .sitehdr-sub { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; font-weight: 600; color: #ffffff; background: var(--accent, #0090C8); border-radius: 999px; padding: 10px 18px; text-decoration: none; white-space: nowrap; }
-  .sitehdr-sub:hover { filter: brightness(1.1); color: #ffffff; }
+  .sitehdr-sub { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--sr-on-signal, #0A0F1E); background: var(--sr-signal, #00C2FF); border-radius: 999px; padding: 10px 18px; text-decoration: none; white-space: nowrap; }
+  .sitehdr-sub:hover { filter: brightness(1.08); }
   .sitehdr-burger { display: none; }
-  .sitehdr-searchrow { border-top: 1px solid var(--rule, #D8DEE7); }
+  .sitehdr-searchrow { border-top: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); }
   .sitehdr-searchinner { max-width: 1080px; margin: 0 auto; padding: 14px 24px 18px; }
-  .sitehdr-searchbox { width: 100%; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 17px; padding: 13px 16px; border: 1px solid var(--rule, #D8DEE7); border-radius: 12px; background: var(--card, #ffffff); color: var(--ink, #0A0F1E); margin: 0; }
-  .sitehdr-searchbox:focus { outline: 2px solid var(--accent, #0090C8); outline-offset: 1px; }
-  .sitehdr-searchmeta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint, #5A6478); margin: 10px 0 0; }
+  .sitehdr-searchbox { width: 100%; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 17px; padding: 13px 16px; border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 12px; background: var(--sr-panel, #101830); color: var(--sr-air, #EDF1F8); margin: 0; }
+  .sitehdr-searchbox:focus { outline: 2px solid var(--sr-signal, #00C2FF); outline-offset: 1px; }
+  .sitehdr-searchmeta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--sr-air-faint, #6E7B99); margin: 10px 0 0; }
   .sitehdr-results { display: grid; gap: 12px; margin-top: 12px; max-height: 55vh; overflow-y: auto; }
   .sitehdr-results:empty { margin-top: 0; }
-  .sitehdr .pcard { display: block; background: var(--card, #ffffff); border: 1px solid var(--rule, #D8DEE7); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: var(--ink, #0A0F1E); }
-  .sitehdr .pcard:hover { border-color: var(--accent, #0090C8); }
-  .sitehdr .pcard .pkicker { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent, #0090C8); }
+  .sitehdr .pcard { display: block; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: var(--sr-air, #EDF1F8); }
+  .sitehdr .pcard:hover { border-color: var(--sr-line, rgba(0, 194, 255, .22)); }
+  .sitehdr .pcard .pkicker { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-signal, #00C2FF); }
   .sitehdr .pcard h3 { font-family: "Sora", sans-serif; font-size: 19px; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; margin: 8px 0 6px; }
-  .sitehdr .pcard p { font-size: 14.5px; line-height: 1.5; color: var(--ink-soft, #2E3A52); margin: 0 0 8px; }
-  .sitehdr .pcard .meta { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-faint, #5A6478); }
-  @media (max-width: 760px) {
-    .sitehdr-inner { gap: 10px; padding: 0 16px; }
+  .sitehdr .pcard p { font-size: 14.5px; line-height: 1.5; color: var(--sr-air-dim, #A9B4CC); margin: 0 0 8px; }
+  .sitehdr .pcard .meta { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--sr-air-faint, #6E7B99); }
+  @media (max-width: 860px) {
+    .sitehdr-inner { gap: 10px; padding: 10px 16px; }
     .sitehdr-burger { display: inline-flex; }
-    .sitehdr-nav { display: none; order: 5; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 0 12px; }
+    .sitehdr-nav { display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 16px 12px; }
     .sitehdr.open .sitehdr-nav { display: flex; }
-    .sitehdr-nav > a, .sitehdr-listen-label { padding: 11px 6px; border-bottom: 1px solid var(--rule, #D8DEE7); font-size: 14px; }
-    .sitehdr-nav > a.active { border-bottom-color: var(--rule, #D8DEE7); box-shadow: inset 3px 0 0 var(--accent, #0090C8); }
+    .sitehdr-nav > a, .sitehdr-listen-label { padding: 11px 6px; border-bottom: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); font-size: 13px; }
+    .sitehdr-nav > a.active { border-bottom-color: var(--sr-line-soft, rgba(237, 241, 248, .09)); box-shadow: inset 3px 0 0 var(--sr-signal, #00C2FF); }
     .sitehdr-listen { display: block; }
     .sitehdr-drop { display: block; position: static; border: none; box-shadow: none; background: none; padding: 0 0 4px 16px; min-width: 0; }
-    .sitehdr-drop a { padding: 9px 6px; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; color: var(--ink-soft, #2E3A52); }
+    .sitehdr-drop a { padding: 9px 6px; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--sr-air-dim, #A9B4CC); }
     .sitehdr-searchinner { padding: 12px 16px 16px; }
+    .sitehdr-sub { display: none; }
   }
 </style>"""
 
@@ -209,10 +216,16 @@ def header_block(prefix, active):
     <header class="sitehdr">
       <div class="sitehdr-inner">
         <a class="sitehdr-brand" href="{p}index.html" aria-label="Daily Tech Briefing home">
-          <img src="{p}favicon.svg" alt="" width="28" height="28" />
-          <span class="sitehdr-word">DTBRIEF</span>
+          <span class="sitehdr-tile" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+          <span class="sitehdr-word">DT<span>Brief</span></span>
         </a>
-        <nav class="sitehdr-nav" id="sitehdr-menu" aria-label="Site">
+        <div class="sitehdr-actions">
+          <button class="sitehdr-iconbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search the site">{SEARCH_SVG}</button>
+          <a class="sitehdr-sub" href="{SUBSCRIBE}" target="_blank" rel="noopener">Subscribe</a>
+          <button class="sitehdr-iconbtn sitehdr-burger" type="button" aria-expanded="false" aria-controls="sitehdr-menu" aria-label="Menu">{BURGER_SVG}</button>
+        </div>
+      </div>
+      <nav class="sitehdr-nav" id="sitehdr-menu" aria-label="Site">
 {nav}
           <span class="sitehdr-listen">
             <span class="sitehdr-listen-label" tabindex="0">Listen &#9662;</span>
@@ -221,13 +234,7 @@ def header_block(prefix, active):
               <a href="{APPLE}" target="_blank" rel="noopener">Apple Podcasts</a>
             </span>
           </span>
-        </nav>
-        <div class="sitehdr-actions">
-          <button class="sitehdr-iconbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search the site">{SEARCH_SVG}</button>
-          <a class="sitehdr-sub" href="{SUBSCRIBE}" target="_blank" rel="noopener">Subscribe</a>
-          <button class="sitehdr-iconbtn sitehdr-burger" type="button" aria-expanded="false" aria-controls="sitehdr-menu" aria-label="Menu">{BURGER_SVG}</button>
-        </div>
-      </div>
+      </nav>
       <div class="sitehdr-searchrow" id="sitehdr-searchrow" hidden>
         <div class="sitehdr-searchinner">
           <input id="hdr-search" class="sitehdr-searchbox" type="search" placeholder="Search stories &mdash; try &ldquo;Anthropic&rdquo; or &ldquo;Apple&rdquo;" autocomplete="off" aria-label="Search the briefing" />
@@ -356,16 +363,15 @@ def main():
     changed, unchanged = [], []
     for path in targets():
         rel = os.path.relpath(path, ROOT)
+        if rel == "index.html":
+            # The homepage carries its own Signal Room masthead, emitted by
+            # tools/build-homepage-v3.py (Dec 4, 2026 fidelity pass) — the
+            # shared header does not apply there.
+            continue
         depth = len(rel.split(os.sep)) - 1
         prefix = "../" * depth
         html = open(path, encoding="utf-8").read()
-        # Homepage cleanup only on first install (its anchors are gone
-        # afterwards, and the run must stay idempotent).
-        new = (homepage_cleanup(html)
-               if rel == "index.html" and START not in html else html)
-        if rel == "index.html":
-            new = homepage_dead_css(new)
-        new = apply_to_html(new, prefix, active_for(rel, topics))
+        new = apply_to_html(html, prefix, active_for(rel, topics))
         if new != html:
             open(path, "w", encoding="utf-8").write(new)
             changed.append(rel)

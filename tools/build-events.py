@@ -5,10 +5,12 @@ tools/events.json, plus the homepage "Coming up" strip (Pepe, Nov 29, 2026).
 Pages inherit the archive.html shell — the same inherit-the-shell pattern
 build-breaking-archive.py uses — with local links rewritten one level up
 (../) because the pages live in events/. The homepage strip lives between
-<!-- events-strip --> markers in index.html, right after the Breaking News
-card; it shows events that are live or start within 7 days and is empty
-otherwise. The strip's day counts go stale daily, so the weekday briefing
-run re-runs this script and pushes index.html with the day's post.
+<!-- events-strip --> markers in index.html, inside the homepage's
+Events section; since Dec 4, 2026 (Signal Room fidelity pass) it renders
+countdown-style cards: live events first, then the next upcoming dated
+events, 4 cards total. The strip's day counts go stale daily, so the
+weekday briefing run re-runs this script and pushes index.html with the
+day's post.
 
 Registry format: see the "note" field in tools/events.json. Times are UTC;
 pages render Eastern + the event's local time from its IANA tz.
@@ -381,37 +383,63 @@ def event_page(ev):
     return page
 
 
+def _short_range(ev):
+    """Compact card date label in Eastern, e.g. 'Nov 30 – Dec 4'."""
+    start = parse(ev.get("start_utc"))
+    end = parse(ev.get("end_utc")) or start
+    s, e = start.astimezone(ET), end.astimezone(ET)
+    if s.date() == e.date():
+        return s.strftime("%a, %b %-d")
+    return "%s – %s" % (s.strftime("%b %-d"), e.strftime("%b %-d"))
+
+
 def strip_html(events):
-    soon = []
+    """Signal Room homepage event cards (Dec 4, 2026 fidelity pass):
+    live events first, then the next upcoming dated events — 4 cards
+    total, countdown-style, styled by /assets/v3.css (.sr-events).
+    Sits between the events-strip markers inside the homepage's
+    Events section."""
+    live, upcoming = [], []
     for ev in events:
         st, days = state(ev)
-        if st == "live" or (st == "upcoming" and days is not None and days <= 7):
-            soon.append((ev["start_utc"] or "", ev, st, days))
-    soon.sort()
-    if not soon:
+        if st == "live":
+            live.append((ev["start_utc"] or "", ev, st, days))
+        elif st == "upcoming":
+            upcoming.append((ev["start_utc"] or "", ev, st, days))
+    live.sort()
+    upcoming.sort()
+    chosen = (live + upcoming)[:4]
+    if not chosen:
         return STRIP_START + "\n" + STRIP_END
-    rows = []
-    items = soon[:3]
-    for i, (_, ev, st, days) in enumerate(items):
-        when = "Live now" if st == "live" else (
-            "Today" if days == 0 else
-            "Tomorrow" if days == 1 else "In %d days" % days)
-        rows.append(
-            '          <div class="ev-row%s">'
-            '<span class="ev-when">%s</span>'
-            '<a class="ev-name" href="events/%s.html">%s</a>'
-            '<span class="ev-date">%s</span></div>'
-            % (" last" if i == len(items) - 1 else "", when,
-               ev["slug"], esc(ev["name"]), esc(date_label(ev))))
-    block = (
-        STRIP_START + "\n"
-        '      <section class="ev-strip" aria-label="Coming up">\n'
-        '        <div class="ev-strip-h">Coming up \u2014 Tech Events</div>\n'
-        + "\n".join(rows) +
-        '\n        <div class="ev-all">'
-        '<a href="events/">See all tech events</a></div>\n'
-        '      </section>\n'
-        + STRIP_END)
+    cards = []
+    for _, ev, st, days in chosen:
+        if st == "live":
+            end = parse(ev.get("end_utc"))
+            ends_today = (end is not None and
+                          end.astimezone(ET).date() == NOW.astimezone(ET).date())
+            count = "Ends today" if ends_today else "Live now"
+            cls = "sr-event sr-live"
+            flag = '<span class="sr-liveflag">Live</span>'
+        else:
+            count = ("Today" if days == 0 else
+                     "Tomorrow" if days == 1 else "In %d days" % days)
+            cls = "sr-event"
+            flag = ""
+        city = esc(ev.get("city") or "")
+        cards.append(
+            '      <div class="%s">\n'
+            '        <span class="sr-when">%s%s</span>\n'
+            '        <h3><a href="events/%s.html">%s</a></h3>\n'
+            '        <p class="sr-where">%s</p>\n'
+            '        <div class="sr-count">%s</div>\n'
+            '      </div>'
+            % (cls, _short_range(ev), flag, ev["slug"],
+               esc(ev["name"]), city, count))
+    block = (STRIP_START + "\n"
+             '    <div class="sr-events">\n'
+             + "\n".join(cards) +
+             '\n    </div>\n'
+             + STRIP_END)
     return block
 
 
@@ -424,11 +452,13 @@ def update_homepage(events):
         new, n = pat.subn(lambda _: block, home, count=1)
         assert n == 1, "events strip replace failed"
     else:
-        anchor = '<section class="breaking"'
-        assert anchor in home, "breaking section not found on homepage"
-        start = home.index(anchor)
-        end = home.index("</section>", start) + len("</section>")
-        new = home[:end] + "\n" + block + home[end:]
+        # No markers yet (e.g. a freshly rebuilt homepage): the strip
+        # belongs inside the Events section, right before the newsletter
+        # band — insert it just ahead of the band.
+        anchor = '<div class="newsletter-band'
+        assert anchor in home, "events markers and newsletter band not found"
+        at = home.index(anchor)
+        new = home[:at] + block + "\n" + home[at:]
     if new != home:
         open(HOME, "w", encoding="utf-8").write(new)
         print("index.html: events strip updated")
