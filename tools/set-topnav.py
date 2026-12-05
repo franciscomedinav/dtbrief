@@ -187,10 +187,12 @@ MAINNAV = [
     ("main-briefing", "Briefing", "index.html"),
     ("main-learn", "Learning Center", "learn/"),
     ("main-events", "Events", "events/"),
+    ("main-takes", "Editor's Take", "takes/"),
     ("main-newsroom", "Newsroom", "newsroom/"),
     ("main-archive", "Archive", "archive.html"),
 ]
 PRIMARY_ACTIVE = {"learn": "main-learn", "events": "main-events",
+                  "takes": "main-takes",
                   "latest": "main-archive"}
 
 DEFAULT_META = ("Daily Tech Briefing",
@@ -396,6 +398,8 @@ def active_for(rel, topics):
         return "breaking"
     if parts[0] == "events":
         return "events"
+    if parts[0] == "takes":
+        return "takes"
     if parts[0] == "sections":
         key = parts[1][:-len(".html")]
         return key if key in dict((k, None) for k, _, _ in NAV_ITEMS) else None
@@ -406,6 +410,7 @@ def targets():
     out = []
     for pat in ["*.html", "breaking/index.html", "posts/*.html",
                 "learn/*.html", "sections/*.html", "events/*.html",
+                "takes/*.html",
                 "newsroom/*.html", "plans/*.html"]:
         out.extend(glob.glob(os.path.join(ROOT, pat)))
     # 404.html is a standalone page (no masthead/nav) — same exclusion as

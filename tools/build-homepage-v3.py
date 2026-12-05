@@ -176,6 +176,7 @@ def masthead(data):
         <a href="index.html" class="sr-active" aria-current="page">Briefing</a>
         <a href="learn/">Learning Center</a>
         <a href="events/">Events</a>
+        <a href="takes/">Editor&rsquo;s Take</a>
         <a href="newsroom/">Newsroom</a>
         <a href="archive.html">Archive</a>
         <button class="sr-searchbtn" type="button" aria-expanded="false" aria-controls="sr-searchrow">{SEARCH_SVG}&nbsp;Search</button>
@@ -347,6 +348,37 @@ def learning(data):
       </section>"""
 
 
+def takes_section():
+    """The Editor's Take module: the newest take from tools/takes.json
+    (Dec 5, 2026). Read at build time so the daily homepage rebuild
+    surfaces the latest take automatically."""
+    registry = json.load(open(os.path.join(HERE, "takes.json"),
+                              encoding="utf-8"))
+    takes = sorted(registry["takes"], key=lambda t: t["date"],
+                   reverse=True)
+    if not takes:
+        return ""
+    tk = takes[0]
+    doc = tk["document"]
+    url = "takes/%s.html" % tk["slug"]
+    return f"""      <section aria-label="The Editor's Take">
+        <div class="sr-sec-head">
+          <span class="sr-sec-kicker">Opinion</span>
+          <h2 class="sr-sec-title">The Editor&rsquo;s Take</h2>
+          <span class="sr-sec-note"><a href="takes/">ALL TAKES &rarr;</a></span>
+        </div>
+        <div class="sr-lesson-main">
+          <div class="sr-prov">
+            <span class="sr-src">The document · {esc(doc['author'])}</span>
+            <span class="sr-spot">{esc(tk['date_label'])}</span>
+          </div>
+          <h3>{esc(tk['headline'])}</h3>
+          <p>{esc(tk['dek'])}</p>
+          <a class="sr-btn-signal" href="{url}">Read the take</a>
+        </div>
+      </section>"""
+
+
 def events_section(events_mod):
     registry = json.load(open(os.path.join(HERE, "events.json"),
                               encoding="utf-8"))
@@ -506,6 +538,7 @@ def main():
         pipeline(data),
         story_grid(data),
         learning(data),
+        takes_section(),
         events_section(events_mod),
         "    </main>",
         "  </div>",

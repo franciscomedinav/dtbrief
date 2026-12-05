@@ -27,6 +27,11 @@ entries.append(("/events/", newest, "weekly", "0.6"))
 for p in sorted(glob.glob(os.path.join(ROOT, "events", "*.html"))):
     if os.path.basename(p) != "index.html":
         entries.append(("/events/" + os.path.basename(p), newest, "weekly", "0.6"))
+# Editor's Take section (Dec 5, 2026): index + one page per take.
+entries.append(("/takes/", newest, "weekly", "0.6"))
+for p in sorted(glob.glob(os.path.join(ROOT, "takes", "*.html"))):
+    if os.path.basename(p) != "index.html":
+        entries.append(("/takes/" + os.path.basename(p), date_of(p) or newest, "monthly", "0.6"))
 # Professional pack (Nov 14, 2026): sections + trust pages.
 entries.append(("/sections/", newest, "weekly", "0.6"))
 for slug in ["ai", "chips", "big-tech", "business", "security"]:
