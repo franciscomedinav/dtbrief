@@ -1,6 +1,23 @@
 {
  "items": [
   {
+   "date": "2026-12-06",
+   "date_label": "Sunday, December 6, 2026",
+   "headline": "LG Energy Solution shuts down global IT systems after suspected ransomware attack",
+   "summary": "LG Energy Solution shut down its IT systems worldwide on Sunday after a suspected ransomware attack. The battery maker, a major supplier to global automakers, cut power to systems globally and reported the attack to Korean authorities. It is investigating the damage and whether the attack is linked to a November 27 breach that exposed employee emails.",
+   "live": true,
+   "links": [
+    {
+     "href": "https://www.byteseu.com/2571821/",
+     "label": "The Korea Herald report"
+    },
+    {
+     "href": "https://www.mt.co.kr/en/industry/2026/12/06/2026120618362352341",
+     "label": "MoneyToday report"
+    }
+   ]
+  },
+  {
    "date": "2026-12-01",
    "date_label": "Tuesday, December 1, 2026",
    "headline": "Allstate’s tech outage enters a second week with no cause given",
