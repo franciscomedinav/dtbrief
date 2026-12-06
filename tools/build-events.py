@@ -334,6 +334,15 @@ def event_page(ev):
     parts.append('        <dl class="ev-facts">\n')
     parts.append('          <div><dt>When</dt><dd>%s</dd></div>\n'
                  % esc(when_label(ev)))
+    st, _ = state(ev)
+    if st == "past":
+        end = parse(ev.get("end_utc"))
+        parts.append('          <div><dt>Status</dt><dd>Wrapped — this event ended %s.</dd></div>\n'
+                     % esc(_fmt_day_long(end.astimezone(ET))))
+    elif st == "live":
+        end = parse(ev.get("end_utc"))
+        parts.append('          <div><dt>Status</dt><dd>Live now — ends %s.</dd></div>\n'
+                     % esc(_fmt_day_long(end.astimezone(ET))))
     where = ev.get("city", "")
     if ev.get("venue"):
         where = "%s — %s" % (ev["venue"], where) if where else ev["venue"]
