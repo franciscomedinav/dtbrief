@@ -112,7 +112,11 @@
   "wsj.com": "The Wall Street Journal",
   "zdnet.com": "ZDNet",
   "blog.cloudflare.com": "Cloudflare",
-  "bair.berkeley.edu": "Berkeley AI Research"
+  "bair.berkeley.edu": "Berkeley AI Research",
+  "pr.tsmc.com": "TSMC",
+  "ia.acs.org.au": "Information Age",
+  "news.bitcoin.com": "Bitcoin.com News",
+  "digitaltrends.com": "Digital Trends"
  },
  "url_replacements": {
   "2026-11-06": {
