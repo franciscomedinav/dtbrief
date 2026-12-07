@@ -3,9 +3,35 @@
   {
    "date": "2026-12-07",
    "date_label": "Monday, December 7, 2026",
+   "headline": "DoorDash breach leaks home addresses of 273 million users",
+   "summary": "A breach at DoorDash exposed the names, email addresses, phone numbers and home addresses of more than 273 million customers, breach tracker Have I Been Pwned reported Monday. Hackers stole the data in a November breach, using AI tools to break in, DoorDash says. The company shut the access down and notified users; it has not named the hackers.",
+   "live": true,
+   "links": [
+    {
+     "href": "https://haveibeenpwned.com/Breach/DoorDash2026",
+     "label": "Have I Been Pwned"
+    },
+    {
+     "href": "https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/",
+     "label": "TechCrunch report"
+    },
+    {
+     "href": "https://www.reuters.com/legal/government/doordash-linked-breach-involving-274-million-email-addresses-notification-2026-12-07/",
+     "label": "Reuters coverage"
+    },
+    {
+     "href": "breaking/",
+     "label": "Past breaking news",
+     "site": true
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "date_label": "Monday, December 7, 2026",
    "headline": "LG Energy Solution halts battery production worldwide after cyberattack",
    "summary": "LG Energy Solution halted production at all 15 of its battery plants worldwide after a suspected cyberattack early Sunday. The Tesla and GM supplier shut its network systems to stop the intrusion spreading, and seven plants were back online by Monday afternoon. It has not said who was behind the attack, what data was exposed, or when full production resumes.",
-   "live": true,
+   "live": false,
    "links": [
     {
      "href": "https://www.reuters.com/world/asia-pacific/battery-maker-lg-energy-solution-suspends-plants-globally-over-cyberattack-2026-12-07/",
