@@ -1,1 +1,55 @@
-{"note":"DTBrief 'The Editor's Take' registry (Pepe, Dec 5, 2026). One entry per take; build-takes.py generates dtbrief.com/takes/ from this file, and build-homepage-v3.py surfaces the newest take on the homepage. Format: a notable letter, essay or report — and the editor's answer to it, in the editor's own first-person voice (do NOT polish the body into generic commentary). Fields: slug (YYYY-MM-DD-name), date + date_label, headline, dek, document {author, title, kind, summary, url}, linkedin_url (the discussion thread, or null), body (paragraphs of plain text; bare URLs are linkified by the builder).","takes":[{"body":["New thing here. Once in a while somebody publishes a letter or an essay that deserves more than a headline — so I'm going to read it properly and answer it. This is the first one.","I read Bill Gates' letter to Congress twice. Once at 5 in the morning with coffee, which is when I read everything for my briefing. And once last night, slower. It hits different the second time.","The jobs part first. Gates says a lot of them are not coming back, and the entry-level ones go first. My stepdaughter graduates high school this year. Entry level is literally where she is headed in a few months. So that paragraph was not abstract for me.","But the part that actually stayed with me was the AI companions. Gates wants safety standards for them, especially for kids. My son is 11 and he already talks to AI like it is a person. Says please and thank you to it. I laugh about it, but reading that section I kind of stopped laughing. Nobody voted on these things becoming part of a kid's childhood. They just showed up.","Then there is his big idea, Human Reserved. Work we set aside for people on purpose. His example was the caregivers who took care of his father when he had Alzheimer's. We lost my dad in October, so I understood exactly what he meant. Some jobs are not about the tasks. A machine can lift a person out of a bed. That is not the same thing as caring for him, and everybody who has sat in that room knows it.","Where I get stuck is the machinery of it. Who decides which jobs get reserved? Congress? The same Congress that has not passed a serious tech law in my adult life? And the retraining money he wants spent before people lose their jobs, not after — great sentence in a letter. In real life I have watched programs like that arrive late and half funded for thirty years.","Still. I would rather have this argument now, while it is still an argument, than in five years when it is just a fact.","The letter is here if you want to read it yourself: https://www.gatesnotes.com/home/home-page-topic/reader/an-open-letter-to-congress","Curious what others think. Especially anybody hiring young people right now."],"date":"2026-12-05","date_label":"December 5, 2026","dek":"Bill Gates wrote an open letter to Congress with a plan to protect human work from AI — including jobs he calls “Human Reserved.” I read it twice. He's right, and the hard part is everything that comes after the letter.","document":{"author":"Bill Gates","kind":"An open letter to Congress (Gates Notes, December 2026)","summary":"Gates proposes a bipartisan AI agenda for the first 100 days, centered on “Human Reserved” — jobs deliberately set aside for people — plus funded retraining before workers are displaced, and protections against AI misuse and the risks AI companions pose to kids.","title":"What I told lawmakers about the urgency of AI","url":"https://www.gatesnotes.com/home/home-page-topic/reader/an-open-letter-to-congress"},"headline":"Bill Gates Asked Congress to Reserve Some Jobs for Humans. He's Right — and It's Harder Than It Sounds.","linkedin_url":"https://www.linkedin.com/feed/update/urn:li:activity:7534710719683051520/","slug":"2026-12-05-gates-human-reserved"}]}
+{
+ "note": "DTBrief 'The Editor's Take' registry (Pepe, Dec 5, 2026). One entry per take; build-takes.py generates dtbrief.com/takes/ from this file, and build-homepage-v3.py surfaces the newest take on the homepage. Format: a notable letter, essay or report — and the editor's answer to it, in the editor's own first-person voice (do NOT polish the body into generic commentary). Fields: slug (YYYY-MM-DD-name), date + date_label, headline, dek, document {author, title, kind, summary, url}, linkedin_url (the discussion thread, or null), body (paragraphs of plain text; bare URLs are linkified by the builder).",
+ "takes": [
+  {
+   "slug": "2026-12-07-zarkesh-anthropic-letter",
+   "date": "2026-12-07",
+   "date_label": "December 7, 2026",
+   "headline": "The AI Labs Agree on Almost Everything. So Why Won't They Talk?",
+   "dek": "Shaya Zarkesh left Anthropic and wrote his former colleagues a letter. His charge is that believing you're the good guys is exactly what lets you justify going faster.",
+   "document": {
+    "author": "Shaya Zarkesh",
+    "title": "A Letter to My Former Colleagues",
+    "kind": "An open letter to his former colleagues at Anthropic (November 26, 2026, updated December 1)",
+    "summary": "Zarkesh argues Anthropic's safety-first strategy has a paradox: believing you are the virtuous leader justifies staying ahead, which accelerates the race — and the company's distrust of its competitors makes cooperation harder. He calls on Dario Amodei and Sam Altman to talk as two human beings, not just rival CEOs.",
+    "url": "https://shayazarkesh.org/essays/the-paradox-of-competitive-altruism"
+   },
+   "linkedin_url": null,
+   "body": [
+    "This one found me through the briefing, same as everything else. An ex-Anthropic researcher named Shaya Zarkesh wrote a letter to the people he used to work with, and it is the most honest thing I have read about the AI race in a while.",
+    "His argument is simple and it is uncomfortable. Anthropic was built on a good premise: the people building the most powerful AI should be the ones who understand the risks. Fine. But once you believe you are the virtuous one, Zarkesh says, staying ahead stops looking like a compromise and starts looking like a duty. You tell yourself you have to lead, because you cannot trust anybody else to lead. And then you go faster. And then OpenAI and Google have to go faster too. And then the whole thing speeds up in the name of safety.",
+    "He has receipts, too. He points to the safety commitments Anthropic quietly dropped when the pressure got real. And to the one that stayed with me: OpenAI published its models' perplexity losses — Zarkesh calls it some of the most closely guarded information in the industry, handed over voluntarily, an olive branch. Dario Amodei answered with a 4,000-word essay on pacing that gave the disclosure one sentence. One sentence. Sam Altman and Greg Brockman then wrote their own essay doubling down on perplexity and did not mention Anthropic's proposals at all. Two labs that agree on almost everything, talking past each other in public essays.",
+    "The line I cannot get out of my head is this one: \"It's hard to lead by example when you've alienated the very people you're trying to influence.\" That is the whole letter in one sentence.",
+    "Where I slow down is the trust part. Zarkesh wants the labs to assume good intentions and talk more. I want that too. But trust between companies spending billions to beat each other is not a personality problem. It is structural. Nobody gets to be the first to slow down, because the first one to slow down loses. That is not cynicism, that is the math of the race they built.",
+    "Still. The part of the letter I keep coming back to is not the policy. It is the phone call. Zarkesh wants Dario and Sam to spend time talking to each other, not as leaders of competing institutions, but as two human beings. That sounds naive until you remember that every hard negotiation in history started with two people in a room deciding the other one was not the enemy.",
+    "Who do you trust to slow down first? Because somebody has to."
+   ]
+  },
+  {
+   "body": [
+    "New thing here. Once in a while somebody publishes a letter or an essay that deserves more than a headline — so I'm going to read it properly and answer it. This is the first one.",
+    "I read Bill Gates' letter to Congress twice. Once at 5 in the morning with coffee, which is when I read everything for my briefing. And once last night, slower. It hits different the second time.",
+    "The jobs part first. Gates says a lot of them are not coming back, and the entry-level ones go first. My stepdaughter graduates high school this year. Entry level is literally where she is headed in a few months. So that paragraph was not abstract for me.",
+    "But the part that actually stayed with me was the AI companions. Gates wants safety standards for them, especially for kids. My son is 11 and he already talks to AI like it is a person. Says please and thank you to it. I laugh about it, but reading that section I kind of stopped laughing. Nobody voted on these things becoming part of a kid's childhood. They just showed up.",
+    "Then there is his big idea, Human Reserved. Work we set aside for people on purpose. His example was the caregivers who took care of his father when he had Alzheimer's. We lost my dad in October, so I understood exactly what he meant. Some jobs are not about the tasks. A machine can lift a person out of a bed. That is not the same thing as caring for him, and everybody who has sat in that room knows it.",
+    "Where I get stuck is the machinery of it. Who decides which jobs get reserved? Congress? The same Congress that has not passed a serious tech law in my adult life? And the retraining money he wants spent before people lose their jobs, not after — great sentence in a letter. In real life I have watched programs like that arrive late and half funded for thirty years.",
+    "Still. I would rather have this argument now, while it is still an argument, than in five years when it is just a fact.",
+    "The letter is here if you want to read it yourself: https://www.gatesnotes.com/home/home-page-topic/reader/an-open-letter-to-congress",
+    "Curious what others think. Especially anybody hiring young people right now."
+   ],
+   "date": "2026-12-05",
+   "date_label": "December 5, 2026",
+   "dek": "Bill Gates wrote an open letter to Congress with a plan to protect human work from AI — including jobs he calls “Human Reserved.” I read it twice. He's right, and the hard part is everything that comes after the letter.",
+   "document": {
+    "author": "Bill Gates",
+    "kind": "An open letter to Congress (Gates Notes, December 2026)",
+    "summary": "Gates proposes a bipartisan AI agenda for the first 100 days, centered on “Human Reserved” — jobs deliberately set aside for people — plus funded retraining before workers are displaced, and protections against AI misuse and the risks AI companions pose to kids.",
+    "title": "What I told lawmakers about the urgency of AI",
+    "url": "https://www.gatesnotes.com/home/home-page-topic/reader/an-open-letter-to-congress"
+   },
+   "headline": "Bill Gates Asked Congress to Reserve Some Jobs for Humans. He's Right — and It's Harder Than It Sounds.",
+   "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7534710719683051520/",
+   "slug": "2026-12-05-gates-human-reserved"
+  }
+ ]
+}
