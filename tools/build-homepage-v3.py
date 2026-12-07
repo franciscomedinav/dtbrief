@@ -9,7 +9,10 @@ Usage:
 The JSON carries everything the day-specific page needs (episode, 9
 stories with sources, chapters with seek times, lessons, newsroom
 counts, status-bar labels, pipeline step times — ONLY times recorded in
-newsroom-log.jsonl; empty means the steps render untimed). Carried over
+newsroom-log.jsonl; empty means the steps render untimed). Optional
+`markets` block (filled by tools/fetch-markets.py from the previous
+trading day's closes): label/as_of/source/indexes/movers — when absent,
+the Markets section is omitted entirely, never rendered stale. Carried over
 from the current index.html: the Previous briefings post-cards AND a
 live Breaking News card, if one is present (Dec 7, 2026 fix — a rebuild
 used to drop the card silently). The
@@ -332,6 +335,55 @@ def story_grid(data):
       </section>"""
 
 
+def markets_section(data):
+    """The Markets snapshot (Dec 7, 2026 — Pepe's order): the previous
+    trading day's closes — Nasdaq, S&P 500, Dow — plus the 2–3 stocks
+    that moved on today's stories, each linked to its story in the post.
+    Numbers come from tools/fetch-markets.py, which fills data["markets"]
+    (label, as_of, source, indexes, movers) from Yahoo Finance. Renders
+    NOTHING when the block is absent — a failed fetch skips the section
+    rather than showing a stale number. Built only from existing v3
+    classes, so no CSS change and no asset-version bump."""
+    mk = data.get("markets")
+    if not mk or not mk.get("indexes"):
+        return ""
+    stats = []
+    for i in mk["indexes"]:
+        chg = i["change"]
+        arrow = "▼" if chg.startswith("-") else "▲"
+        stats.append(f"""          <div class="sr-stat">
+            <div class="sr-big">{esc(i['value'])}</div>
+            <div class="sr-lbl2">{esc(i['name'])}</div>
+            <p>{arrow} {esc(chg.lstrip('+-'))} on the day</p>
+          </div>""")
+    cards = []
+    for m in mk.get("movers") or []:
+        chg = m["change"]
+        arrow = "▼" if chg.startswith("-") else "▲"
+        cards.append(f"""        <article class="sr-card">
+          <div class="sr-prov">
+            <span class="sr-src">Mover · {esc(m['symbol'])}</span>
+            <span class="sr-spot">{arrow} {esc(chg.lstrip('+-'))}</span>
+          </div>
+          <h3><a href="{esc(m['href'])}">{esc(m['name'])} — {esc(m['value'])}</a></h3>
+          <p>{esc(m['why'])}</p>
+        </article>""")
+    cards_html = "\n".join(cards)
+    return f"""      <section aria-label="Markets">
+        <div class="sr-sec-head">
+          <span class="sr-sec-kicker">Markets</span>
+          <h2 class="sr-sec-title">{esc(mk['label'])}</h2>
+          <span class="sr-sec-note">PREVIOUS CLOSE · {esc(mk['as_of'].upper())} · SOURCE: {esc(mk.get('source', 'YAHOO FINANCE').upper())}</span>
+        </div>
+        <div class="sr-glass-stats">
+{chr(10).join(stats)}
+        </div>
+        <div class="sr-grid">
+{cards_html}
+        </div>
+      </section>"""
+
+
 def learning(data):
     les = data["lesson"]
     tiles = "\n".join(
@@ -557,6 +609,7 @@ def main():
         hero(data),
         pipeline(data),
         story_grid(data),
+        markets_section(data),
         learning(data),
         takes_section(),
         events_section(events_mod),
