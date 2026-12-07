@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-07",
+    "date_long": "December 7, 2026",
+    "slug": "2026-12-07-vibe-coding-explained",
+    "title": "Vibe Coding, Explained: How Plain English Became a Programming Language",
+    "deck_short": "Describe the app, let the AI write it, judge it by whether it runs &mdash; and know where the line is.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "A person talking to a laptop while colorful app screens and lines of code flow out of it, on a deep navy background",
+      "caption": "You describe the app in plain language. The AI writes the code. You judge it by whether it runs.",
+      "index_alt": "A person talking to a laptop while app screens and code flow out of it",
+      "index_caption": "Today&rsquo;s lesson: vibe coding &mdash; how plain English became a programming language.",
+      "src": "assets/vibe-coding-hero.webp"
+    }
+  },
+  {
     "date": "2026-12-04",
     "date_long": "December 4, 2026",
     "slug": "2026-12-04-ai-inference-explained",
