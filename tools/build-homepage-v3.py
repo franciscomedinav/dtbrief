@@ -112,7 +112,13 @@ def previous_cards(current_home):
             continue
         seen.add(m.group(1))
         out.append(c)
-    return out
+    # Pepe's order, Dec 7, 2026: show only the previous seven briefings.
+    # Sort by the date in the post slug (the carried-over order in the
+    # old homepage is not chronological) and keep the newest seven.
+    # The full archive stays one tap away via the top-nav Archive link.
+    out.sort(key=lambda c: re.search(r'posts/(\d{4}-\d{2}-\d{2})', c).group(1),
+             reverse=True)
+    return out[:7]
 
 
 def head(data):
@@ -512,7 +518,7 @@ def previous(cards):
         <div class="sr-sec-head">
           <span class="sr-sec-kicker">Archive</span>
           <h2 class="sr-sec-title">Previous briefings</h2>
-          <span class="sr-sec-note">EVERY EPISODE, IN PRINT</span>
+          <span class="sr-sec-note">THE LAST SEVEN BRIEFINGS</span>
         </div>
         <div class="sr-prev-list" id="browse-list">
 {cards_html}
