@@ -1,71 +1,119 @@
 {
- "generated_at": "2026-12-04T13:06:57+00:00",
- "latest_run": "2026-11-25-daily",
+ "generated_at": "2026-12-07T13:06:48+00:00",
+ "latest_run": "2026-12-07-daily",
  "today": {
-  "date": "2026-12-04",
-  "ep": 52,
+  "date": "2026-12-07",
+  "ep": 54,
   "kind": "daily",
-  "title": "Huang grilled by the Senate, the post-quantum alarm & DeepSeek holds back",
-  "duration": "10:31",
-  "qc_dev": 5.3,
-  "spotify": "https://open.spotify.com/episode/12Pv9TQR6fqgZKzQkXuWRg",
-  "post": "https://dtbrief.com/posts/2026-12-04-huang-senate-grilling.html",
+  "title": "NSA eyes AI crypto limits, Amodei's global pause pitch & TSMC's $100B double-count",
+  "duration": "12:00",
+  "qc_dev": 20.4,
+  "spotify": "https://open.spotify.com/episode/1ZZKJAxrhoCy9zarkYl3pC",
+  "post": "https://dtbrief.com/posts/2026-12-07-nsa-ai-crypto-limits.html",
   "lesson": {
-   "title": "AI Inference, Explained: How the Answer Gets Made",
-   "url": "https://dtbrief.com/learn/2026-12-04-ai-inference-explained.html"
+   "title": "Vibe Coding, Explained: How Plain English Became a Programming Language",
+   "url": "https://dtbrief.com/learn/2026-12-07-vibe-coding-explained.html"
   }
  },
  "floor": [
   {
    "agent": "Scout",
-   "state": "done",
-   "last": "Scanned overnight major outlets \u2014 10 stories found",
-   "ts": "2026-11-25T05:01:00-05:00"
+   "state": "idle",
+   "last": null,
+   "ts": null
   },
   {
    "agent": "Editor",
-   "state": "done",
-   "last": "Picked the top 10 \u2014 Huawei guilty verdict is the top story",
-   "ts": "2026-11-25T05:03:00-05:00"
+   "state": "idle",
+   "last": null,
+   "ts": null
   },
   {
    "agent": "Writer",
-   "state": "done",
-   "last": "Script written \u2014 1,772 words, spoken form",
-   "ts": "2026-11-25T05:05:00-05:00"
+   "state": "idle",
+   "last": null,
+   "ts": null
   },
   {
    "agent": "Anchor",
    "state": "done",
-   "last": "Melody recorded the narration \u2014 10:39",
-   "ts": "2026-11-25T05:06:00-05:00"
+   "last": "Melody recorded the narration \u2014 12:01",
+   "ts": "2026-12-07T05:03:37-05:00"
   },
   {
    "agent": "QC",
    "state": "done",
-   "last": "Duration check +5.2% (limit \u00b115%) \u2014 transcript aligned, PASS",
-   "ts": "2026-11-25T05:07:00-05:00"
+   "last": "Duration check +20.3% vs 175wpm estimate \u2014 full transcription aligned, no loop, max non-equal block 7w, take VERIFIED CLEAN (Melody 145wpm today; Dec 5 shipped at 150wpm)",
+   "ts": "2026-12-07T05:03:37-05:00"
   },
   {
    "agent": "Mixer",
    "state": "done",
    "last": "Music bed ducked, mastered to -16 LUFS",
-   "ts": "2026-11-25T05:07:30-05:00"
+   "ts": "2026-12-07T05:04:00-05:00"
   },
   {
    "agent": "Publisher",
    "state": "done",
-   "last": "Ep. 44 live on Spotify at 5:08 AM \u2014 blog post published",
-   "ts": "2026-11-25T05:08:00-05:00"
+   "last": "Ep. 54 live on Spotify at 5:07 AM",
+   "ts": "2026-12-07T05:07:00-05:00"
   },
   {
    "agent": "Teacher",
    "state": "done",
-   "last": "Lesson 12 published \u2014 Quantum Computing, Explained",
-   "ts": "2026-11-25T05:09:00-05:00"
+   "last": "Lesson 20 Vibe Coding live; homepage + post live",
+   "ts": "2026-12-07T06:15:00-05:00"
   }
  ],
  "stream": [
+  {
+   "ts": "2026-12-07T06:15:00-05:00",
+   "run": "2026-12-07-daily",
+   "agent": "Teacher",
+   "event": "done",
+   "summary": "Lesson 20 Vibe Coding live; homepage + post live",
+   "links": {
+    "post": "https://dtbrief.com/posts/2026-12-07-nsa-ai-crypto-limits.html",
+    "lesson": "https://dtbrief.com/learn/2026-12-07-vibe-coding-explained.html"
+   }
+  },
+  {
+   "ts": "2026-12-07T05:07:00-05:00",
+   "run": "2026-12-07-daily",
+   "agent": "Publisher",
+   "event": "done",
+   "summary": "Ep. 54 live on Spotify at 5:07 AM",
+   "links": {
+    "spotify": "https://open.spotify.com/episode/1ZZKJAxrhoCy9zarkYl3pC"
+   }
+  },
+  {
+   "ts": "2026-12-07T05:04:00-05:00",
+   "run": "2026-12-07-daily",
+   "agent": "Mixer",
+   "event": "done",
+   "summary": "Music bed ducked, mastered to -16 LUFS"
+  },
+  {
+   "ts": "2026-12-07T05:03:37-05:00",
+   "run": "2026-12-07-daily",
+   "agent": "QC",
+   "event": "done",
+   "summary": "Duration check +20.3% vs 175wpm estimate \u2014 full transcription aligned, no loop, max non-equal block 7w, take VERIFIED CLEAN (Melody 145wpm today; Dec 5 shipped at 150wpm)",
+   "links": {
+    "qc_dev": 20.3
+   }
+  },
+  {
+   "ts": "2026-12-07T05:03:37-05:00",
+   "run": "2026-12-07-daily",
+   "agent": "Anchor",
+   "event": "done",
+   "summary": "Melody recorded the narration \u2014 12:01",
+   "links": {
+    "duration_s": 720.9
+   }
+  },
   {
    "ts": "2026-11-25T05:09:00-05:00",
    "run": "2026-11-25-daily",
@@ -395,50 +443,34 @@
    "links": {
     "spotify": "https://open.spotify.com/episode/4e4orIxtbVRXGIIbEXsj0p"
    }
-  },
-  {
-   "ts": "2026-10-27T07:00:00-05:00",
-   "run": "2026-10-27-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 17 published \u2014 Anthropic's trillion-dollar IPO, GPT-6.1 Terra & a math breakthrough",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/5CB9m56UJpE73j2h2mhADF"
-   }
-  },
-  {
-   "ts": "2026-10-26T07:00:00-05:00",
-   "run": "2026-10-26-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 16 published \u2014 SpaceX's $40B GPU debt, iPhone Duo's verdict & AWS sold out into 2028"
-  },
-  {
-   "ts": "2026-10-24T07:00:00-05:00",
-   "run": "2026-10-24-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 15 published \u2014 Weekly Recap: OpenAI's Trillion-Dollar Week, Meta's $25B Penalty & Apple's Foldable First"
-  },
-  {
-   "ts": "2026-10-23T07:00:00-05:00",
-   "run": "2026-10-23-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 13 published \u2014 OpenAI's trillion-dollar round, Apple's $1,999 foldable & DeepSeek's $15B raise",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/6t5tDAf8YNZbBeyoJbHQEi"
-   }
-  },
-  {
-   "ts": "2026-10-22T07:00:00-05:00",
-   "run": "2026-10-22-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 12 published \u2014 Claude Duet launches, Meta's $25B ruling & Salesforce buys Braze"
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-07",
+   "ep": 54,
+   "kind": "daily",
+   "title": "NSA eyes AI crypto limits, Amodei's global pause pitch & TSMC's $100B double-count",
+   "duration": "12:00",
+   "qc_dev": 20.4,
+   "spotify": "https://open.spotify.com/episode/1ZZKJAxrhoCy9zarkYl3pC",
+   "post": "https://dtbrief.com/posts/2026-12-07-nsa-ai-crypto-limits.html",
+   "lesson": {
+    "title": "Vibe Coding, Explained: How Plain English Became a Programming Language",
+    "url": "https://dtbrief.com/learn/2026-12-07-vibe-coding-explained.html"
+   }
+  },
+  {
+   "date": "2026-12-05",
+   "ep": 53,
+   "kind": "daily",
+   "title": "Weekly Recap: Huang grilled, quantum alarm & Buffett's farewell",
+   "duration": "11:26",
+   "qc_dev": null,
+   "spotify": null,
+   "post": null,
+   "lesson": null
+  },
   {
    "date": "2026-12-04",
    "ep": 52,
@@ -1054,6 +1086,29 @@
   }
  ],
  "breaking": [
+  {
+   "date": "2026-12-07",
+   "date_label": "Monday, December 7, 2026",
+   "headline": "LG Energy Solution halts battery production worldwide after cyberattack",
+   "summary": "LG Energy Solution halted production at all 15 of its battery plants worldwide after a suspected cyberattack early Sunday. The Tesla and GM supplier shut its network systems to stop the intrusion spreading, and seven plants were back online by Monday afternoon. It has not said who was behind the attack, what data was exposed, or when full production resumes.",
+   "live": true,
+   "links": [
+    {
+     "href": "https://www.reuters.com/world/asia-pacific/battery-maker-lg-energy-solution-suspends-plants-globally-over-cyberattack-2026-12-07/",
+     "label": "Reuters report"
+    },
+    {
+     "href": "posts/2026-12-07-nsa-ai-crypto-limits.html#story-4",
+     "label": "Background: this morning\u2019s briefing",
+     "site": true
+    },
+    {
+     "href": "breaking/",
+     "label": "Past breaking news",
+     "site": true
+    }
+   ]
+  },
   {
    "date": "2026-12-01",
    "date_label": "Tuesday, December 1, 2026",
