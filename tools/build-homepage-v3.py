@@ -12,7 +12,11 @@ counts, status-bar labels, pipeline step times — ONLY times recorded in
 newsroom-log.jsonl; empty means the steps render untimed). Optional
 `markets` block (filled by tools/fetch-markets.py from the previous
 trading day's closes): label/as_of/source/indexes/movers — when absent,
-the Markets section is omitted entirely, never rendered stale. Carried over
+the Markets section is omitted entirely, never rendered stale. Packt
+promo strip (Dec 7, 2026 — Pepe's order): a slim affiliate label for
+the Dec 19 LangGraph workshop, rendered only when data["date"] is
+Dec 14–19, 2026 — it appears with the Dec 14 rebuild and vanishes
+with the Dec 20 rebuild, no removal job needed. Carried over
 from the current index.html: the Previous briefings post-cards AND a
 live Breaking News card, if one is present (Dec 7, 2026 fix — a rebuild
 used to drop the card silently). The
@@ -42,6 +46,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 HOME = os.path.join(ROOT, "index.html")
 BEEHIIV = "https://franciscos-newsletter-df7908.beehiiv.com/subscribe"
+PROMO_URL = ("https://www.eventbrite.co.uk/e/build-ai-research-agents-"
+             "with-langgraph-react-planning-and-memory-tickets-2003503477835"
+             "?aff=dtbrief&discount=DTBRIEF20")
 SPOTIFY_SHOW = "https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls"
 APPLE_SHOW = ("https://podcasts.apple.com/us/podcast/"
               "daily-tech-briefing/id6822945922")
@@ -390,6 +397,30 @@ def markets_section(data):
       </section>"""
 
 
+def promo_strip(data):
+    """Packt LangGraph workshop promo strip (Dec 7, 2026 — Pepe's order):
+    a slim affiliate label on the homepage for the Dec 19 live workshop,
+    live Dec 14–19, 2026 only. Date-gated on data["date"] (YYYY-MM-DD),
+    so it appears with the Dec 14 rebuild and vanishes with the Dec 20
+    rebuild — no removal job needed. Built only from existing v3 classes
+    (the sr-statusbar bar pattern), so no CSS change and no asset-version
+    bump. The tracked affiliate URL is Rohit's, verbatim from his Dec 7
+    email — never shorten or alter it."""
+    d = data.get("date", "")
+    if not ("2026-12-14" <= d <= "2026-12-19"):
+        return ""
+    return f"""    <div class="sr-statusbar">
+      <div class="sr-wrap">
+        <span class="sr-live-dot" aria-hidden="true"></span>
+        <span>Dec 19 &middot; Live workshop</span>
+        <span class="sr-sep" aria-hidden="true">&middot;</span>
+        <a href="{esc(PROMO_URL)}" target="_blank" rel="noopener">Build AI research agents with LangGraph &mdash; 20% off with code DTBRIEF20</a>
+        <span class="sr-sep" aria-hidden="true">&middot;</span>
+        <span>Affiliate link</span>
+      </div>
+    </div>"""
+
+
 def learning(data):
     les = data["lesson"]
     tiles = "\n".join(
@@ -610,6 +641,9 @@ def main():
     ]
     if breaking:
         page_parts.append(breaking)
+    promo = promo_strip(data)
+    if promo:
+        page_parts.append(promo)
     page_parts += [
         "    <main>",
         hero(data),
@@ -639,6 +673,8 @@ def main():
           % (len(page), len(cards)))
     if breaking:
         print("Breaking News card carried over")
+    if promo:
+        print("Packt promo strip live (Dec 14-19)")
     return 0
 
 
