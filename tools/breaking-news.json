@@ -3,9 +3,31 @@
   {
    "date": "2026-12-07",
    "date_label": "Monday, December 7, 2026",
+   "headline": "State Department payment system SHIFTS shut down after hack",
+   "summary": "A cyberattack breached the US State Department’s SHIFTS payment system about two weeks ago, and the department shut it down — it was still offline Monday while patches are applied, NBC News reported. The system sends money worldwide for basic payments: foreign vendors, schools, rents and everyday living costs for Americans working overseas.",
+   "live": true,
+   "links": [
+    {
+     "href": "https://www.reuters.com/legal/litigation/us-state-department-payment-tool-shifts-shuts-down-after-hack-nbc-news-reports-2026-12-07/",
+     "label": "Reuters report"
+    },
+    {
+     "href": "https://particle.news/story/state-department-payment-system-taken-offline-after-cyber-breach",
+     "label": "Particle summary"
+    },
+    {
+     "href": "breaking/",
+     "label": "Past breaking news",
+     "site": true
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "date_label": "Monday, December 7, 2026",
    "headline": "DoorDash breach leaks home addresses of 273 million users",
    "summary": "A breach at DoorDash exposed the names, email addresses, phone numbers and home addresses of more than 273 million customers, breach tracker Have I Been Pwned reported Monday. Hackers stole the data in a November breach, using AI tools to break in, DoorDash says. The company shut the access down and notified users; it has not named the hackers.",
-   "live": true,
+   "live": false,
    "links": [
     {
      "href": "https://haveibeenpwned.com/Breach/DoorDash2026",
