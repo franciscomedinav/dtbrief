@@ -406,6 +406,11 @@ body.sr-home, .sr-statusbar, .sr-card, .sr-player, .sr-pipeline-box, .sr-lesson-
   .sr-news-form { margin-left: 0; width: 100%; }
   .sr-news-form input { flex: 1; }
   .sr-chapter .sr-jump { display: none; }
+  .breaking { padding: 10px 13px 9px; margin-top: 14px; }
+  .breaking-head { flex-wrap: wrap; row-gap: 2px; }
+  .breaking-time { white-space: normal; text-align: left; margin-left: 0; font-size: 11px; }
+  .breaking h2 { font-size: 17px; }
+  .breaking p { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sr-live-dot, .sr-eq i, .breaking-dot { animation: none; }
