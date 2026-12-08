@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-08",
+    "date_long": "December 8, 2026",
+    "slug": "2026-12-08-interoperable-context-explained",
+    "title": "Interoperable Context, Explained: How Your Agent&rsquo;s Knowledge Moves Between Products",
+    "deck_short": "Teach one agent, use it in another &mdash; the standards that let your context travel, and what stays locked in.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "Four different robot assistants plugging identical glowing connectors into one shared briefcase of documents and tools, on a deep navy background",
+      "caption": "Different agents, one shared briefcase: interoperable context means the knowledge and tools you set up once can travel between AI products.",
+      "index_alt": "Four robot assistants sharing one glowing briefcase of context",
+      "index_caption": "Today&rsquo;s lesson: interoperable context &mdash; how your agent&rsquo;s knowledge moves between products.",
+      "src": "assets/interoperable-context-hero.webp"
+    }
+  },
+  {
     "date": "2026-12-07",
     "date_long": "December 7, 2026",
     "slug": "2026-12-07-vibe-coding-explained",
