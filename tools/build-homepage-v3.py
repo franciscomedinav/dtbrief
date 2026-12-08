@@ -400,14 +400,14 @@ def markets_section(data):
 def promo_strip(data):
     """Packt LangGraph workshop promo strip (Dec 7, 2026 — Pepe's order):
     a slim affiliate label on the homepage for the Dec 19 live workshop,
-    live Dec 14–19, 2026 only. Date-gated on data["date"] (YYYY-MM-DD),
-    so it appears with the Dec 14 rebuild and vanishes with the Dec 20
-    rebuild — no removal job needed. Built only from existing v3 classes
+    live Dec 8–19, 2026 only (moved up from Dec 14 on Dec 8 at Pepe's
+    order after Rohit's go-ahead). Date-gated on data["date"] (YYYY-MM-DD),
+    so it vanishes with the Dec 20 rebuild — no removal job needed. Built only from existing v3 classes
     (the sr-statusbar bar pattern), so no CSS change and no asset-version
     bump. The tracked affiliate URL is Rohit's, verbatim from his Dec 7
     email — never shorten or alter it."""
     d = data.get("date", "")
-    if not ("2026-12-14" <= d <= "2026-12-19"):
+    if not ("2026-12-08" <= d <= "2026-12-19"):
         return ""
     return f"""    <div class="sr-statusbar">
       <div class="sr-wrap">
@@ -674,7 +674,7 @@ def main():
     if breaking:
         print("Breaking News card carried over")
     if promo:
-        print("Packt promo strip live (Dec 14-19)")
+        print("Packt promo strip live (Dec 8-19)")
     return 0
 
 
