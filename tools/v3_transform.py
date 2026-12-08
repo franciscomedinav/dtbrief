@@ -48,7 +48,7 @@ LIGHT_VARS = """--paper: #EDF1F8;
         --chip-ink: #F4F6F8;"""
 
 HEAD_INJECT = """<script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261208-3" />
+    <link rel="stylesheet" href="/assets/v3.css?v=20261208-4" />
     <script src="/assets/v3.js?v=20261204-2" defer></script>
     """
 

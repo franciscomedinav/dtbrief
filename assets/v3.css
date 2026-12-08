@@ -353,7 +353,7 @@ body.sr-home a.sr-lesson-tile:hover { border-color: var(--sr-line); }
 
 /* ---------- breaking news card (homepage; content managed by the
    breaking-news flow — CSS lives here since the Dec 4 fidelity pass) --- */
-.breaking { border: 1px solid var(--sr-coral); border-left: 3px solid var(--sr-coral); border-radius: 10px; background: var(--sr-panel); padding: 12px 16px 11px; margin: 18px 0 2px; }
+.breaking { border: 1px solid var(--sr-coral); border-left: 3px solid var(--sr-coral); border-radius: 10px; background: var(--sr-panel); padding: 12px 16px 11px; max-width: min(1140px, calc(100% - 40px)); margin: 18px auto 2px; box-sizing: border-box; }
 .breaking-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
 .breaking-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sr-coral); flex: none; animation: breaking-pulse 1.6s ease-in-out infinite; }
 @keyframes breaking-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
