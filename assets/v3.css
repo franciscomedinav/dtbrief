@@ -148,8 +148,8 @@ body.sr-home button { font-family: inherit; cursor: pointer; }
    the `body.sr-home a.` prefix below — a bare `.sr-explain` color rule
    silently loses to the generic link color and the label renders in the
    fill color (invisible). Keep every own-color link rule prefixed. */
-body.sr-home .sr-statusbar a { color: var(--sr-air); text-decoration: none; }
-body.sr-home .sr-statusbar a:hover { color: var(--sr-signal); text-decoration: underline; }
+body.sr-home .sr-statusbar a, .sr-statusbar a { color: var(--sr-air); text-decoration: none; }
+body.sr-home .sr-statusbar a:hover, .sr-statusbar a:hover { color: var(--sr-signal); text-decoration: underline; }
 
 /* ---------- 2. masthead ---------- */
 .sr-masthead { padding: 26px 0 0; }

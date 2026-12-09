@@ -249,11 +249,37 @@
     });
   }
 
+
+  function initPromoStrip() {
+    // Packt LangGraph workshop strip, sitewide Dec 8-19, 2026 (Pepe order
+    // Dec 8). Homepage already carries it server-side; skip if present.
+    var now = new Date();
+    var start = new Date(2026, 11, 8), end = new Date(2026, 11, 20);
+    if (now < start || now >= end) return;
+    if (document.querySelector('a[href*="DTBRIEF20"]')) return;
+    var bar = document.createElement("div");
+    bar.className = "sr-statusbar";
+    bar.innerHTML = '<div class="sr-wrap">' +
+      '<span class="sr-live-dot" aria-hidden="true"></span>' +
+      '<span>Dec 19 &middot; Live workshop</span>' +
+      '<span class="sr-sep" aria-hidden="true">&middot;</span>' +
+      '<a href="https://www.eventbrite.co.uk/e/build-ai-research-agents-with-langgraph-react-planning-and-memory-tickets-2003503477835?aff=dtbrief&discount=DTBRIEF20" target="_blank" rel="noopener">Build AI research agents with LangGraph &mdash; 20% off with code DTBRIEF20</a>' +
+      '<span class="sr-sep" aria-hidden="true">&middot;</span>' +
+      '<span>Affiliate link</span></div>';
+    var header = document.querySelector("header");
+    if (header && header.parentNode) {
+      header.parentNode.insertBefore(bar, header.nextSibling);
+    } else {
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
   function init() {
     initTheme();
     initPlayer();
     initPipeline();
     initLessonVideos();
+    initPromoStrip();
   }
 
   if (document.readyState === "loading") {
