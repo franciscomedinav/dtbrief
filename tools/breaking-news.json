@@ -4,7 +4,7 @@
    "date": "2026-12-07",
    "date_label": "Monday, December 7, 2026",
    "headline": "State Department payment system SHIFTS shut down after hack",
-   "summary": "A cyberattack breached the US State Department’s SHIFTS payment system about two weeks ago, and the department shut it down — it was still offline Monday while patches are applied, NBC News reported. The system sends money worldwide for basic payments: foreign vendors, schools, rents and everyday living costs for Americans working overseas.",
+   "summary": "The State Department confirmed hackers breached SHIFTS, the unclassified system that pays rents, schools and living costs for Americans at embassies worldwide, and it remained offline Tuesday with no restart date. Officials say the exploited flaw is patched and a workaround is keeping payments moving while cyber teams hunt for other weaknesses.",
    "live": true,
    "links": [
     {
@@ -12,8 +12,8 @@
      "label": "Reuters report"
     },
     {
-     "href": "https://particle.news/story/state-department-payment-system-taken-offline-after-cyber-breach",
-     "label": "Particle summary"
+     "href": "https://www.govexec.com/technology/2026/12/state-dept-probes-hack-unclassified-diplomat-payment-system/417633/",
+     "label": "Government Executive report"
     },
     {
      "href": "breaking/",
