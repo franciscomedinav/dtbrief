@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-08T13:06:52+00:00",
+ "generated_at": "2026-12-09T13:07:12+00:00",
  "latest_run": "2026-12-08-daily",
  "today": {
-  "date": "2026-12-08",
-  "ep": 55,
+  "date": "2026-12-09",
+  "ep": 56,
   "kind": "daily",
-  "title": "Tesla-SpaceX merger dies, DoorDash's 274M breach & Blue Origin's $10B round",
-  "duration": "11:31",
-  "qc_dev": 21.7,
-  "spotify": "https://open.spotify.com/episode/10ecQYgYonf0hmQEu6ITHp",
-  "post": "https://dtbrief.com/posts/2026-12-08-tesla-spacex-merger-off.html",
+  "title": "The $2.5B Nvidia chip diversion, Microsoft's lost-control warning & Claude banned from cracking crypto",
+  "duration": "12:29",
+  "qc_dev": 23.6,
+  "spotify": "https://open.spotify.com/episode/36GYt7aU3sAYbycrIv5qIa",
+  "post": "https://dtbrief.com/posts/2026-12-09-nvidia-megaspeed-chip-diversion.html",
   "lesson": {
-   "title": "Interoperable Context, Explained: How Your Agent&rsquo;s Knowledge Moves Between Products",
-   "url": "https://dtbrief.com/learn/2026-12-08-interoperable-context-explained.html"
+   "title": "Export Controls, Explained: The License Wall Around AI Chips",
+   "url": "https://dtbrief.com/learn/2026-12-09-export-controls-explained.html"
   }
  },
  "floor": [
@@ -447,6 +447,20 @@
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-09",
+   "ep": 56,
+   "kind": "daily",
+   "title": "The $2.5B Nvidia chip diversion, Microsoft's lost-control warning & Claude banned from cracking crypto",
+   "duration": "12:29",
+   "qc_dev": 23.6,
+   "spotify": "https://open.spotify.com/episode/36GYt7aU3sAYbycrIv5qIa",
+   "post": "https://dtbrief.com/posts/2026-12-09-nvidia-megaspeed-chip-diversion.html",
+   "lesson": {
+    "title": "Export Controls, Explained: The License Wall Around AI Chips",
+    "url": "https://dtbrief.com/learn/2026-12-09-export-controls-explained.html"
+   }
+  },
   {
    "date": "2026-12-08",
    "ep": 55,
@@ -1105,16 +1119,16 @@
    "date": "2026-12-07",
    "date_label": "Monday, December 7, 2026",
    "headline": "State Department payment system SHIFTS shut down after hack",
-   "summary": "A cyberattack breached the US State Department\u2019s SHIFTS payment system about two weeks ago, and the department shut it down \u2014 it was still offline Monday while patches are applied, NBC News reported. The system sends money worldwide for basic payments: foreign vendors, schools, rents and everyday living costs for Americans working overseas.",
-   "live": true,
+   "summary": "The State Department confirmed hackers breached SHIFTS, the unclassified system that pays rents, schools and living costs for Americans at embassies worldwide, and it remained offline Tuesday with no restart date. Officials say the exploited flaw is patched and a workaround is keeping payments moving while cyber teams hunt for other weaknesses.",
+   "live": false,
    "links": [
     {
      "href": "https://www.reuters.com/legal/litigation/us-state-department-payment-tool-shifts-shuts-down-after-hack-nbc-news-reports-2026-12-07/",
      "label": "Reuters report"
     },
     {
-     "href": "https://particle.news/story/state-department-payment-system-taken-offline-after-cyber-breach",
-     "label": "Particle summary"
+     "href": "https://www.govexec.com/technology/2026/12/state-dept-probes-hack-unclassified-diplomat-payment-system/417633/",
+     "label": "Government Executive report"
     },
     {
      "href": "breaking/",
