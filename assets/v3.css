@@ -416,3 +416,20 @@ body.sr-home, .sr-statusbar, .sr-card, .sr-player, .sr-pipeline-box, .sr-lesson-
   .sr-live-dot, .sr-eq i, .breaking-dot { animation: none; }
   body.sr-home, .sr-statusbar, .sr-card, .sr-player, .sr-pipeline-box, .sr-lesson-main, .sr-lesson-tile, .sr-event, .sr-stat, .sr-theme-toggle, .sr-theme-toggle button { transition: none; }
 }
+
+/* ---------- lesson video embed (Dec 8, 2026) ----------
+   Click-to-play YouTube facade on lesson pages. Hidden by default;
+   assets/v3.js adds .lv-live once data-public has passed, so scheduled
+   videos never show a broken player. No-JS: noscript style reveals the
+   plain YouTube link instead. */
+.lesson-video { display: none; margin: 22px 0 26px; }
+.lesson-video.lv-live { display: block; }
+.lesson-video-facade { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 1px solid var(--sr-line); border-radius: var(--sr-radius); overflow: hidden; background: var(--sr-panel2); cursor: pointer; font: inherit; }
+.lesson-video-facade img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.lesson-video-facade::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,15,30,0) 55%, rgba(10,15,30,.72) 100%); }
+.lesson-video-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1; width: 68px; height: 68px; border-radius: 50%; background: var(--sr-signal); color: var(--sr-on-signal); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 24px rgba(10,15,30,.45); transition: transform .15s ease; }
+.lesson-video-facade:hover .lesson-video-play, .lesson-video-facade:focus-visible .lesson-video-play { transform: translate(-50%, -50%) scale(1.07); }
+.lesson-video-label { position: absolute; left: 16px; bottom: 13px; z-index: 1; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #EDF1F8; }
+.lesson-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--sr-line); border-radius: var(--sr-radius); background: #000; }
+.lesson-video-noscript { margin: 0; font-size: 15px; }
+.lesson-video-noscript a { color: var(--sr-signal); }

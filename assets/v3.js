@@ -228,10 +228,32 @@
     if (replay) replay.addEventListener("click", function () { started = true; run(); });
   }
 
+  function initLessonVideos() {
+    var blocks = document.querySelectorAll(".lesson-video[data-video-id]");
+    var now = Date.now();
+    blocks.forEach(function (block) {
+      var pub = Date.parse(block.getAttribute("data-public") || "");
+      if (!isNaN(pub) && now < pub) return; // scheduled: stay hidden
+      block.classList.add("lv-live");
+      var facade = block.querySelector(".lesson-video-facade");
+      if (!facade) return;
+      facade.addEventListener("click", function () {
+        var id = block.getAttribute("data-video-id");
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+        iframe.title = "Lesson video";
+        iframe.allow = "accelerometer; autoplay; encrypted-media; picture-in-picture";
+        iframe.allowFullscreen = true;
+        block.replaceChildren(iframe);
+      });
+    });
+  }
+
   function init() {
     initTheme();
     initPlayer();
     initPipeline();
+    initLessonVideos();
   }
 
   if (document.readyState === "loading") {
