@@ -1,0 +1,147 @@
+{
+ "briefing": {
+  "episode": 56,
+  "label": "Nvidia-Megaspeed Chip Diversion &mdash; Daily Tech Briefing",
+  "summary": "The $2.5 billion Nvidia chip diversion case, Microsoft&rsquo;s lost-control warning, and Anthropic&rsquo;s cryptography ban",
+  "url": "../posts/2026-12-09-nvidia-megaspeed-chip-diversion.html"
+ },
+ "date": "2026-12-09",
+ "date_long": "December 9, 2026",
+ "deck": "A chip can be legal to sell in Texas and a federal crime to ship to China. The rule that decides is an export control &mdash; a license requirement with a performance threshold, a named-buyer list, and a very long arm. Here is how the machinery works, and why $2.5 billion in servers allegedly slipped through it.",
+ "deck_short": "The license wall around AI chips &mdash; thresholds, named buyers, and the intermediaries who slip through.",
+ "hero": {
+  "alt": "A glowing computer chip on a shipping crate stopped at a border checkpoint gate with a padlock and scanner arch, a dotted detour route sneaking around the gate",
+  "caption": "Export controls are a checkpoint, not a wall: the gate checks what the chip can do and who is really buying it.",
+  "index_alt": "A glowing chip stopped at a checkpoint gate with a detour route around it",
+  "index_caption": "Today&rsquo;s lesson: export controls &mdash; the license wall around AI chips, and how it leaks.",
+  "src": "assets/export-controls-hero.webp"
+ },
+ "key_ideas": [
+  {
+   "fig": "Oct 2022",
+   "lbl": "The U.S. first applied export controls to advanced AI accelerators bound for China, and has tightened them repeatedly since"
+  },
+  {
+   "fig": "<em>License, not ban</em>",
+   "lbl": "An export control means permission first: the government can say yes, yes with conditions, or no"
+  },
+  {
+   "fig": "$2.5B",
+   "lbl": "Servers prosecutors say were diverted to Megaspeed anyway &mdash; through intermediaries, not the front gate"
+  }
+ ],
+ "lesson_no": 22,
+ "meta_description": "Export controls explained in plain English &mdash; how the U.S. licenses AI chip sales, the performance thresholds and Entity List, the foreign direct product rule, and why diversion still happens.",
+ "og_description": "The license wall around AI chips &mdash; thresholds, named buyers, and the intermediaries who slip through.",
+ "og_title": "Export Controls, Explained &mdash; Daily Tech Briefing",
+ "read_time": "4 min read",
+ "sections": [
+  {
+   "num": 1,
+   "title": "What it is",
+   "paras": [
+    "<p>An export control is a rule that says: before you ship a particular product, software, or technical knowledge across a border, you need the government&rsquo;s permission. That permission is an <strong>export license</strong>. Most trade flows freely; for a specific list of items going to specific destinations or buyers, a bouncer checks your papers and can say yes, yes with conditions, or no.</p>",
+    "<p>In the United States, the bouncer for dual-use technology &mdash; things with both civilian and military uses, like AI chips &mdash; is the <strong>Bureau of Industry and Security (BIS)</strong>, inside the Commerce Department. It administers the Export Administration Regulations. Since October 2022, those rules have targeted advanced AI chips, the memory they need, and the tools that manufacture them, when the destination is China.</p>",
+    "<p>Why chips? Because the same GPU that trains a chatbot can train a weapons model. The policy goal is to slow a rival&rsquo;s access to the most powerful computing while keeping ordinary trade moving &mdash; a scalpel, at least in theory, not a blockade.</p>"
+   ]
+  },
+  {
+   "num": 2,
+   "title": "How it works: the four moving parts",
+   "loop_after": 1,
+   "loop": {
+    "steps": [
+     {
+      "t": "Classify",
+      "d": "Performance thresholds decide if a chip is controlled at all"
+     },
+     {
+      "t": "Check the buyer",
+      "d": "The Entity List names companies that need individual licenses"
+     },
+     {
+      "t": "Apply",
+      "d": "BIS reviews the license: approve, condition, or deny"
+     },
+     {
+      "t": "Enforce",
+      "d": "Violations bring fines, bans and criminal charges"
+     }
+    ]
+   },
+   "paras": [
+    "<p>The machinery has four moving parts:</p>",
+    "<p><strong>1. Performance thresholds.</strong> BIS does not ban brand names; it measures capability &mdash; total processing performance (how much arithmetic a chip can do) and memory bandwidth (how fast data moves in and out). Above the line, a chip needs a license for China. That is why Nvidia has repeatedly designed China-specific chips that sit just under the threshold, and why BIS keeps moving the line. <strong>2. The Entity List.</strong> A named list of companies that require individual licenses for controlled items &mdash; a presumption that selling to them is a problem. <strong>3. Licensing review.</strong> BIS can approve, approve with conditions and volume caps, or deny; for the most sensitive cases the starting assumption is denial. <strong>4. Enforcement.</strong> Companies that break the rules face civil penalties, loss of export privileges, and criminal prosecution &mdash; the charges in today&rsquo;s Megaspeed case carry up to 30 years.</p>",
+    "<p>One more mechanism gives the rules their reach: the <strong>foreign direct product rule</strong>. If a foreign-made chip was produced using U.S. tools, software, or design technology, U.S. law can still require a license for it. That is why a chip made in Taiwan for a Chinese customer can fall under American rules.</p>"
+   ]
+  },
+  {
+   "num": 3,
+   "title": "A license wall vs a smuggling route",
+   "pull": "Controls do not make chips unavailable. They make access conditional, slower and more expensive &mdash; and create a market for going around.",
+   "vs": [
+    {
+     "agent": false,
+     "label": "The front gate",
+     "text": "A named buyer applies for a license. BIS checks the chip, the destination and the end use, then approves, conditions or denies the sale in the open."
+    },
+    {
+     "agent": true,
+     "label": "The detour",
+     "text": "Intermediaries buy through shell companies and pass-through orders, hiding the real buyer until the servers are already in China."
+    }
+   ],
+   "paras": [
+    "<p><strong>The front gate</strong> is how the system is supposed to work: the seller classifies the chip, checks the buyer against the lists, applies for a license, and ships only with permission. Compliance departments at Nvidia, Super Micro and every distributor exist to run this gate.</p>",
+    "<p><strong>The detour</strong> is what prosecutors allege in the Megaspeed case: after Nvidia blocked Megaspeed in February 2025, intermediaries allegedly placed orders through other companies, hiding that Megaspeed and Chinese customers were the real buyers, and moved roughly $2.5 billion in servers. The gate checked the paperwork; the paperwork lied.</p>"
+   ]
+  },
+  {
+   "num": 4,
+   "title": "Why it is in the news now",
+   "paras": [
+    "<p>Two stories in today&rsquo;s briefing run through this machinery. The Megaspeed indictment is the enforcement end: the first time prosecutors have explicitly linked the Singapore company to Chinese efforts to obtain restricted Nvidia chips, with charges aimed at the intermediaries who allegedly ran the detour.</p>",
+    "<p>And Microsoft president Brad Smith&rsquo;s call for binding AI safety law included know-your-customer checks for high-risk cloud access &mdash; the same idea as export licensing, applied to computing power instead of chips: check who is really buying before you hand over the capability.</p>"
+   ]
+  },
+  {
+   "num": 5,
+   "title": "The honest part",
+   "paras": [
+    "<p>Export controls have not made advanced AI chips unavailable to China. They have made access conditional, slower, and more expensive &mdash; and pushed China to accelerate its own chip industry. Every threshold invites a chip designed to sit just beneath it; every named buyer invites a shell company with a clean name.</p>",
+    "<p>The rules also cost the controllers. U.S. firms lose sales, allies chafe at the long arm of the foreign direct product rule, and the line between a civilian data center and a military one is genuinely hard to police once servers are installed.</p>",
+    "<p>The practical takeaway: when you read that a chip is &ldquo;banned&rdquo; or &ldquo;approved&rdquo; for China, ask three questions &mdash; how powerful is it against the current threshold, who is the named buyer, and who is the real buyer? The Megaspeed case exists because the third answer was hidden.</p>"
+   ]
+  }
+ ],
+ "slug": "2026-12-09-export-controls-explained",
+ "sources": "Bureau of Industry and Security export-control rules and October 2022 / 2023 advanced-computing controls, via official-text timelines; TechCrunch, &ldquo;US charges 3 men with diverting Nvidia GPUs to sell to Megaspeed&rdquo; (December 8, 2026); USA Today on Brad Smith&rsquo;s December 8, 2026 AI safety proposal.",
+ "terms": [
+  {
+   "term": "Export license",
+   "def": "Government permission to ship a controlled item to a particular buyer or destination. No license, no legal shipment."
+  },
+  {
+   "term": "BIS",
+   "def": "Bureau of Industry and Security &mdash; the Commerce Department agency that writes and enforces U.S. dual-use export controls."
+  },
+  {
+   "term": "Entity List",
+   "def": "A BIS list of named companies that require individual licenses for controlled items, because selling to them is presumed risky."
+  },
+  {
+   "term": "Performance threshold",
+   "def": "A capability line &mdash; processing performance and memory bandwidth &mdash; above which a chip becomes controlled."
+  },
+  {
+   "term": "Foreign direct product rule",
+   "def": "The long-arm rule: foreign-made products built with U.S. tools or technology can still require a U.S. export license."
+  },
+  {
+   "term": "Diversion",
+   "def": "Routing a controlled item to a prohibited buyer through intermediaries or shell companies that hide the real destination."
+  }
+ ],
+ "title": "Export Controls, Explained: The License Wall Around AI Chips",
+ "title_short": "Export Controls, Explained"
+}

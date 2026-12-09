@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-09",
+    "date_long": "December 9, 2026",
+    "slug": "2026-12-09-export-controls-explained",
+    "title": "Export Controls, Explained: The License Wall Around AI Chips",
+    "deck_short": "The license wall around AI chips &mdash; thresholds, named buyers, and the intermediaries who slip through.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "A glowing computer chip on a shipping crate stopped at a border checkpoint gate with a padlock and scanner arch, a dotted detour route sneaking around the gate",
+      "caption": "Export controls are a checkpoint, not a wall: the gate checks what the chip can do and who is really buying it.",
+      "index_alt": "A glowing chip stopped at a checkpoint gate with a detour route around it",
+      "index_caption": "Today&rsquo;s lesson: export controls &mdash; the license wall around AI chips, and how it leaks.",
+      "src": "assets/export-controls-hero.webp"
+    }
+  },
+  {
     "date": "2026-12-08",
     "date_long": "December 8, 2026",
     "slug": "2026-12-08-interoperable-context-explained",
