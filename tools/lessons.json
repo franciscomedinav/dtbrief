@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-10",
+    "date_long": "December 10, 2026",
+    "slug": "2026-12-10-agent-search-explained",
+    "title": "Agent Search, Explained: The Search Engine Built for Machines, Not People",
+    "deck_short": "Search built for machines, not people &mdash; structured answers an agent can reason over, priced at $7 billion.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "A small robot agent holding a magnifying glass over a glowing web of document cards and databases, streams of structured data flowing into its head",
+      "caption": "Agent search is a librarian for machines: it fetches, ranks and packages information so a model can reason over it immediately.",
+      "index_alt": "A robot agent with a magnifying glass over a glowing web of documents and databases",
+      "index_caption": "Today&rsquo;s lesson: agent search &mdash; the search engine built for machines, not people.",
+      "src": "assets/agent-search-hero.webp"
+    }
+  },
+  {
     "date": "2026-12-09",
     "date_long": "December 9, 2026",
     "slug": "2026-12-09-export-controls-explained",
