@@ -207,6 +207,7 @@ def masthead(data):
         <a href="index.html" class="sr-active" aria-current="page">Briefing</a>
         <a href="learn/">Learning Center</a>
         <a href="events/">Events</a>
+        <a href="from-the-source/">From the Source</a>
         <a href="takes/">Editor&rsquo;s Take</a>
         <a href="newsroom/">Newsroom</a>
         <a href="archive.html">Archive</a>

@@ -68,6 +68,7 @@ NAV_ITEMS = [
     ("security", "Security & Privacy", "sections/security.html"),
     ("learn", "Learn", "learn/"),
     ("events", "Events", "events/"),
+    ("source", "From the Source", "from-the-source/"),
     ("breaking", "Breaking", "breaking/"),
 ]
 
@@ -187,11 +188,13 @@ MAINNAV = [
     ("main-briefing", "Briefing", "index.html"),
     ("main-learn", "Learning Center", "learn/"),
     ("main-events", "Events", "events/"),
+    ("main-source", "From the Source", "from-the-source/"),
     ("main-takes", "Editor's Take", "takes/"),
     ("main-newsroom", "Newsroom", "newsroom/"),
     ("main-archive", "Archive", "archive.html"),
 ]
 PRIMARY_ACTIVE = {"learn": "main-learn", "events": "main-events",
+                  "source": "main-source",
                   "takes": "main-takes",
                   "latest": "main-archive"}
 
@@ -398,6 +401,8 @@ def active_for(rel, topics):
         return "breaking"
     if parts[0] == "events":
         return "events"
+    if parts[0] == "from-the-source":
+        return "source"
     if parts[0] == "takes":
         return "takes"
     if parts[0] == "sections":
@@ -410,7 +415,7 @@ def targets():
     out = []
     for pat in ["*.html", "breaking/index.html", "posts/*.html",
                 "learn/*.html", "sections/*.html", "events/*.html",
-                "takes/*.html",
+                "takes/*.html", "from-the-source/*.html",
                 "newsroom/*.html", "plans/*.html"]:
         out.extend(glob.glob(os.path.join(ROOT, pat)))
     # 404.html is a standalone page (no masthead/nav) — same exclusion as

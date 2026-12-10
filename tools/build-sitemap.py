@@ -32,6 +32,8 @@ entries.append(("/takes/", newest, "weekly", "0.6"))
 for p in sorted(glob.glob(os.path.join(ROOT, "takes", "*.html"))):
     if os.path.basename(p) != "index.html":
         entries.append(("/takes/" + os.path.basename(p), date_of(p) or newest, "monthly", "0.6"))
+# From the Source pilot (Dec 10, 2026): company announcements, filtered.
+entries.append(("/from-the-source/", newest, "daily", "0.6"))
 # Press & media kit page (Dec 5, 2026): an accreditation asset, not in the nav.
 entries.append(("/press/", "2026-12-05", "monthly", "0.4"))
 # Professional pack (Nov 14, 2026): sections + trust pages.

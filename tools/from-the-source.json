@@ -1,0 +1,229 @@
+{
+  "note": "From the Source pilot (Pepe, Dec 10, 2026; judgment Dec 24). Sources: 13 official newsrooms. Entries newest first; materiality filter in the dtbrief-from-the-source-refresh cron body. Entry schema: date, company, headline, summary, key_number, not_saying, source_url, briefing_url (nullable, site-relative).",
+  "sources": [
+    {
+      "company": "Anthropic",
+      "newsroom_url": "https://www.anthropic.com/news/announcements"
+    },
+    {
+      "company": "OpenAI",
+      "newsroom_url": "https://openai.com/news/company-announcements/"
+    },
+    {
+      "company": "Nvidia",
+      "newsroom_url": "https://nvidianews.nvidia.com/news"
+    },
+    {
+      "company": "Google",
+      "newsroom_url": "https://blog.google/"
+    },
+    {
+      "company": "Apple",
+      "newsroom_url": "https://www.apple.com/newsroom/"
+    },
+    {
+      "company": "Microsoft",
+      "newsroom_url": "https://blogs.microsoft.com/"
+    },
+    {
+      "company": "Amazon",
+      "newsroom_url": "https://www.aboutamazon.com/news/company-news"
+    },
+    {
+      "company": "Meta",
+      "newsroom_url": "https://about.fb.com/news/"
+    },
+    {
+      "company": "SpaceX",
+      "newsroom_url": "https://www.spacex.com/updates"
+    },
+    {
+      "company": "Tesla",
+      "newsroom_url": "https://ir.tesla.com/press"
+    },
+    {
+      "company": "TSMC",
+      "newsroom_url": "https://pr.tsmc.com/english"
+    },
+    {
+      "company": "Stripe",
+      "newsroom_url": "https://stripe.com/newsroom/news"
+    },
+    {
+      "company": "Coinbase",
+      "newsroom_url": "https://www.coinbase.com/blog"
+    }
+  ],
+  "entries": [
+    {
+      "date": "2026-12-10",
+      "company": "TSMC",
+      "headline": "TSMC November revenue up 63.5% year over year to NT$561.91 billion",
+      "summary": "TSMC reported November 2026 consolidated revenue of about NT$561.91 billion, down 4.3% from October but up 63.5% from November 2025. January through November revenue totaled NT$5,047.52 billion, up 45.3% versus the same period in 2025.",
+      "key_number": "NT$561.91 billion in November, +63.5% year over year.",
+      "not_saying": "The month-over-month direction was down, and the release gives no segment or customer breakdown.",
+      "source_url": "https://pr.tsmc.com/english/news/3361",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-10",
+      "company": "Coinbase",
+      "headline": "Coinbase sets Jan 19, 2027 deadline for quantum-resistant storage of all custodied BTC",
+      "summary": "Coinbase said it is accelerating migration from reusable to single-use wallet architecture after Dec 2 NSA, CISA and White House guidance, having begun BTC wallet upgrades on December 4. It targets 100% of BTC stored on Coinbase resistant by January 19, 2027, 85% of all assets by end of February 2027, and 100% of assets by end of 2027, with no customer action required.",
+      "key_number": "100% of custodied BTC by January 19, 2027.",
+      "not_saying": "Resistance here is mainly hashed, single-use addresses hiding public keys, not full post-quantum signatures, and the all-assets goal depends on protocol readiness and institutional client opt-outs.",
+      "source_url": "https://www.coinbase.com/blog/coinbases-product-readiness-for-post-quantum-and-other-cryptography-updates",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-10",
+      "company": "Amazon",
+      "headline": "Amazon secures 70-plus Relativity Space launches for its Leo satellite network, 28 of them firm",
+      "summary": "Amazon signed an expanded agreement with Relativity Space for at least 70 Terran R launches to deploy current and future generations of Amazon Leo satellites. The first Leo missions on Terran R are expected in 2028, supporting a Gen 2 constellation Amazon says will exceed 7,000 satellites plus a direct-to-device system.",
+      "key_number": "28 firm launches, out of 70-plus made available under the agreement.",
+      "not_saying": "The headline 70-plus is capacity made available, not 70 committed flights, and none of them fly until 2028.",
+      "source_url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-09",
+      "company": "Google",
+      "headline": "Gemini agent for business goes global — and will run Claude and OpenAI models inside it",
+      "summary": "Google expanded its Gemini agent for business globally, bringing it into Workspace including Gmail's AI Inbox, connecting it to company data and third-party apps, and previewing specialized mini coworker agents. Administrators can enable Anthropic's Claude models in the agent today, with OpenAI models rolling out in preview next week.",
+      "key_number": "More than 100 million seats sold for knowledge work across Google's AI services, per Google.",
+      "not_saying": "The post gives no pricing for the agent or the third-party models, and its accuracy and latency claims come with no stated methodology.",
+      "source_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "briefing_url": "posts/2026-12-10-nvidia-eleven-warnings.html"
+    },
+    {
+      "date": "2026-12-09",
+      "company": "OpenAI",
+      "headline": "OpenAI publishes per-query water, electricity and emissions estimates for ChatGPT and Codex",
+      "summary": "Based on July 2026 requests and data-center records, OpenAI estimated a median query used 0.33 watt-hours of electricity and 0.002 milliliters of water at the data center, while averages were far higher because a small share of long, demanding jobs skews the mean. OpenAI says average electricity per query fell 27% and average data-center water fell 49% from March to July 2026.",
+      "key_number": "0.33 watt-hours median electricity per query versus 2.9 watt-hours average — the gap is the story.",
+      "not_saying": "The study covers just over a quarter of inference capacity, is a single-month snapshot, and excludes training, API traffic, construction and chip manufacturing.",
+      "source_url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-09",
+      "company": "Google",
+      "headline": "MIT buys dedicated access to Google's first on-premises commercial quantum computer",
+      "summary": "Google Quantum AI signed its first commercial on-premises quantum computing agreement, a multi-year deal under which MIT is purchasing dedicated access to a system Google will build, deploy, operate and support at MIT's new Quantum Systems Laboratory in Cambridge. The system will feature Google's newest available superconducting processor, with a path to hardware upgrades.",
+      "key_number": "First commercial on-premises system — installation begins in 2027.",
+      "not_saying": "No price, qubit count or processor name is disclosed in the post.",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-08",
+      "company": "Stripe",
+      "headline": "OpenRouter data: token prices fell 84% in 2026 as agents took over usage",
+      "summary": "Stripe published analysis of 3.13 quadrillion tokens across 209 billion requests on OpenRouter from December 2025 through November 30, 2026. Agentic API keys rose from 19% of tokens in December 2025 to 79% in November 2026, while the average price per million paid tokens fell from $0.88 to $0.14.",
+      "key_number": "$0.88 to $0.14 per million paid tokens, down 84% in 2026.",
+      "not_saying": "This is OpenRouter platform traffic only, and Stripe attributes most of the drop to caching and mix shift to cheaper open-weight models, not mainly to model price cuts.",
+      "source_url": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-08",
+      "company": "Microsoft",
+      "headline": "Microsoft asks Congress to give government power to stop dangerous frontier-model releases",
+      "summary": "Microsoft published a white paper and five-step proposal asking Congress to pass bipartisan AI-safety legislation in the first half of 2027. The plan calls for legal limits on the most dangerous capabilities, mandatory government evaluations of advanced frontier models, and know-your-customer requirements for cloud providers selling access to AI models.",
+      "key_number": "First half of 2027 — Microsoft's requested deadline for Congress to act.",
+      "not_saying": "This is a policy proposal, not a law or a Microsoft product change; nothing in it is in force.",
+      "source_url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-08",
+      "company": "Google",
+      "headline": "Nano Banana 3 image model launches in Gemini with object-level editing",
+      "summary": "Google released Nano Banana 3, which it calls its best image model yet, alongside a redesigned Gemini image experience with a gallery, custom styles and editing of individual objects within an image. Users can generate up to four images at once, or up to 10 for Google AI Pro and Ultra subscribers, and outputs carry SynthID watermarks and C2PA Content Credentials.",
+      "key_number": "Up to 10 simultaneous images for Pro and Ultra subscribers, 4 for other users.",
+      "not_saying": "The post publishes no benchmark scores, pricing or per-tier generation limits beyond the 4-versus-10 figure.",
+      "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-07",
+      "company": "Tesla",
+      "headline": "Tesla and SpaceX end talks on a potential business combination over valuation",
+      "summary": "Tesla disclosed in an SEC filing that the special committees of both companies had been negotiating a potential business combination but could not agree on terms, including valuation. Discussions were terminated, Tesla's special committee was dissolved and advisor engagements were ended; SpaceX said it will focus on its stand-alone strategy.",
+      "key_number": "Talks terminated December 7, 2026 — no valuation figure disclosed by either company.",
+      "not_saying": "Neither release states what valuation either side wanted, or whether narrower arrangements remain under discussion.",
+      "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026077532/tsla-20261207-gen.pdf",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-07",
+      "company": "Nvidia",
+      "headline": "Nvidia releases open research models, including a climate model claiming 50x lower energy use",
+      "summary": "At NeurIPS, Nvidia highlighted openly available models and tools including Nemotron-Labs-Sigma, Alpamayo 2 Edge for robotics navigation, Halos SAFE autonomous-vehicle evaluation tools and STRATA for atmosphere simulation. STRATA produces stable 24-hour global simulations at about 5-kilometer resolution using about 50 times less energy.",
+      "key_number": "About 50x less energy for STRATA's 24-hour, roughly 5-kilometer-resolution global simulations.",
+      "not_saying": "Not everything named is available now — the release says GR00T 2 will join the others on Hugging Face soon.",
+      "source_url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-07",
+      "company": "Meta",
+      "headline": "Meta says it has removed access to over 1.53 million under-16 accounts in Australia",
+      "summary": "Ahead of the first anniversary of Australia's social media ban, Meta reported removing access to 1,536,000 accounts it assessed as belonging to under-16s as of Nov 30, 2026 — 1,059,000 on Instagram and 477,000 on Facebook — up from more than 750,000 reported in August.",
+      "key_number": "1,536,000 accounts: 1,059,000 Instagram plus 477,000 Facebook.",
+      "not_saying": "Meta itself notes these are accounts, not individual people, and one person may hold multiple accounts.",
+      "source_url": "https://about.fb.com/news/2026/12/one-year-update-on-metas-compliance-with-australias-social-media-ban/",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-05",
+      "company": "Anthropic",
+      "headline": "Anthropic and OpenAI say unreleased models found weaknesses in internet cryptography",
+      "summary": "Anthropic and OpenAI said researchers at each company, testing unreleased models, separately found weaknesses in the underlying mathematics of some cryptography protecting the internet, and reported them to the U.S. government. Both companies are pulling their own post-quantum migration forward to the first half of 2027, with critical systems earlier.",
+      "key_number": "First half of 2027 — the accelerated deadline for both labs' own post-quantum migration.",
+      "not_saying": "The statement names no affected algorithm and publishes no methods; it says NIST post-quantum standards are not affected and there is no immediate threat to the public.",
+      "source_url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-04",
+      "company": "TSMC",
+      "headline": "TSMC breaks ground on fifth Arizona fab, unveils expanded South Campus",
+      "summary": "TSMC held a groundbreaking for its fifth advanced fab in Arizona and dedicated its expanded South Campus in Phoenix. The unified North and South footprint spans 2,000 acres and is planned to manufacture 4nm, 3nm, 2nm and upcoming A14 technologies with on-site advanced packaging.",
+      "key_number": "Fifth Arizona fab on a 2,000-acre footprint; 40,000-plus construction jobs and 18,000-plus on-site employees projected.",
+      "not_saying": "The release gives no specific investment figure or production timeline for the fifth fab.",
+      "source_url": "https://pr.tsmc.com/english/news/3358",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-03",
+      "company": "SpaceX",
+      "headline": "SpaceX offers to buy about 1,200 acres around Starbase, with half conserved",
+      "summary": "SpaceX said it has submitted an offer for Texas Parks and Wildlife Department land surrounding its Starbase launch site, with proceeds intended to fund a new state park in the Rio Grande Valley. It also proposed a $5 million grant program for county and city parks, and said Boca Chica Beach is not part of the deal and would stay public.",
+      "key_number": "About 1,200 acres, with about 600 acres under a permanent conservation easement.",
+      "not_saying": "The purchase price is not disclosed, and the sale still needs state review, public comment and approval.",
+      "source_url": "https://www.spacex.com/updates",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-03",
+      "company": "Stripe",
+      "headline": "Stripe accelerates post-quantum cryptography rollout, targets Dec 31 for dashboard and API",
+      "summary": "Following an NSA advisory urging faster migration to post-quantum cryptography, Stripe said it is speeding up PQC support across its products. It expects post-quantum key exchange for compatible clients on its customer-facing dashboard and API by December 31, 2026, with most modern browsers and libraries picking it up automatically.",
+      "key_number": "December 31, 2026 target for dashboard and API post-quantum key exchange.",
+      "not_saying": "Stripe says there is no active attack and no indication of impact on its systems, and coverage applies to compatible clients — older integrations may need updates.",
+      "source_url": "https://stripe.com/blog/pqc",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-03",
+      "company": "Meta",
+      "headline": "Muse Charm, a $299 dedicated device for talking to Muse, goes on sale in the U.S.",
+      "summary": "Meta launched Muse Charm, its first physical device made just for its Muse personal agent, available through Muse and at Meta Lab stores while supplies last. The limited first run costs $299, runs on Verizon 5G with 12 months of wireless service included, and has a 2-inch OLED screen, fingerprint sensor, cameras and up to 24 hours of battery life.",
+      "key_number": "$299, with 12 months of 5G service included; a paid plan is required after that.",
+      "not_saying": "Meta does not state how many units are in the limited first run or what the plan costs after month 12; U.S.-only, ages 18 and over.",
+      "source_url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/",
+      "briefing_url": null
+    }
+  ]
+}

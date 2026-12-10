@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Daily Tech Briefing" href="https://dtbrief.com/feed.xml" />
+    <meta name="theme-color" content="#0A0F1E" />
+    <meta name="description" content="What the biggest tech companies announced, in their own newsrooms — filtered for what actually matters, with the key number and the honest context." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Daily Tech Briefing" />
+    <meta property="og:title" content="From the Source — Daily Tech Briefing" />
+    <meta property="og:description" content="What the biggest tech companies announced, in their own newsrooms — filtered for what actually matters, with the key number and the honest context." />
+    <meta property="og:url" content="https://dtbrief.com/from-the-source/" />
+    <meta property="og:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>From the Source — Daily Tech Briefing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root, :root[data-theme="dark"] {
+        --paper: #0A0F1E;
+        --ink: #EDF1F8;
+        --ink-soft: #C7D3E8;
+        --ink-faint: #93A0B8;
+        --rule: #263350;
+        --accent: #00C2FF;
+        --accent-soft: rgba(0, 194, 255, 0.12);
+        --card: #101A30;
+        --chip-bg: #EDF1F8;
+        --chip-ink: #0A0F1E;
+      }
+      :root[data-theme="light"] {
+        --paper: #EDF1F8;
+        --ink: #0A0F1E;
+        --ink-soft: #2E3A52;
+        --ink-faint: #5A6478;
+        --rule: #D3DAE6;
+        --accent: #0090C8;
+        --accent-soft: rgba(0, 144, 200, 0.08);
+        --card: #ffffff;
+        --chip-bg: #0A0F1E;
+        --chip-ink: #F4F6F8;
+      }
+      
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .sans { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+
+      #progress {
+        position: fixed;
+        top: 0; left: 0;
+        height: 3px;
+        width: 0%;
+        background: #00C2FF;
+        z-index: 50;
+      }
+
+      /* ---------- Masthead ---------- */
+      .masthead { border-bottom: 3px solid var(--ink); }
+      .masthead-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 26px 24px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+      }
+      .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); }
+      .brand-mark { width: 46px; height: 46px; flex: none; display: grid; place-items: center; }
+      .brand-mark svg { width: 46px; height: 46px; }
+      .brand-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 31px; letter-spacing: -0.015em; line-height: 1.02; display: block; text-align: left; }
+      .brand-dot { color: var(--accent); }
+      .brand-tag { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12.5px; color: var(--ink-faint); margin-top: 3px; display: block; text-align: left; }
+      .masthead-meta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint); text-align: center; line-height: 1.5; }
+      .masthead-meta strong { color: var(--ink); font-weight: 600; }
+
+      /* ---------- Layout ---------- */
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      article {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 44px 0 8px;
+      }
+
+      .dateline-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .kicker {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .sample-chip {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: var(--chip-bg);
+        color: var(--chip-ink);
+        padding: 4px 9px;
+        border-radius: 999px;
+      }
+
+      h1 {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(34px, 5.4vw, 54px);
+        line-height: 1.04;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        margin: 0 0 18px;
+      }
+      h1 .money { color: var(--accent); }
+      .deck {
+        font-size: clamp(19px, 2.6vw, 22px);
+        line-height: 1.45;
+        font-style: italic;
+        color: var(--ink-soft);
+        margin: 0 0 26px;
+      }
+      .byline {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: var(--ink-faint);
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        padding: 12px 0;
+        margin-bottom: 34px;
+      }
+      .byline .who { color: var(--ink); font-weight: 600; }
+      .byline .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-faint); }
+
+      /* ---------- Key numbers ---------- */
+      .keynums {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 40px;
+      }
+      .keynum {
+        padding: 20px 20px 16px;
+      }
+      .keynum + .keynum { border-left: 1px solid var(--rule); }
+      .keynum .fig {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(24px, 3.4vw, 32px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .keynum .fig em { font-style: normal; color: var(--accent); }
+      .keynum .lbl {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--ink-faint);
+        margin-top: 8px;
+      }
+
+      /* ---------- Body copy ---------- */
+      section { margin-bottom: 38px; }
+      h2 {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin: 0 0 16px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      h2 .num {
+        font-family: "Sora", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0;
+        color: var(--accent);
+        line-height: 1;
+      }
+      p {
+        font-size: 19px;
+        line-height: 1.68;
+        color: var(--ink-soft);
+        margin: 0 0 18px;
+      }
+      p strong { color: var(--ink); font-weight: 700; }
+      p a, .source-card a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .inline-icon { width: 16px; height: 16px; vertical-align: -2px; }
+
+      .pull {
+        border-left: 3px solid var(--accent);
+        padding: 4px 0 4px 20px;
+        margin: 28px 0;
+        font-size: 22px;
+        line-height: 1.4;
+        font-weight: 500;
+        font-style: italic;
+        color: var(--ink);
+      }
+
+      ul.watch {
+        list-style: none;
+        margin: 0 0 18px;
+        padding: 0;
+      }
+      ul.watch li {
+        font-size: 19px;
+        line-height: 1.6;
+        color: var(--ink-soft);
+        padding: 12px 0 12px 0;
+        border-top: 1px solid var(--rule);
+        display: grid;
+        grid-template-columns: 132px 1fr;
+        gap: 14px;
+      }
+      ul.watch li:first-child { border-top: none; padding-top: 2px; }
+      ul.watch .w-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+        padding-top: 5px;
+      }
+
+      /* ---------- Source + episode ---------- */
+      .source-card {
+        background: var(--accent-soft);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 44px 0 18px;
+      }
+      .source-card .sc-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .source-card p { font-size: 17px; margin: 0; line-height: 1.55; }
+
+      .episode-note {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin-bottom: 48px;
+        background: var(--card);
+      }
+      .play-btn {
+        width: 42px; height: 42px;
+        flex: none;
+        border-radius: 50%;
+        background: #00C2FF;
+        display: grid;
+        place-items: center;
+      }
+      .episode-note p { font-size: 16.5px; margin: 0; line-height: 1.55; }
+      .episode-note .ep-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        margin-bottom: 4px;
+      }
+
+      footer {
+        border-top: 2px solid var(--ink);
+        margin-top: 8px;
+      }
+      .footer-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 24px 34px;
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        line-height: 1.6;
+      }
+
+      @media (max-width: 620px) {
+        .keynums { grid-template-columns: 1fr; }
+        .keynum + .keynum { border-left: none; border-top: 1px solid var(--rule); }
+        ul.watch li { grid-template-columns: 1fr; gap: 2px; }
+        ul.watch .w-label { padding-top: 0; }
+        .masthead-meta { text-align: left; }
+        article { padding-top: 32px; }
+      }
+
+      .search-box {
+        width: 100%;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 17px;
+        padding: 13px 16px;
+        border: 1px solid var(--rule);
+        border-radius: 12px;
+        background: var(--card);
+        color: var(--ink);
+        margin: 0 0 8px;
+      }
+      .search-box:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .search-meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        margin: 0 0 18px;
+      }
+      .search-results { margin-bottom: 8px; }
+      .search-results .post-card:last-child { margin-bottom: 24px; }
+
+      .post-card {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 24px 26px;
+        text-decoration: none;
+        color: var(--ink);
+        margin-bottom: 16px;
+      }
+      .post-card:hover { border-color: var(--accent); }
+      .post-card .kicker {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--accent);
+      }
+      .post-card h3 {
+        font-family: "Sora", sans-serif;
+        font-size: 26px; line-height: 1.2;
+        font-weight: 800; letter-spacing: -0.01em;
+        margin: 10px 0 8px;
+      }
+      .post-card p {
+        font-size: 17px; line-height: 1.55;
+        color: var(--ink-soft); margin: 0 0 10px;
+      }
+      .post-card .meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px; color: var(--ink-faint);
+      }
+    
+      .fs-item {
+        border: 1px solid var(--rule);
+        border-left: 4px solid #0090C8;
+        background: var(--card);
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin: 0 0 16px;
+      }
+      .fs-meta {
+        display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+      }
+      .fs-company { color: #0090C8; font-weight: 600; }
+      .fs-date { color: var(--ink-faint); }
+      .fs-chip {
+        background: #0A0F1E; color: #fff; padding: 2px 8px;
+        border-radius: 999px; letter-spacing: .08em; font-weight: 600;
+      }
+      .fs-item h2 {
+        font-family: "Sora", sans-serif; font-size: 23px;
+        line-height: 1.25; margin: 10px 0 8px; color: var(--ink);
+      }
+      .fs-item p { color: var(--ink-soft); line-height: 1.6; margin: 0 0 12px; }
+      .fs-key {
+        border: 1px solid var(--rule); border-radius: 10px;
+        padding: 10px 14px; margin: 0 0 12px; color: var(--ink-soft);
+        line-height: 1.55;
+      }
+      .fs-key strong, .fs-not strong {
+        font-family: "IBM Plex Mono", monospace; font-size: 11px;
+        letter-spacing: .14em; text-transform: uppercase; color: #0090C8;
+        display: block; margin-bottom: 3px;
+      }
+      .fs-not { color: var(--ink-soft); line-height: 1.6; margin: 0 0 12px; }
+      .fs-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+      .fs-links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+      .fs-sources { color: var(--ink-faint); font-size: 13.5px; line-height: 1.7; margin-top: 26px; }
+      .fs-sources a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    </style>
+  <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261208-6" />
+    <script src="/assets/v3.js?v=20261208-6" defer></script>
+    </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+
+<!-- site-topnav -->
+<style>
+  /* Signal Room masthead, inner pages (v3 fix pass, Dec 4, 2026): the
+     homepage masthead — tile + wordmark, tagline, date slot, Dark/Light
+     pill, mono nav rows — reusing the .sr-* rules in /assets/v3.css.
+     Only the inner-page container, the secondary section nav and the
+     Listen dropdown are styled here. Colors come from the --sr-*
+     variables in /assets/v3.css (dark values as fallbacks). */
+  .srm-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .srm-secnav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); }
+  .srm-secnav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); text-decoration: none; padding: 10px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .srm-secnav > a:hover, .sitehdr-listen-label:hover { color: var(--sr-signal, #00C2FF); }
+  .srm-secnav > a.active { color: var(--sr-signal, #00C2FF); border-bottom-color: var(--sr-signal, #00C2FF); }
+  .sitehdr-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF5A3C; margin-right: 6px; vertical-align: 2px; animation: sitehdr-pulse 1.6s ease-in-out infinite; }
+  @keyframes sitehdr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .sitehdr-dot { animation: none; } }
+  .sitehdr-listen { position: relative; display: inline-block; }
+  .sitehdr-listen-label { cursor: pointer; display: inline-block; }
+  .sitehdr-drop { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 12px; box-shadow: 0 10px 30px rgba(10, 15, 30, .14); padding: 8px; z-index: 60; }
+  .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  .sitehdr-drop a { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: var(--sr-air, #EDF1F8); text-decoration: none; padding: 9px 11px; border-radius: 8px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+  .sitehdr-drop a:hover { background: var(--sr-step-on-bg, rgba(0, 194, 255, .1)); color: var(--sr-signal, #00C2FF); }
+  @media (max-width: 620px) {
+    .srm-inner { padding: 0 16px; }
+    .sitehdr-drop { position: static; border: none; box-shadow: none; background: none; padding: 0 0 4px 16px; min-width: 0; }
+    .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  }
+</style>
+    <header class="sr-masthead">
+      <div class="srm-inner">
+      <div class="sr-mast-top">
+        <a class="sr-brand" href="../index.html" aria-label="Daily Tech Briefing home">
+          <span class="sr-brand-tile" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+          <span>
+            <span class="sr-brand-name">DT<span>Brief</span></span>
+            <span class="sr-brand-tag">Your daily dose of tech news — signal, not noise.</span>
+          </span>
+        </a>
+        <div class="sr-mast-right">
+          <div class="sr-mast-date"><strong>From the Source</strong><span>Company announcements, filtered</span></div>
+          <div class="sr-theme-toggle" role="group" aria-label="Color theme">
+            <button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button>
+            <button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button>
+          </div>
+        </div>
+      </div>
+      <nav class="sr-mainnav" aria-label="Site">
+        <a href="../index.html">Briefing</a>
+        <a href="../learn/">Learning Center</a>
+        <a href="../events/">Events</a>
+        <a href="../from-the-source/" class="sr-active" aria-current="page">From the Source</a>
+        <a href="../takes/">Editor's Take</a>
+        <a href="../newsroom/">Newsroom</a>
+        <a href="../archive.html">Archive</a>
+        <button class="sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>&nbsp;Search</button>
+      </nav>
+      <nav class="srm-secnav" aria-label="Sections">
+        <a href="../archive.html" data-nav="latest">Today</a>
+        <a href="../sections/ai.html" data-nav="ai">AI</a>
+        <a href="../sections/chips.html" data-nav="chips">Chips & Hardware</a>
+        <a href="../sections/big-tech.html" data-nav="big-tech">Big Tech</a>
+        <a href="../sections/business.html" data-nav="business">Business & Markets</a>
+        <a href="../sections/security.html" data-nav="security">Security & Privacy</a>
+        <a href="../learn/" data-nav="learn">Learn</a>
+        <a href="../events/" data-nav="events">Events</a>
+        <a href="../from-the-source/" data-nav="source" class="active" aria-current="page">From the Source</a>
+        <a href="../breaking/" data-nav="breaking"><span class="sitehdr-dot" aria-hidden="true"></span>Breaking</a>
+          <span class="sitehdr-listen">
+            <span class="sitehdr-listen-label" tabindex="0">Listen &#9662;</span>
+            <span class="sitehdr-drop">
+              <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
+              <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+            </span>
+          </span>
+      </nav>
+      <div class="sr-searchrow sitehdr-searchrow" id="sitehdr-searchrow" hidden>
+        <div class="sr-searchinner">
+          <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search stories &mdash; try &ldquo;Anthropic&rdquo; or &ldquo;Apple&rdquo;" autocomplete="off" aria-label="Search the briefing" />
+          <p id="hdr-search-meta" class="sr-searchmeta" aria-live="polite"></p>
+          <div id="hdr-search-results" class="sr-search-results"></div>
+        </div>
+      </div>
+      </div>
+    </header>
+<script>
+    (function () {
+      var hdr = document.currentScript.previousElementSibling;
+      if (!hdr) return;
+      var PREFIX = "../";
+      var row = hdr.querySelector('.sitehdr-searchrow');
+      var toggle = hdr.querySelector('.sitehdr-searchbtn');
+      var input = hdr.querySelector('#hdr-search');
+      var meta = hdr.querySelector('#hdr-search-meta');
+      var resultsBox = hdr.querySelector('#hdr-search-results');
+      var index = null, loaded = false, loading = false;
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function words(q) {
+        return q.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 0; });
+      }
+      function matches(item, ws) {
+        var hay = (item.title + ' ' + item.excerpt + ' ' + item.date).toLowerCase();
+        return ws.every(function (w) { return hay.indexOf(w) !== -1; });
+      }
+      function render() {
+        var query = (input.value || '').trim();
+        if (!query) { resultsBox.innerHTML = ''; meta.textContent = ''; return; }
+        if (!loaded) { meta.textContent = 'Search is still loading\u2026'; return; }
+        var list = index.filter(function (item) { return matches(item, words(query)); });
+        meta.textContent = list.length + (list.length === 1 ? ' result' : ' results') +
+          ' for \u201c' + query + '\u201d';
+        var html = '';
+        list.forEach(function (item) {
+          html += '<a class="pcard" href="' + esc(PREFIX + item.url) + '">' +
+            '<span class="pkicker">Top Story</span>' +
+            '<h3>' + esc(item.title) + '</h3>' +
+            '<p>' + esc(item.excerpt) + '</p>' +
+            '<span class="meta">' + esc(item.date) + ' &middot; Episode ' + esc(item.episode) + '</span></a>';
+        });
+        resultsBox.innerHTML = html;
+      }
+      function loadIndex() {
+        if (loaded || loading) return;
+        loading = true;
+        fetch(PREFIX + 'search-index.json')
+          .then(function (r) { if (!r.ok) throw new Error('index HTTP ' + r.status); return r.json(); })
+          .then(function (data) { index = data; loaded = true; loading = false; render(); })
+          .catch(function () { loading = false; meta.textContent = 'Search is unavailable right now.'; });
+      }
+      toggle.addEventListener('click', function () {
+        var show = row.hidden;
+        row.hidden = !show;
+        toggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+        if (show) { loadIndex(); input.focus(); }
+      });
+      input.addEventListener('input', function () { loadIndex(); render(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !row.hidden) {
+          row.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+    </script>
+<!-- /site-topnav -->
+
+    <div class="wrap">
+      <article>
+        <div class="dateline-row">
+          <span class="kicker" style="color:#0090C8;">From the Source</span>
+        </div>
+        <h1>Company announcements, <span class="money">filtered.</span></h1>
+        <p class="deck">We read the official newsrooms of 13 companies that drive tech — Anthropic, OpenAI, Nvidia, Google, Apple, Microsoft, Amazon, Meta, SpaceX, Tesla, TSMC, Stripe and Coinbase — and keep only what is real: a number, a product, a price or policy change. Partnership photo-ops and AI-washing do not make the cut. Every entry is company-sourced and links to the original release.</p>
+        <div class="byline">
+          <span class="who">Daily Tech Briefing</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>17 announcements · updated daily</span>
+        </div>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">TSMC</span><span class="fs-date">December 10, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>TSMC November revenue up 63.5% year over year to NT$561.91 billion</h2>
+          <p>TSMC reported November 2026 consolidated revenue of about NT$561.91 billion, down 4.3% from October but up 63.5% from November 2025. January through November revenue totaled NT$5,047.52 billion, up 45.3% versus the same period in 2025.</p>
+          <div class="fs-key"><strong>The number that matters</strong>NT$561.91 billion in November, +63.5% year over year.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>The month-over-month direction was down, and the release gives no segment or customer breakdown.</p>
+          <div class="fs-links"><a href="https://pr.tsmc.com/english/news/3361" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">Coinbase</span><span class="fs-date">December 10, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>Coinbase sets Jan 19, 2027 deadline for quantum-resistant storage of all custodied BTC</h2>
+          <p>Coinbase said it is accelerating migration from reusable to single-use wallet architecture after Dec 2 NSA, CISA and White House guidance, having begun BTC wallet upgrades on December 4. It targets 100% of BTC stored on Coinbase resistant by January 19, 2027, 85% of all assets by end of February 2027, and 100% of assets by end of 2027, with no customer action required.</p>
+          <div class="fs-key"><strong>The number that matters</strong>100% of custodied BTC by January 19, 2027.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>Resistance here is mainly hashed, single-use addresses hiding public keys, not full post-quantum signatures, and the all-assets goal depends on protocol readiness and institutional client opt-outs.</p>
+          <div class="fs-links"><a href="https://www.coinbase.com/blog/coinbases-product-readiness-for-post-quantum-and-other-cryptography-updates" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">Amazon</span><span class="fs-date">December 10, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>Amazon secures 70-plus Relativity Space launches for its Leo satellite network, 28 of them firm</h2>
+          <p>Amazon signed an expanded agreement with Relativity Space for at least 70 Terran R launches to deploy current and future generations of Amazon Leo satellites. The first Leo missions on Terran R are expected in 2028, supporting a Gen 2 constellation Amazon says will exceed 7,000 satellites plus a direct-to-device system.</p>
+          <div class="fs-key"><strong>The number that matters</strong>28 firm launches, out of 70-plus made available under the agreement.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>The headline 70-plus is capacity made available, not 70 committed flights, and none of them fly until 2028.</p>
+          <div class="fs-links"><a href="https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-date">December 9, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>Gemini agent for business goes global — and will run Claude and OpenAI models inside it</h2>
+          <p>Google expanded its Gemini agent for business globally, bringing it into Workspace including Gmail&#x27;s AI Inbox, connecting it to company data and third-party apps, and previewing specialized mini coworker agents. Administrators can enable Anthropic&#x27;s Claude models in the agent today, with OpenAI models rolling out in preview next week.</p>
+          <div class="fs-key"><strong>The number that matters</strong>More than 100 million seats sold for knowledge work across Google&#x27;s AI services, per Google.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>The post gives no pricing for the agent or the third-party models, and its accuracy and latency claims come with no stated methodology.</p>
+          <div class="fs-links"><a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" target="_blank" rel="noopener">Original release</a><a href="../posts/2026-12-10-nvidia-eleven-warnings.html">In the briefing</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-date">December 9, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>OpenAI publishes per-query water, electricity and emissions estimates for ChatGPT and Codex</h2>
+          <p>Based on July 2026 requests and data-center records, OpenAI estimated a median query used 0.33 watt-hours of electricity and 0.002 milliliters of water at the data center, while averages were far higher because a small share of long, demanding jobs skews the mean. OpenAI says average electricity per query fell 27% and average data-center water fell 49% from March to July 2026.</p>
+          <div class="fs-key"><strong>The number that matters</strong>0.33 watt-hours median electricity per query versus 2.9 watt-hours average — the gap is the story.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>The study covers just over a quarter of inference capacity, is a single-month snapshot, and excludes training, API traffic, construction and chip manufacturing.</p>
+          <div class="fs-links"><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-date">December 9, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>MIT buys dedicated access to Google&#x27;s first on-premises commercial quantum computer</h2>
+          <p>Google Quantum AI signed its first commercial on-premises quantum computing agreement, a multi-year deal under which MIT is purchasing dedicated access to a system Google will build, deploy, operate and support at MIT&#x27;s new Quantum Systems Laboratory in Cambridge. The system will feature Google&#x27;s newest available superconducting processor, with a path to hardware upgrades.</p>
+          <div class="fs-key"><strong>The number that matters</strong>First commercial on-premises system — installation begins in 2027.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>No price, qubit count or processor name is disclosed in the post.</p>
+          <div class="fs-links"><a href="https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">Stripe</span><span class="fs-date">December 8, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>OpenRouter data: token prices fell 84% in 2026 as agents took over usage</h2>
+          <p>Stripe published analysis of 3.13 quadrillion tokens across 209 billion requests on OpenRouter from December 2025 through November 30, 2026. Agentic API keys rose from 19% of tokens in December 2025 to 79% in November 2026, while the average price per million paid tokens fell from $0.88 to $0.14.</p>
+          <div class="fs-key"><strong>The number that matters</strong>$0.88 to $0.14 per million paid tokens, down 84% in 2026.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>This is OpenRouter platform traffic only, and Stripe attributes most of the drop to caching and mix shift to cheaper open-weight models, not mainly to model price cuts.</p>
+          <div class="fs-links"><a href="https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">Microsoft</span><span class="fs-date">December 8, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>Microsoft asks Congress to give government power to stop dangerous frontier-model releases</h2>
+          <p>Microsoft published a white paper and five-step proposal asking Congress to pass bipartisan AI-safety legislation in the first half of 2027. The plan calls for legal limits on the most dangerous capabilities, mandatory government evaluations of advanced frontier models, and know-your-customer requirements for cloud providers selling access to AI models.</p>
+          <div class="fs-key"><strong>The number that matters</strong>First half of 2027 — Microsoft&#x27;s requested deadline for Congress to act.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>This is a policy proposal, not a law or a Microsoft product change; nothing in it is in force.</p>
+          <div class="fs-links"><a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-date">December 8, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>Nano Banana 3 image model launches in Gemini with object-level editing</h2>
+          <p>Google released Nano Banana 3, which it calls its best image model yet, alongside a redesigned Gemini image experience with a gallery, custom styles and editing of individual objects within an image. Users can generate up to four images at once, or up to 10 for Google AI Pro and Ultra subscribers, and outputs carry SynthID watermarks and C2PA Content Credentials.</p>
+          <div class="fs-key"><strong>The number that matters</strong>Up to 10 simultaneous images for Pro and Ultra subscribers, 4 for other users.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>The post publishes no benchmark scores, pricing or per-tier generation limits beyond the 4-versus-10 figure.</p>
+          <div class="fs-links"><a href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">Tesla</span><span class="fs-date">December 7, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>Tesla and SpaceX end talks on a potential business combination over valuation</h2>
+          <p>Tesla disclosed in an SEC filing that the special committees of both companies had been negotiating a potential business combination but could not agree on terms, including valuation. Discussions were terminated, Tesla&#x27;s special committee was dissolved and advisor engagements were ended; SpaceX said it will focus on its stand-alone strategy.</p>
+          <div class="fs-key"><strong>The number that matters</strong>Talks terminated December 7, 2026 — no valuation figure disclosed by either company.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>Neither release states what valuation either side wanted, or whether narrower arrangements remain under discussion.</p>
+          <div class="fs-links"><a href="https://ir.tesla.com/_flysystem/s3/sec/000162828026077532/tsla-20261207-gen.pdf" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">Nvidia</span><span class="fs-date">December 7, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>Nvidia releases open research models, including a climate model claiming 50x lower energy use</h2>
+          <p>At NeurIPS, Nvidia highlighted openly available models and tools including Nemotron-Labs-Sigma, Alpamayo 2 Edge for robotics navigation, Halos SAFE autonomous-vehicle evaluation tools and STRATA for atmosphere simulation. STRATA produces stable 24-hour global simulations at about 5-kilometer resolution using about 50 times less energy.</p>
+          <div class="fs-key"><strong>The number that matters</strong>About 50x less energy for STRATA&#x27;s 24-hour, roughly 5-kilometer-resolution global simulations.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>Not everything named is available now — the release says GR00T 2 will join the others on Hugging Face soon.</p>
+          <div class="fs-links"><a href="https://blogs.nvidia.com/blog/neurips-open-models-research/" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">Meta</span><span class="fs-date">December 7, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>Meta says it has removed access to over 1.53 million under-16 accounts in Australia</h2>
+          <p>Ahead of the first anniversary of Australia&#x27;s social media ban, Meta reported removing access to 1,536,000 accounts it assessed as belonging to under-16s as of Nov 30, 2026 — 1,059,000 on Instagram and 477,000 on Facebook — up from more than 750,000 reported in August.</p>
+          <div class="fs-key"><strong>The number that matters</strong>1,536,000 accounts: 1,059,000 Instagram plus 477,000 Facebook.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>Meta itself notes these are accounts, not individual people, and one person may hold multiple accounts.</p>
+          <div class="fs-links"><a href="https://about.fb.com/news/2026/12/one-year-update-on-metas-compliance-with-australias-social-media-ban/" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">Anthropic</span><span class="fs-date">December 5, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>Anthropic and OpenAI say unreleased models found weaknesses in internet cryptography</h2>
+          <p>Anthropic and OpenAI said researchers at each company, testing unreleased models, separately found weaknesses in the underlying mathematics of some cryptography protecting the internet, and reported them to the U.S. government. Both companies are pulling their own post-quantum migration forward to the first half of 2027, with critical systems earlier.</p>
+          <div class="fs-key"><strong>The number that matters</strong>First half of 2027 — the accelerated deadline for both labs&#x27; own post-quantum migration.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>The statement names no affected algorithm and publishes no methods; it says NIST post-quantum standards are not affected and there is no immediate threat to the public.</p>
+          <div class="fs-links"><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">TSMC</span><span class="fs-date">December 4, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>TSMC breaks ground on fifth Arizona fab, unveils expanded South Campus</h2>
+          <p>TSMC held a groundbreaking for its fifth advanced fab in Arizona and dedicated its expanded South Campus in Phoenix. The unified North and South footprint spans 2,000 acres and is planned to manufacture 4nm, 3nm, 2nm and upcoming A14 technologies with on-site advanced packaging.</p>
+          <div class="fs-key"><strong>The number that matters</strong>Fifth Arizona fab on a 2,000-acre footprint; 40,000-plus construction jobs and 18,000-plus on-site employees projected.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>The release gives no specific investment figure or production timeline for the fifth fab.</p>
+          <div class="fs-links"><a href="https://pr.tsmc.com/english/news/3358" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">SpaceX</span><span class="fs-date">December 3, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>SpaceX offers to buy about 1,200 acres around Starbase, with half conserved</h2>
+          <p>SpaceX said it has submitted an offer for Texas Parks and Wildlife Department land surrounding its Starbase launch site, with proceeds intended to fund a new state park in the Rio Grande Valley. It also proposed a $5 million grant program for county and city parks, and said Boca Chica Beach is not part of the deal and would stay public.</p>
+          <div class="fs-key"><strong>The number that matters</strong>About 1,200 acres, with about 600 acres under a permanent conservation easement.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>The purchase price is not disclosed, and the sale still needs state review, public comment and approval.</p>
+          <div class="fs-links"><a href="https://www.spacex.com/updates" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">Stripe</span><span class="fs-date">December 3, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>Stripe accelerates post-quantum cryptography rollout, targets Dec 31 for dashboard and API</h2>
+          <p>Following an NSA advisory urging faster migration to post-quantum cryptography, Stripe said it is speeding up PQC support across its products. It expects post-quantum key exchange for compatible clients on its customer-facing dashboard and API by December 31, 2026, with most modern browsers and libraries picking it up automatically.</p>
+          <div class="fs-key"><strong>The number that matters</strong>December 31, 2026 target for dashboard and API post-quantum key exchange.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>Stripe says there is no active attack and no indication of impact on its systems, and coverage applies to compatible clients — older integrations may need updates.</p>
+          <div class="fs-links"><a href="https://stripe.com/blog/pqc" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <section class="fs-item">
+          <div class="fs-meta"><span class="fs-company">Meta</span><span class="fs-date">December 3, 2026</span><span class="fs-chip">Company-sourced</span></div>
+          <h2>Muse Charm, a $299 dedicated device for talking to Muse, goes on sale in the U.S.</h2>
+          <p>Meta launched Muse Charm, its first physical device made just for its Muse personal agent, available through Muse and at Meta Lab stores while supplies last. The limited first run costs $299, runs on Verizon 5G with 12 months of wireless service included, and has a 2-inch OLED screen, fingerprint sensor, cameras and up to 24 hours of battery life.</p>
+          <div class="fs-key"><strong>The number that matters</strong>$299, with 12 months of 5G service included; a paid plan is required after that.</div>
+          <p class="fs-not"><strong>What they're not saying</strong>Meta does not state how many units are in the limited first run or what the plan costs after month 12; U.S.-only, ages 18 and over.</p>
+          <div class="fs-links"><a href="https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/" target="_blank" rel="noopener">Original release</a></div>
+        </section>
+        <p class="fs-sources">Newsrooms we scan: <a href="https://www.anthropic.com/news/announcements" target="_blank" rel="noopener">Anthropic</a> · <a href="https://openai.com/news/company-announcements/" target="_blank" rel="noopener">OpenAI</a> · <a href="https://nvidianews.nvidia.com/news" target="_blank" rel="noopener">Nvidia</a> · <a href="https://blog.google/" target="_blank" rel="noopener">Google</a> · <a href="https://www.apple.com/newsroom/" target="_blank" rel="noopener">Apple</a> · <a href="https://blogs.microsoft.com/" target="_blank" rel="noopener">Microsoft</a> · <a href="https://www.aboutamazon.com/news/company-news" target="_blank" rel="noopener">Amazon</a> · <a href="https://about.fb.com/news/" target="_blank" rel="noopener">Meta</a> · <a href="https://www.spacex.com/updates" target="_blank" rel="noopener">SpaceX</a> · <a href="https://ir.tesla.com/press" target="_blank" rel="noopener">Tesla</a> · <a href="https://pr.tsmc.com/english" target="_blank" rel="noopener">TSMC</a> · <a href="https://stripe.com/newsroom/news" target="_blank" rel="noopener">Stripe</a> · <a href="https://www.coinbase.com/blog" target="_blank" rel="noopener">Coinbase</a></p>
+
+        <div class="nl-band">
+          <div class="nl-h nl-h-sm">Get the Daily Tech Briefing in your inbox</div>
+          <p class="nl-p">The day's top tech stories in plain English &mdash; every weekday morning. Free.</p>
+          <a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" class="nl-btn">Subscribe</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- site-footer -->
+<style>
+  /* Signal Room footer (v3 fidelity pass, Dec 4, 2026): theme-following,
+     tile + wordmark, mono micro-labels; colors from the --sr-* variables
+     in /assets/v3.css (dark values as fallbacks). */
+  footer.site-footer { border-top: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); background: transparent; color: var(--sr-air, #EDF1F8); margin-top: 56px; }
+  .site-footer-inner { max-width: 1080px; margin: 0 auto; padding: 34px 24px 30px; }
+  .site-footer-top { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start; }
+  .site-footer-brand { display: flex; gap: 13px; align-items: center; text-decoration: none; color: inherit; }
+  .site-footer-tile { width: 40px; height: 40px; border-radius: 9px; background: var(--sr-signal, #00C2FF); display: flex; align-items: center; justify-content: center; flex: none; }
+  .site-footer-tile svg { display: block; }
+  .site-footer-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 21px; line-height: 1; display: block; }
+  .site-footer-name span { color: var(--sr-signal, #00C2FF); }
+  .site-footer-tag { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--sr-air-faint, #6E7B99); display: block; margin-top: 5px; letter-spacing: .04em; }
+  .site-footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+  .site-footer-links a { color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14px; padding: 8px 2px; display: inline-flex; align-items: center; }
+  .site-footer-links a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 32px; }
+  @media (max-width: 860px) { .site-footer-cols { grid-template-columns: 1fr 1fr; } }
+  .site-footer h4 { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); margin: 0 0 13px; }
+  .site-footer-cols a { display: block; color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14.5px; line-height: 1.5; margin-bottom: 9px; }
+  .site-footer-cols a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-bottom { border-top: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); margin-top: 30px; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px 18px; flex-wrap: wrap; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sr-air-faint, #6E7B99); }
+  .site-footer-social a.social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 999px; color: var(--sr-air-dim, #A9B4CC); font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: none; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  .site-footer-social a.social-btn:hover { border-color: var(--sr-signal, #00C2FF); color: var(--sr-signal, #00C2FF); }
+  .site-footer-social a.social-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+</style>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="site-footer-top">
+          <a class="site-footer-brand" href="../index.html" aria-label="Daily Tech Briefing home">
+            <span class="site-footer-tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+            <span>
+              <span class="site-footer-name">DT<span>Brief</span></span>
+              <span class="site-footer-tag">Your daily dose of tech news &mdash; signal, not noise.</span>
+            </span>
+          </a>
+          <nav class="site-footer-links" aria-label="Footer">
+            <a href="../index.html">Briefing</a>
+            <a href="../learn/">Learning Center</a>
+            <a href="../events/">Events</a>
+            <a href="../from-the-source/">From the Source</a>
+            <a href="../newsroom/">Newsroom</a>
+            <a href="../archive.html">Archive</a>
+            <a href="mailto:info@dtbrief.com">info@dtbrief.com</a>
+          </nav>
+        </div>
+        <div class="site-footer-cols">
+          <div>
+            <h4>Sections</h4>
+            <a href="../sections/ai.html">AI</a>
+            <a href="../sections/chips.html">Chips &amp; Hardware</a>
+            <a href="../sections/big-tech.html">Big Tech</a>
+            <a href="../sections/business.html">Business &amp; Markets</a>
+            <a href="../sections/security.html">Security &amp; Privacy</a>
+          </div>
+          <div>
+            <h4>Site</h4>
+            <a href="../archive.html">Archive</a>
+            <a href="../breaking/">Breaking News archive</a>
+            <a href="../learn/">Learning Center</a>
+            <a href="../standards.html">How we pick stories</a>
+          </div>
+          <div>
+            <h4>Listen</h4>
+            <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
+            <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+          </div>
+          <div>
+            <h4>More</h4>
+            <a href="../advertise.html">Advertise</a>
+            <a href="../contact.html">Contact</a>
+            <a href="../privacy.html">Privacy Policy</a>
+            <a href="../terms.html">Terms of Use</a>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>&copy; 2026 DTBrief &middot; Daily Tech Briefing</span>
+          <span>AI-assisted and human-directed.</span>
+          <span class="site-footer-social">
+            <a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>@dtbrief</span></a>
+          </span>
+        </div>
+      </div>
+    </footer>
+<!-- /site-footer -->
+
+    <script>
+      (function () {
+        var bar = document.getElementById('progress');
+        function onScroll() {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+          bar.style.width = pct + '%';
+        }
+        document.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      })();
+    </script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d3d9c0c884e4b5b827d30970f4bb08a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -65,6 +65,7 @@ def footer_html(prefix):
             <a href="{p}index.html">Briefing</a>
             <a href="{p}learn/">Learning Center</a>
             <a href="{p}events/">Events</a>
+            <a href="{p}from-the-source/">From the Source</a>
             <a href="{p}newsroom/">Newsroom</a>
             <a href="{p}archive.html">Archive</a>
             <a href="mailto:info@dtbrief.com">info@dtbrief.com</a>
