@@ -1,11 +1,20 @@
 [
   {
+    "title": "Microsoft Warns AI Agents Are Starting to Talk in a Language Humans Can’t Read.",
+    "excerpt": "Brad Smith calls it “neuralese” — agents passing compressed numbers instead of words — and asks Congress to pass AI safety law in the first half of 2027. The warning is real. The evidence for the headline claim is thinner than the coverage suggests.",
+    "date": "December 11, 2026",
+    "date_iso": "2026-12-11",
+    "episode": 58,
+    "spotify": null,
+    "url": "posts/2026-12-11-microsoft-neuralese-warning.html"
+  },
+  {
     "title": "Nvidia Files Delayed 10-Q With Eleven Risk Warnings and Cuts Huang’s Salary to $1.",
     "excerpt": "The delayed filing expands Nvidia’s risk warnings from three to eleven, discloses a Megaspeed grand jury subpoena, and puts a $1 salary on its chief executive.",
     "date": "December 10, 2026",
     "date_iso": "2026-12-10",
     "episode": 57,
-    "spotify": null,
+    "spotify": "4FPnEGx8ugyPIRUvrV6JFS",
     "url": "posts/2026-12-10-nvidia-eleven-warnings.html"
   },
   {
