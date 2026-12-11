@@ -1,71 +1,123 @@
 {
- "generated_at": "2026-12-10T13:07:09+00:00",
- "latest_run": "2026-12-08-daily",
+ "generated_at": "2026-12-11T10:15:46+00:00",
+ "latest_run": "2026-12-11-daily",
  "today": {
-  "date": "2026-12-10",
-  "ep": 57,
+  "date": "2026-12-11",
+  "ep": 58,
   "kind": "daily",
-  "title": "Nvidia's eleven warnings, Google's Gemini minis & Exa's $7B agent search",
-  "duration": "11:23",
-  "qc_dev": 17.9,
-  "spotify": "https://open.spotify.com/episode/4FPnEGx8ugyPIRUvrV6JFS",
-  "post": "https://dtbrief.com/posts/2026-12-10-nvidia-eleven-warnings.html",
+  "title": "Microsoft's neuralese warning, Anthropic's secret language & Amodei's Person of the Year",
+  "duration": "11:24",
+  "qc_dev": 19.2,
+  "spotify": "https://open.spotify.com/episode/5wESeA7UPIWxbtq34pbpqz",
+  "post": "https://dtbrief.com/posts/2026-12-11-microsoft-neuralese-warning.html",
   "lesson": {
-   "title": "Agent Search, Explained: The Search Engine Built for Machines, Not People",
-   "url": "https://dtbrief.com/learn/2026-12-10-agent-search-explained.html"
+   "title": "Neuralese, Explained: The Machine Language Humans Can't Read",
+   "url": "https://dtbrief.com/learn/2026-12-11-neuralese-explained.html"
   }
  },
  "floor": [
   {
    "agent": "Scout",
-   "state": "idle",
-   "last": null,
-   "ts": null
+   "state": "done",
+   "last": "Overnight scan complete \u2014 10 stories picked, neuralese leads",
+   "ts": "2026-12-11T10:12:43+00:00"
   },
   {
    "agent": "Editor",
-   "state": "idle",
-   "last": null,
-   "ts": null
+   "state": "done",
+   "last": "Briefing written \u2014 10 stories, neuralese Story 1 per Pepe's Dec 10 order",
+   "ts": "2026-12-11T10:12:44+00:00"
   },
   {
    "agent": "Writer",
-   "state": "idle",
-   "last": null,
-   "ts": null
+   "state": "done",
+   "last": "Script written \u2014 1,675 words for Melody",
+   "ts": "2026-12-11T10:12:44+00:00"
   },
   {
    "agent": "Anchor",
-   "state": "idle",
-   "last": null,
-   "ts": null
+   "state": "done",
+   "last": "Narration recorded \u2014 11:24, Melody",
+   "ts": "2026-12-11T10:12:44+00:00"
   },
   {
    "agent": "QC",
-   "state": "idle",
-   "last": null,
-   "ts": null
+   "state": "done",
+   "last": "Duration check passed \u2014 684s vs 679s expected (+0.7%), no loop",
+   "ts": "2026-12-11T10:12:44+00:00"
   },
   {
    "agent": "Mixer",
-   "state": "idle",
-   "last": null,
-   "ts": null
+   "state": "done",
+   "last": "Music bed ducked, mastered to -16 LUFS",
+   "ts": "2026-12-11T10:12:44+00:00"
   },
   {
    "agent": "Publisher",
    "state": "done",
-   "last": "Ep. 55 live on Spotify at 5:04 AM",
-   "ts": "2026-12-08T05:04:00-05:00"
+   "last": "Ep. 58 live on Spotify at 5:14 AM",
+   "ts": "2026-12-11T10:15:35+00:00"
   },
   {
    "agent": "Teacher",
-   "state": "done",
-   "last": "Lesson 21 Interoperable Context live; homepage + post live; X thread blocked by 403",
-   "ts": "2026-12-08T06:20:00-05:00"
+   "state": "idle",
+   "last": null,
+   "ts": null
   }
  ],
  "stream": [
+  {
+   "ts": "2026-12-11T10:15:35+00:00",
+   "run": "2026-12-11-daily",
+   "agent": "Publisher",
+   "event": "done",
+   "summary": "Ep. 58 live on Spotify at 5:14 AM",
+   "links": {
+    "spotify": "https://open.spotify.com/episode/5wESeA7UPIWxbtq34pbpqz"
+   }
+  },
+  {
+   "ts": "2026-12-11T10:12:44+00:00",
+   "run": "2026-12-11-daily",
+   "agent": "Mixer",
+   "event": "done",
+   "summary": "Music bed ducked, mastered to -16 LUFS"
+  },
+  {
+   "ts": "2026-12-11T10:12:44+00:00",
+   "run": "2026-12-11-daily",
+   "agent": "QC",
+   "event": "done",
+   "summary": "Duration check passed \u2014 684s vs 679s expected (+0.7%), no loop"
+  },
+  {
+   "ts": "2026-12-11T10:12:44+00:00",
+   "run": "2026-12-11-daily",
+   "agent": "Anchor",
+   "event": "done",
+   "summary": "Narration recorded \u2014 11:24, Melody"
+  },
+  {
+   "ts": "2026-12-11T10:12:44+00:00",
+   "run": "2026-12-11-daily",
+   "agent": "Writer",
+   "event": "done",
+   "summary": "Script written \u2014 1,675 words for Melody"
+  },
+  {
+   "ts": "2026-12-11T10:12:44+00:00",
+   "run": "2026-12-11-daily",
+   "agent": "Editor",
+   "event": "done",
+   "summary": "Briefing written \u2014 10 stories, neuralese Story 1 per Pepe's Dec 10 order"
+  },
+  {
+   "ts": "2026-12-11T10:12:43+00:00",
+   "run": "2026-12-11-daily",
+   "agent": "Scout",
+   "event": "done",
+   "summary": "Overnight scan complete \u2014 10 stories picked, neuralese leads"
+  },
   {
    "ts": "2026-12-08T06:20:00-05:00",
    "run": "2026-12-08-daily",
@@ -377,76 +429,23 @@
    "agent": "Publisher",
    "event": "done",
    "summary": "Ep. 27 published \u2014 Weekly Recap: The AI trade implodes, voters vs. data centers & Binance's $6.3B heist"
-  },
-  {
-   "ts": "2026-11-06T07:00:00-05:00",
-   "run": "2026-11-06-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 26 published \u2014 The AI trade implodes, GPT-6 Cyber goes Critical & OpenAI drops data-center NDAs",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/1hSNGBTHB5l6pZfJjE1GWC"
-   }
-  },
-  {
-   "ts": "2026-11-05T07:00:00-05:00",
-   "run": "2026-11-05-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 25 published \u2014 OpenAI and Meta's coding-agent deals, Uber's four AI rides & ChatGPT's GIFs",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/5Cmn4t9sMHoHQHtIbLcBjM"
-   }
-  },
-  {
-   "ts": "2026-11-04T07:00:00-05:00",
-   "run": "2026-11-04-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 24 published \u2014 AMD's record quarter, Meta's $15B bet & CrowdStrike's $500M security spree",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/3lbg6ab3ciDAQyGrj7xX3t"
-   }
-  },
-  {
-   "ts": "2026-11-03T07:00:00-05:00",
-   "run": "2026-11-03-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 23 published \u2014 Apple's record quarter, Marvell's $115B bet & North Korea's Binance denial",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/2nR3qiQU4ww029kJuBh1eh"
-   }
-  },
-  {
-   "ts": "2026-11-02T07:00:00-05:00",
-   "run": "2026-11-02-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 22 published \u2014 OpenAI's $11B shortfall, Google's orbital AI & Apple's earnings test",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/2aKD5BzkPcYQkJivDLP9JF"
-   }
-  },
-  {
-   "ts": "2026-10-31T07:00:00-05:00",
-   "run": "2026-10-31-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 21 published \u2014 Weekly Recap: Anthropic's Trillion-Dollar IPO, DoorDash's $17B Deal & Binance Heist"
-  },
-  {
-   "ts": "2026-10-30T07:00:00-05:00",
-   "run": "2026-10-30-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 20 published \u2014 DoorDash's $17B Instacart deal, Binance's $6.3B heist & Mistral's trillion-parameter model",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/45MfqBGI0z4Ud4fBJtWVLy"
-   }
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-11",
+   "ep": 58,
+   "kind": "daily",
+   "title": "Microsoft's neuralese warning, Anthropic's secret language & Amodei's Person of the Year",
+   "duration": "11:24",
+   "qc_dev": 19.2,
+   "spotify": "https://open.spotify.com/episode/5wESeA7UPIWxbtq34pbpqz",
+   "post": "https://dtbrief.com/posts/2026-12-11-microsoft-neuralese-warning.html",
+   "lesson": {
+    "title": "Neuralese, Explained: The Machine Language Humans Can't Read",
+    "url": "https://dtbrief.com/learn/2026-12-11-neuralese-explained.html"
+   }
+  },
   {
    "date": "2026-12-10",
    "ep": 57,

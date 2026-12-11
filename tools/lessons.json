@@ -1,5 +1,20 @@
 [
   {
+    "date": "2026-12-11",
+    "date_long": "December 11, 2026",
+    "slug": "2026-12-11-neuralese-explained",
+    "title": "Neuralese, Explained: The Machine Language Humans Can't Read",
+    "deck_short": "AI agents are starting to talk in numbers humans can't read &mdash; what neuralese is, and what is actually proven.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "Two robot agents exchanging glowing streams of numbers and vectors between them while a human observer stands outside the exchange, unable to read it",
+      "caption": "Neuralese is not a secret spoken language. It is agents exchanging compressed numbers instead of words &mdash; efficient for machines, unreadable to people.",
+      "index_alt": "Two AI agents exchanging streams of numbers while a human looks on",
+      "index_caption": "Today&rsquo;s lesson: neuralese &mdash; the machine language humans can&rsquo;t read.",
+      "src": "assets/neuralese-hero.webp"
+    }
+  },
+  {
     "date": "2026-12-10",
     "date_long": "December 10, 2026",
     "slug": "2026-12-10-agent-search-explained",
