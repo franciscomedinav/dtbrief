@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T10:15:46+00:00",
+ "generated_at": "2026-12-11T13:07:03+00:00",
  "latest_run": "2026-12-11-daily",
  "today": {
   "date": "2026-12-11",
@@ -60,12 +60,23 @@
   },
   {
    "agent": "Teacher",
-   "state": "idle",
-   "last": null,
-   "ts": null
+   "state": "done",
+   "last": "Lesson 24 Neuralese live; homepage + post live",
+   "ts": "2026-12-11T11:13:46+00:00"
   }
  ],
  "stream": [
+  {
+   "ts": "2026-12-11T11:13:46+00:00",
+   "run": "2026-12-11-daily",
+   "agent": "Teacher",
+   "event": "done",
+   "summary": "Lesson 24 Neuralese live; homepage + post live",
+   "links": {
+    "post": "https://dtbrief.com/posts/2026-12-11-microsoft-neuralese-warning.html",
+    "lesson": "https://dtbrief.com/learn/2026-12-11-neuralese-explained.html"
+   }
+  },
   {
    "ts": "2026-12-11T10:15:35+00:00",
    "run": "2026-12-11-daily",
@@ -422,13 +433,6 @@
    "links": {
     "spotify": "https://open.spotify.com/episode/6RJJ1M4PQsJfdrhHGlWCYl"
    }
-  },
-  {
-   "ts": "2026-11-07T07:00:00-05:00",
-   "run": "2026-11-07-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 27 published \u2014 Weekly Recap: The AI trade implodes, voters vs. data centers & Binance's $6.3B heist"
   }
  ],
  "runs": [
