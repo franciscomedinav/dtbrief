@@ -391,6 +391,27 @@ body.sr-home, .sr-statusbar, .sr-card, .sr-player, .sr-pipeline-box, .sr-lesson-
   .sr-pipe-track::before, .sr-pipe-fill { display: none; }
 }
 @media (max-width: 620px) {
+  /* ---------- mobile compact header (Dec 11, 2026) ----------
+     The episode H1 was falling below the fold on phones: status bar +
+     masthead + wrapping nav + hero padding stacked ~350px before the
+     title even started. These rules tighten only the header stack so
+     the full H1 lands in the first viewport. Desktop untouched. */
+  .sr-statusbar .sr-wrap { flex-wrap: nowrap; overflow-x: auto; gap: 10px; padding-top: 7px; padding-bottom: 7px; scrollbar-width: none; }
+  .sr-statusbar .sr-wrap::-webkit-scrollbar { display: none; }
+  .sr-statusbar .sr-wrap span, .sr-statusbar .sr-wrap a { white-space: nowrap; }
+  .sr-masthead { padding-top: 14px; }
+  .sr-mast-top { gap: 10px; }
+  .sr-brand { gap: 10px; }
+  .sr-brand-tile { width: 40px; height: 40px; border-radius: 8px; }
+  .sr-brand-name { font-size: 24px; }
+  .sr-brand-tag { display: none; }
+  .sr-mast-right { gap: 8px; }
+  nav.sr-mainnav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  nav.sr-mainnav::-webkit-scrollbar { display: none; }
+  nav.sr-mainnav a, nav.sr-mainnav button.sr-searchbtn { flex: none; padding: 11px 12px; min-height: 40px; }
+  .sr-hero { padding-top: 16px !important; }
+  .sr-hero-meta { margin-bottom: 10px; gap: 8px; }
+  .sr-hero h1 { font-size: 26px; line-height: 1.15; }
   .sr-grid { grid-template-columns: 1fr; }
   .sr-card.sr-lead { grid-column: span 1; }
   .sr-learn-grid { grid-template-columns: 1fr; }
