@@ -57,6 +57,46 @@
   "entries": [
     {
       "date": "2026-12-10",
+      "company": "Anthropic",
+      "headline": "Anthropic raises its catastrophic-risk ratings and delays its next frontier model's pretraining to January",
+      "summary": "Anthropic published updates to its August Risk Report, raising its assessment of catastrophic risk from misalignment from 'very low' to 'low' and from automated AI R&D from 'low' to 'uncertain,' saying it can no longer confidently call the latter low. It also delayed pretraining of its next frontier model until January while it improves model-weight security and alignment, and said it will delay further if progress is unsatisfactory. The company is also experimenting with a 14-day waiting period before using new frontier models for capabilities research.",
+      "key_number": "Pretraining delayed until January; automated AI R&D risk now 'uncertain,' up from 'low.'",
+      "not_saying": "The update is not based on any internal incident, Anthropic says — the reassessment follows its newest, substantially more capable internal model, and the company still calls 'medium' or 'high' an overstatement.",
+      "source_url": "https://www.anthropic.com/news/risk-report-updates",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-10",
+      "company": "Google",
+      "headline": "Google brings UCP checkout to YouTube Ads, so viewers can buy with Google Pay without leaving the video",
+      "summary": "Google rolled out Universal Commerce Protocol checkout to general availability in YouTube Ads in the U.S., on mobile and living-room screens, letting viewers buy with Google Pay the moment they see a product in an ad. UCP checkout works within Demand Gen and Performance Max campaigns, and Shopify is expanding it to all eligible merchants in the U.S., Canada and Australia, with BigCommerce, Salesforce and Stripe integrations rolling out. Google says hundreds of thousands of brands are already active on UCP across its surfaces.",
+      "key_number": "General availability in U.S. YouTube Ads this week; hundreds of thousands of brands already active on UCP.",
+      "not_saying": "The post gives no figures for completed UCP orders or sales, and merchant onboarding still runs through eligibility and Merchant Center enrollment.",
+      "source_url": "https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-10",
+      "company": "Stripe",
+      "headline": "Stripe launches Provisioning in Claude Duet, letting the agent set up, incorporate and bank a business",
+      "summary": "Stripe expanded its integration with Anthropic's Claude Duet with a new product, Stripe Provisioning, available through Stripe MCP, which lets the agent find, pay for and provision accounts at services such as Vercel, Supabase, Neon and Squarespace to build and deploy an app. Claude Duet can also use Stripe Atlas to incorporate a company and Stripe Treasury to manage business banking, payouts and card spend, all in preview for Stripe businesses.",
+      "key_number": "Provisioning starts with 4 providers — Vercel, Supabase, Neon and Squarespace.",
+      "not_saying": "Everything is in preview, and paid services still require the user's approval, with spending limits the user sets.",
+      "source_url": "https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-10",
+      "company": "Google",
+      "headline": "Google's no-code game maker Playground expands to 30-plus countries and 40-plus languages",
+      "summary": "Google expanded Playground, its browser-based tool for building games by describing them, from the U.S. to more than 30 new countries including India, Canada, Argentina, Chile, Switzerland and South Africa, with support for more than 40 languages. Games built in Playground can be shared by link, ranked on leaderboards or published to the community, and the tool works on mobile and desktop.",
+      "key_number": "30-plus new countries and 40-plus languages, two months after the U.S. launch in October.",
+      "not_saying": "The post says nothing about how many people use Playground or how many games have been made since launch.",
+      "source_url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-10",
       "company": "TSMC",
       "headline": "TSMC November revenue up 63.5% year over year to NT$561.91 billion",
       "summary": "TSMC reported November 2026 consolidated revenue of about NT$561.91 billion, down 4.3% from October but up 63.5% from November 2025. January through November revenue totaled NT$5,047.52 billion, up 45.3% versus the same period in 2025.",
