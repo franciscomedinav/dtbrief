@@ -1,25 +1,146 @@
 [
-  {"lesson": 1, "slug": "2026-11-10-ai-agents-explained.html", "video_id": "yS9MdNYZGdM", "public_et": "2026-12-06T08:23:00-05:00"},
-  {"lesson": 2, "slug": "2026-11-11-vla-robot-brains.html", "video_id": "Z2oksx7_DSw", "public_et": "2026-11-17T18:38:00-05:00"},
-  {"lesson": 3, "slug": "2026-11-12-alphagenome-dna.html", "video_id": "qggaG9OPl2E", "public_et": "2026-11-21T11:09:00-05:00"},
-  {"lesson": 4, "slug": "2026-11-13-neoclouds-explained.html", "video_id": "OIi_ylwU-V8", "public_et": "2026-12-07T08:00:00-05:00"},
-  {"lesson": 5, "slug": "2026-11-16-mixture-of-experts-explained.html", "video_id": "4V1THG6ZZTQ", "public_et": "2026-12-08T08:00:00-05:00"},
-  {"lesson": 6, "slug": "2026-11-17-model-distillation-explained.html", "video_id": "TJCHTLKKEUI", "public_et": "2026-12-09T08:00:00-05:00"},
-  {"lesson": 7, "slug": "2026-11-18-on-device-ai-explained.html", "video_id": "PbRulMwKE2E", "public_et": "2026-12-10T08:00:00-05:00"},
-  {"lesson": 8, "slug": "2026-11-19-world-models-explained.html", "video_id": "NXAvda6RoOA", "public_et": "2026-12-11T08:00:00-05:00"},
-  {"lesson": 9, "slug": "2026-11-20-diffusion-language-models-explained.html", "video_id": "Gv7kb8f77jw", "public_et": "2026-12-12T08:00:00-05:00"},
-  {"lesson": 10, "slug": "2026-11-23-vision-encoders-explained.html", "video_id": "nSSF2cT0WZk", "public_et": "2026-12-12T18:00:00-05:00"},
-  {"lesson": 11, "slug": "2026-11-24-formal-verification-explained.html", "video_id": "z8Gb5ZtNC-Y", "public_et": "2026-12-13T08:00:00-05:00"},
-  {"lesson": 12, "slug": "2026-11-25-quantum-computing-explained.html", "video_id": "MtG3wyGJQ7s", "public_et": "2026-12-13T18:00:00-05:00"},
-  {"lesson": 13, "slug": "2026-11-26-ebpf-explained.html", "video_id": "OAZ1CcYSn0c", "public_et": "2026-12-14T08:00:00-05:00"},
-  {"lesson": 14, "slug": "2026-11-27-brain-computer-interfaces-explained.html", "video_id": "0zQUCeNSnss", "public_et": "2026-12-14T18:00:00-05:00"},
-  {"lesson": 15, "slug": "2026-11-30-custom-ai-chips-explained.html", "video_id": "mm9Do6Gc17E", "public_et": "2026-12-15T08:00:00-05:00"},
-  {"lesson": 16, "slug": "2026-12-01-post-quantum-cryptography-explained.html", "video_id": "UQPemBh8fFU", "public_et": "2026-12-15T18:00:00-05:00"},
-  {"lesson": 17, "slug": "2026-12-02-open-weight-models-explained.html", "video_id": "gW-nk00_zsM", "public_et": "2026-12-16T08:00:00-05:00"},
-  {"lesson": 18, "slug": "2026-12-03-ai-scientists-explained.html", "video_id": "_6d_Mzg5u4g", "public_et": "2026-12-16T18:00:00-05:00"},
-  {"lesson": 19, "slug": "2026-12-04-ai-inference-explained.html", "video_id": "qq5-D5mMS7s", "public_et": "2026-12-17T08:00:00-05:00"},
-  {"lesson": 20, "slug": "2026-12-07-vibe-coding-explained.html", "video_id": "-WjJWHUjoRI", "public_et": "2026-12-17T18:00:00-05:00"},
-  {"lesson": 21, "slug": "2026-12-08-interoperable-context-explained.html", "video_id": "3uzd8VDo9K0", "public_et": "2026-12-18T08:00:00-05:00"},
-  {"lesson": 22, "slug": "2026-12-09-export-controls-explained.html", "video_id": "T7-TX1MYD8E", "public_et": "2026-12-18T18:00:00-05:00"},
-  {"lesson": 23, "slug": "2026-12-10-agent-search-explained.html", "video_id": "1X1IMlETKxk", "public_et": "2026-12-19T08:00:00-05:00"}
+  {
+    "lesson": 1,
+    "slug": "2026-11-10-ai-agents-explained.html",
+    "video_id": "yS9MdNYZGdM",
+    "public_et": "2026-12-06T08:23:00-05:00"
+  },
+  {
+    "lesson": 2,
+    "slug": "2026-11-11-vla-robot-brains.html",
+    "video_id": "Z2oksx7_DSw",
+    "public_et": "2026-11-17T18:38:00-05:00"
+  },
+  {
+    "lesson": 3,
+    "slug": "2026-11-12-alphagenome-dna.html",
+    "video_id": "qggaG9OPl2E",
+    "public_et": "2026-11-21T11:09:00-05:00"
+  },
+  {
+    "lesson": 4,
+    "slug": "2026-11-13-neoclouds-explained.html",
+    "video_id": "OIi_ylwU-V8",
+    "public_et": "2026-12-07T08:00:00-05:00"
+  },
+  {
+    "lesson": 5,
+    "slug": "2026-11-16-mixture-of-experts-explained.html",
+    "video_id": "4V1THG6ZZTQ",
+    "public_et": "2026-12-08T08:00:00-05:00"
+  },
+  {
+    "lesson": 6,
+    "slug": "2026-11-17-model-distillation-explained.html",
+    "video_id": "TJCHTLKKEUI",
+    "public_et": "2026-12-09T08:00:00-05:00"
+  },
+  {
+    "lesson": 7,
+    "slug": "2026-11-18-on-device-ai-explained.html",
+    "video_id": "PbRulMwKE2E",
+    "public_et": "2026-12-10T08:00:00-05:00"
+  },
+  {
+    "lesson": 8,
+    "slug": "2026-11-19-world-models-explained.html",
+    "video_id": "NXAvda6RoOA",
+    "public_et": "2026-12-11T08:00:00-05:00"
+  },
+  {
+    "lesson": 9,
+    "slug": "2026-11-20-diffusion-language-models-explained.html",
+    "video_id": "Gv7kb8f77jw",
+    "public_et": "2026-12-12T08:00:00-05:00"
+  },
+  {
+    "lesson": 10,
+    "slug": "2026-11-23-vision-encoders-explained.html",
+    "video_id": "nSSF2cT0WZk",
+    "public_et": "2026-12-12T18:00:00-05:00"
+  },
+  {
+    "lesson": 11,
+    "slug": "2026-11-24-formal-verification-explained.html",
+    "video_id": "z8Gb5ZtNC-Y",
+    "public_et": "2026-12-13T08:00:00-05:00"
+  },
+  {
+    "lesson": 12,
+    "slug": "2026-11-25-quantum-computing-explained.html",
+    "video_id": "MtG3wyGJQ7s",
+    "public_et": "2026-12-13T18:00:00-05:00"
+  },
+  {
+    "lesson": 13,
+    "slug": "2026-11-26-ebpf-explained.html",
+    "video_id": "OAZ1CcYSn0c",
+    "public_et": "2026-12-14T08:00:00-05:00"
+  },
+  {
+    "lesson": 14,
+    "slug": "2026-11-27-brain-computer-interfaces-explained.html",
+    "video_id": "0zQUCeNSnss",
+    "public_et": "2026-12-14T18:00:00-05:00"
+  },
+  {
+    "lesson": 15,
+    "slug": "2026-11-30-custom-ai-chips-explained.html",
+    "video_id": "mm9Do6Gc17E",
+    "public_et": "2026-12-15T08:00:00-05:00"
+  },
+  {
+    "lesson": 16,
+    "slug": "2026-12-01-post-quantum-cryptography-explained.html",
+    "video_id": "UQPemBh8fFU",
+    "public_et": "2026-12-15T18:00:00-05:00"
+  },
+  {
+    "lesson": 17,
+    "slug": "2026-12-02-open-weight-models-explained.html",
+    "video_id": "gW-nk00_zsM",
+    "public_et": "2026-12-16T08:00:00-05:00"
+  },
+  {
+    "lesson": 18,
+    "slug": "2026-12-03-ai-scientists-explained.html",
+    "video_id": "_6d_Mzg5u4g",
+    "public_et": "2026-12-16T18:00:00-05:00"
+  },
+  {
+    "lesson": 19,
+    "slug": "2026-12-04-ai-inference-explained.html",
+    "video_id": "qq5-D5mMS7s",
+    "public_et": "2026-12-17T08:00:00-05:00"
+  },
+  {
+    "lesson": 20,
+    "slug": "2026-12-07-vibe-coding-explained.html",
+    "video_id": "-WjJWHUjoRI",
+    "public_et": "2026-12-17T18:00:00-05:00"
+  },
+  {
+    "lesson": 21,
+    "slug": "2026-12-08-interoperable-context-explained.html",
+    "video_id": "3uzd8VDo9K0",
+    "public_et": "2026-12-18T08:00:00-05:00"
+  },
+  {
+    "lesson": 22,
+    "slug": "2026-12-09-export-controls-explained.html",
+    "video_id": "T7-TX1MYD8E",
+    "public_et": "2026-12-18T18:00:00-05:00"
+  },
+  {
+    "lesson": 23,
+    "slug": "2026-12-10-agent-search-explained.html",
+    "video_id": "1X1IMlETKxk",
+    "public_et": "2026-12-19T08:00:00-05:00"
+  },
+  {
+    "lesson": 24,
+    "slug": "2026-12-11-neuralese-explained.html",
+    "video_id": "xDX5GE7VTig",
+    "public_et": "2026-12-19T18:00:00-05:00"
+  }
 ]
