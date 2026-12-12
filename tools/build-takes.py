@@ -127,6 +127,8 @@ def shell(title, description, url):
         ('content="Every story from every Daily Tech Briefing, newest first — each linked to the original reporting."',
          'content="%s"' % description),
         ('content="https://dtbrief.com/archive.html"', 'content="%s"' % url),
+        ('<link rel="canonical" href="https://dtbrief.com/archive.html" />',
+         '<link rel="canonical" href="%s" />' % url),
         ("<strong>Archive</strong>", "<strong>The Editor's Take</strong>"),
         ("Every story, newest first", "Opinion — one document, and my answer to it"),
     ]

@@ -19,6 +19,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
@@ -200,6 +201,8 @@ def shell(title, description, url, body_css=True):
         ('content="Every story from every Daily Tech Briefing, newest first — each linked to the original reporting."',
          'content="%s"' % description),
         ('content="https://dtbrief.com/archive.html"', 'content="%s"' % url),
+        ('<link rel="canonical" href="https://dtbrief.com/archive.html" />',
+         '<link rel="canonical" href="%s" />' % url),
         ("<strong>Archive</strong>", "<strong>Events</strong>"),
         ("Every story, newest first", "The dates worth circling"),
     ]
@@ -489,6 +492,20 @@ def main():
         out = os.path.join(OUT_DIR, ev["slug"] + ".html")
         open(out, "w", encoding="utf-8").write(p)
         print("events/%s.html written: %d bytes" % (ev["slug"], len(p)))
+    # Weekend markets refresh (Dec 12, 2026 fix): the 07:54 ET events
+    # refresh runs seven days a week, but the homepage Markets block was
+    # only rebuilt on weekday mornings — Friday's close never replaced
+    # Thursday's over the weekend. On Sat/Sun, refill the block with the
+    # latest close and rebuild the homepage before patching the strip.
+    # Never let a markets failure block the events refresh.
+    if datetime.now(ET).weekday() >= 5:
+        try:
+            subprocess.run(
+                [sys.executable,
+                 os.path.join(ROOT, "tools", "refresh-homepage-markets.py")],
+                check=True)
+        except Exception as exc:
+            print("weekend markets refresh skipped: %s" % exc)
     update_homepage(events)
     return 0
 

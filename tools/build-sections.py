@@ -96,6 +96,8 @@ def shell_for(title, desc, url, meta_strong, meta_sub):
                   f'<meta property="og:title" content="{title}" />')
     p = p.replace('<meta property="og:url" content="https://dtbrief.com/archive.html" />',
                   f'<meta property="og:url" content="{url}" />')
+    p = p.replace('<link rel="canonical" href="https://dtbrief.com/archive.html" />',
+                  f'<link rel="canonical" href="{url}" />')
     p = p.replace('<link rel="icon" type="image/svg+xml" href="favicon.svg" />',
                   '<link rel="icon" type="image/svg+xml" href="../favicon.svg" />')
     p = re.sub(r"<strong>Archive</strong><span>Every story, newest first</span>",

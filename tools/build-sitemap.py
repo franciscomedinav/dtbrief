@@ -34,6 +34,14 @@ for p in sorted(glob.glob(os.path.join(ROOT, "takes", "*.html"))):
         entries.append(("/takes/" + os.path.basename(p), date_of(p) or newest, "monthly", "0.6"))
 # From the Source pilot (Dec 10, 2026): company announcements, filtered.
 entries.append(("/from-the-source/", newest, "daily", "0.6"))
+# Newsroom (Dec 12, 2026 fix): public page, was missing from the sitemap.
+entries.append(("/newsroom/", newest, "weekly", "0.6"))
+# Spanish portfolio (Dec 9, 2026): standalone page, was missing too.
+entries.append(("/es/", "2026-12-09", "monthly", "0.4"))
+# Learning Paths plans (Dec 12, 2026 fix): real public pages.
+for p in sorted(glob.glob(os.path.join(ROOT, "plans", "*.html"))):
+    entries.append(("/plans/" + os.path.basename(p), "2026-12-10",
+                    "monthly", "0.5"))
 # Press & media kit page (Dec 5, 2026): an accreditation asset, not in the nav.
 entries.append(("/press/", "2026-12-05", "monthly", "0.4"))
 # Professional pack (Nov 14, 2026): sections + trust pages.

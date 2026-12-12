@@ -100,6 +100,8 @@ def main():
         ('content="Every story from every Daily Tech Briefing, newest first — each linked to the original reporting."',
          'content="Every story that earned the Breaking News card on dtbrief.com — newest first, with the original sources."'),
         ('content="https://dtbrief.com/archive.html"', 'content="https://dtbrief.com/breaking/"'),
+        ('<link rel="canonical" href="https://dtbrief.com/archive.html" />',
+         '<link rel="canonical" href="https://dtbrief.com/breaking/" />'),
         ("<strong>Archive</strong>", "<strong>Breaking News</strong>"),
         ("Every story, newest first", "The stories that earned the red card"),
     ]

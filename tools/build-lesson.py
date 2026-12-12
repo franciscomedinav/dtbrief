@@ -28,6 +28,7 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
 
 BASE = os.path.expanduser("~/workspace/dtbrief-blog")
@@ -60,6 +61,18 @@ def sub_once(html, pattern, repl, name):
     new, n = re.subn(pattern, repl, html, count=1, flags=re.S)
     assert n == 1, "anchor not found exactly once: %s" % name
     return new
+
+
+def set_canonical(html, url):
+    """Point the canonical tag at url (Dec 12, 2026 fix). The inherited
+    post shell carries the previous post's canonical; swap it, or insert
+    after og:url when the shell predates canonical tags."""
+    tag = '    <link rel="canonical" href="%s" />' % url
+    if re.search(r'[ ]*<link rel="canonical" href="[^"]*" />', html):
+        return re.sub(r'[ ]*<link rel="canonical" href="[^"]*" />',
+                      lambda _: tag, html, count=1)
+    return sub_once(html, r'(<meta property="og:url" content="[^"]*" />)',
+                    r'\1\n' + tag.replace("\\", "\\\\"), "canonical insert")
 
 
 def newest_post_template():
@@ -255,6 +268,7 @@ def build_lesson(lesson):
     h = sub_once(h, r'<meta property="og:url" content="[^"]*" />',
                  '<meta property="og:url" content="https://dtbrief.com/learn/%s.html" />'
                  % slug, "og url")
+    h = set_canonical(h, "https://dtbrief.com/learn/%s.html" % slug)
     h = sub_once(h, r'\{"@context":"https://schema\.org".*?\}\n    </script>',
                  '{"@context":"https://schema.org","@type":"Article",'
                  '"headline":"%s","datePublished":"%s",'
@@ -328,6 +342,7 @@ def build_index(registry):
     h = sub_once(h, r'<meta property="og:url" content="[^"]*" />',
                  '<meta property="og:url" content="https://dtbrief.com/learn/" />',
                  "idx og url")
+    h = set_canonical(h, "https://dtbrief.com/learn/")
     h = sub_once(h, r'\{"@context":"https://schema\.org".*?\}\n    </script>',
                  '{"@context":"https://schema.org","@type":"WebPage",'
                  '"name":"Learning Center","url":"https://dtbrief.com/learn/"}\n    </script>',
@@ -418,6 +433,20 @@ def build_index(registry):
     return h
 
 
+def regen_sitemap_feed():
+    """Regenerate sitemap.xml + feed.xml (Dec 12, 2026 fix).
+
+    The daily run regenerates both in step 9, before the day's lesson is
+    built in step 10 — so the newest lesson was always missing from the
+    sitemap and feed until the next day. Regenerating here, right after
+    the lesson lands, closes the gap at the source. The step-10 push
+    should include sitemap.xml and feed.xml."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    for script in ("build-sitemap.py", "build-feed.py"):
+        subprocess.run([sys.executable, os.path.join(here, script)],
+                       check=True)
+
+
 def main():
     if len(sys.argv) == 2 and sys.argv[1] == "--reindex":
         registry = load_registry()
@@ -427,6 +456,7 @@ def main():
                   encoding="utf-8") as f:
             f.write(html)
         print("rebuilt learn/index.html from %d lessons" % len(registry))
+        regen_sitemap_feed()
         return 0
     if len(sys.argv) != 2:
         print("usage: build-lesson.py <lesson-json> | --reindex",
@@ -453,6 +483,7 @@ def main():
         f.write(idx)
     print("built learn/%s.html (%d chars); index rebuilt from %d lessons"
           % (lesson["slug"], len(html), len(registry)))
+    regen_sitemap_feed()
     return 0
 
 

@@ -143,6 +143,7 @@ def head(data):
     <meta property="og:title" content="Daily Tech Briefing — Your daily dose of tech news" />
     <meta property="og:description" content="Tech news, in plain English. Every weekday, the Daily Tech Briefing picks the stories that actually matter and explains what they mean — no jargon, no hype." />
     <meta property="og:url" content="https://dtbrief.com/" />
+    <link rel="canonical" href="https://dtbrief.com/" />
     <meta property="og:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -163,8 +164,8 @@ def head(data):
       rel="stylesheet"
     />
   <script>(function(){{try{{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261208-6" />
-    <script src="/assets/v3.js?v=20261208-6" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261211-2" />
+    <script src="/assets/v3.js?v=20261211-2" defer></script>
   </head>"""
 
 
