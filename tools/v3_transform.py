@@ -48,8 +48,8 @@ LIGHT_VARS = """--paper: #EDF1F8;
         --chip-ink: #F4F6F8;"""
 
 HEAD_INJECT = """<script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261212-1" />
-    <script src="/assets/v3.js?v=20261212-1" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261212-2" />
+    <script src="/assets/v3.js?v=20261212-2" defer></script>
     """
 
 ROOT_RE = re.compile(r":root\s*\{\s*--paper:\s*#F4F6F8;[^{}]*\}")

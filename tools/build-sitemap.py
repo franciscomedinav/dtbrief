@@ -21,6 +21,8 @@ entries.append(("/learn/", newest, "weekly", "0.7"))
 for p in lessons:
     entries.append(("/learn/" + os.path.basename(p), date_of(p), "monthly", "0.7"))
 entries.append(("/archive.html", newest, "daily", "0.5"))
+# Subscribe page (Dec 12, 2026): the newsletter offer page.
+entries.append(("/subscribe/", newest, "weekly", "0.7"))
 entries.append(("/breaking/", newest, "weekly", "0.6"))
 # Events section (Nov 29, 2026): index + one page per event.
 entries.append(("/events/", newest, "weekly", "0.6"))

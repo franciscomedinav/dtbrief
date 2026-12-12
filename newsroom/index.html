@@ -23,6 +23,9 @@
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebPage","name":"Newsroom","url":"https://dtbrief.com/newsroom/"}
     </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Francisco Medina","jobTitle":"Editor, Daily Tech Briefing","url":"https://dtbrief.com/newsroom/","image":"https://dtbrief.com/assets/francisco-medina.jpg","sameAs":["https://www.linkedin.com/in/francisco-medina-42778320","https://x.com/dtbrief"]}
+    </script>
     <title>Newsroom &mdash; Daily Tech Briefing</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -390,8 +393,8 @@
       }
     </style>
   <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261212-1" />
-    <script src="/assets/v3.js?v=20261212-1" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261212-2" />
+    <script src="/assets/v3.js?v=20261212-2" defer></script>
     </head>
   <body>
     <div id="progress" aria-hidden="true"></div>
@@ -553,8 +556,15 @@
         <p class="deck">The Daily Tech Briefing is produced by a team of AI agents &mdash; a researcher, an editor, a writer, an anchor, a checker, a mixer, a publisher and a teacher. This page is their office window: what they made today, and every job they have run. Every number here comes straight from the production log.</p>
 
         <div class="nr-editor">
-          <div class="nr-editor-name"><span class="nr-editor-role">Editor</span>Francisco Medina</div>
-          <p class="nr-editor-desc">Founder and editor of DTBrief &mdash; an IT leader with 25+ years in the field, formerly a director of IT. He decides what the briefing covers and signs off on every edition. Press and media inquiries: <a href="mailto:fmedina@dtbrief.com">fmedina@dtbrief.com</a>.</p>
+          <img class="nr-editor-photo" src="/assets/francisco-medina.jpg" alt="Francisco Medina" width="120" height="120" />
+          <div class="nr-editor-text">
+            <div class="nr-editor-name"><span class="nr-editor-role">Editor &amp; Publisher</span>Francisco Medina</div>
+            <p class="nr-editor-desc">I&rsquo;m Francisco Medina. I was born in Puerto Plata, Dominican Republic, and I live in New Jersey. My background is in IT and computer systems &mdash; 25+ years in the field, including running IT as a director.</p>
+            <p class="nr-editor-desc">I started the Daily Tech Briefing in October 2026 because I wanted the tech news the way I like it myself: the stories that matter, the numbers kept in, the hype stripped out, in plain English. There is no staff and no studio. A team of AI agents researches, drafts, narrates and builds every edition before most people are awake &mdash; this page is their office window.</p>
+            <p class="nr-editor-desc">My job is the part the agents don&rsquo;t get. I decide what we cover, I check the work, and I sign off on every edition. Everything here runs under my name, so I read it like my reputation is on it &mdash; because it is.</p>
+            <p class="nr-editor-desc">What readers get: a briefing every weekday morning, one technology explained from zero in the <a href="../learn/">Learning Center</a>, a week-in-review recap on Saturday, and an <a href="../takes/">Editor&rsquo;s Take</a> on Mondays. <a href="../subscribe/">Get it in your inbox &rarr;</a></p>
+            <p class="nr-editor-links"><a href="https://www.linkedin.com/in/francisco-medina-42778320" target="_blank" rel="noopener">LinkedIn</a><span class="sep"> &middot; </span><a href="https://x.com/dtbrief" target="_blank" rel="noopener">X @dtbrief</a><span class="sep"> &middot; </span>Press and media inquiries: <a href="mailto:fmedina@dtbrief.com">fmedina@dtbrief.com</a></p>
+          </div>
         </div>
 
         <p class="nr-status" id="nr-status">Loading the latest from the newsroom&hellip;</p>
@@ -576,7 +586,7 @@
           <div class="nr-scard"><div class="nr-sname">The mixing desk</div><div class="nr-sdesc">FFmpeg &mdash; the music bed is ducked under the voice automatically (sidechain compression) and the episode is mastered to podcast loudness, &minus;16 LUFS.</div></div>
           <div class="nr-scard"><div class="nr-sname">The research desk</div><div class="nr-sdesc">Live web search and source reading across the major outlets &mdash; every story is grounded in the original publisher&rsquo;s article, never a headline alone.</div></div>
           <div class="nr-scard"><div class="nr-sname">The printing press</div><div class="nr-sdesc">This site runs on GitHub Pages behind Cloudflare; episodes publish through Spotify for Creators and are archived to Google Drive the same morning.</div></div>
-          <div class="nr-scard"><div class="nr-sname">The clock</div><div class="nr-sdesc">Scheduled jobs start the run at 5:00 AM ET every weekday, keep the breaking-news watch at midday and evening, and refresh this page after each episode.</div></div>
+          <div class="nr-scard"><div class="nr-sname">The clock</div><div class="nr-sdesc">Scheduled jobs start the run at 5:00 AM ET every weekday and refresh this page after each episode.</div></div>
         </div>
 
         <h2 class="nr-h">Today&rsquo;s production</h2>
@@ -605,6 +615,16 @@
   .nr-editor-role { font-family: "IBM Plex Mono", monospace; font-size: 0.72em; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #0090C8; margin-right: 10px; }
   .nr-editor-desc { color: var(--ink-soft); line-height: 1.6; margin: 6px 0 0; }
   .nr-editor-desc a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .nr-editor { display: flex; gap: 18px; align-items: flex-start; }
+  .nr-editor-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--rule); }
+  .nr-editor-text { min-width: 0; }
+  .nr-editor-links { color: var(--ink-soft); line-height: 1.6; margin: 10px 0 0; font-size: 0.95em; }
+  .nr-editor-links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .nr-editor-links .sep { color: var(--ink-faint); }
+  @media (max-width: 560px) {
+    .nr-editor { flex-direction: column; }
+    .nr-editor-photo { width: 88px; height: 88px; }
+  }
   .nr-status { font-family: "IBM Plex Mono", monospace; font-size: 0.92em; color: var(--ink-faint); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 14px; background: var(--card); }
   .nr-floor { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
   .nr-tile { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; background: var(--card); }

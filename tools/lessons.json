@@ -12,7 +12,8 @@
       "index_alt": "Two AI agents exchanging streams of numbers while a human looks on",
       "index_caption": "Today&rsquo;s lesson: neuralese &mdash; the machine language humans can&rsquo;t read.",
       "src": "assets/neuralese-hero.webp"
-    }
+    },
+    "topic": "Agents"
   },
   {
     "date": "2026-12-10",
@@ -27,7 +28,8 @@
       "index_alt": "A robot agent with a magnifying glass over a glowing web of documents and databases",
       "index_caption": "Today&rsquo;s lesson: agent search &mdash; the search engine built for machines, not people.",
       "src": "assets/agent-search-hero.webp"
-    }
+    },
+    "topic": "Agents"
   },
   {
     "date": "2026-12-09",
@@ -42,7 +44,8 @@
       "index_alt": "A glowing chip stopped at a checkpoint gate with a detour route around it",
       "index_caption": "Today&rsquo;s lesson: export controls &mdash; the license wall around AI chips, and how it leaks.",
       "src": "assets/export-controls-hero.webp"
-    }
+    },
+    "topic": "Chips & Hardware"
   },
   {
     "date": "2026-12-08",
@@ -57,7 +60,8 @@
       "index_alt": "Four robot assistants sharing one glowing briefcase of context",
       "index_caption": "Today&rsquo;s lesson: interoperable context &mdash; how your agent&rsquo;s knowledge moves between products.",
       "src": "assets/interoperable-context-hero.webp"
-    }
+    },
+    "topic": "Agents"
   },
   {
     "date": "2026-12-07",
@@ -72,7 +76,8 @@
       "index_alt": "A person talking to a laptop while app screens and code flow out of it",
       "index_caption": "Today&rsquo;s lesson: vibe coding &mdash; how plain English became a programming language.",
       "src": "assets/vibe-coding-hero.webp"
-    }
+    },
+    "topic": "Building with AI"
   },
   {
     "date": "2026-12-04",
@@ -87,7 +92,8 @@
       "index_alt": "Server racks turning prompts into answers on a factory line",
       "index_caption": "Today\u2019s lesson: AI inference \u2014 the moment a trained model actually does its job.",
       "src": "assets/ai-inference-hero.webp"
-    }
+    },
+    "topic": "AI Models"
   },
   {
     "date": "2026-12-03",
@@ -102,7 +108,8 @@
       "index_alt": "A glowing AI brain directing robot arms running lab experiments",
       "index_caption": "Today\u2019s lesson: AI scientists \u2014 the systems that run experiments while you sleep.",
       "src": "assets/ai-scientists-hero.webp"
-    }
+    },
+    "topic": "AI for Science"
   },
   {
     "date": "2026-12-02",
@@ -117,7 +124,8 @@
       "index_alt": "An open crate of glowing cubes \u2014 a model's weights \u2014 being downloaded onto a laptop",
       "index_caption": "Today\u2019s lesson: open-weight AI models \u2014 the weights are yours, the recipe usually isn\u2019t.",
       "src": "assets/open-weight-models-hero.webp"
-    }
+    },
+    "topic": "AI Models"
   },
   {
     "date": "2026-12-01",
@@ -132,7 +140,8 @@
       "index_alt": "A padlock made of a glowing lattice grid",
       "index_caption": "Today\u2019s lesson: post-quantum cryptography \u2014 the new math protecting your data from quantum computers.",
       "src": "assets/post-quantum-cryptography-hero.webp"
-    }
+    },
+    "topic": "Security & Quantum"
   },
   {
     "date": "2026-11-30",
@@ -147,7 +156,8 @@
       "index_alt": "A glowing AI chip surrounded by server racks",
       "index_caption": "Today&rsquo;s lesson: custom AI chips &mdash; why Amazon builds its own silicon instead of renting Nvidia&rsquo;s.",
       "src": "assets/custom-ai-chips-hero.webp"
-    }
+    },
+    "topic": "Chips & Hardware"
   },
   {
     "date": "2026-11-27",
@@ -162,7 +172,8 @@
       "index_alt": "A glowing brain implant sending signals from a brain to a computer cursor",
       "index_caption": "Today&rsquo;s lesson: brain-computer interfaces &mdash; how thought becomes a cursor.",
       "src": "assets/brain-computer-interfaces-hero.webp"
-    }
+    },
+    "topic": "Robotics & New Interfaces"
   },
   {
     "date": "2026-11-26",
@@ -177,7 +188,8 @@
       "index_alt": "A small, glowing program passing a checkpoint gate into the heart of a computer kernel",
       "index_caption": "Today&rsquo;s lesson: eBPF &mdash; the small programs that run inside the Linux kernel, safely.",
       "src": "assets/ebpf-hero.webp"
-    }
+    },
+    "topic": "Cloud & Infrastructure"
   },
   {
     "date": "2026-11-25",
@@ -192,7 +204,8 @@
       "index_alt": "A glowing qubit orbited by rings of light",
       "index_caption": "Today&rsquo;s lesson: quantum computing &mdash; a computer that tries every path at once.",
       "src": "assets/quantum-computing-hero.webp"
-    }
+    },
+    "topic": "Security & Quantum"
   },
   {
     "date": "2026-11-24",
@@ -207,7 +220,8 @@
       "index_alt": "A wall of mathematical symbols with a beam of light passing through it",
       "index_caption": "Today&rsquo;s lesson: formal verification &mdash; how a machine checks a proof no human can read.",
       "src": "assets/formal-verification-hero.webp"
-    }
+    },
+    "topic": "Security & Quantum"
   },
   {
     "date": "2026-11-23",
@@ -222,7 +236,8 @@
       "index_alt": "A self-driving car mapping the road ahead with glowing sensor beams",
       "index_caption": "Today&rsquo;s lesson: vision encoders &mdash; how a self-driving car sees the road.",
       "src": "assets/vision-encoders-hero.webp"
-    }
+    },
+    "topic": "AI Models"
   },
   {
     "date": "2026-11-20",
@@ -237,7 +252,8 @@
       "index_alt": "A row of blank tiles turning into words all at once",
       "index_caption": "Today&rsquo;s lesson: diffusion language models &mdash; how an AI writes a whole sentence at once.",
       "src": "assets/diffusion-language-models-hero.webp"
-    }
+    },
+    "topic": "AI Models"
   },
   {
     "date": "2026-11-19",
@@ -252,7 +268,8 @@
       "index_alt": "A playable world unfolding from a line of text",
       "index_caption": "Today&rsquo;s lesson: world models &mdash; how an AI imagines a place you can walk through.",
       "src": "assets/world-models-hero.webp"
-    }
+    },
+    "topic": "AI Models"
   },
   {
     "date": "2026-11-18",
@@ -267,7 +284,8 @@
       "index_alt": "A smartphone running AI on its own glowing chip",
       "index_caption": "Today&rsquo;s lesson: on-device AI &mdash; how your phone runs AI without the cloud.",
       "src": "assets/on-device-ai-hero.webp"
-    }
+    },
+    "topic": "Chips & Hardware"
   },
   {
     "date": "2026-11-17",
@@ -282,7 +300,8 @@
       "index_alt": "A large glowing model pouring streams of light into a small student model",
       "index_caption": "Today&rsquo;s lesson: model distillation &mdash; how a small AI learns everything a big one knows.",
       "src": "assets/model-distillation-hero.webp"
-    }
+    },
+    "topic": "AI Models"
   },
   {
     "date": "2026-11-16",
@@ -297,7 +316,8 @@
       "index_alt": "A hall of specialist workstations, with a small hub routing glowing tokens to just two of them",
       "index_caption": "Today&rsquo;s lesson: mixture of experts &mdash; how AI models get bigger without getting slower.",
       "src": "assets/mixture-of-experts-hero.webp"
-    }
+    },
+    "topic": "AI Models"
   },
   {
     "date": "2026-11-13",
@@ -312,7 +332,8 @@
       "index_alt": "Glowing data-center halls filled with graphics processors, power lines running in from a substation",
       "index_caption": "Today&rsquo;s lesson: neoclouds &mdash; the GPU landlords renting AI compute to the labs.",
       "src": "assets/neoclouds-hero.webp"
-    }
+    },
+    "topic": "Cloud & Infrastructure"
   },
   {
     "date": "2026-11-12",
@@ -327,7 +348,8 @@
       "index_alt": "A glowing strand of DNA above different human cells, each lit up where the same gene is switched on",
       "index_caption": "Today&rsquo;s lesson: the AI that reads DNA cell by cell &mdash; and finds the variants that cause disease.",
       "src": "assets/alphagenome-dna-hero.webp"
-    }
+    },
+    "topic": "AI for Science"
   },
   {
     "date": "2026-11-11",
@@ -342,7 +364,8 @@
       "index_alt": "A humanoid robot on a car factory line, reaching into a bin of metal brackets",
       "index_caption": "Today&rsquo;s lesson: robot brains &mdash; the model that lets a machine see, understand words, and move.",
       "src": "assets/vla-robot-brains-hero.webp"
-    }
+    },
+    "topic": "Robotics & New Interfaces"
   },
   {
     "date": "2026-11-10",
@@ -357,6 +380,7 @@
       "index_alt": "A small robot assistant thinking at a desk, choosing between tools \u2014 a browser, code, a calendar, a database and a search",
       "index_caption": "Today&rsquo;s lesson: AI agents &mdash; what they are, how they work, and why Siri wants to be one.",
       "src": "assets/ai-agents-hero.webp"
-    }
+    },
+    "topic": "Agents"
   }
 ]

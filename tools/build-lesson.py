@@ -265,11 +265,11 @@ def newsletter_block():
     markup styled by /assets/v3.css (.nl-band — black in both themes)."""
     return (
         '<div class="newsletter-band nl-band">'
-        '<div class="nl-h">Get the Daily Tech Briefing in your inbox</div>'
-        '<p class="nl-p">The day&rsquo;s top tech stories in plain '
-        'English &mdash; every weekday morning. Free.</p>'
+        '<div class="nl-h">The Daily Tech Briefing, in your inbox by 7 AM</div>'
+        '<p class="nl-p">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Saturday: the week in review. Free, no spam, unsubscribe anytime.</p>'
         '<a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" '
         'target="_blank" rel="noopener" class="nl-btn">Subscribe</a>'
+        '<div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a></div>'
         '</div>')
 
 
@@ -355,6 +355,30 @@ def save_registry(lessons):
     os.replace(tmp, REGISTRY)
 
 
+# Lesson discovery (Dec 12, 2026, Pepe item 3): /learn/ groups lessons
+# by topic. Topic lives in each lesson JSON ("topic"); the registry
+# entry carries it too. A lesson with no topic lands in "More lessons"
+# so a missing field never breaks the index — add "topic" to the JSON.
+TOPIC_ORDER = ["Agents", "AI Models", "Building with AI",
+               "Chips & Hardware", "Robotics & New Interfaces",
+               "Cloud & Infrastructure", "Security & Quantum",
+               "AI for Science"]
+
+
+def lesson_topics():
+    topics = {}
+    for path in glob.glob(os.path.join(LESSONS_DIR, "*.json")):
+        if "DRAFT" in os.path.basename(path):
+            continue
+        try:
+            d = json.load(open(path, encoding="utf-8"))
+        except Exception:
+            continue
+        if d.get("topic"):
+            topics[d["slug"]] = d["topic"]
+    return topics
+
+
 def build_index(registry):
     with open(newest_post_template(), encoding="utf-8") as f:
         h = f.read()
@@ -408,7 +432,7 @@ def build_index(registry):
                '        <p class="deck">One technology from the Daily Tech '
                'Briefing, explained in plain English. A new lesson every day '
                '&mdash; no jargon, no hype, just what it is, how it works, '
-               'and why it matters.</p>',
+               'and why it matters. Browse by topic below.</p>',
                '']
     hero = latest.get("hero")
     if hero:
@@ -422,24 +446,30 @@ def build_index(registry):
                 '          <span class="dot" aria-hidden="true"></span>',
                 '          <span>Updated every weekday</span>',
                 '        </div>',
-                '',
-                '        <section aria-labelledby="lessons">',
-                '          <h2 id="lessons"><span class="num">1</span> Latest lesson</h2>',
-                '          <ul class="watch">',
-                watch_item(latest),
-                '          </ul>',
-                '        </section>',
                 '']
-    if len(registry) > 1:
-        article += ['        <section aria-labelledby="all">',
-                    '          <h2 id="all"><span class="num">2</span> All lessons</h2>',
+    # Grouped by topic (Dec 12, 2026): newest first inside each group.
+    topics = lesson_topics()
+    groups = {}
+    for e in registry:
+        topic = e.get("topic") or topics.get(e["slug"]) or "More lessons"
+        groups.setdefault(topic, []).append(e)
+    ordered = [t for t in TOPIC_ORDER if t in groups]
+    ordered += sorted(t for t in groups
+                      if t not in TOPIC_ORDER and t != "More lessons")
+    if "More lessons" in groups:
+        ordered.append("More lessons")
+    for num, topic in enumerate(ordered, 1):
+        tid = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")
+        article += ['        <section aria-labelledby="topic-%s">' % tid,
+                    '          <h2 id="topic-%s"><span class="num">%d</span> %s</h2>'
+                    % (tid, num, topic),
                     '          <ul class="watch">']
-        for e in registry[1:]:
+        for e in groups[topic]:
             article.append(watch_item(e))
         article += ['          </ul>',
                     '        </section>',
                     '']
-    how_num = 3 if len(registry) > 1 else 2
+    how_num = len(ordered) + 1
     article += ['        <section aria-labelledby="how">',
                 '          <h2 id="how"><span class="num">%d</span> How it works</h2>'
                 % how_num,
@@ -459,6 +489,8 @@ def build_index(registry):
                 'tells you what happened today; this is where you learn the '
                 'technology behind it.</p>',
                 '        </div>',
+                '',
+                '        ' + newsletter_block(),
                 '      </article>']
     h = sub_once(h, r'      <article>.*?</article>', "\n".join(article),
                  "idx article")
@@ -495,6 +527,22 @@ def _add_byline(path):
     print("byline: %s" % mod.process(path))
 
 
+def _add_related(path):
+    """'Keep learning' related-lessons block (Dec 12, 2026).
+
+    Delegates to tools/add-related-lessons.py so the markup and the
+    same-topic-first selection live in one place.
+    """
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "add_related_lessons",
+        os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "add-related-lessons.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    print("related: %s" % mod.process(path))
+
+
 def main():
     if len(sys.argv) == 2 and sys.argv[1] == "--reindex":
         registry = load_registry()
@@ -517,11 +565,13 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
     _add_byline(out)
+    _add_related(out)
     registry = load_registry()
     entry = {"date": lesson["date"], "date_long": lesson["date_long"],
              "slug": lesson["slug"], "title": lesson["title"],
              "deck_short": lesson["deck_short"],
-             "read_time": lesson["read_time"], "hero": lesson.get("hero")}
+             "read_time": lesson["read_time"], "hero": lesson.get("hero"),
+             "topic": lesson.get("topic")}
     registry = [e for e in registry if e["slug"] != lesson["slug"]]
     registry.insert(0, entry)
     registry.sort(key=lambda e: e["date"], reverse=True)

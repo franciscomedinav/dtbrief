@@ -95,9 +95,10 @@ EXTRA_CSS = """
 
 BAND = """
         <div class="nl-band">
-          <div class="nl-h nl-h-sm">Get the Daily Tech Briefing in your inbox</div>
-          <p class="nl-p">The day's top tech stories in plain English &mdash; every weekday morning. Free.</p>
+          <div class="nl-h nl-h-sm">The Daily Tech Briefing, in your inbox by 7 AM</div>
+          <p class="nl-p">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Saturday: the week in review. Free, no spam, unsubscribe anytime.</p>
           <a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" class="nl-btn">Subscribe</a>
+          <div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a></div>
         </div>
 """
 

@@ -484,3 +484,41 @@ body.sr-home, .sr-statusbar, .sr-card, .sr-player, .sr-pipeline-box, .sr-lesson-
   .author-box .author-tile { width: 52px; height: 52px; font-size: 18px; }
   .author-byline-meta { font-size: 12.5px; }
 }
+
+/* ---------- subscribe offer + lesson discovery (Dec 12, 2026) ---------- */
+/* "See what you get" link under the newsletter band button. */
+.nl-more { margin-top: 12px; text-align: center; font-size: 14px; }
+.nl-more a { color: #7FD8FF; font-weight: 600; text-decoration: none; }
+.nl-more a:hover { text-decoration: underline; }
+.sr-newsband .nl-more-home { margin-top: 8px; font-size: 14px; }
+.sr-newsband .nl-more-home a { color: #7FD8FF; font-weight: 600; text-decoration: none; }
+.sr-newsband .nl-more-home a:hover { text-decoration: underline; }
+
+/* "Keep learning" related-lessons block on lesson pages. */
+.related-lessons { background: var(--sr-panel, #101830); border: 1px solid var(--sr-line-soft, rgba(237,241,248,.09)); border-radius: var(--sr-radius, 14px); padding: 18px 20px; margin: 22px 0 4px; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+.rel-eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--sr-signal, #00C2FF); margin-bottom: 10px; }
+.rel-list { list-style: none; margin: 0; padding: 0; }
+.rel-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 8px 0; border-top: 1px solid var(--sr-line-soft, rgba(237,241,248,.09)); }
+.rel-list li:first-child { border-top: none; padding-top: 2px; }
+.rel-list a { color: var(--sr-air, #EDF1F8); text-decoration: none; font-size: 15px; line-height: 1.4; }
+.rel-list a:hover { color: var(--sr-signal, #00C2FF); }
+.rel-date { flex: none; font-size: 12.5px; color: var(--sr-air-dim, #A9B4CC); font-family: "IBM Plex Mono", monospace; }
+.rel-all { margin-top: 10px; font-size: 14px; }
+.rel-all a { color: var(--sr-signal, #00C2FF); font-weight: 600; text-decoration: none; }
+.rel-all a:hover { text-decoration: underline; }
+
+/* /subscribe/ page. */
+.sub-cta { margin: 26px 0 8px; }
+.sub-cta .nl-btn { max-width: 420px; }
+.sub-fine { font-size: 13.5px; color: var(--sr-air-dim, #A9B4CC); margin: 10px 0 0; }
+.sub-author { display: flex; gap: 18px; align-items: flex-start; }
+.sub-author-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
+.sub-author-name { font-family: "Sora", sans-serif; font-size: 19px; font-weight: 700; color: var(--sr-air, #EDF1F8); margin-bottom: 6px; }
+.sub-author p { margin: 0; line-height: 1.6; }
+@media (max-width: 560px) {
+  .related-lessons { padding: 16px; }
+  .rel-list li { flex-direction: column; gap: 2px; }
+  .sub-author { flex-direction: column; }
+  .sub-author-photo { width: 76px; height: 76px; }
+  .sub-cta .nl-btn { max-width: none; }
+}
