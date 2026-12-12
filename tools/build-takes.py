@@ -191,11 +191,39 @@ def index_page(takes):
     return page
 
 
+AUTHOR = {"@type": "Person", "name": "Francisco Medina",
+          "jobTitle": "Editor, Daily Tech Briefing",
+          "url": "https://dtbrief.com/newsroom/"}
+PUBLISHER = {"@type": "Organization", "name": "Daily Tech Briefing",
+             "url": "https://dtbrief.com/"}
+
+
 def take_page(tk):
     title = "%s — The Editor's Take" % tk["headline"]
     desc = esc(tk["dek"])
     url = "https://dtbrief.com/takes/%s.html" % tk["slug"]
     top, tail = shell(title, desc, url)
+    # Per-article share image + Person author schema (Dec 12, 2026).
+    # The image itself is made by tools/make-og-image.py and uploaded
+    # as a binary (GitHub web UI); the index keeps the generic card.
+    og_image = "https://dtbrief.com/assets/og/%s.jpg" % tk["slug"]
+    for tag in ('<meta property="og:image" content="[^"]*" />',
+                '<meta name="twitter:image" content="[^"]*" />'):
+        top, n = re.subn(tag, lambda m: m.group(0).split('content="')[0]
+                         + 'content="%s" />' % og_image, top, count=1)
+        assert n == 1, "share-image tag missing in takes shell"
+    schema = {"@context": "https://schema.org", "@type": "Article",
+              "headline": tk["headline"], "description": tk["dek"],
+              "datePublished": tk["date"], "dateModified": tk["date"],
+              "author": AUTHOR, "publisher": PUBLISHER,
+              "image": og_image, "mainEntityOfPage": url}
+    block = ('\n    <script type="application/ld+json">\n    '
+             + json.dumps(schema, ensure_ascii=False,
+                          separators=(",", ":"))
+             + '\n    </script>')
+    anchor = re.search(r'[ ]*<link rel="canonical"[^>]*/>', top)
+    assert anchor, "canonical anchor missing in takes shell"
+    top = top[: anchor.end()] + block + top[anchor.end():]
     doc = tk["document"]
     parts = [top]
     parts.append('      <article class="tk-body">\n')

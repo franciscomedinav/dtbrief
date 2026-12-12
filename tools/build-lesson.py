@@ -25,6 +25,7 @@ JSON by hand):
   - "hero": page-level figure rendered right after the byline.
 """
 import glob
+import html as html_mod
 import json
 import os
 import re
@@ -73,6 +74,28 @@ def set_canonical(html, url):
                       lambda _: tag, html, count=1)
     return sub_once(html, r'(<meta property="og:url" content="[^"]*" />)',
                     r'\1\n' + tag.replace("\\", "\\\\"), "canonical insert")
+
+
+AUTHOR = {"@type": "Person", "name": "Francisco Medina",
+          "jobTitle": "Editor, Daily Tech Briefing",
+          "url": "https://dtbrief.com/newsroom/"}
+PUBLISHER = {"@type": "Organization", "name": "Daily Tech Briefing",
+             "url": "https://dtbrief.com/"}
+GENERIC_OG = "https://dtbrief.com/assets/og-card-1200x630.png"
+
+
+def set_share_image(html, url):
+    """Point og:image + twitter:image at url (Dec 12, 2026). The
+    inherited post shell carries the previous post's per-article
+    image (assets/og/<slug>.jpg, tools/make-og-image.py); a lesson
+    swaps in its own, the learn index resets to the generic card."""
+    html = sub_once(html, r'<meta property="og:image" content="[^"]*" />',
+                    '<meta property="og:image" content="%s" />' % url,
+                    "og image")
+    html = sub_once(html, r'<meta name="twitter:image" content="[^"]*" />',
+                    '<meta name="twitter:image" content="%s" />' % url,
+                    "twitter image")
+    return html
 
 
 def newest_post_template():
@@ -269,14 +292,24 @@ def build_lesson(lesson):
                  '<meta property="og:url" content="https://dtbrief.com/learn/%s.html" />'
                  % slug, "og url")
     h = set_canonical(h, "https://dtbrief.com/learn/%s.html" % slug)
+    og_image = "https://dtbrief.com/assets/og/%s.jpg" % slug
+    h = set_share_image(h, og_image)
+    # Person author schema (Dec 12, 2026): every field is this
+    # lesson's own — headline/dates/description/image must never be
+    # inherited stale from the post shell.
+    schema = {"@context": "https://schema.org", "@type": "Article",
+              "headline": html_mod.unescape(lesson["title"]),
+              "description": html_mod.unescape(lesson["meta_description"]),
+              "datePublished": lesson["date"],
+              "dateModified": lesson["date"],
+              "author": AUTHOR, "publisher": PUBLISHER,
+              "image": og_image,
+              "mainEntityOfPage":
+                  "https://dtbrief.com/learn/%s.html" % slug}
     h = sub_once(h, r'\{"@context":"https://schema\.org".*?\}\n    </script>',
-                 '{"@context":"https://schema.org","@type":"Article",'
-                 '"headline":"%s","datePublished":"%s",'
-                 '"author":{"@type":"Organization","name":"Daily Tech Briefing"},'
-                 '"publisher":{"@type":"Organization","name":"Daily Tech Briefing",'
-                 '"url":"https://dtbrief.com/"},'
-                 '"mainEntityOfPage":"https://dtbrief.com/learn/%s.html"}\n    </script>'
-                 % (lesson["title"].replace('"', '\\"'), lesson["date"], slug),
+                 json.dumps(schema, ensure_ascii=False,
+                            separators=(",", ":")).replace("\\", "\\\\")
+                 + "\n    </script>",
                  "json-ld")
     h = sub_once(h, r'<title>[^<]*</title>',
                  '<title>%s &mdash; Learning Center &mdash; Daily Tech Briefing</title>'
@@ -343,6 +376,7 @@ def build_index(registry):
                  '<meta property="og:url" content="https://dtbrief.com/learn/" />',
                  "idx og url")
     h = set_canonical(h, "https://dtbrief.com/learn/")
+    h = set_share_image(h, GENERIC_OG)
     h = sub_once(h, r'\{"@context":"https://schema\.org".*?\}\n    </script>',
                  '{"@context":"https://schema.org","@type":"WebPage",'
                  '"name":"Learning Center","url":"https://dtbrief.com/learn/"}\n    </script>',
