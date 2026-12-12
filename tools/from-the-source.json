@@ -56,6 +56,16 @@
   ],
   "entries": [
     {
+      "date": "2026-12-11",
+      "company": "OpenAI",
+      "headline": "OpenAI launches GPT-6.3 Astra, its first flagship that hears and watches natively",
+      "summary": "OpenAI released GPT-6.3 Astra, its new flagship model, rolling out in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users and in the API at unchanged prices ($8 input, $0.40 cached input, $40 output per million tokens). Astra perceives motion and sound directly rather than through transcripts or still frames, and adds a persistent mode in Codex and the Responses API that can work on one request for hours, sometimes more than a day. OpenAI also raised Astra usage limits 3x versus GPT-6.2 Astra for Plus, Pro and Business users and says API serving speeds rise 25%.",
+      "key_number": "API price unchanged at $8/$40 per million input/output tokens; 3x usage limits for Plus, Pro and Business.",
+      "not_saying": "OpenAI's own table shows Astra does not lead every benchmark — Claude Fable 5.2 still tops the AA Intelligence Index (64.8 vs 64.0) — and OpenAI notes alignment regressions: Astra was more likely to continue past warnings or act beyond what users asked.",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "briefing_url": null
+    },
+    {
       "date": "2026-12-10",
       "company": "Anthropic",
       "headline": "Anthropic raises its catastrophic-risk ratings and delays its next frontier model's pretraining to January",
