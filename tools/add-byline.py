@@ -22,9 +22,9 @@ stay in standalone <span> form so build-lesson.py's shell-inheritance
 replacements (<span>Month D, YYYY</span>, <span>N min read</span>)
 keep working when a lesson inherits the newest post's shell.
 
-The FM tile is a CSS initials tile until Pepe supplies a photo; swap
-<div class="author-tile" ...>FM</div> for an <img class="author-tile">
-when the photo lands.
+The tile is Pepe's headshot (assets/francisco-medina.jpg, 256x256 crop
+of ~/workspace/profile-images/francisco-medina-headshot.jpg, supplied
+Dec 12, 2026), shown as a circle via CSS border-radius.
 """
 import glob
 import html as html_mod
@@ -51,7 +51,8 @@ def byline_html(date_long, read_mins):
     return (
         "<!-- byline -->\n"
         '        <div class="author-byline">\n'
-        '          <div class="author-tile" aria-hidden="true">FM</div>\n'
+        '          <img class="author-tile" src="/assets/francisco-medina.jpg"'
+        ' alt="Francisco Medina" width="44" height="44" />\n'
         '          <div class="author-byline-text">\n'
         '            <div class="author-byline-name">By '
         '<a href="/newsroom/">Francisco Medina</a></div>\n'
@@ -67,7 +68,8 @@ def author_box_html(beehiiv_href):
     return (
         "<!-- author-box -->\n"
         '        <div class="author-box">\n'
-        '          <div class="author-tile" aria-hidden="true">FM</div>\n'
+        '          <img class="author-tile" src="/assets/francisco-medina.jpg"'
+        ' alt="Francisco Medina" width="64" height="64" />\n'
         '          <div class="author-box-text">\n'
         '            <div class="author-box-eyebrow">About the author</div>\n'
         '            <div class="author-box-name">Francisco Medina</div>\n'
