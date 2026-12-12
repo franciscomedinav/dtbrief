@@ -144,6 +144,9 @@ def head(data):
     <meta property="og:description" content="Tech news, in plain English. Every weekday, the Daily Tech Briefing picks the stories that actually matter and explains what they mean — no jargon, no hype." />
     <meta property="og:url" content="https://dtbrief.com/" />
     <link rel="canonical" href="https://dtbrief.com/" />
+    <link rel="alternate" hreflang="en" href="https://dtbrief.com/" />
+    <link rel="alternate" hreflang="es" href="https://dtbrief.com/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://dtbrief.com/" />
     <meta property="og:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

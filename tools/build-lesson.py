@@ -277,6 +277,13 @@ def build_lesson(lesson):
     with open(newest_post_template(), encoding="utf-8") as f:
         h = f.read()
     slug = lesson["slug"]
+    # Strip the template post's PodcastEpisode + BreadcrumbList blocks
+    # (Dec 12, 2026): a lesson is not a podcast episode, and its own
+    # breadcrumb is added fresh by _add_breadcrumbs() after the build.
+    h = re.sub(r"[ ]*<!-- podcast-schema -->.*?<!-- /podcast-schema -->\n?",
+               "", h, flags=re.S)
+    h = re.sub(r"[ ]*<!-- breadcrumbs -->.*?<!-- /breadcrumbs -->\n?",
+               "", h, flags=re.S)
     h = fix_learn_nav(h)
     h = sub_once(h, r'    </style>', EXTRA_CSS + '    </style>', "extra css")
     h = sub_once(h, r'<meta name="description" content="[^"]*" />',
@@ -383,6 +390,13 @@ def build_index(registry):
     with open(newest_post_template(), encoding="utf-8") as f:
         h = f.read()
     h = fix_learn_nav(h)
+    # Strip the template post's PodcastEpisode + BreadcrumbList blocks
+    # (Dec 12, 2026): a lesson is not a podcast episode, and its own
+    # breadcrumb is added fresh by _add_breadcrumbs() after the build.
+    h = re.sub(r"[ ]*<!-- podcast-schema -->.*?<!-- /podcast-schema -->\n?",
+               "", h, flags=re.S)
+    h = re.sub(r"[ ]*<!-- breadcrumbs -->.*?<!-- /breadcrumbs -->\n?",
+               "", h, flags=re.S)
     latest = registry[0]
     h = sub_once(h, r'    </style>', EXTRA_CSS + '    </style>', "idx extra css")
     h = sub_once(h, r'<meta name="description" content="[^"]*" />',
@@ -543,6 +557,22 @@ def _add_related(path):
     print("related: %s" % mod.process(path))
 
 
+def _add_breadcrumbs(path):
+    """BreadcrumbList JSON-LD (Pepe approved Dec 12, 2026).
+
+    Delegates to tools/add-breadcrumbs.py so the markup lives in one
+    place.
+    """
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "add_breadcrumbs",
+        os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "add-breadcrumbs.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    print("breadcrumbs: %s" % mod.process(path))
+
+
 def main():
     if len(sys.argv) == 2 and sys.argv[1] == "--reindex":
         registry = load_registry()
@@ -566,6 +596,7 @@ def main():
         f.write(html)
     _add_byline(out)
     _add_related(out)
+    _add_breadcrumbs(out)
     registry = load_registry()
     entry = {"date": lesson["date"], "date_long": lesson["date_long"],
              "slug": lesson["slug"], "title": lesson["title"],

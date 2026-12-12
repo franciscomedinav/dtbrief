@@ -284,6 +284,21 @@ def _add_byline(path):
     print("byline: %s" % mod.process(path))
 
 
+def _add_breadcrumbs(path):
+    """BreadcrumbList JSON-LD (Pepe approved Dec 12, 2026).
+
+    Delegates to tools/add-breadcrumbs.py so the markup lives in one
+    place.
+    """
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "add_breadcrumbs", os.path.join(ROOT, "tools",
+                                        "add-breadcrumbs.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    print("breadcrumbs: %s" % mod.process(path))
+
+
 def main():
     data = json.load(open(REGISTRY, encoding="utf-8"))
     takes = sorted(data["takes"], key=lambda t: t["date"], reverse=True)
@@ -296,6 +311,7 @@ def main():
         out = os.path.join(OUT_DIR, tk["slug"] + ".html")
         open(out, "w", encoding="utf-8").write(p)
         _add_byline(out)
+        _add_breadcrumbs(out)
         print("takes/%s.html written: %d bytes" % (tk["slug"], len(p)))
     return 0
 
