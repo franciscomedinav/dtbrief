@@ -1,11 +1,20 @@
 [
   {
+    "title": "Weekly Recap: Nvidia’s Reckoning, Neuralese & the Merger That Died.",
+    "excerpt": "The week of December 7–11, 2026: Nvidia’s troubles became a question about its books, Microsoft warned that agents are starting to talk in a language humans can’t read, and the largest merger in corporate history fell apart before it began.",
+    "date": "December 12, 2026",
+    "date_iso": "2026-12-12",
+    "episode": 59,
+    "spotify": "4KiHyGR7Q7Ve2JV8dwnChD",
+    "url": "posts/2026-12-12-weekly-recap.html"
+  },
+  {
     "title": "Microsoft Warns AI Agents Are Starting to Talk in a Language Humans Can’t Read.",
     "excerpt": "Brad Smith calls it “neuralese” — agents passing compressed numbers instead of words — and asks Congress to pass AI safety law in the first half of 2027. The warning is real. The evidence for the headline claim is thinner than the coverage suggests.",
     "date": "December 11, 2026",
     "date_iso": "2026-12-11",
     "episode": 58,
-    "spotify": null,
+    "spotify": "5wESeA7UPIWxbtq34pbpqz",
     "url": "posts/2026-12-11-microsoft-neuralese-warning.html"
   },
   {
