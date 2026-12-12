@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Daily Tech Briefing" href="https://dtbrief.com/feed.xml" />
+    <meta name="theme-color" content="#0A0F1E" />
+    <meta name="description" content="La verificación formal explicada en lenguaje sencillo &mdash; cómo una máquina revisa una prueba que ningún humano puede leer, y por qué la prueba de Riemann y los circuitos cuánticos de DeepMind dependieron de ella." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Daily Tech Briefing" />
+    <meta property="og:title" content="Verificación formal, explicada &mdash; Daily Tech Briefing" />
+    <meta property="og:description" content="Cómo una máquina revisa una prueba que ningún humano puede leer &mdash; y por qué las dos mayores victorias de la IA esta semana la necesitaron." />
+    <meta property="og:url" content="https://dtbrief.com/es/aprende/2026-11-24-formal-verification-explained.html" />
+    <meta property="og:locale" content="es_ES" />
+    <link rel="canonical" href="https://dtbrief.com/es/aprende/2026-11-24-formal-verification-explained.html" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://dtbrief.com/learn/2026-11-24-formal-verification-explained.html" />
+    <link rel="alternate" hreflang="es" href="https://dtbrief.com/es/aprende/2026-11-24-formal-verification-explained.html" />
+    <link rel="alternate" hreflang="x-default" href="https://dtbrief.com/learn/2026-11-24-formal-verification-explained.html" />
+    <!-- /hreflang -->
+    <meta property="og:image" content="https://dtbrief.com/assets/og/2026-11-24-formal-verification-explained.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="https://dtbrief.com/assets/og/2026-11-24-formal-verification-explained.jpg" />
+    <meta property="article:published_time" content="2026-11-24" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Verificación formal, explicada: cómo las máquinas revisan pruebas que los humanos no pueden leer","description":"La verificación formal explicada en lenguaje sencillo — cómo una máquina revisa una prueba que ningún humano puede leer, y por qué la prueba de Riemann y los circuitos cuánticos de DeepMind dependieron de ella.","datePublished":"2026-11-24","dateModified":"2026-11-24","inLanguage":"es","author":{"@type":"Person","name":"Francisco Medina","jobTitle":"Editor, Daily Tech Briefing","url":"https://dtbrief.com/newsroom/"},"publisher":{"@type":"Organization","name":"Daily Tech Briefing","url":"https://dtbrief.com/"},"image":"https://dtbrief.com/assets/og/2026-11-24-formal-verification-explained.jpg","mainEntityOfPage":"https://dtbrief.com/es/aprende/2026-11-24-formal-verification-explained.html"}
+    </script>
+    <title>Verificación formal, explicada &mdash; Aprende &mdash; Daily Tech Briefing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root, :root[data-theme="dark"] {
+        --paper: #0A0F1E;
+        --ink: #EDF1F8;
+        --ink-soft: #C7D3E8;
+        --ink-faint: #93A0B8;
+        --rule: #263350;
+        --accent: #00C2FF;
+        --accent-soft: rgba(0, 194, 255, 0.12);
+        --card: #101A30;
+        --chip-bg: #EDF1F8;
+        --chip-ink: #0A0F1E;
+      }
+      :root[data-theme="light"] {
+        --paper: #EDF1F8;
+        --ink: #0A0F1E;
+        --ink-soft: #2E3A52;
+        --ink-faint: #5A6478;
+        --rule: #D3DAE6;
+        --accent: #0090C8;
+        --accent-soft: rgba(0, 144, 200, 0.08);
+        --card: #ffffff;
+        --chip-bg: #0A0F1E;
+        --chip-ink: #F4F6F8;
+      }
+      
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .sans { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+
+      #progress {
+        position: fixed;
+        top: 0; left: 0;
+        height: 3px;
+        width: 0%;
+        background: #00C2FF;
+        z-index: 50;
+      }
+
+      /* ---------- Masthead ---------- */
+      .masthead { border-bottom: 3px solid var(--ink); }
+      .masthead-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 26px 24px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+      }
+      .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); }
+      .brand-mark { width: 46px; height: 46px; flex: none; display: grid; place-items: center; }
+      .brand-mark svg { width: 46px; height: 46px; }
+      .brand-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 31px; letter-spacing: -0.015em; line-height: 1.02; display: block; text-align: left; }
+      .brand-dot { color: var(--accent); }
+      .brand-tag { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12.5px; color: var(--ink-faint); margin-top: 3px; display: block; text-align: left; }
+      .masthead-meta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint); text-align: center; line-height: 1.5; }
+      .masthead-meta strong { color: var(--ink); font-weight: 600; }
+
+      /* ---------- Layout ---------- */
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      article {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 44px 0 8px;
+      }
+
+      .dateline-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .kicker {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .sample-chip {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: var(--chip-bg);
+        color: var(--chip-ink);
+        padding: 4px 9px;
+        border-radius: 999px;
+      }
+
+      h1 {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(34px, 5.4vw, 54px);
+        line-height: 1.04;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        margin: 0 0 18px;
+      }
+      h1 .money { color: var(--accent); }
+      .deck {
+        font-size: clamp(19px, 2.6vw, 22px);
+        line-height: 1.45;
+        font-style: italic;
+        color: var(--ink-soft);
+        margin: 0 0 26px;
+      }
+      .byline {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: var(--ink-faint);
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        padding: 12px 0;
+        margin-bottom: 34px;
+      }
+      .byline .who { color: var(--ink); font-weight: 600; }
+      .byline .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-faint); }
+
+      /* ---------- Key numbers ---------- */
+      .keynums {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 40px;
+      }
+      .keynum {
+        padding: 20px 20px 16px;
+      }
+      .keynum + .keynum { border-left: 1px solid var(--rule); }
+      .keynum .fig {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(24px, 3.4vw, 32px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .keynum .fig em { font-style: normal; color: var(--accent); }
+      .keynum .lbl {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--ink-faint);
+        margin-top: 8px;
+      }
+
+      /* ---------- Body copy ---------- */
+      section { margin-bottom: 38px; }
+      h2 {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin: 0 0 16px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      h2 .num {
+        font-family: "Sora", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0;
+        color: var(--accent);
+        line-height: 1;
+      }
+      p {
+        font-size: 19px;
+        line-height: 1.68;
+        color: var(--ink-soft);
+        margin: 0 0 18px;
+      }
+      p strong { color: var(--ink); font-weight: 700; }
+      p a, .source-card a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .inline-icon { width: 16px; height: 16px; vertical-align: -2px; }
+
+      .pull {
+        border-left: 3px solid var(--accent);
+        padding: 4px 0 4px 20px;
+        margin: 28px 0;
+        font-size: 22px;
+        line-height: 1.4;
+        font-weight: 500;
+        font-style: italic;
+        color: var(--ink);
+      }
+
+      ul.watch {
+        list-style: none;
+        margin: 0 0 18px;
+        padding: 0;
+      }
+      ul.watch li {
+        font-size: 19px;
+        line-height: 1.6;
+        color: var(--ink-soft);
+        padding: 12px 0 12px 0;
+        border-top: 1px solid var(--rule);
+        display: grid;
+        grid-template-columns: 132px 1fr;
+        gap: 14px;
+      }
+      ul.watch li:first-child { border-top: none; padding-top: 2px; }
+      ul.watch .w-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+        padding-top: 5px;
+      }
+
+      /* ---------- Source + episode ---------- */
+      .source-card {
+        background: var(--accent-soft);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 44px 0 18px;
+      }
+      .source-card .sc-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .source-card p { font-size: 17px; margin: 0; line-height: 1.55; }
+
+      .episode-note {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin-bottom: 48px;
+        background: var(--card);
+      }
+      .play-btn {
+        width: 42px; height: 42px;
+        flex: none;
+        border-radius: 50%;
+        background: #00C2FF;
+        display: grid;
+        place-items: center;
+      }
+      .episode-note p { font-size: 16.5px; margin: 0; line-height: 1.55; }
+      .episode-note .ep-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        margin-bottom: 4px;
+      }
+
+      .listen-bar {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin: 0 0 28px;
+        background: var(--card);
+      }
+      .listen-toggle {
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+      .listen-toggle .icon-pause { display: none; }
+      .listen-bar.playing .listen-toggle .icon-play { display: none; }
+      .listen-bar.playing .listen-toggle .icon-pause { display: block; }
+      .listen-label {
+        font-family: "Sora", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+        line-height: 1.3;
+      }
+      .listen-meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        color: var(--ink-faint);
+        margin-top: 3px;
+      }
+
+      footer {
+        border-top: 2px solid var(--ink);
+        margin-top: 8px;
+      }
+      .footer-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 24px 34px;
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        line-height: 1.6;
+      }
+
+      @media (max-width: 620px) {
+        .keynums { grid-template-columns: 1fr; }
+        .keynum + .keynum { border-left: none; border-top: 1px solid var(--rule); }
+        ul.watch li { grid-template-columns: 1fr; gap: 2px; }
+        ul.watch .w-label { padding-top: 0; }
+        .masthead-meta { text-align: left; }
+        article { padding-top: 32px; }
+      }
+
+      /* Learning Center extras: figures, loop diagram, comparison cards */
+      .figure { margin: 28px 0; }
+      .figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); }
+      .figure figcaption { font-size: 13.5px; color: var(--ink-faint); margin-top: 10px; line-height: 1.5; }
+      .loop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+      .loop-step { background: var(--accent-soft); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; }
+      .loop-step .loop-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--chip-bg); color: var(--chip-ink); font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+      .loop-step strong { display: block; font-family: "Sora", sans-serif; font-size: 17px; margin-bottom: 4px; }
+      .loop-step span { display: block; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+      .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+      .vs-card { border: 1px solid var(--rule); border-radius: 12px; padding: 18px; background: var(--card); }
+      .vs-card.agent { border-color: var(--accent); background: var(--accent-soft); }
+      .vs-card strong { display: block; font-family: "Sora", sans-serif; font-size: 18px; margin-bottom: 6px; }
+      .vs-card span { display: block; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+      @media (max-width: 560px) {
+        .loop-grid, .vs-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261212-3" />
+    <script src="/assets/v3.js?v=20261212-3" defer></script>
+    <!-- breadcrumbs -->
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://dtbrief.com/"},{"@type":"ListItem","position":2,"name":"Aprende","item":"https://dtbrief.com/es/aprende/"},{"@type":"ListItem","position":3,"name":"Verificación formal, explicada: cómo las máquinas revisan pruebas que los humanos no pueden leer","item":"https://dtbrief.com/es/aprende/2026-11-24-formal-verification-explained.html"}]}
+    </script>
+    <!-- /breadcrumbs -->
+  </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+
+<!-- site-topnav -->
+<style>
+  /* Signal Room masthead, inner pages (v3 fix pass, Dec 4, 2026): the
+     homepage masthead — tile + wordmark, tagline, date slot, Dark/Light
+     pill, mono nav rows — reusing the .sr-* rules in /assets/v3.css.
+     Only the inner-page container, the secondary section nav and the
+     Listen dropdown are styled here. Colors come from the --sr-*
+     variables in /assets/v3.css (dark values as fallbacks). */
+  .srm-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .srm-secnav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); }
+  .srm-secnav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); text-decoration: none; padding: 10px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .srm-secnav > a:hover, .sitehdr-listen-label:hover { color: var(--sr-signal, #00C2FF); }
+  .srm-secnav > a.active { color: var(--sr-signal, #00C2FF); border-bottom-color: var(--sr-signal, #00C2FF); }
+  .sitehdr-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF5A3C; margin-right: 6px; vertical-align: 2px; animation: sitehdr-pulse 1.6s ease-in-out infinite; }
+  @keyframes sitehdr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .sitehdr-dot { animation: none; } }
+  .sitehdr-listen { position: relative; display: inline-block; }
+  .sitehdr-listen-label { cursor: pointer; display: inline-block; }
+  .sitehdr-drop { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 12px; box-shadow: 0 10px 30px rgba(10, 15, 30, .14); padding: 8px; z-index: 60; }
+  .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  .sitehdr-drop a { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: var(--sr-air, #EDF1F8); text-decoration: none; padding: 9px 11px; border-radius: 8px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+  .sitehdr-drop a:hover { background: var(--sr-step-on-bg, rgba(0, 194, 255, .1)); color: var(--sr-signal, #00C2FF); }
+  @media (max-width: 620px) {
+    .srm-inner { padding: 0 16px; }
+    .sitehdr-drop { position: static; border: none; box-shadow: none; background: none; padding: 0 0 4px 16px; min-width: 0; }
+    .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  }
+</style>
+    <header class="sr-masthead">
+      <div class="srm-inner">
+      <div class="sr-mast-top">
+        <a class="sr-brand" href="../../index.html" aria-label="Daily Tech Briefing home">
+          <span class="sr-brand-tile" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+          <span>
+            <span class="sr-brand-name">DT<span>Brief</span></span>
+            <span class="sr-brand-tag">Your daily dose of tech news — signal, not noise.</span>
+          </span>
+        </a>
+        <div class="sr-mast-right">
+          <div class="sr-mast-date"><strong>Aprende</strong><span>Una tecnología, explicada en lenguaje claro</span></div>
+          <div class="sr-theme-toggle" role="group" aria-label="Color theme">
+            <button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button>
+            <button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button>
+          </div>
+        </div>
+      </div>
+      <nav class="sr-mainnav" aria-label="Site">
+        <a href="../../index.html">Briefing</a>
+        <a href="../../learn/" class="sr-active" aria-current="page">Learning Center</a>
+        <a href="../../events/">Events</a>
+        <a href="../../from-the-source/">From the Source</a>
+        <a href="../../takes/">Editor's Take</a>
+        <a href="../../newsroom/">Newsroom</a>
+        <a href="../../archive.html">Archive</a>
+        <button class="sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>&nbsp;Search</button>
+      </nav>
+      <nav class="srm-secnav" aria-label="Sections">
+        <a href="../../archive.html" data-nav="latest">Today</a>
+        <a href="../../sections/ai.html" data-nav="ai">AI</a>
+        <a href="../../sections/chips.html" data-nav="chips">Chips & Hardware</a>
+        <a href="../../sections/big-tech.html" data-nav="big-tech">Big Tech</a>
+        <a href="../../sections/business.html" data-nav="business">Business & Markets</a>
+        <a href="../../sections/security.html" data-nav="security">Security & Privacy</a>
+        <a href="../../learn/" data-nav="learn" class="active" aria-current="page">Learn</a>
+        <a href="../../events/" data-nav="events">Events</a>
+        <a href="../../from-the-source/" data-nav="source">From the Source</a>
+        <a href="../../breaking/" data-nav="breaking"><span class="sitehdr-dot" aria-hidden="true"></span>Breaking</a>
+          <span class="sitehdr-listen">
+            <span class="sitehdr-listen-label" tabindex="0">Listen &#9662;</span>
+            <span class="sitehdr-drop">
+              <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
+              <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+            </span>
+          </span>
+      </nav>
+      <div class="sr-searchrow sitehdr-searchrow" id="sitehdr-searchrow" hidden>
+        <div class="sr-searchinner">
+          <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search stories &mdash; try &ldquo;Anthropic&rdquo; or &ldquo;Apple&rdquo;" autocomplete="off" aria-label="Search the briefing" />
+          <p id="hdr-search-meta" class="sr-searchmeta" aria-live="polite"></p>
+          <div id="hdr-search-results" class="sr-search-results"></div>
+        </div>
+      </div>
+      </div>
+    </header>
+<script>
+    (function () {
+      var hdr = document.currentScript.previousElementSibling;
+      if (!hdr) return;
+      var PREFIX = "../../";
+      var row = hdr.querySelector('.sitehdr-searchrow');
+      var toggle = hdr.querySelector('.sitehdr-searchbtn');
+      var input = hdr.querySelector('#hdr-search');
+      var meta = hdr.querySelector('#hdr-search-meta');
+      var resultsBox = hdr.querySelector('#hdr-search-results');
+      var index = null, loaded = false, loading = false;
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function words(q) {
+        return q.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 0; });
+      }
+      function matches(item, ws) {
+        var hay = (item.title + ' ' + item.excerpt + ' ' + item.date).toLowerCase();
+        return ws.every(function (w) { return hay.indexOf(w) !== -1; });
+      }
+      function render() {
+        var query = (input.value || '').trim();
+        if (!query) { resultsBox.innerHTML = ''; meta.textContent = ''; return; }
+        if (!loaded) { meta.textContent = 'Search is still loading\u2026'; return; }
+        var list = index.filter(function (item) { return matches(item, words(query)); });
+        meta.textContent = list.length + (list.length === 1 ? ' result' : ' results') +
+          ' for \u201c' + query + '\u201d';
+        var html = '';
+        list.forEach(function (item) {
+          html += '<a class="pcard" href="' + esc(PREFIX + item.url) + '">' +
+            '<span class="pkicker">Top Story</span>' +
+            '<h3>' + esc(item.title) + '</h3>' +
+            '<p>' + esc(item.excerpt) + '</p>' +
+            '<span class="meta">' + esc(item.date) + ' &middot; Episode ' + esc(item.episode) + '</span></a>';
+        });
+        resultsBox.innerHTML = html;
+      }
+      function loadIndex() {
+        if (loaded || loading) return;
+        loading = true;
+        fetch(PREFIX + 'search-index.json')
+          .then(function (r) { if (!r.ok) throw new Error('index HTTP ' + r.status); return r.json(); })
+          .then(function (data) { index = data; loaded = true; loading = false; render(); })
+          .catch(function () { loading = false; meta.textContent = 'Search is unavailable right now.'; });
+      }
+      toggle.addEventListener('click', function () {
+        var show = row.hidden;
+        row.hidden = !show;
+        toggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+        if (show) { loadIndex(); input.focus(); }
+      });
+      input.addEventListener('input', function () { loadIndex(); render(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !row.hidden) {
+          row.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+    </script>
+<!-- /site-topnav -->
+
+    <div class="wrap">
+      <article>
+        <div class="dateline-row">
+          <span class="kicker">Aprende &middot; Lección 11</span>
+        </div>
+
+        <h1>Verificación formal, explicada: cómo las máquinas revisan pruebas que los humanos no pueden leer</h1>
+
+        <p class="deck">Una prueba que tu computadora puede revisar, línea por línea, incluso cuando ningún humano puede leerla &mdash; y por qué las dos mayores victorias de la IA esta semana dependieron de ello.</p>
+
+        <!-- byline -->
+        <div class="author-byline">
+          <img class="author-tile" src="/assets/francisco-medina.jpg" alt="Francisco Medina" width="44" height="44" />
+          <div class="author-byline-text">
+            <div class="author-byline-name">Por <a href="/newsroom/">Francisco Medina</a></div>
+            <div class="author-byline-meta">Editor, Daily Tech Briefing &middot; <span>24 de noviembre de 2026</span> &middot; <span>4 min de lectura</span></div>
+          </div>
+        </div>
+        <!-- /byline -->
+
+        <figure class="figure">
+          <img src="../../learn/assets/formal-verification-hero.webp" alt="Una vasta pared de símbolos matemáticos brillantes que se desvanece en la oscuridad, con un solo haz brillante de luz cian pasándola y una pequeña marca de verificación verde brillando donde el haz sale, sobre un fondo azul marino profundo con acentos cian y amarillo cálido" width="2048" height="1152" />
+          <figcaption>Una prueba formal es una pared de lógica demasiado larga para que cualquier humano la lea &mdash; y un verificador diminuto que lee cada línea de ella.</figcaption>
+        </figure>
+        <div class="keynums" role="group" aria-label="Ideas clave">
+          <div class="keynum">
+            <div class="fig">17M</div>
+            <div class="lbl">Líneas de código Lean en la prueba de la hipótesis de Riemann de Levent Alpoge &mdash; revisadas por el kernel, no leídas por un humano</div>
+          </div>
+          <div class="keynum">
+            <div class="fig">11.8&times;</div>
+            <div class="lbl">Cuánto más barata hicieron los agentes de IA de DeepMind una simulación de fusión &mdash; cada ganancia probada correcta en Lean antes de contar</div>
+          </div>
+          <div class="keynum">
+            <div class="fig">2009</div>
+            <div class="lbl">El año en que seL4 se convirtió en el primer kernel de sistema operativo probado correcto &mdash; sin defectos de corrección hallados en el código verificado desde entonces</div>
+          </div>
+          <div class="keynum">
+            <div class="fig">1</div>
+            <div class="lbl">El diminuto kernel de confianza que tiene que estar bien. Todo lo demás en el sistema &mdash; incluidas las pruebas escritas por IA &mdash; lo revisa él</div>
+          </div>
+        </div>
+
+        <section aria-labelledby="s1">
+          <h2 id="s1"><span class="num">1</span> Qué es</h2>
+          <p>La verificación formal es la manera más estricta que tenemos de comprobar que algo es correcto. En lugar de probar un programa o un argumento matemático con un puñado de ejemplos, escribes exactamente lo que debe hacer &mdash; como una afirmación precisa llamada especificación &mdash; y luego pruebas, paso a paso, que lo hace para cada entrada posible. Un programa llamado asistente de pruebas revisa cada paso. Si un paso está mal, la revisión falla. Si la revisión pasa, la regla se cumple para cada entrada que el sistema pueda recibir jamás, dentro de los supuestos declarados.</p>
+          <p>La diferencia con las pruebas es la diferencia entre muestrear y cubrir. Una prueba ejecuta un programa con entradas que alguien eligió y observa qué sale. Una demostración cubre cada entrada a la vez. Una calculadora puede confirmar que siete más cero es igual a siete. Un asistente de pruebas puede revisar una demostración de que <em>n</em> más cero es igual a <em>n</em> para cada número natural <em>n</em> &mdash; no para una lista de valores probados, sino para todos ellos, para siempre.</p>
+          <p>La herramienta en el centro de las noticias de esta semana es Lean, un lenguaje de programación y asistente de pruebas de código abierto iniciado en 2013 por Leonardo de Moura en Microsoft Research. La versión actual, Lean 4, la desarrolla la organización sin fines de lucro Lean Focused Research Organization, y su biblioteca comunitaria, Mathlib, contiene miles de definiciones y teoremas ya probados sobre los que las nuevas pruebas pueden construirse. Lean no es un sistema de IA, aunque las herramientas de IA pueden escribir Lean. No es una calculadora, porque prueba afirmaciones generales. Y no es como LaTeX, que solo muestra matemáticas &mdash; Lean las revisa.</p>
+        </section>
+
+        <section aria-labelledby="s2">
+          <h2 id="s2"><span class="num">2</span> Cómo funciona: el bucle especificar-probar-revisar</h2>
+          <p>Todo resultado verificado formalmente sigue el mismo bucle de cuatro pasos:</p>
+          <p><strong>1. Especificar</strong> &mdash; traduces la afirmación al lenguaje formal de Lean. Eso significa elegir tipos, definiciones, variables y supuestos con la explicitud suficiente para que un verificador los procese. Este es el paso donde vive el juicio humano: la especificación dice qué significa &ldquo;correcto&rdquo;, y una especificación equivocada puede producir una implementación probada del requisito equivocado.</p>
+          <div class="loop-grid" role="img" aria-label="El ciclo del agente: especificar, probar, revisar, reutilizar, y repetir">
+            <div class="loop-step"><span class="loop-num">1</span><strong>Especificar</strong><span>Escribir la regla con precisión en el lenguaje formal de Lean, junto a una versión en lenguaje sencillo que la gente pueda revisar</span></div>
+            <div class="loop-step"><span class="loop-num">2</span><strong>Probar</strong><span>Construir la prueba paso a paso &mdash; a mano, con tácticas que automatizan las partes rutinarias, o con una IA escribiendo el código Lean</span></div>
+            <div class="loop-step"><span class="loop-num">3</span><strong>Revisar</strong><span>El kernel, un verificador diminuto y de confianza, lee cada paso de la prueba terminada y la acepta o la rechaza</span></div>
+            <div class="loop-step"><span class="loop-num">4</span><strong>Reutilizar</strong><span>Cualquiera con el mismo entorno puede volver a ejecutar la revisión y obtener la misma respuesta &mdash; la prueba es un artefacto revisable por máquina</span></div>
+          </div>
+          <p><strong>2. Probar</strong> &mdash; construyes la prueba. En Lean, una proposición se comporta como un tipo, y una prueba es un valor que habita ese tipo &mdash; la idea conocida como la correspondencia de Curry&ndash;Howard. Las pruebas suelen construirse con tácticas, comandos que transforman la meta actual, aplican una regla o invocan un teorema ya probado en Mathlib. La salida de la táctica no se da por buena solo porque la táctica se ejecutó: tiene que convertirse en un término de prueba que el kernel pueda revisar.</p>
+          <p><strong>3. Revisar</strong> &mdash; el kernel lee el término de prueba terminado y verifica que esté bien formado y que su tipo sea exactamente el enunciado del teorema. Revisa cada aplicación, sustitución, definición y regla lógica. Si falta una premisa o un tipo no coincide, el kernel rechaza la declaración. Como lo expresó el matemático Thomas Hales, &ldquo;las pruebas de Lean nunca deben creerse hasta que hayan sido revisadas por el kernel&rdquo;.</p>
+          <p><strong>4. Reutilizar</strong> &mdash; una vez revisada una prueba, se suma a la biblioteca. Las pruebas posteriores pueden citarla como un artículo cita un teorema, y cualquiera puede volver a revisarla de forma independiente. Por eso los dos grandes resultados de esta semana fueron creíbles en un día: los verificadores no tuvieron que confiar en los autores, pudieron ejecutar el kernel ellos mismos.</p>
+        </section>
+
+        <section aria-labelledby="s3">
+          <h2 id="s3"><span class="num">3</span> Probar con tests frente a demostrar</h2>
+          <p><strong>Los tests</strong> son la manera en que se revisa la mayoría del software. Lo ejecutas con muchas entradas &mdash; las que se te ocurrieron, las que generó un fuzzer, las que tus usuarios encontraron en producción &mdash; y observas si las salidas son correctas. Es rápido, barato y atrapa la mayoría de los errores. Pero solo puede decir &ldquo;correcto en las entradas que probamos&rdquo;. La entrada que no probaste es exactamente donde vive el próximo error, y para el código crítico para la seguridad &mdash; un sistema operativo, un compilador, un marcapasos &mdash; &ldquo;probablemente bien&rdquo; no es suficiente.</p>
+          <p><strong>La verificación formal</strong> es el trato opuesto. Pagas mucho más por adelantado: escribir una especificación y una prueba revisada por máquina es un trabajo lento y de expertos, y puede llevar años para un sistema grande. A cambio obtienes una garantía que cubre cada entrada que la especificación describe. El microkernel seL4, probado funcionalmente correcto en 2009, es el ejemplo famoso: en más de quince años de uso desde la prueba, no se han encontrado defectos de corrección funcional en el código verificado. El compilador de C CompCert, probado correcto en el asistente de pruebas Coq, garantiza que el programa compilado se comporta exactamente como el programa fuente.</p>
+          <div class="vs-grid">
+            <div class="vs-card"><strong>Tests</strong><span>Ejecutar el código con entradas que tú eliges y revisar las salidas. Rápido y barato, atrapa la mayoría de los errores &mdash; pero solo puede responder por las entradas que probaste, y la que se te escapó es donde vive el próximo error.</span></div>
+            <div class="vs-card agent"><strong>Verificación formal</strong><span>Escribir la regla como una especificación, y luego probar que el código la cumple para cada entrada, con un kernel revisando cada paso. Lento y caro &mdash; pero la garantía cubre todas las entradas, y cualquiera puede volver a ejecutar la revisión.</span></div>
+          </div>
+          <div class="pull">Los tests dicen &ldquo;correcto en las entradas que probamos&rdquo;. Una demostración dice &ldquo;correcto en cada entrada, para siempre&rdquo;.</div>
+        </section>
+
+        <section aria-labelledby="s4">
+          <h2 id="s4"><span class="num">4</span> Por qué todos están construyendo con ella ahora</h2>
+          <p>Dos historias del briefing de hoy son la misma historia. El 20 de noviembre, el matemático de Anthropic Levent Alpoge publicó una prueba de la hipótesis de Riemann &mdash; el rompecabezas de 167 años sobre los números primos &mdash; construida con Claude durante seis semanas y formalizada en unos 17 millones de líneas de código Lean. Al día siguiente, los equipos de Lean y Mathlib dijeron que tenían plena confianza en que era correcta. No porque la hubieran leído. Ningún humano ha leído 17 millones de líneas. Porque ejecutaron el kernel, y el kernel dijo que sí.</p>
+        <figure class="figure">
+          <img src="../../learn/assets/formal-verification-kernel.webp" alt="Un pequeño núcleo brillante marcado con una marca de verificación en el centro de anillos concéntricos, con largas cintas de código fluyendo hacia adentro desde los bordes y siendo selladas al pasar por el núcleo, sobre un fondo azul marino profundo con acentos cian y amarillo cálido" width="2048" height="1152" loading="lazy" />
+          <figcaption>El kernel es deliberadamente diminuto: es la única parte del sistema que tiene que estar bien, para que todo lo demás pueda estar mal y aun así ser atrapado.</figcaption>
+        </figure>
+          <p>Tres días después, Google DeepMind y Google Quantum AI informaron que equipos de agentes Gemini 4 habían diseñado algoritmos cuánticos más rápidos &mdash; recortando el costo de simular la fusión en 11.8 veces &mdash; con cada resultado probado correcto en Lean. Los circuitos actúan sobre miles de qubits lógicos, mucho más allá de lo que cualquier computadora clásica puede simular y de lo que ninguna computadora cuántica puede ejecutar todavía. La prueba en Lean es lo único que los ha probado jamás. El equipo construyó una biblioteca de programación cuántica sobre Mathlib, con una lógica formal para probar lo que hace un programa cuántico, y los agentes usaron los mensajes de error de Lean para revisar su trabajo hasta que el kernel lo aceptó.</p>
+          <p>El patrón es nuevo, y es por eso que la verificación está teniendo su momento. La IA ya puede escribir pruebas a una escala que ningún equipo humano podría &mdash; millones de líneas, en semanas &mdash; y el kernel es la parte que hace confiable esa escala. El humano escribe la especificación, la máquina escribe la prueba, y el verificador diminuto en el medio decide si cuenta. Esa división del trabajo también se está extendiendo más allá de las matemáticas: los equipos de AWS de Amazon usan Lean para verificar sistemas de producción, y la misma idea se está moviendo a los compiladores, la criptografía y el diseño de chips.</p>
+        </section>
+
+        <section aria-labelledby="s5">
+          <h2 id="s5"><span class="num">5</span> La parte honesta</h2>
+          <p>Primero, <strong>una prueba revisa el enunciado formal, no lo que querías decir</strong>. El kernel confirma que la prueba se sigue de las definiciones y supuestos que escribiste. No puede confirmar que esas definiciones digan lo que tú crees que dicen. En el caso de Riemann, la revisión que más importó no fue que el kernel aceptara la prueba &mdash; fue que matemáticos independientes confirmaran que el teorema en el código es realmente la hipótesis de Riemann tal como las matemáticas la definen. Una prueba del enunciado equivocado sigue siendo una prueba.</p>
+          <p>Segundo, <strong>nadie entiende estas pruebas, incluidos sus autores</strong>. Alpoge ha dicho que todavía no entiende todas las matemáticas de su propia prueba y que está tratando de digerirla junto a todos los demás. Eso es extraño y nuevo: una prueba verificada pero no comprendida. El resumen honesto es que la revisión por máquina responde &ldquo;¿es válido cada paso?&rdquo; y deja &ldquo;¿por qué es verdadero?&rdquo; a los humanos, que pueden necesitar años para ponerse al día.</p>
+          <p>Tercero, <strong>la verificación sigue siendo lenta y cara</strong>. Escribir una especificación y una prueba revisada por máquina requiere tiempo de expertos que la mayoría de los proyectos no puede pagar, y por eso se usa para kernels de sistemas operativos y compiladores y no para tu aplicación de tareas. La IA está cambiando el costo de escribir pruebas, pero no el costo de escribir buenas especificaciones &mdash; y una mala especificación, probada a la perfección, sigue siendo una mala especificación. La verificación formal es la garantía más fuerte que tenemos. No sustituye decidir qué vale la pena garantizar.</p>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Términos clave</h2>
+          <ul class="watch">
+            <li>
+              <span class="w-label">Verificación formal</span>
+              <span>Probar matemáticamente que un programa o argumento cumple una especificación escrita para cada entrada posible, con una computadora revisando cada paso de la prueba.</span>
+            </li>
+            <li>
+              <span class="w-label">Asistente de pruebas</span>
+              <span>Software que te permite enunciar una afirmación en un lenguaje formal preciso, construir una prueba y hacer que un pequeño verificador de confianza la revise. Lean, Coq e Isabelle son los más conocidos.</span>
+            </li>
+            <li>
+              <span class="w-label">Kernel</span>
+              <span>El núcleo diminuto de un asistente de pruebas que revisa la prueba terminada, paso a paso. Es la única parte en la que hay que confiar &mdash; todo lo demás lo verifica él.</span>
+            </li>
+            <li>
+              <span class="w-label">Especificación</span>
+              <span>El enunciado escrito y preciso de lo que un programa o teorema debe hacer. Una prueba muestra que el código coincide con la especificación; no puede mostrar que la especificación sea lo que realmente querías.</span>
+            </li>
+            <li>
+              <span class="w-label">Táctica</span>
+              <span>Un comando en un asistente de pruebas que transforma la meta actual &mdash; aplicando una regla, dividiéndola en obligaciones más pequeñas o invocando un teorema ya probado.</span>
+            </li>
+            <li>
+              <span class="w-label">Mathlib</span>
+              <span>La biblioteca comunitaria de Lean de definiciones matemáticas y teoremas ya probados, escrita y revisada por cientos de colaboradores, sobre la que se construyen las nuevas pruebas.</span>
+            </li>
+          </ul>
+        </section>
+
+        <div class="source-card">
+          <div class="sc-label">Del briefing de hoy</div>
+          <p>Esta lección viene del Daily Tech Briefing de hoy (Episodio 43, 24 de noviembre de 2026): Huang ha vuelto, el salto del 31.5% de Nvidia &amp; la prueba de Riemann. Lee el briefing completo (en inglés): <a href="../../posts/2026-11-24-nvidia-reinstates-huang.html">Huang ha vuelto &mdash; Daily Tech Briefing</a>.</p>
+        </div>
+
+        <div class="source-card">
+          <div class="sc-label">Fuentes</div>
+          <p>Effortless Math, &ldquo;Lean Theorem Prover: Lean 4 and Mathlib Explained&rdquo; &mdash; la historia de Lean, el kernel, las tácticas, Mathlib y las pruebas titulares de 2026; Medium, &ldquo;Lean: When Mathematical Proofs Become Executable&rdquo; &mdash; las proposiciones como tipos, la correspondencia de Curry&ndash;Howard y qué revisa y qué no revisa el kernel; arXiv, &ldquo;From Pen-and-Paper to Machine-Checked Proofs: Lean for System Identification&rdquo; &mdash; el kernel como verificador pequeño y de confianza, y las pruebas escritas por IA en 2026; Primitive, &ldquo;Machine-checked proofs: what they establish and what they don&rsquo;t&rdquo; &mdash; la prueba de seL4 en 2009 y quince años sin un defecto de corrección, CompCert y el límite de que la especificación puede estar mal; EternaX, &ldquo;What Is Formal Verification?&rdquo; &mdash; el flujo de trabajo de cuatro pasos y la frase de Thomas Hales sobre confiar solo en pruebas revisadas por el kernel; Science News, &ldquo;Math&rsquo;s holy grail, the Riemann hypothesis, appears solved with AI&rsquo;s help&rdquo; (noviembre de 2026) &mdash; la prueba de Alpoge, los 17 millones de líneas de Lean y la verificación independiente; Google DeepMind, &ldquo;Finding faster quantum algorithms with agents and formal verification&rdquo; (23 de noviembre de 2026) &mdash; la ganancia de 11.8&times; en fusión, la biblioteca en Lean y las pruebas como único test para circuitos que no se pueden ejecutar.</p>
+        </div>
+
+        <!-- author-box -->
+        <div class="author-box">
+          <img class="author-tile" src="/assets/francisco-medina.jpg" alt="Francisco Medina" width="64" height="64" />
+          <div class="author-box-text">
+            <div class="author-box-eyebrow">Sobre el autor</div>
+            <div class="author-box-name">Francisco Medina</div>
+            <p class="author-box-bio">Editor del Daily Tech Briefing. Construyo esta publicación con IA cada mañana y pongo mi nombre en cada historia: señal, no ruido, en lenguaje claro.</p>
+            <div class="author-box-links"><a href="/newsroom/">Más de Francisco</a><span class="sep"> &middot; </span><a href="https://www.linkedin.com/in/francisco-medina-42778320" target="_blank" rel="noopener">LinkedIn</a><span class="sep"> &middot; </span><a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener">Recibe el correo diario</a></div>
+          </div>
+        </div>
+        <!-- /author-box -->
+        <!-- related-lessons -->
+        <div class="related-lessons">
+          <div class="rel-eyebrow">Sigue aprendiendo</div>
+          <ul class="rel-list">
+            <li><a href="2026-12-01-post-quantum-cryptography-explained.html"><strong>Criptografía poscuántica, explicada: la matemática nueva que protege tus datos de las computadoras cuánticas</strong></a><span class="rel-date">1 de diciembre de 2026</span></li>
+            <li><a href="2026-11-25-quantum-computing-explained.html"><strong>Computación cuántica, explicada: una computadora que prueba cada camino a la vez</strong></a><span class="rel-date">25 de noviembre de 2026</span></li>
+            <li><a href="2026-12-11-neuralese-explained.html"><strong>El neuralese, explicado: el lenguaje de máquinas que los humanos no pueden leer</strong></a><span class="rel-date">11 de diciembre de 2026</span></li>
+          </ul>
+          <div class="rel-all"><a href="index.html">Todas las lecciones &rarr;</a></div>
+        </div>
+        <!-- /related-lessons -->
+
+        <div class="newsletter-band nl-band"><div class="nl-h">El Daily Tech Briefing, en tu correo antes de las 7 AM</div><p class="nl-p">De lunes a viernes: las 8&ndash;10 historias de tecnología que importan, explicadas en lenguaje claro en unos 4 minutos. El sábado: la semana en resumen. Gratis, sin spam, cancela cuando quieras.</p><a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" class="nl-btn">Suscríbete</a><div class="nl-more"><a href="/subscribe/">Mira lo que recibes &rarr;</a></div></div>
+        <div class="share-row" style="margin:28px 0 8px;padding-top:18px;border-top:1px solid #D8DEE7;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5A6478;">Comparte esta lección</span>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdtbrief.com%2Fes%2Faprende%2F2026-11-24-formal-verification-explained.html&text=Verificaci%C3%B3n%20formal%2C%20explicada%3A%20c%C3%B3mo%20las%20m%C3%A1quinas%20revisan%20pruebas%20que%20los%20humanos%20no%20pueden%20leer" target="_blank" rel="noopener" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">Publicar en X</a>
+            <a href="https://wa.me/?text=Verificaci%C3%B3n%20formal%2C%20explicada%3A%20c%C3%B3mo%20las%20m%C3%A1quinas%20revisan%20pruebas%20que%20los%20humanos%20no%20pueden%20leer%20https%3A%2F%2Fdtbrief.com%2Fes%2Faprende%2F2026-11-24-formal-verification-explained.html" target="_blank" rel="noopener" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">WhatsApp</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdtbrief.com%2Fes%2Faprende%2F2026-11-24-formal-verification-explained.html" target="_blank" rel="noopener" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">Facebook</a>
+            <a href="#" onclick="navigator.clipboard.writeText('https://dtbrief.com/es/aprende/2026-11-24-formal-verification-explained.html');this.textContent='Enlace copiado';return false;" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">Copiar enlace</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- site-footer -->
+<style>
+  /* Signal Room footer (v3 fidelity pass, Dec 4, 2026): theme-following,
+     tile + wordmark, mono micro-labels; colors from the --sr-* variables
+     in /assets/v3.css (dark values as fallbacks). */
+  footer.site-footer { border-top: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); background: transparent; color: var(--sr-air, #EDF1F8); margin-top: 56px; }
+  .site-footer-inner { max-width: 1080px; margin: 0 auto; padding: 34px 24px 30px; }
+  .site-footer-top { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start; }
+  .site-footer-brand { display: flex; gap: 13px; align-items: center; text-decoration: none; color: inherit; }
+  .site-footer-tile { width: 40px; height: 40px; border-radius: 9px; background: var(--sr-signal, #00C2FF); display: flex; align-items: center; justify-content: center; flex: none; }
+  .site-footer-tile svg { display: block; }
+  .site-footer-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 21px; line-height: 1; display: block; }
+  .site-footer-name span { color: var(--sr-signal, #00C2FF); }
+  .site-footer-tag { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--sr-air-faint, #6E7B99); display: block; margin-top: 5px; letter-spacing: .04em; }
+  .site-footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+  .site-footer-links a { color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14px; padding: 8px 2px; display: inline-flex; align-items: center; }
+  .site-footer-links a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 32px; }
+  @media (max-width: 860px) { .site-footer-cols { grid-template-columns: 1fr 1fr; } }
+  .site-footer h4 { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); margin: 0 0 13px; }
+  .site-footer-cols a { display: block; color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14.5px; line-height: 1.5; margin-bottom: 9px; }
+  .site-footer-cols a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-bottom { border-top: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); margin-top: 30px; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px 18px; flex-wrap: wrap; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sr-air-faint, #6E7B99); }
+  .site-footer-social a.social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 999px; color: var(--sr-air-dim, #A9B4CC); font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: none; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  .site-footer-social a.social-btn:hover { border-color: var(--sr-signal, #00C2FF); color: var(--sr-signal, #00C2FF); }
+  .site-footer-social a.social-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+</style>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="site-footer-top">
+          <a class="site-footer-brand" href="../../index.html" aria-label="Daily Tech Briefing home">
+            <span class="site-footer-tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+            <span>
+              <span class="site-footer-name">DT<span>Brief</span></span>
+              <span class="site-footer-tag">Your daily dose of tech news &mdash; signal, not noise.</span>
+            </span>
+          </a>
+          <nav class="site-footer-links" aria-label="Footer">
+            <a href="../../index.html">Briefing</a>
+            <a href="../../learn/">Learning Center</a>
+            <a href="../../events/">Events</a>
+            <a href="../../from-the-source/">From the Source</a>
+            <a href="../../newsroom/">Newsroom</a>
+            <a href="../../archive.html">Archive</a>
+            <a href="mailto:info@dtbrief.com">info@dtbrief.com</a>
+          </nav>
+        </div>
+        <div class="site-footer-cols">
+          <div>
+            <h4>Sections</h4>
+            <a href="../../sections/ai.html">AI</a>
+            <a href="../../sections/chips.html">Chips &amp; Hardware</a>
+            <a href="../../sections/big-tech.html">Big Tech</a>
+            <a href="../../sections/business.html">Business &amp; Markets</a>
+            <a href="../../sections/security.html">Security &amp; Privacy</a>
+          </div>
+          <div>
+            <h4>Site</h4>
+            <a href="../../archive.html">Archive</a>
+            <a href="../../breaking/">Breaking News archive</a>
+            <a href="../../learn/">Learning Center</a>
+            <a href="../../standards.html">How we pick stories</a>
+          </div>
+          <div>
+            <h4>Listen</h4>
+            <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
+            <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+          </div>
+          <div>
+            <h4>More</h4>
+            <a href="../../advertise.html">Advertise</a>
+            <a href="../../contact.html">Contact</a>
+            <a href="../../privacy.html">Privacy Policy</a>
+            <a href="../../terms.html">Terms of Use</a>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>&copy; 2026 DTBrief &middot; Daily Tech Briefing</span>
+          <span>AI-assisted and human-directed.</span>
+          <span class="site-footer-social">
+            <a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>@dtbrief</span></a>
+          </span>
+        </div>
+      </div>
+    </footer>
+<!-- /site-footer -->
+
+    <script>
+      (function () {
+        var bar = document.getElementById('progress');
+        function onScroll() {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+          bar.style.width = pct + '%';
+        }
+        document.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        /* Listen-aloud: toggle the story audio on the play button. */
+        document.querySelectorAll('.listen-bar').forEach(function (listenBar) {
+          var btn = listenBar.querySelector('.listen-toggle');
+          var audio = listenBar.querySelector('audio');
+          btn.addEventListener('click', function () {
+            if (audio.paused) { audio.play(); } else { audio.pause(); }
+          });
+          audio.addEventListener('play', function () {
+            listenBar.classList.add('playing');
+            btn.setAttribute('aria-pressed', 'true');
+          });
+          function stopped() {
+            listenBar.classList.remove('playing');
+            btn.setAttribute('aria-pressed', 'false');
+          }
+          audio.addEventListener('pause', stopped);
+          audio.addEventListener('ended', stopped);
+        });
+      })();
+    </script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d3d9c0c884e4b5b827d30970f4bb08a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

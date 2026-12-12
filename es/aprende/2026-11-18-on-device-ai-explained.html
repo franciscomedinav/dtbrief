@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Daily Tech Briefing" href="https://dtbrief.com/feed.xml" />
+    <meta name="theme-color" content="#0A0F1E" />
+    <meta name="description" content="La IA en el dispositivo explicada en lenguaje sencillo &mdash; cómo los modelos pequeños y las NPU permiten que tu teléfono y tu PC ejecuten IA sin la nube, y qué tiene que ir todavía a un servidor." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Daily Tech Briefing" />
+    <meta property="og:title" content="IA en el dispositivo, explicada &mdash; Daily Tech Briefing" />
+    <meta property="og:description" content="Cómo tu teléfono ejecuta IA sin la nube &mdash; y por qué Microsoft, Google y Apple apuestan por ello." />
+    <meta property="og:url" content="https://dtbrief.com/es/aprende/2026-11-18-on-device-ai-explained.html" />
+    <meta property="og:locale" content="es_ES" />
+    <link rel="canonical" href="https://dtbrief.com/es/aprende/2026-11-18-on-device-ai-explained.html" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://dtbrief.com/learn/2026-11-18-on-device-ai-explained.html" />
+    <link rel="alternate" hreflang="es" href="https://dtbrief.com/es/aprende/2026-11-18-on-device-ai-explained.html" />
+    <link rel="alternate" hreflang="x-default" href="https://dtbrief.com/learn/2026-11-18-on-device-ai-explained.html" />
+    <!-- /hreflang -->
+    <meta property="og:image" content="https://dtbrief.com/assets/og/2026-11-18-on-device-ai-explained.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="https://dtbrief.com/assets/og/2026-11-18-on-device-ai-explained.jpg" />
+    <meta property="article:published_time" content="2026-11-18" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"IA en el dispositivo, explicada: cómo tu teléfono ejecuta IA sin la nube","description":"La IA en el dispositivo explicada en lenguaje sencillo — cómo los modelos pequeños y las NPU permiten que tu teléfono y tu PC ejecuten IA sin la nube, y qué tiene que ir todavía a un servidor.","datePublished":"2026-11-18","dateModified":"2026-11-18","inLanguage":"es","author":{"@type":"Person","name":"Francisco Medina","jobTitle":"Editor, Daily Tech Briefing","url":"https://dtbrief.com/newsroom/"},"publisher":{"@type":"Organization","name":"Daily Tech Briefing","url":"https://dtbrief.com/"},"image":"https://dtbrief.com/assets/og/2026-11-18-on-device-ai-explained.jpg","mainEntityOfPage":"https://dtbrief.com/es/aprende/2026-11-18-on-device-ai-explained.html"}
+    </script>
+    <title>IA en el dispositivo, explicada &mdash; Aprende &mdash; Daily Tech Briefing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root, :root[data-theme="dark"] {
+        --paper: #0A0F1E;
+        --ink: #EDF1F8;
+        --ink-soft: #C7D3E8;
+        --ink-faint: #93A0B8;
+        --rule: #263350;
+        --accent: #00C2FF;
+        --accent-soft: rgba(0, 194, 255, 0.12);
+        --card: #101A30;
+        --chip-bg: #EDF1F8;
+        --chip-ink: #0A0F1E;
+      }
+      :root[data-theme="light"] {
+        --paper: #EDF1F8;
+        --ink: #0A0F1E;
+        --ink-soft: #2E3A52;
+        --ink-faint: #5A6478;
+        --rule: #D3DAE6;
+        --accent: #0090C8;
+        --accent-soft: rgba(0, 144, 200, 0.08);
+        --card: #ffffff;
+        --chip-bg: #0A0F1E;
+        --chip-ink: #F4F6F8;
+      }
+      
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .sans { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+
+      #progress {
+        position: fixed;
+        top: 0; left: 0;
+        height: 3px;
+        width: 0%;
+        background: #00C2FF;
+        z-index: 50;
+      }
+
+      /* ---------- Masthead ---------- */
+      .masthead { border-bottom: 3px solid var(--ink); }
+      .masthead-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 26px 24px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+      }
+      .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); }
+      .brand-mark { width: 46px; height: 46px; flex: none; display: grid; place-items: center; }
+      .brand-mark svg { width: 46px; height: 46px; }
+      .brand-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 31px; letter-spacing: -0.015em; line-height: 1.02; display: block; text-align: left; }
+      .brand-dot { color: var(--accent); }
+      .brand-tag { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12.5px; color: var(--ink-faint); margin-top: 3px; display: block; text-align: left; }
+      .masthead-meta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint); text-align: center; line-height: 1.5; }
+      .masthead-meta strong { color: var(--ink); font-weight: 600; }
+
+      /* ---------- Layout ---------- */
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      article {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 44px 0 8px;
+      }
+
+      .dateline-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .kicker {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .sample-chip {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: var(--chip-bg);
+        color: var(--chip-ink);
+        padding: 4px 9px;
+        border-radius: 999px;
+      }
+
+      h1 {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(34px, 5.4vw, 54px);
+        line-height: 1.04;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        margin: 0 0 18px;
+      }
+      h1 .money { color: var(--accent); }
+      .deck {
+        font-size: clamp(19px, 2.6vw, 22px);
+        line-height: 1.45;
+        font-style: italic;
+        color: var(--ink-soft);
+        margin: 0 0 26px;
+      }
+      .byline {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: var(--ink-faint);
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        padding: 12px 0;
+        margin-bottom: 34px;
+      }
+      .byline .who { color: var(--ink); font-weight: 600; }
+      .byline .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-faint); }
+
+      /* ---------- Key numbers ---------- */
+      .keynums {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 40px;
+      }
+      .keynum {
+        padding: 20px 20px 16px;
+      }
+      .keynum + .keynum { border-left: 1px solid var(--rule); }
+      .keynum .fig {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(24px, 3.4vw, 32px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .keynum .fig em { font-style: normal; color: var(--accent); }
+      .keynum .lbl {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--ink-faint);
+        margin-top: 8px;
+      }
+
+      /* ---------- Body copy ---------- */
+      section { margin-bottom: 38px; }
+      h2 {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin: 0 0 16px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      h2 .num {
+        font-family: "Sora", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0;
+        color: var(--accent);
+        line-height: 1;
+      }
+      p {
+        font-size: 19px;
+        line-height: 1.68;
+        color: var(--ink-soft);
+        margin: 0 0 18px;
+      }
+      p strong { color: var(--ink); font-weight: 700; }
+      p a, .source-card a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .inline-icon { width: 16px; height: 16px; vertical-align: -2px; }
+
+      .pull {
+        border-left: 3px solid var(--accent);
+        padding: 4px 0 4px 20px;
+        margin: 28px 0;
+        font-size: 22px;
+        line-height: 1.4;
+        font-weight: 500;
+        font-style: italic;
+        color: var(--ink);
+      }
+
+      ul.watch {
+        list-style: none;
+        margin: 0 0 18px;
+        padding: 0;
+      }
+      ul.watch li {
+        font-size: 19px;
+        line-height: 1.6;
+        color: var(--ink-soft);
+        padding: 12px 0 12px 0;
+        border-top: 1px solid var(--rule);
+        display: grid;
+        grid-template-columns: 132px 1fr;
+        gap: 14px;
+      }
+      ul.watch li:first-child { border-top: none; padding-top: 2px; }
+      ul.watch .w-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+        padding-top: 5px;
+      }
+
+      /* ---------- Source + episode ---------- */
+      .source-card {
+        background: var(--accent-soft);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 44px 0 18px;
+      }
+      .source-card .sc-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .source-card p { font-size: 17px; margin: 0; line-height: 1.55; }
+
+      .episode-note {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin-bottom: 48px;
+        background: var(--card);
+      }
+      .play-btn {
+        width: 42px; height: 42px;
+        flex: none;
+        border-radius: 50%;
+        background: #00C2FF;
+        display: grid;
+        place-items: center;
+      }
+      .episode-note p { font-size: 16.5px; margin: 0; line-height: 1.55; }
+      .episode-note .ep-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        margin-bottom: 4px;
+      }
+
+      .listen-bar {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin: 0 0 28px;
+        background: var(--card);
+      }
+      .listen-toggle {
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+      .listen-toggle .icon-pause { display: none; }
+      .listen-bar.playing .listen-toggle .icon-play { display: none; }
+      .listen-bar.playing .listen-toggle .icon-pause { display: block; }
+      .listen-label {
+        font-family: "Sora", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+        line-height: 1.3;
+      }
+      .listen-meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        color: var(--ink-faint);
+        margin-top: 3px;
+      }
+
+      footer {
+        border-top: 2px solid var(--ink);
+        margin-top: 8px;
+      }
+      .footer-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 24px 34px;
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        line-height: 1.6;
+      }
+
+      @media (max-width: 620px) {
+        .keynums { grid-template-columns: 1fr; }
+        .keynum + .keynum { border-left: none; border-top: 1px solid var(--rule); }
+        ul.watch li { grid-template-columns: 1fr; gap: 2px; }
+        ul.watch .w-label { padding-top: 0; }
+        .masthead-meta { text-align: left; }
+        article { padding-top: 32px; }
+      }
+
+      /* Learning Center extras: figures, loop diagram, comparison cards */
+      .figure { margin: 28px 0; }
+      .figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); }
+      .figure figcaption { font-size: 13.5px; color: var(--ink-faint); margin-top: 10px; line-height: 1.5; }
+      .loop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+      .loop-step { background: var(--accent-soft); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; }
+      .loop-step .loop-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--chip-bg); color: var(--chip-ink); font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+      .loop-step strong { display: block; font-family: "Sora", sans-serif; font-size: 17px; margin-bottom: 4px; }
+      .loop-step span { display: block; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+      .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+      .vs-card { border: 1px solid var(--rule); border-radius: 12px; padding: 18px; background: var(--card); }
+      .vs-card.agent { border-color: var(--accent); background: var(--accent-soft); }
+      .vs-card strong { display: block; font-family: "Sora", sans-serif; font-size: 18px; margin-bottom: 6px; }
+      .vs-card span { display: block; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+      @media (max-width: 560px) {
+        .loop-grid, .vs-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261212-3" />
+    <script src="/assets/v3.js?v=20261212-3" defer></script>
+    <!-- breadcrumbs -->
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://dtbrief.com/"},{"@type":"ListItem","position":2,"name":"Aprende","item":"https://dtbrief.com/es/aprende/"},{"@type":"ListItem","position":3,"name":"IA en el dispositivo, explicada: cómo tu teléfono ejecuta IA sin la nube","item":"https://dtbrief.com/es/aprende/2026-11-18-on-device-ai-explained.html"}]}
+    </script>
+    <!-- /breadcrumbs -->
+  </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+
+<!-- site-topnav -->
+<style>
+  /* Signal Room masthead, inner pages (v3 fix pass, Dec 4, 2026): the
+     homepage masthead — tile + wordmark, tagline, date slot, Dark/Light
+     pill, mono nav rows — reusing the .sr-* rules in /assets/v3.css.
+     Only the inner-page container, the secondary section nav and the
+     Listen dropdown are styled here. Colors come from the --sr-*
+     variables in /assets/v3.css (dark values as fallbacks). */
+  .srm-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .srm-secnav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); }
+  .srm-secnav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); text-decoration: none; padding: 10px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .srm-secnav > a:hover, .sitehdr-listen-label:hover { color: var(--sr-signal, #00C2FF); }
+  .srm-secnav > a.active { color: var(--sr-signal, #00C2FF); border-bottom-color: var(--sr-signal, #00C2FF); }
+  .sitehdr-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF5A3C; margin-right: 6px; vertical-align: 2px; animation: sitehdr-pulse 1.6s ease-in-out infinite; }
+  @keyframes sitehdr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .sitehdr-dot { animation: none; } }
+  .sitehdr-listen { position: relative; display: inline-block; }
+  .sitehdr-listen-label { cursor: pointer; display: inline-block; }
+  .sitehdr-drop { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 12px; box-shadow: 0 10px 30px rgba(10, 15, 30, .14); padding: 8px; z-index: 60; }
+  .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  .sitehdr-drop a { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: var(--sr-air, #EDF1F8); text-decoration: none; padding: 9px 11px; border-radius: 8px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+  .sitehdr-drop a:hover { background: var(--sr-step-on-bg, rgba(0, 194, 255, .1)); color: var(--sr-signal, #00C2FF); }
+  @media (max-width: 620px) {
+    .srm-inner { padding: 0 16px; }
+    .sitehdr-drop { position: static; border: none; box-shadow: none; background: none; padding: 0 0 4px 16px; min-width: 0; }
+    .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  }
+</style>
+    <header class="sr-masthead">
+      <div class="srm-inner">
+      <div class="sr-mast-top">
+        <a class="sr-brand" href="../../index.html" aria-label="Daily Tech Briefing home">
+          <span class="sr-brand-tile" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+          <span>
+            <span class="sr-brand-name">DT<span>Brief</span></span>
+            <span class="sr-brand-tag">Your daily dose of tech news — signal, not noise.</span>
+          </span>
+        </a>
+        <div class="sr-mast-right">
+          <div class="sr-mast-date"><strong>Aprende</strong><span>Una tecnología, explicada en lenguaje claro</span></div>
+          <div class="sr-theme-toggle" role="group" aria-label="Color theme">
+            <button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button>
+            <button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button>
+          </div>
+        </div>
+      </div>
+      <nav class="sr-mainnav" aria-label="Site">
+        <a href="../../index.html">Briefing</a>
+        <a href="../../learn/" class="sr-active" aria-current="page">Learning Center</a>
+        <a href="../../events/">Events</a>
+        <a href="../../from-the-source/">From the Source</a>
+        <a href="../../takes/">Editor's Take</a>
+        <a href="../../newsroom/">Newsroom</a>
+        <a href="../../archive.html">Archive</a>
+        <button class="sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>&nbsp;Search</button>
+      </nav>
+      <nav class="srm-secnav" aria-label="Sections">
+        <a href="../../archive.html" data-nav="latest">Today</a>
+        <a href="../../sections/ai.html" data-nav="ai">AI</a>
+        <a href="../../sections/chips.html" data-nav="chips">Chips & Hardware</a>
+        <a href="../../sections/big-tech.html" data-nav="big-tech">Big Tech</a>
+        <a href="../../sections/business.html" data-nav="business">Business & Markets</a>
+        <a href="../../sections/security.html" data-nav="security">Security & Privacy</a>
+        <a href="../../learn/" data-nav="learn" class="active" aria-current="page">Learn</a>
+        <a href="../../events/" data-nav="events">Events</a>
+        <a href="../../from-the-source/" data-nav="source">From the Source</a>
+        <a href="../../breaking/" data-nav="breaking"><span class="sitehdr-dot" aria-hidden="true"></span>Breaking</a>
+          <span class="sitehdr-listen">
+            <span class="sitehdr-listen-label" tabindex="0">Listen &#9662;</span>
+            <span class="sitehdr-drop">
+              <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
+              <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+            </span>
+          </span>
+      </nav>
+      <div class="sr-searchrow sitehdr-searchrow" id="sitehdr-searchrow" hidden>
+        <div class="sr-searchinner">
+          <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search stories &mdash; try &ldquo;Anthropic&rdquo; or &ldquo;Apple&rdquo;" autocomplete="off" aria-label="Search the briefing" />
+          <p id="hdr-search-meta" class="sr-searchmeta" aria-live="polite"></p>
+          <div id="hdr-search-results" class="sr-search-results"></div>
+        </div>
+      </div>
+      </div>
+    </header>
+<script>
+    (function () {
+      var hdr = document.currentScript.previousElementSibling;
+      if (!hdr) return;
+      var PREFIX = "../../";
+      var row = hdr.querySelector('.sitehdr-searchrow');
+      var toggle = hdr.querySelector('.sitehdr-searchbtn');
+      var input = hdr.querySelector('#hdr-search');
+      var meta = hdr.querySelector('#hdr-search-meta');
+      var resultsBox = hdr.querySelector('#hdr-search-results');
+      var index = null, loaded = false, loading = false;
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function words(q) {
+        return q.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 0; });
+      }
+      function matches(item, ws) {
+        var hay = (item.title + ' ' + item.excerpt + ' ' + item.date).toLowerCase();
+        return ws.every(function (w) { return hay.indexOf(w) !== -1; });
+      }
+      function render() {
+        var query = (input.value || '').trim();
+        if (!query) { resultsBox.innerHTML = ''; meta.textContent = ''; return; }
+        if (!loaded) { meta.textContent = 'Search is still loading\u2026'; return; }
+        var list = index.filter(function (item) { return matches(item, words(query)); });
+        meta.textContent = list.length + (list.length === 1 ? ' result' : ' results') +
+          ' for \u201c' + query + '\u201d';
+        var html = '';
+        list.forEach(function (item) {
+          html += '<a class="pcard" href="' + esc(PREFIX + item.url) + '">' +
+            '<span class="pkicker">Top Story</span>' +
+            '<h3>' + esc(item.title) + '</h3>' +
+            '<p>' + esc(item.excerpt) + '</p>' +
+            '<span class="meta">' + esc(item.date) + ' &middot; Episode ' + esc(item.episode) + '</span></a>';
+        });
+        resultsBox.innerHTML = html;
+      }
+      function loadIndex() {
+        if (loaded || loading) return;
+        loading = true;
+        fetch(PREFIX + 'search-index.json')
+          .then(function (r) { if (!r.ok) throw new Error('index HTTP ' + r.status); return r.json(); })
+          .then(function (data) { index = data; loaded = true; loading = false; render(); })
+          .catch(function () { loading = false; meta.textContent = 'Search is unavailable right now.'; });
+      }
+      toggle.addEventListener('click', function () {
+        var show = row.hidden;
+        row.hidden = !show;
+        toggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+        if (show) { loadIndex(); input.focus(); }
+      });
+      input.addEventListener('input', function () { loadIndex(); render(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !row.hidden) {
+          row.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+    </script>
+<!-- /site-topnav -->
+
+    <div class="wrap">
+      <article>
+        <div class="dateline-row">
+          <span class="kicker">Aprende &middot; Lección 7</span>
+        </div>
+
+        <h1>IA en el dispositivo, explicada: cómo tu teléfono ejecuta IA sin la nube</h1>
+
+        <p class="deck">Tu teléfono ya puede ejecutar IA sin llamar a casa &mdash; un modelo pequeño, un chip especial y un enrutador que decide qué se queda en el dispositivo. Así funciona, y esto es lo que todavía tiene que ir a la nube.</p>
+
+        <!-- byline -->
+        <div class="author-byline">
+          <img class="author-tile" src="/assets/francisco-medina.jpg" alt="Francisco Medina" width="44" height="44" />
+          <div class="author-byline-text">
+            <div class="author-byline-name">Por <a href="/newsroom/">Francisco Medina</a></div>
+            <div class="author-byline-meta">Editor, Daily Tech Briefing &middot; <span>18 de noviembre de 2026</span> &middot; <span>4 min de lectura</span></div>
+          </div>
+        </div>
+        <!-- /byline -->
+
+        <figure class="figure">
+          <img src="../../learn/assets/on-device-ai-hero.webp" alt="Un teléfono inteligente con un chip neuronal brillante en su interior, pequeños hilos de luz que fluyen del chip hacia las tareas en pantalla, mientras un centro de datos en la nube se ve tranquilo al fondo, sobre un fondo azul marino profundo con acentos cian y amarillo cálido" width="2048" height="1152" />
+          <figcaption>La IA en el dispositivo ejecuta el modelo en el chip que llevas en la mano &mdash; la nube es el respaldo, no la opción por defecto.</figcaption>
+        </figure>
+        <div class="keynums" role="group" aria-label="Ideas clave">
+          <div class="keynum">
+            <div class="fig">40+ TOPS</div>
+            <div class="lbl">El mínimo de NPU para una PC Copilot+ &mdash; billones de operaciones de IA por segundo, en el dispositivo</div>
+          </div>
+          <div class="keynum">
+            <div class="fig">3.8B &rarr; 1.8GB</div>
+            <div class="lbl">El Phi-3-mini de Microsoft, cuantizado a 4 bits, mete un modelo de lenguaje útil en menos memoria que una película</div>
+          </div>
+          <div class="keynum">
+            <div class="fig">53GB</div>
+            <div class="lbl">El modelo de programación cuantizado que Microsoft ya ejecuta en una laptop &mdash; 80% más pequeño que su versión en la nube</div>
+          </div>
+        </div>
+
+        <section aria-labelledby="s1">
+          <h2 id="s1"><span class="num">1</span> Qué es</h2>
+          <p>La IA en el dispositivo significa que el modelo de IA hace su trabajo en el chip de tu teléfono o tu laptop, en lugar de enviar tu solicitud a un servidor en un centro de datos y esperar a que vuelva la respuesta. El modelo vive en tu dispositivo, en la memoria de tu dispositivo, y la respuesta se produce ahí mismo.</p>
+          <p>Tres cosas lo hicieron posible. Primero, <strong>los modelos se hicieron pequeños</strong>. Un modelo cuidadosamente entrenado, de dos mil a cuatro mil millones de parámetros, puede resumir, reescribir, traducir y responder preguntas cortas lo bastante bien para el uso diario. El informe de 2025 sobre los modelos fundacionales de Apple describe un modelo en el dispositivo de unos tres mil millones de parámetros; Gemini Nano de Google se ejecuta dentro del servicio del sistema AICore de Android; el Phi-3-mini de Microsoft, con 3.8 mil millones de parámetros, puede cuantizarse a 4 bits para ocupar solo unos 1.8 gigabytes de memoria.</p>
+          <p>Segundo, <strong>los chips ganaron un bloque dedicado a la IA</strong>. Los teléfonos y laptops modernos añaden una unidad de procesamiento neuronal, o NPU, construida para la aritmética repetitiva de multiplicar y sumar propia de la IA. Microsoft fija un mínimo de más de 40 billones de operaciones por segundo, o TOPS, para una PC Copilot+. Tercero, <strong>el software ganó un agente de tránsito</strong>: un enrutador que decide, tarea por tarea, si el trabajo se ejecuta localmente o se envía a la nube.</p>
+        </section>
+
+        <section aria-labelledby="s2">
+          <h2 id="s2"><span class="num">2</span> Cómo funciona: los cuatro pasos</h2>
+          <p>Toda función de IA en el dispositivo sigue los mismos cuatro pasos:</p>
+          <p><strong>1. Reducir</strong> &mdash; tomar un modelo grande y comprimirlo. La cuantización baja la precisión de los pesos del modelo, y la destilación enseña a un modelo estudiante pequeño a partir de un maestro grande. <strong>2. Cargar</strong> &mdash; poner el modelo reducido en la memoria del dispositivo, donde está listo al instante. <strong>3. Enrutar</strong> &mdash; para cada solicitud, decidir dónde se ejecuta. <strong>4. Responder</strong> &mdash; la NPU hace los cálculos y el resultado aparece en pantalla.</p>
+          <div class="loop-grid" role="img" aria-label="El ciclo del agente: reducir, cargar, enrutar, responder, y repetir">
+            <div class="loop-step"><span class="loop-num">1</span><strong>Reducir</strong><span>Encoger el modelo con cuantización y destilación hasta que quepa en la memoria del dispositivo</span></div>
+            <div class="loop-step"><span class="loop-num">2</span><strong>Cargar</strong><span>Instalarlo en el dispositivo, donde vive junto a tus aplicaciones</span></div>
+            <div class="loop-step"><span class="loop-num">3</span><strong>Enrutar</strong><span>Revisar cada solicitud: lo simple, privado o apto para trabajar sin conexión va local; el trabajo pesado va a la nube</span></div>
+            <div class="loop-step"><span class="loop-num">4</span><strong>Responder</strong><span>Ejecutarlo en la NPU y mostrar la respuesta &mdash; sin viaje de ida y vuelta a un servidor</span></div>
+          </div>
+          <p>El paso del enrutamiento es hacia donde va la industria. Microsoft llama a su versión inteligencia híbrida: GitHub Copilot Fusion elige el modelo adecuado para cada tarea de programación y ya puede recurrir a modelos locales como MAI Code 1.1 Flash en la propia PC del desarrollador. El modelo local es un diseño de mezcla de expertos con 137 mil millones de parámetros en total y 6.8 mil millones activos a la vez, cuantizado hasta 53 gigabytes &mdash; alrededor de un 80 por ciento más pequeño que la versión en la nube &mdash; y obtiene un 70.8 por ciento en la prueba de programación SWE-Bench Verified, frente al 72.6 por ciento del modelo en la nube.</p>
+          <p>El mismo patrón está en todas partes. Apple ejecuta algunas solicitudes en sus modelos fundacionales en el dispositivo y envía las más difíciles a Private Cloud Compute. Gemini Nano de Google se encarga de las tareas rápidas en el teléfono y delega el resto. El teléfono y la nube ya no son rivales &mdash; son un equipo, y el enrutador es el entrenador.</p>
+        </section>
+
+        <section aria-labelledby="s3">
+          <h2 id="s3"><span class="num">3</span> En el dispositivo frente a la nube</h2>
+          <p><strong>La IA en la nube</strong> se ejecuta en modelos gigantes en centros de datos: los modelos más capaces del mundo, pero cada solicitud es un viaje de ida y vuelta. Necesita conexión, cuesta tiempo de servidor en cada consulta y tus datos salen del dispositivo. Es la única opción para el trabajo más difícil &mdash; razonamiento largo, documentos enormes, investigación de frontera.</p>
+          <p><strong>La IA en el dispositivo</strong> se ejecuta en modelos pequeños en tu chip: sin viaje de ida y vuelta, así que las respuestas llegan rápido y las funciones siguen trabajando sin señal. Tus datos pueden quedarse en el dispositivo. Pero el modelo es pequeño, así que es más débil, y consume almacenamiento y memoria &mdash; un solo modelo local de programación puede necesitar 53 gigabytes para sus pesos y llegar a 75.5 gigabytes de memoria con el contexto completo.</p>
+          <div class="vs-grid">
+            <div class="vs-card"><strong>IA en la nube</strong><span>Los modelos más grandes e inteligentes, ejecutándose en centros de datos. Ideal para el razonamiento difícil y el contexto enorme &mdash; pero necesita conexión, cuesta tiempo de servidor y tus datos salen del dispositivo.</span></div>
+            <div class="vs-card agent"><strong>IA en el dispositivo</strong><span>Modelos pequeños ejecutándose en tu propio chip. Rápida, funciona sin conexión y tus datos pueden quedarse donde están &mdash; pero es más débil y devora almacenamiento y memoria.</span></div>
+          </div>
+          <div class="pull">La nube es el cerebro. El dispositivo es el reflejo. La IA híbrida es el sistema nervioso que los conecta.</div>
+        </section>
+
+        <section aria-labelledby="s4">
+          <h2 id="s4"><span class="num">4</span> Por qué todos la están construyendo ahora</h2>
+          <p>Tres historias del briefing de hoy son la misma historia. En Microsoft Ignite, el martes, Satya Nadella presentó la inteligencia híbrida en Windows: Copilot Fusion enrutando el trabajo de programación a modelos locales, y contexto, acciones y modelos locales llegando a Copilot en las PC Copilot+, en un piloto con Adobe, Autodesk, Dell, HP y Nvidia. El argumento de Microsoft es de presupuesto &mdash; las necesidades de los clientes superan lo que sus presupuestos de nube pueden sostener, y los modelos locales estiran esos presupuestos sin perder el acceso a los modelos de frontera para las tareas difíciles.</p>
+        <figure class="figure">
+          <img src="../../learn/assets/on-device-ai-router.webp" alt="Un enrutador situado entre un teléfono y un centro de datos en la nube, que envía las tareas rápidas hacia abajo, al teléfono, y las tareas pesadas hacia arriba, a la nube, sobre un fondo azul marino profundo con acentos cian y amarillo cálido" width="2048" height="1152" loading="lazy" />
+          <figcaption>La inteligencia híbrida es el enrutador: las tareas rápidas y privadas se quedan en el dispositivo, y solo el trabajo difícil va a la nube.</figcaption>
+        </figure>
+          <p>El Pixel Drop de noviembre de Google, anunciado el mismo día, lleva Gemini Intelligence más adentro del Pixel 10 &mdash; más IA del teléfono ejecutándose en el propio teléfono. Y Qwen4-Max de Alibaba, lanzado el lunes, muestra el otro lado de la misma presión: un modelo de 2.4 billones de parámetros que activa solo 71 mil millones por token, recortando el costo por tarea en torno a un 60 por ciento. Ya sea que el modelo se encoja hasta caber en el dispositivo o simplemente se abarate en la nube, toda la industria optimiza ahora lo mismo: una IA que cueste menos por respuesta.</p>
+        </section>
+
+        <section aria-labelledby="s5">
+          <h2 id="s5"><span class="num">5</span> La parte honesta</h2>
+          <p>Primero, <strong>un modelo local sigue siendo un modelo pequeño</strong>. Un modelo de tres mil millones de parámetros puede resumir y reescribir de maravilla, pero no va a razonar mejor que un modelo de frontera en la nube, y hereda las mismas debilidades &mdash; incluidos los errores del maestro, cuando fue destilado de uno. La puntuación local de programación, 70.8 por ciento, se acerca al 72.6 de la nube, pero cerca no es igual, y la brecha crece en las tareas más difíciles.</p>
+          <p>Segundo, <strong>&ldquo;en el dispositivo&rdquo; no significa automáticamente privado</strong>. Muchas funciones son híbridas: una solicitud puede empezar local y recurrir a la nube por capacidad, información actualizada o estado de la cuenta. El enrutamiento local de GitHub es explícito en esto &mdash; las decisiones de enrutamiento en sí siguen tomándose en la nube, y los modelos locales pueden tener protecciones de seguridad distintas. Y la barrera de hardware es real: el modelo local de programación necesita una laptop con 128 gigabytes de memoria para funcionar con el contexto completo.</p>
+          <p>El resumen honesto: la IA en el dispositivo es la respuesta de la industria al problema de costos de la IA, no un reemplazo de la nube. El futuro es un enrutador que decide, tarea por tarea, dónde pertenece el trabajo &mdash; y los dispositivos que ganen serán los que hagan invisible esa decisión.</p>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Términos clave</h2>
+          <ul class="watch">
+            <li>
+              <span class="w-label">NPU</span>
+              <span>Un bloque de procesador construido para la aritmética repetitiva de multiplicar y sumar propia de la IA, mucho más eficiente que una CPU o una GPU para esas tareas.</span>
+            </li>
+            <li>
+              <span class="w-label">TOPS</span>
+              <span>Billones de operaciones por segundo &mdash; la cifra principal de velocidad de una NPU. Microsoft exige 40+ TOPS para una PC Copilot+.</span>
+            </li>
+            <li>
+              <span class="w-label">Modelo de lenguaje pequeño (SLM)</span>
+              <span>Un modelo de lenguaje pequeño, por lo general de 1 a 4 mil millones de parámetros, entrenado para hacer bien las tareas cotidianas y caber en un teléfono.</span>
+            </li>
+            <li>
+              <span class="w-label">Cuantización</span>
+              <span>Bajar la precisión de los pesos de un modelo para que ocupe menos memoria &mdash; el truco principal que encoge los modelos hasta meterlos en los dispositivos.</span>
+            </li>
+            <li>
+              <span class="w-label">Inteligencia híbrida</span>
+              <span>Usar una mezcla de modelos locales y en la nube, con un enrutador que elige el adecuado para cada tarea, en lugar de quedarse con uno u otro.</span>
+            </li>
+            <li>
+              <span class="w-label">Inferencia</span>
+              <span>Ejecutar un modelo ya entrenado para producir una respuesta, en contraposición a entrenarlo. La IA en el dispositivo es inferencia local.</span>
+            </li>
+          </ul>
+        </section>
+
+        <div class="source-card">
+          <div class="sc-label">Del briefing de hoy</div>
+          <p>Esta lección viene del Daily Tech Briefing de hoy (Episodio 37, 18 de noviembre de 2026): Los resultados espectaculares de Nvidia por $115B, la salida a bolsa récord de Anthropic &amp; el fallo de Java encontrado por la IA. Lee el briefing completo (en inglés): <a href="../../posts/2026-11-18-nvidia-earnings-blowout.html">Los resultados espectaculares de Nvidia: $115B &mdash; Daily Tech Briefing</a>.</p>
+        </div>
+
+        <div class="source-card">
+          <div class="sc-label">Fuentes</div>
+          <p>Microsoft, &ldquo;Microsoft Ignite 2026: Building Windows for the next era of work&rdquo; (Windows Experience Blog, 17 de noviembre de 2026) &mdash; inteligencia híbrida, enrutamiento local de Copilot Fusion; análisis técnico de Microsoft vía WindowsForum y CTOL Digital (octubre&ndash;noviembre de 2026) &mdash; especificaciones de MAI Code 1.1 Flash: 137B en total, 6.8B activos, 53GB cuantizado, 70.8% en SWE-Bench Verified; Microsoft, Phi-3 Technical Report (abril de 2024) &mdash; phi-3-mini cuantizado a 4 bits, unos 1.8GB; Apple, informe de Foundation Models (2025) &mdash; modelo en el dispositivo de unos 3B de parámetros; documentación para desarrolladores de Android de Google &mdash; Gemini Nano en AICore; Pointales, &ldquo;On-device AI vs cloud AI&rdquo; (2026) &mdash; NPU, TOPS y la mezcla híbrida.</p>
+        </div>
+
+        <!-- author-box -->
+        <div class="author-box">
+          <img class="author-tile" src="/assets/francisco-medina.jpg" alt="Francisco Medina" width="64" height="64" />
+          <div class="author-box-text">
+            <div class="author-box-eyebrow">Sobre el autor</div>
+            <div class="author-box-name">Francisco Medina</div>
+            <p class="author-box-bio">Editor del Daily Tech Briefing. Construyo esta publicación con IA cada mañana y pongo mi nombre en cada historia: señal, no ruido, en lenguaje claro.</p>
+            <div class="author-box-links"><a href="/newsroom/">Más de Francisco</a><span class="sep"> &middot; </span><a href="https://www.linkedin.com/in/francisco-medina-42778320" target="_blank" rel="noopener">LinkedIn</a><span class="sep"> &middot; </span><a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener">Recibe el correo diario</a></div>
+          </div>
+        </div>
+        <!-- /author-box -->
+        <!-- related-lessons -->
+        <div class="related-lessons">
+          <div class="rel-eyebrow">Sigue aprendiendo</div>
+          <ul class="rel-list">
+            <li><a href="2026-12-09-export-controls-explained.html"><strong>Los controles de exportación, explicados: el muro de licencias alrededor de los chips de IA</strong></a><span class="rel-date">9 de diciembre de 2026</span></li>
+            <li><a href="2026-11-30-custom-ai-chips-explained.html"><strong>Chips de IA personalizados, explicados: por qué Amazon construye su propio silicio en vez de alquilar el de Nvidia</strong></a><span class="rel-date">30 de noviembre de 2026</span></li>
+            <li><a href="2026-12-11-neuralese-explained.html"><strong>El neuralese, explicado: el lenguaje de máquinas que los humanos no pueden leer</strong></a><span class="rel-date">11 de diciembre de 2026</span></li>
+          </ul>
+          <div class="rel-all"><a href="index.html">Todas las lecciones &rarr;</a></div>
+        </div>
+        <!-- /related-lessons -->
+
+        <div class="newsletter-band nl-band"><div class="nl-h">El Daily Tech Briefing, en tu correo antes de las 7 AM</div><p class="nl-p">De lunes a viernes: las 8&ndash;10 historias de tecnología que importan, explicadas en lenguaje claro en unos 4 minutos. El sábado: la semana en resumen. Gratis, sin spam, cancela cuando quieras.</p><a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" class="nl-btn">Suscríbete</a><div class="nl-more"><a href="/subscribe/">Mira lo que recibes &rarr;</a></div></div>
+        <div class="share-row" style="margin:28px 0 8px;padding-top:18px;border-top:1px solid #D8DEE7;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5A6478;">Comparte esta lección</span>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdtbrief.com%2Fes%2Faprende%2F2026-11-18-on-device-ai-explained.html&text=IA%20en%20el%20dispositivo%2C%20explicada%3A%20c%C3%B3mo%20tu%20tel%C3%A9fono%20ejecuta%20IA%20sin%20la%20nube" target="_blank" rel="noopener" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">Publicar en X</a>
+            <a href="https://wa.me/?text=IA%20en%20el%20dispositivo%2C%20explicada%3A%20c%C3%B3mo%20tu%20tel%C3%A9fono%20ejecuta%20IA%20sin%20la%20nube%20https%3A%2F%2Fdtbrief.com%2Fes%2Faprende%2F2026-11-18-on-device-ai-explained.html" target="_blank" rel="noopener" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">WhatsApp</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdtbrief.com%2Fes%2Faprende%2F2026-11-18-on-device-ai-explained.html" target="_blank" rel="noopener" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">Facebook</a>
+            <a href="#" onclick="navigator.clipboard.writeText('https://dtbrief.com/es/aprende/2026-11-18-on-device-ai-explained.html');this.textContent='Enlace copiado';return false;" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">Copiar enlace</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- site-footer -->
+<style>
+  /* Signal Room footer (v3 fidelity pass, Dec 4, 2026): theme-following,
+     tile + wordmark, mono micro-labels; colors from the --sr-* variables
+     in /assets/v3.css (dark values as fallbacks). */
+  footer.site-footer { border-top: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); background: transparent; color: var(--sr-air, #EDF1F8); margin-top: 56px; }
+  .site-footer-inner { max-width: 1080px; margin: 0 auto; padding: 34px 24px 30px; }
+  .site-footer-top { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start; }
+  .site-footer-brand { display: flex; gap: 13px; align-items: center; text-decoration: none; color: inherit; }
+  .site-footer-tile { width: 40px; height: 40px; border-radius: 9px; background: var(--sr-signal, #00C2FF); display: flex; align-items: center; justify-content: center; flex: none; }
+  .site-footer-tile svg { display: block; }
+  .site-footer-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 21px; line-height: 1; display: block; }
+  .site-footer-name span { color: var(--sr-signal, #00C2FF); }
+  .site-footer-tag { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--sr-air-faint, #6E7B99); display: block; margin-top: 5px; letter-spacing: .04em; }
+  .site-footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+  .site-footer-links a { color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14px; padding: 8px 2px; display: inline-flex; align-items: center; }
+  .site-footer-links a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 32px; }
+  @media (max-width: 860px) { .site-footer-cols { grid-template-columns: 1fr 1fr; } }
+  .site-footer h4 { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); margin: 0 0 13px; }
+  .site-footer-cols a { display: block; color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14.5px; line-height: 1.5; margin-bottom: 9px; }
+  .site-footer-cols a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-bottom { border-top: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); margin-top: 30px; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px 18px; flex-wrap: wrap; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sr-air-faint, #6E7B99); }
+  .site-footer-social a.social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 999px; color: var(--sr-air-dim, #A9B4CC); font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: none; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  .site-footer-social a.social-btn:hover { border-color: var(--sr-signal, #00C2FF); color: var(--sr-signal, #00C2FF); }
+  .site-footer-social a.social-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+</style>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="site-footer-top">
+          <a class="site-footer-brand" href="../../index.html" aria-label="Daily Tech Briefing home">
+            <span class="site-footer-tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+            <span>
+              <span class="site-footer-name">DT<span>Brief</span></span>
+              <span class="site-footer-tag">Your daily dose of tech news &mdash; signal, not noise.</span>
+            </span>
+          </a>
+          <nav class="site-footer-links" aria-label="Footer">
+            <a href="../../index.html">Briefing</a>
+            <a href="../../learn/">Learning Center</a>
+            <a href="../../events/">Events</a>
+            <a href="../../from-the-source/">From the Source</a>
+            <a href="../../newsroom/">Newsroom</a>
+            <a href="../../archive.html">Archive</a>
+            <a href="mailto:info@dtbrief.com">info@dtbrief.com</a>
+          </nav>
+        </div>
+        <div class="site-footer-cols">
+          <div>
+            <h4>Sections</h4>
+            <a href="../../sections/ai.html">AI</a>
+            <a href="../../sections/chips.html">Chips &amp; Hardware</a>
+            <a href="../../sections/big-tech.html">Big Tech</a>
+            <a href="../../sections/business.html">Business &amp; Markets</a>
+            <a href="../../sections/security.html">Security &amp; Privacy</a>
+          </div>
+          <div>
+            <h4>Site</h4>
+            <a href="../../archive.html">Archive</a>
+            <a href="../../breaking/">Breaking News archive</a>
+            <a href="../../learn/">Learning Center</a>
+            <a href="../../standards.html">How we pick stories</a>
+          </div>
+          <div>
+            <h4>Listen</h4>
+            <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
+            <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+          </div>
+          <div>
+            <h4>More</h4>
+            <a href="../../advertise.html">Advertise</a>
+            <a href="../../contact.html">Contact</a>
+            <a href="../../privacy.html">Privacy Policy</a>
+            <a href="../../terms.html">Terms of Use</a>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>&copy; 2026 DTBrief &middot; Daily Tech Briefing</span>
+          <span>AI-assisted and human-directed.</span>
+          <span class="site-footer-social">
+            <a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>@dtbrief</span></a>
+          </span>
+        </div>
+      </div>
+    </footer>
+<!-- /site-footer -->
+
+    <script>
+      (function () {
+        var bar = document.getElementById('progress');
+        function onScroll() {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+          bar.style.width = pct + '%';
+        }
+        document.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        /* Listen-aloud: toggle the story audio on the play button. */
+        document.querySelectorAll('.listen-bar').forEach(function (listenBar) {
+          var btn = listenBar.querySelector('.listen-toggle');
+          var audio = listenBar.querySelector('audio');
+          btn.addEventListener('click', function () {
+            if (audio.paused) { audio.play(); } else { audio.pause(); }
+          });
+          audio.addEventListener('play', function () {
+            listenBar.classList.add('playing');
+            btn.setAttribute('aria-pressed', 'true');
+          });
+          function stopped() {
+            listenBar.classList.remove('playing');
+            btn.setAttribute('aria-pressed', 'false');
+          }
+          audio.addEventListener('pause', stopped);
+          audio.addEventListener('ended', stopped);
+        });
+      })();
+    </script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d3d9c0c884e4b5b827d30970f4bb08a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Daily Tech Briefing" href="https://dtbrief.com/feed.xml" />
+    <meta name="theme-color" content="#0A0F1E" />
+    <meta name="description" content="Los chips de IA personalizados explicados en lenguaje claro &mdash; qué es Trainium, cómo las empresas de la nube construyen su propio silicio, en qué se diferencia de una GPU y por qué OpenAI acaba de apostar dos gigavatios en ellos." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Daily Tech Briefing" />
+    <meta property="og:title" content="Chips de IA personalizados, explicados &mdash; Daily Tech Briefing" />
+    <meta property="og:description" content="Amazon construye sus propios chips de IA &mdash; y esta semana OpenAI apostó dos gigavatios de cómputo en ellos." />
+    <meta property="og:url" content="https://dtbrief.com/es/aprende/2026-11-30-custom-ai-chips-explained.html" />
+    <meta property="og:locale" content="es_ES" />
+    <link rel="canonical" href="https://dtbrief.com/es/aprende/2026-11-30-custom-ai-chips-explained.html" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://dtbrief.com/learn/2026-11-30-custom-ai-chips-explained.html" />
+    <link rel="alternate" hreflang="es" href="https://dtbrief.com/es/aprende/2026-11-30-custom-ai-chips-explained.html" />
+    <link rel="alternate" hreflang="x-default" href="https://dtbrief.com/learn/2026-11-30-custom-ai-chips-explained.html" />
+    <!-- /hreflang -->
+    <meta property="og:image" content="https://dtbrief.com/assets/og/2026-11-30-custom-ai-chips-explained.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="https://dtbrief.com/assets/og/2026-11-30-custom-ai-chips-explained.jpg" />
+    <meta property="article:published_time" content="2026-11-30" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Chips de IA personalizados, explicados: por qué Amazon construye su propio silicio en vez de alquilar el de Nvidia","description":"Los chips de IA personalizados explicados en lenguaje claro — qué es Trainium, cómo las empresas de la nube construyen su propio silicio, en qué se diferencia de una GPU y por qué OpenAI acaba de apostar dos gigavatios en ellos.","datePublished":"2026-11-30","dateModified":"2026-11-30","inLanguage":"es","author":{"@type":"Person","name":"Francisco Medina","jobTitle":"Editor, Daily Tech Briefing","url":"https://dtbrief.com/newsroom/"},"publisher":{"@type":"Organization","name":"Daily Tech Briefing","url":"https://dtbrief.com/"},"image":"https://dtbrief.com/assets/og/2026-11-30-custom-ai-chips-explained.jpg","mainEntityOfPage":"https://dtbrief.com/es/aprende/2026-11-30-custom-ai-chips-explained.html"}
+    </script>
+    <title>Chips de IA personalizados, explicados &mdash; Aprende &mdash; Daily Tech Briefing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root, :root[data-theme="dark"] {
+        --paper: #0A0F1E;
+        --ink: #EDF1F8;
+        --ink-soft: #C7D3E8;
+        --ink-faint: #93A0B8;
+        --rule: #263350;
+        --accent: #00C2FF;
+        --accent-soft: rgba(0, 194, 255, 0.12);
+        --card: #101A30;
+        --chip-bg: #EDF1F8;
+        --chip-ink: #0A0F1E;
+      }
+      :root[data-theme="light"] {
+        --paper: #EDF1F8;
+        --ink: #0A0F1E;
+        --ink-soft: #2E3A52;
+        --ink-faint: #5A6478;
+        --rule: #D3DAE6;
+        --accent: #0090C8;
+        --accent-soft: rgba(0, 144, 200, 0.08);
+        --card: #ffffff;
+        --chip-bg: #0A0F1E;
+        --chip-ink: #F4F6F8;
+      }
+      
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .sans { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+
+      #progress {
+        position: fixed;
+        top: 0; left: 0;
+        height: 3px;
+        width: 0%;
+        background: #00C2FF;
+        z-index: 50;
+      }
+
+      /* ---------- Masthead ---------- */
+      .masthead { border-bottom: 3px solid var(--ink); }
+      .masthead-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 26px 24px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+      }
+      .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); }
+      .brand-mark { width: 46px; height: 46px; flex: none; display: grid; place-items: center; }
+      .brand-mark svg { width: 46px; height: 46px; }
+      .brand-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 31px; letter-spacing: -0.015em; line-height: 1.02; display: block; text-align: left; }
+      .brand-dot { color: var(--accent); }
+      .brand-tag { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12.5px; color: var(--ink-faint); margin-top: 3px; display: block; text-align: left; }
+      .masthead-meta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint); text-align: center; line-height: 1.5; }
+      .masthead-meta strong { color: var(--ink); font-weight: 600; }
+
+      /* ---------- Layout ---------- */
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      article {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 44px 0 8px;
+      }
+
+      .dateline-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .kicker {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .sample-chip {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: var(--chip-bg);
+        color: var(--chip-ink);
+        padding: 4px 9px;
+        border-radius: 999px;
+      }
+
+      h1 {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(34px, 5.4vw, 54px);
+        line-height: 1.04;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        margin: 0 0 18px;
+      }
+      h1 .money { color: var(--accent); }
+      .deck {
+        font-size: clamp(19px, 2.6vw, 22px);
+        line-height: 1.45;
+        font-style: italic;
+        color: var(--ink-soft);
+        margin: 0 0 26px;
+      }
+      .byline {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: var(--ink-faint);
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        padding: 12px 0;
+        margin-bottom: 34px;
+      }
+      .byline .who { color: var(--ink); font-weight: 600; }
+      .byline .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-faint); }
+
+      /* ---------- Key numbers ---------- */
+      .keynums {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 40px;
+      }
+      .keynum {
+        padding: 20px 20px 16px;
+      }
+      .keynum + .keynum { border-left: 1px solid var(--rule); }
+      .keynum .fig {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(24px, 3.4vw, 32px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .keynum .fig em { font-style: normal; color: var(--accent); }
+      .keynum .lbl {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--ink-faint);
+        margin-top: 8px;
+      }
+
+      /* ---------- Body copy ---------- */
+      section { margin-bottom: 38px; }
+      h2 {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin: 0 0 16px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      h2 .num {
+        font-family: "Sora", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0;
+        color: var(--accent);
+        line-height: 1;
+      }
+      p {
+        font-size: 19px;
+        line-height: 1.68;
+        color: var(--ink-soft);
+        margin: 0 0 18px;
+      }
+      p strong { color: var(--ink); font-weight: 700; }
+      p a, .source-card a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .inline-icon { width: 16px; height: 16px; vertical-align: -2px; }
+
+      .pull {
+        border-left: 3px solid var(--accent);
+        padding: 4px 0 4px 20px;
+        margin: 28px 0;
+        font-size: 22px;
+        line-height: 1.4;
+        font-weight: 500;
+        font-style: italic;
+        color: var(--ink);
+      }
+
+      ul.watch {
+        list-style: none;
+        margin: 0 0 18px;
+        padding: 0;
+      }
+      ul.watch li {
+        font-size: 19px;
+        line-height: 1.6;
+        color: var(--ink-soft);
+        padding: 12px 0 12px 0;
+        border-top: 1px solid var(--rule);
+        display: grid;
+        grid-template-columns: 132px 1fr;
+        gap: 14px;
+      }
+      ul.watch li:first-child { border-top: none; padding-top: 2px; }
+      ul.watch .w-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+        padding-top: 5px;
+      }
+
+      /* ---------- Source + episode ---------- */
+      .source-card {
+        background: var(--accent-soft);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 44px 0 18px;
+      }
+      .source-card .sc-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .source-card p { font-size: 17px; margin: 0; line-height: 1.55; }
+
+      .episode-note {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin-bottom: 48px;
+        background: var(--card);
+      }
+      .play-btn {
+        width: 42px; height: 42px;
+        flex: none;
+        border-radius: 50%;
+        background: #00C2FF;
+        display: grid;
+        place-items: center;
+      }
+      .episode-note p { font-size: 16.5px; margin: 0; line-height: 1.55; }
+      .episode-note .ep-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        margin-bottom: 4px;
+      }
+
+      .listen-bar {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin: 0 0 28px;
+        background: var(--card);
+      }
+      .listen-toggle {
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+      .listen-toggle .icon-pause { display: none; }
+      .listen-bar.playing .listen-toggle .icon-play { display: none; }
+      .listen-bar.playing .listen-toggle .icon-pause { display: block; }
+      .listen-label {
+        font-family: "Sora", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+        line-height: 1.3;
+      }
+      .listen-meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        color: var(--ink-faint);
+        margin-top: 3px;
+      }
+
+      footer {
+        border-top: 2px solid var(--ink);
+        margin-top: 8px;
+      }
+      .footer-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 24px 34px;
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        line-height: 1.6;
+      }
+
+      @media (max-width: 620px) {
+        .keynums { grid-template-columns: 1fr; }
+        .keynum + .keynum { border-left: none; border-top: 1px solid var(--rule); }
+        ul.watch li { grid-template-columns: 1fr; gap: 2px; }
+        ul.watch .w-label { padding-top: 0; }
+        .masthead-meta { text-align: left; }
+        article { padding-top: 32px; }
+      }
+
+      /* Learning Center extras: figures, loop diagram, comparison cards */
+      .figure { margin: 28px 0; }
+      .figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); }
+      .figure figcaption { font-size: 13.5px; color: var(--ink-faint); margin-top: 10px; line-height: 1.5; }
+      .loop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+      .loop-step { background: var(--accent-soft); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; }
+      .loop-step .loop-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--chip-bg); color: var(--chip-ink); font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+      .loop-step strong { display: block; font-family: "Sora", sans-serif; font-size: 17px; margin-bottom: 4px; }
+      .loop-step span { display: block; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+      .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+      .vs-card { border: 1px solid var(--rule); border-radius: 12px; padding: 18px; background: var(--card); }
+      .vs-card.agent { border-color: var(--accent); background: var(--accent-soft); }
+      .vs-card strong { display: block; font-family: "Sora", sans-serif; font-size: 18px; margin-bottom: 6px; }
+      .vs-card span { display: block; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+      @media (max-width: 560px) {
+        .loop-grid, .vs-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261212-3" />
+    <script src="/assets/v3.js?v=20261212-3" defer></script>
+    <!-- breadcrumbs -->
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://dtbrief.com/"},{"@type":"ListItem","position":2,"name":"Aprende","item":"https://dtbrief.com/es/aprende/"},{"@type":"ListItem","position":3,"name":"Chips de IA personalizados, explicados: por qué Amazon construye su propio silicio en vez de alquilar el de Nvidia","item":"https://dtbrief.com/es/aprende/2026-11-30-custom-ai-chips-explained.html"}]}
+    </script>
+    <!-- /breadcrumbs -->
+  </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+
+<!-- site-topnav -->
+<style>
+  /* Signal Room masthead, inner pages (v3 fix pass, Dec 4, 2026): the
+     homepage masthead — tile + wordmark, tagline, date slot, Dark/Light
+     pill, mono nav rows — reusing the .sr-* rules in /assets/v3.css.
+     Only the inner-page container, the secondary section nav and the
+     Listen dropdown are styled here. Colors come from the --sr-*
+     variables in /assets/v3.css (dark values as fallbacks). */
+  .srm-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .srm-secnav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); }
+  .srm-secnav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); text-decoration: none; padding: 10px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .srm-secnav > a:hover, .sitehdr-listen-label:hover { color: var(--sr-signal, #00C2FF); }
+  .srm-secnav > a.active { color: var(--sr-signal, #00C2FF); border-bottom-color: var(--sr-signal, #00C2FF); }
+  .sitehdr-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF5A3C; margin-right: 6px; vertical-align: 2px; animation: sitehdr-pulse 1.6s ease-in-out infinite; }
+  @keyframes sitehdr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .sitehdr-dot { animation: none; } }
+  .sitehdr-listen { position: relative; display: inline-block; }
+  .sitehdr-listen-label { cursor: pointer; display: inline-block; }
+  .sitehdr-drop { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 12px; box-shadow: 0 10px 30px rgba(10, 15, 30, .14); padding: 8px; z-index: 60; }
+  .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  .sitehdr-drop a { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: var(--sr-air, #EDF1F8); text-decoration: none; padding: 9px 11px; border-radius: 8px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+  .sitehdr-drop a:hover { background: var(--sr-step-on-bg, rgba(0, 194, 255, .1)); color: var(--sr-signal, #00C2FF); }
+  @media (max-width: 620px) {
+    .srm-inner { padding: 0 16px; }
+    .sitehdr-drop { position: static; border: none; box-shadow: none; background: none; padding: 0 0 4px 16px; min-width: 0; }
+    .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  }
+</style>
+    <header class="sr-masthead">
+      <div class="srm-inner">
+      <div class="sr-mast-top">
+        <a class="sr-brand" href="../../index.html" aria-label="Daily Tech Briefing home">
+          <span class="sr-brand-tile" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+          <span>
+            <span class="sr-brand-name">DT<span>Brief</span></span>
+            <span class="sr-brand-tag">Your daily dose of tech news — signal, not noise.</span>
+          </span>
+        </a>
+        <div class="sr-mast-right">
+          <div class="sr-mast-date"><strong>Aprende</strong><span>Una tecnología, explicada en lenguaje claro</span></div>
+          <div class="sr-theme-toggle" role="group" aria-label="Color theme">
+            <button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button>
+            <button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button>
+          </div>
+        </div>
+      </div>
+      <nav class="sr-mainnav" aria-label="Site">
+        <a href="../../index.html">Briefing</a>
+        <a href="../../learn/" class="sr-active" aria-current="page">Learning Center</a>
+        <a href="../../events/">Events</a>
+        <a href="../../from-the-source/">From the Source</a>
+        <a href="../../takes/">Editor's Take</a>
+        <a href="../../newsroom/">Newsroom</a>
+        <a href="../../archive.html">Archive</a>
+        <button class="sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>&nbsp;Search</button>
+      </nav>
+      <nav class="srm-secnav" aria-label="Sections">
+        <a href="../../archive.html" data-nav="latest">Today</a>
+        <a href="../../sections/ai.html" data-nav="ai">AI</a>
+        <a href="../../sections/chips.html" data-nav="chips">Chips & Hardware</a>
+        <a href="../../sections/big-tech.html" data-nav="big-tech">Big Tech</a>
+        <a href="../../sections/business.html" data-nav="business">Business & Markets</a>
+        <a href="../../sections/security.html" data-nav="security">Security & Privacy</a>
+        <a href="../../learn/" data-nav="learn" class="active" aria-current="page">Learn</a>
+        <a href="../../events/" data-nav="events">Events</a>
+        <a href="../../from-the-source/" data-nav="source">From the Source</a>
+        <a href="../../breaking/" data-nav="breaking"><span class="sitehdr-dot" aria-hidden="true"></span>Breaking</a>
+          <span class="sitehdr-listen">
+            <span class="sitehdr-listen-label" tabindex="0">Listen &#9662;</span>
+            <span class="sitehdr-drop">
+              <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
+              <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+            </span>
+          </span>
+      </nav>
+      <div class="sr-searchrow sitehdr-searchrow" id="sitehdr-searchrow" hidden>
+        <div class="sr-searchinner">
+          <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search stories &mdash; try &ldquo;Anthropic&rdquo; or &ldquo;Apple&rdquo;" autocomplete="off" aria-label="Search the briefing" />
+          <p id="hdr-search-meta" class="sr-searchmeta" aria-live="polite"></p>
+          <div id="hdr-search-results" class="sr-search-results"></div>
+        </div>
+      </div>
+      </div>
+    </header>
+<script>
+    (function () {
+      var hdr = document.currentScript.previousElementSibling;
+      if (!hdr) return;
+      var PREFIX = "../../";
+      var row = hdr.querySelector('.sitehdr-searchrow');
+      var toggle = hdr.querySelector('.sitehdr-searchbtn');
+      var input = hdr.querySelector('#hdr-search');
+      var meta = hdr.querySelector('#hdr-search-meta');
+      var resultsBox = hdr.querySelector('#hdr-search-results');
+      var index = null, loaded = false, loading = false;
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function words(q) {
+        return q.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 0; });
+      }
+      function matches(item, ws) {
+        var hay = (item.title + ' ' + item.excerpt + ' ' + item.date).toLowerCase();
+        return ws.every(function (w) { return hay.indexOf(w) !== -1; });
+      }
+      function render() {
+        var query = (input.value || '').trim();
+        if (!query) { resultsBox.innerHTML = ''; meta.textContent = ''; return; }
+        if (!loaded) { meta.textContent = 'Search is still loading\u2026'; return; }
+        var list = index.filter(function (item) { return matches(item, words(query)); });
+        meta.textContent = list.length + (list.length === 1 ? ' result' : ' results') +
+          ' for \u201c' + query + '\u201d';
+        var html = '';
+        list.forEach(function (item) {
+          html += '<a class="pcard" href="' + esc(PREFIX + item.url) + '">' +
+            '<span class="pkicker">Top Story</span>' +
+            '<h3>' + esc(item.title) + '</h3>' +
+            '<p>' + esc(item.excerpt) + '</p>' +
+            '<span class="meta">' + esc(item.date) + ' &middot; Episode ' + esc(item.episode) + '</span></a>';
+        });
+        resultsBox.innerHTML = html;
+      }
+      function loadIndex() {
+        if (loaded || loading) return;
+        loading = true;
+        fetch(PREFIX + 'search-index.json')
+          .then(function (r) { if (!r.ok) throw new Error('index HTTP ' + r.status); return r.json(); })
+          .then(function (data) { index = data; loaded = true; loading = false; render(); })
+          .catch(function () { loading = false; meta.textContent = 'Search is unavailable right now.'; });
+      }
+      toggle.addEventListener('click', function () {
+        var show = row.hidden;
+        row.hidden = !show;
+        toggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+        if (show) { loadIndex(); input.focus(); }
+      });
+      input.addEventListener('input', function () { loadIndex(); render(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !row.hidden) {
+          row.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+    </script>
+<!-- /site-topnav -->
+
+    <div class="wrap">
+      <article>
+        <div class="dateline-row">
+          <span class="kicker">Aprende &middot; Lección 15</span>
+        </div>
+
+        <h1>Chips de IA personalizados, explicados: por qué Amazon construye su propio silicio en vez de alquilar el de Nvidia</h1>
+
+        <p class="deck">Amazon diseña sus propios chips de IA porque alquilar los de Nvidia cuesta demasiado &mdash; y esta semana OpenAI apostó dos gigavatios de cómputo en ellos.</p>
+
+        <!-- byline -->
+        <div class="author-byline">
+          <img class="author-tile" src="/assets/francisco-medina.jpg" alt="Francisco Medina" width="44" height="44" />
+          <div class="author-byline-text">
+            <div class="author-byline-name">Por <a href="/newsroom/">Francisco Medina</a></div>
+            <div class="author-byline-meta">Editor, Daily Tech Briefing &middot; <span>30 de noviembre de 2026</span> &middot; <span>4 min de lectura</span></div>
+          </div>
+        </div>
+        <!-- /byline -->
+
+        <figure class="figure">
+          <img src="../../learn/assets/custom-ai-chips-hero.webp" alt="Un chip de IA personalizado y brillante, del tamaño de un sello postal, rodeado de anillos de luz y filas de racks de servidores que se pierden en la oscuridad, sobre un fondo azul marino profundo con acentos cian y amarillo cálido" width="2048" height="1152" />
+          <figcaption>Un chip Trainium es pequeño. El truco es conectar miles de ellos entre sí en una sola máquina.</figcaption>
+        </figure>
+        <div class="keynums" role="group" aria-label="Ideas clave">
+          <div class="keynum">
+            <div class="fig">2 GW</div>
+            <div class="lbl">Capacidad de chips Trainium que OpenAI acordó consumir en AWS &mdash; cubre Trainium3 y el Trainium4 de próxima generación</div>
+          </div>
+          <div class="keynum">
+            <div class="fig">30&ndash;40%</div>
+            <div class="lbl">Mejor relación precio-rendimiento que AWS afirma para las instancias Trainium2 frente a las instancias EC2 basadas en GPU</div>
+          </div>
+          <div class="keynum">
+            <div class="fig">500,000</div>
+            <div class="lbl">Chips Trainium2 en Project Rainier, el clúster que entrena a Claude, de Anthropic &mdash; el clúster de IA sin Nvidia más grande del mundo</div>
+          </div>
+        </div>
+
+        <section aria-labelledby="s1">
+          <h2 id="s1"><span class="num">1</span> Qué es</h2>
+          <p>Un <strong>chip de IA personalizado</strong> es un procesador diseñado por una empresa, para un solo trabajo: entrenar y correr modelos de IA dentro de los centros de datos de esa misma empresa. El de Amazon se llama <strong>Trainium</strong>. El de Google se llama <strong>TPU</strong>. Meta, Microsoft y OpenAI también están construyendo los suyos. No puedes comprar uno en una tienda, ni conectarlo a tu PC &mdash; alquilas tiempo en él, por hora, a la nube que lo posee.</p>
+          <p>La razón es el costo. Casi todos los grandes modelos de IA de hoy se entrenan en GPU de Nvidia, y los chips de Nvidia son caros y a menudo escasos &mdash; una sola tarjeta gráfica H100 se vende por decenas de miles de dólares, y alquilarla en la nube cuesta unos $6 por hora por chip. Cuando tu negocio es alquilar cómputo a millones de clientes, esa factura es el negocio. Así que las mayores empresas de la nube hicieron lo que hace cualquier empresa cuando un proveedor se vuelve demasiado poderoso: construyeron su propia versión.</p>
+          <p>Amazon empezó antes que la mayoría. Compró la diseñadora israelí de chips Annapurna Labs en 2015, lanzó su primer chip de inferencia, Inferentia, en 2019, y envió el primer Trainium en 2020. La generación actual es <strong>Trainium3</strong>, disponible en general desde diciembre de 2025, y Trainium4 ya está en diseño. AWS dice que su negocio de chips personalizados superó un <strong>ritmo anual de $20 billion</strong> &mdash; y planea empezar a vender los chips fuera de AWS a finales de 2027.</p>
+        </section>
+
+        <section aria-labelledby="s2">
+          <h2 id="s2"><span class="num">2</span> Cómo funciona: diseñar, fabricar, conectar, compilar</h2>
+          <p>Construir un chip de IA personalizado sigue los mismos cuatro pasos en cada empresa de la nube:</p>
+          <p><strong>1. Diseñar para un solo trabajo</strong> &mdash; una GPU es generalista: renderiza gráficos de juegos, mina cripto y entrena IA. Un chip Trainium casi no hace nada de eso. Está construido para el cálculo que la IA más necesita &mdash; multiplicar cuadrículas enormes de números, la llamada matemática de matrices &mdash; y todo lo demás se elimina. <strong>2. Hacerlo pequeño y rápido</strong> &mdash; Trainium3 se fabrica con el proceso de 3 nanómetros de TSMC, la misma manufactura de punta que los chips de teléfono más nuevos, con 2.52 petaflops de cómputo FP8 y 144 gigabytes de memoria de alto ancho de banda por chip. <strong>3. Conectar miles entre sí</strong> &mdash; un solo chip no entrena nada grande. Un UltraServer Trn3 mete hasta 144 chips en una sola máquina, con hasta 362 petaflops, y AWS enlaza miles de servidores con la red Neuron Fabric para que actúen como una sola computadora. <strong>4. Compilar el modelo</strong> &mdash; los frameworks de IA como PyTorch no hablan Trainium de forma nativa. El Neuron SDK de AWS traduce un modelo a instrucciones que el chip entiende, igual que un compilador convierte código en un programa.</p>
+          <div class="loop-grid" role="img" aria-label="El ciclo del agente: diseñar para un solo trabajo, hacerlo pequeño y rápido, conectar miles entre sí, compilar el modelo, y repetir">
+            <div class="loop-step"><span class="loop-num">1</span><strong>Diseñar para un solo trabajo</strong><span>Amazon diseña el chip para una sola carga de trabajo: la matemática de matrices que entrena y corre los grandes modelos de IA</span></div>
+            <div class="loop-step"><span class="loop-num">2</span><strong>Hacerlo pequeño y rápido</strong><span>El chip se fabrica con el proceso de 3 nanómetros de TSMC, con 2.52 petaflops de cómputo FP8 y 144 GB de memoria de alto ancho de banda en cada Trainium3</span></div>
+            <div class="loop-step"><span class="loop-num">3</span><strong>Conectar miles entre sí</strong><span>Hasta 144 chips se conectan en un solo UltraServer, y miles de servidores se enlazan con la red Neuron Fabric en una máquina gigante</span></div>
+            <div class="loop-step"><span class="loop-num">4</span><strong>Compilar el modelo</strong><span>Los modelos se compilan para el chip con el Neuron SDK de AWS, que convierte los frameworks estándar de IA en instrucciones que Trainium entiende</span></div>
+          </div>
+          <p>La ganancia que AWS afirma es grande: un UltraServer Trainium3 entrega hasta 4.4 veces el rendimiento y 4 veces el rendimiento por vatio de la versión Trainium2, y AWS dice que los clientes reportan costos de entrenamiento e inferencia hasta 50% menores que las alternativas con GPU.</p>
+        </section>
+
+        <section aria-labelledby="s3">
+          <h2 id="s3"><span class="num">3</span> Un chip personalizado frente a una GPU</h2>
+          <p>Una <strong>GPU</strong> es un acelerador de propósito general. Se creó para gráficos y luego se adoptó para la IA porque resultó que la misma matemática en paralelo era justo lo que necesitan las redes neuronales. Corre casi cualquier cosa, su software &mdash; CUDA, de Nvidia &mdash; es el estándar de la industria, y cada framework de IA la soporta desde el primer día. El precio es que pagas por una flexibilidad que quizá no uses, y pagas el margen de Nvidia en cada hora.</p>
+          <p>Un <strong>chip de IA personalizado</strong> es la apuesta contraria. Hace una sola cosa, la hace barata y solo corre en la nube de su dueño. Trainium2 cuesta unos $2.24 por hora por chip en las tarifas Capacity Blocks de AWS, frente a unos $5.97 por una Nvidia H100 &mdash; y AWS afirma una relación precio-rendimiento de 30 a 40% mejor que las instancias basadas en GPU. La letra pequeña es el software: tu modelo tiene que compilarse para Neuron, y si llega una técnica nueva de IA, el chip no siempre puede adaptarse como lo haría una GPU.</p>
+          <div class="vs-grid">
+            <div class="vs-card"><strong>GPU de Nvidia</strong><span>Corre casi cualquier carga de trabajo de IA, con el software CUDA que cada framework soporta. Flexible y rápida &mdash; pero cara, escasa, y pagas el margen de Nvidia.</span></div>
+            <div class="vs-card agent"><strong>Chip de IA personalizado (Trainium)</strong><span>Construido para un solo trabajo en una sola nube, así que entrena modelos mucho más barato. El precio es el encierro: tu modelo debe compilarse para él, y solo corre en AWS.</span></div>
+          </div>
+          <div class="pull">Una GPU es una navaja suiza. Un chip de IA personalizado es un bisturí &mdash; más barato por corte, inútil para cualquier otra cosa.</div>
+        </section>
+
+        <section aria-labelledby="s4">
+          <h2 id="s4"><span class="num">4</span> Por qué todo el mundo está construyendo uno ahora</h2>
+          <p>El gancho de la noticia es el re:Invent de esta semana. OpenAI acordó consumir unos <strong>dos gigavatios</strong> de capacidad Trainium de AWS, cubriendo Trainium3 y el Trainium4 de próxima generación, como parte de un acuerdo de cómputo de $38 billion a siete años &mdash; y Amazon está invirtiendo $50 billion en OpenAI. Cuando el creador de ChatGPT pone sus entrenamientos sobre el silicio de Amazon, el chip deja de ser un experimento de AWS y se convierte en un segundo centro de gravedad en el hardware de IA.</p>
+        <figure class="figure">
+          <img src="../../learn/assets/custom-ai-chips-ultraserver.webp" alt="Filas de racks de servidores brillantes que se extienden a lo lejos, cada rack lleno de chips de IA personalizados conectados por líneas brillantes de luz, sobre un fondo azul marino profundo con acentos cian y amarillo cálido" width="2048" height="1152" loading="lazy" />
+          <figcaption>Project Rainier: medio millón de chips Trainium2, conectados en un solo clúster de entrenamiento para Claude.</figcaption>
+        </figure>
+          <p>Anthropic llegó primero. Entrena y corre a Claude en Trainium, y su clúster Project Rainier enlaza <strong>500,000 chips Trainium2</strong> &mdash; el clúster de IA más grande del mundo que no usa Nvidia. Los chips personalizados de Amazon ya son un negocio de $20 billion al año según sus propias cuentas, y la empresa dice que empezará a ofrecerlos fuera de AWS a finales de 2027, lo que pondría a Amazon en el negocio de vender chips, no solo de alquilarlos.</p>
+          <p>La razón más profunda por la que todos están construyendo uno ahora es la palanca. Nvidia vende las palas y los picos de la fiebre de la IA, y sus chips deciden quién puede entrenar qué, y a qué precio. Cada chip personalizado es una cobertura contra esa dependencia &mdash; y una forma de que una empresa de la nube se quede con el margen que antes le pagaba a Nvidia.</p>
+        </section>
+
+        <section aria-labelledby="s5">
+          <h2 id="s5"><span class="num">5</span> La parte honesta</h2>
+          <p>Aquí está la letra pequeña. Primero, el encierro es real. Un modelo compilado para Trainium corre en Trainium, en AWS, y en ningún otro lugar. Moverlo a otra nube significa recompilar, volver a probar y a menudo reescribir partes del proceso. El chip barato solo es barato mientras te quedas.</p>
+          <p>Segundo, la madurez del software importa más que el silicio. CUDA, de Nvidia, lleva casi veinte años de bibliotecas, herramientas e ingenieros que lo conocen de memoria. Neuron va años atrás, y cada técnica nueva de IA &mdash; un mecanismo de atención nuevo, un truco de entrenamiento nuevo &mdash; tiene que adaptarse antes de correr bien en un chip personalizado. Para la investigación de punta, ese retraso puede importar más que el precio.</p>
+          <p>Tercero, los chips personalizados no son más rápidos en todo. Ganan en las cargas específicas de entrenamiento e inferencia para las que fueron diseñados, a la escala en que AWS los corre. Para trabajos pequeños, arquitecturas raras o cualquier cosa fuera del camino trillado, una GPU suele seguir siendo la opción más simple &mdash; y la que tu equipo ya sabe usar.</p>
+          <p>Y la cadena de suministro es compartida. Trainium lo fabrica TSMC, la misma fundición que hace los chips de Nvidia y los de Apple. Un chip personalizado libera a una empresa de la nube de los precios de Nvidia, no de la fábrica más restringida del mundo &mdash; por eso la próxima pelea en el hardware de IA podría ser por la capacidad de fabricación, no por el diseño del chip.</p>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Términos clave</h2>
+          <ul class="watch">
+            <li>
+              <span class="w-label">Chip de IA personalizado</span>
+              <span>Un procesador construido por una empresa para entrenar y correr modelos de IA en sus propios centros de datos &mdash; Trainium, de Amazon; la TPU, de Google.</span>
+            </li>
+            <li>
+              <span class="w-label">FP8</span>
+              <span>Matemática de punto flotante usando 8 bits por número en vez de 16 o 32 &mdash; menos precisa, pero el doble de rápida, y lo bastante precisa para la mayoría del entrenamiento de IA.</span>
+            </li>
+            <li>
+              <span class="w-label">HBM</span>
+              <span>Memoria de alto ancho de banda: memoria rápida apilada justo al lado del chip, para que el procesador pase menos tiempo esperando datos. Trainium3 lleva 144 GB.</span>
+            </li>
+            <li>
+              <span class="w-label">Petaflop</span>
+              <span>Mil billones de operaciones de punto flotante por segundo &mdash; la unidad para medir la velocidad de un chip de IA. Un chip Trainium3 hace 2.52 petaflops FP8.</span>
+            </li>
+            <li>
+              <span class="w-label">Neuron SDK</span>
+              <span>El kit de software de AWS que compila modelos de IA construidos en frameworks como PyTorch a instrucciones que los chips Trainium entienden.</span>
+            </li>
+            <li>
+              <span class="w-label">UltraServer</span>
+              <span>El servidor de AWS que mete hasta 144 chips Trainium en una sola máquina, actuando como una única supercomputadora de IA.</span>
+            </li>
+          </ul>
+        </section>
+
+        <div class="source-card">
+          <div class="sc-label">Del briefing de hoy</div>
+          <p>Esta lección viene del Daily Tech Briefing de hoy (Episodio 48, 30 de noviembre de 2026): AWS abre re:Invent, OpenAI contrademanda a Apple y el mayor día de compras de los agentes de IA. Lee el briefing completo (en inglés): <a href="../../posts/2026-11-30-aws-reinvent-quick-ai-agents.html">AWS abre re:Invent con herramientas para agentes de IA &mdash; Daily Tech Briefing</a>.</p>
+        </div>
+
+        <div class="source-card">
+          <div class="sc-label">Fuentes</div>
+          <p>Páginas de AWS Trainium y AI Business Weekly, &ldquo;AWS Trainium Explained: Chips, Pricing and vs Nvidia&rdquo; (24 de noviembre de 2026) &mdash; generaciones, especificaciones, precios, Project Rainier y el ritmo de $20 billion; Introl, &ldquo;Amazon&rsquo;s Trainium3 throws down the gauntlet in the AI chip wars&rdquo; &mdash; especificaciones de Trainium3, rendimiento 4.4x, hoja de ruta de Trainium4 y NVLink Fusion; Tech Times sobre AWS re:Invent 2026 y el acuerdo Trainium de OpenAI; Reuters sobre AWS Quick y re:Invent (30 de noviembre de 2026).</p>
+        </div>
+
+        <!-- author-box -->
+        <div class="author-box">
+          <img class="author-tile" src="/assets/francisco-medina.jpg" alt="Francisco Medina" width="64" height="64" />
+          <div class="author-box-text">
+            <div class="author-box-eyebrow">Sobre el autor</div>
+            <div class="author-box-name">Francisco Medina</div>
+            <p class="author-box-bio">Editor del Daily Tech Briefing. Construyo esta publicación con IA cada mañana y pongo mi nombre en cada historia: señal, no ruido, en lenguaje claro.</p>
+            <div class="author-box-links"><a href="/newsroom/">Más de Francisco</a><span class="sep"> &middot; </span><a href="https://www.linkedin.com/in/francisco-medina-42778320" target="_blank" rel="noopener">LinkedIn</a><span class="sep"> &middot; </span><a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener">Recibe el correo diario</a></div>
+          </div>
+        </div>
+        <!-- /author-box -->
+        <!-- related-lessons -->
+        <div class="related-lessons">
+          <div class="rel-eyebrow">Sigue aprendiendo</div>
+          <ul class="rel-list">
+            <li><a href="2026-12-09-export-controls-explained.html"><strong>Los controles de exportación, explicados: el muro de licencias alrededor de los chips de IA</strong></a><span class="rel-date">9 de diciembre de 2026</span></li>
+            <li><a href="2026-11-18-on-device-ai-explained.html"><strong>IA en el dispositivo, explicada: cómo tu teléfono ejecuta IA sin la nube</strong></a><span class="rel-date">18 de noviembre de 2026</span></li>
+            <li><a href="2026-12-11-neuralese-explained.html"><strong>El neuralese, explicado: el lenguaje de máquinas que los humanos no pueden leer</strong></a><span class="rel-date">11 de diciembre de 2026</span></li>
+          </ul>
+          <div class="rel-all"><a href="index.html">Todas las lecciones &rarr;</a></div>
+        </div>
+        <!-- /related-lessons -->
+
+        <div class="newsletter-band nl-band"><div class="nl-h">El Daily Tech Briefing, en tu correo antes de las 7 AM</div><p class="nl-p">De lunes a viernes: las 8&ndash;10 historias de tecnología que importan, explicadas en lenguaje claro en unos 4 minutos. El sábado: la semana en resumen. Gratis, sin spam, cancela cuando quieras.</p><a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" class="nl-btn">Suscríbete</a><div class="nl-more"><a href="/subscribe/">Mira lo que recibes &rarr;</a></div></div>
+        <div class="share-row" style="margin:28px 0 8px;padding-top:18px;border-top:1px solid #D8DEE7;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5A6478;">Comparte esta lección</span>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdtbrief.com%2Fes%2Faprende%2F2026-11-30-custom-ai-chips-explained.html&text=Chips%20de%20IA%20personalizados%2C%20explicados%3A%20por%20qu%C3%A9%20Amazon%20construye%20su%20propio%20silicio%20en%20vez%20de%20alquilar%20el%20de%20Nvidia" target="_blank" rel="noopener" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">Publicar en X</a>
+            <a href="https://wa.me/?text=Chips%20de%20IA%20personalizados%2C%20explicados%3A%20por%20qu%C3%A9%20Amazon%20construye%20su%20propio%20silicio%20en%20vez%20de%20alquilar%20el%20de%20Nvidia%20https%3A%2F%2Fdtbrief.com%2Fes%2Faprende%2F2026-11-30-custom-ai-chips-explained.html" target="_blank" rel="noopener" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">WhatsApp</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdtbrief.com%2Fes%2Faprende%2F2026-11-30-custom-ai-chips-explained.html" target="_blank" rel="noopener" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">Facebook</a>
+            <a href="#" onclick="navigator.clipboard.writeText('https://dtbrief.com/es/aprende/2026-11-30-custom-ai-chips-explained.html');this.textContent='Enlace copiado';return false;" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">Copiar enlace</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- site-footer -->
+<style>
+  /* Signal Room footer (v3 fidelity pass, Dec 4, 2026): theme-following,
+     tile + wordmark, mono micro-labels; colors from the --sr-* variables
+     in /assets/v3.css (dark values as fallbacks). */
+  footer.site-footer { border-top: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); background: transparent; color: var(--sr-air, #EDF1F8); margin-top: 56px; }
+  .site-footer-inner { max-width: 1080px; margin: 0 auto; padding: 34px 24px 30px; }
+  .site-footer-top { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start; }
+  .site-footer-brand { display: flex; gap: 13px; align-items: center; text-decoration: none; color: inherit; }
+  .site-footer-tile { width: 40px; height: 40px; border-radius: 9px; background: var(--sr-signal, #00C2FF); display: flex; align-items: center; justify-content: center; flex: none; }
+  .site-footer-tile svg { display: block; }
+  .site-footer-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 21px; line-height: 1; display: block; }
+  .site-footer-name span { color: var(--sr-signal, #00C2FF); }
+  .site-footer-tag { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--sr-air-faint, #6E7B99); display: block; margin-top: 5px; letter-spacing: .04em; }
+  .site-footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+  .site-footer-links a { color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14px; padding: 8px 2px; display: inline-flex; align-items: center; }
+  .site-footer-links a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 32px; }
+  @media (max-width: 860px) { .site-footer-cols { grid-template-columns: 1fr 1fr; } }
+  .site-footer h4 { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); margin: 0 0 13px; }
+  .site-footer-cols a { display: block; color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14.5px; line-height: 1.5; margin-bottom: 9px; }
+  .site-footer-cols a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-bottom { border-top: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); margin-top: 30px; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px 18px; flex-wrap: wrap; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sr-air-faint, #6E7B99); }
+  .site-footer-social a.social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 999px; color: var(--sr-air-dim, #A9B4CC); font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: none; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  .site-footer-social a.social-btn:hover { border-color: var(--sr-signal, #00C2FF); color: var(--sr-signal, #00C2FF); }
+  .site-footer-social a.social-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+</style>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="site-footer-top">
+          <a class="site-footer-brand" href="../../index.html" aria-label="Daily Tech Briefing home">
+            <span class="site-footer-tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+            <span>
+              <span class="site-footer-name">DT<span>Brief</span></span>
+              <span class="site-footer-tag">Your daily dose of tech news &mdash; signal, not noise.</span>
+            </span>
+          </a>
+          <nav class="site-footer-links" aria-label="Footer">
+            <a href="../../index.html">Briefing</a>
+            <a href="../../learn/">Learning Center</a>
+            <a href="../../events/">Events</a>
+            <a href="../../from-the-source/">From the Source</a>
+            <a href="../../newsroom/">Newsroom</a>
+            <a href="../../archive.html">Archive</a>
+            <a href="mailto:info@dtbrief.com">info@dtbrief.com</a>
+          </nav>
+        </div>
+        <div class="site-footer-cols">
+          <div>
+            <h4>Sections</h4>
+            <a href="../../sections/ai.html">AI</a>
+            <a href="../../sections/chips.html">Chips &amp; Hardware</a>
+            <a href="../../sections/big-tech.html">Big Tech</a>
+            <a href="../../sections/business.html">Business &amp; Markets</a>
+            <a href="../../sections/security.html">Security &amp; Privacy</a>
+          </div>
+          <div>
+            <h4>Site</h4>
+            <a href="../../archive.html">Archive</a>
+            <a href="../../breaking/">Breaking News archive</a>
+            <a href="../../learn/">Learning Center</a>
+            <a href="../../standards.html">How we pick stories</a>
+          </div>
+          <div>
+            <h4>Listen</h4>
+            <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
+            <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+          </div>
+          <div>
+            <h4>More</h4>
+            <a href="../../advertise.html">Advertise</a>
+            <a href="../../contact.html">Contact</a>
+            <a href="../../privacy.html">Privacy Policy</a>
+            <a href="../../terms.html">Terms of Use</a>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>&copy; 2026 DTBrief &middot; Daily Tech Briefing</span>
+          <span>AI-assisted and human-directed.</span>
+          <span class="site-footer-social">
+            <a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>@dtbrief</span></a>
+          </span>
+        </div>
+      </div>
+    </footer>
+<!-- /site-footer -->
+
+    <script>
+      (function () {
+        var bar = document.getElementById('progress');
+        function onScroll() {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+          bar.style.width = pct + '%';
+        }
+        document.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        /* Listen-aloud: toggle the story audio on the play button. */
+        document.querySelectorAll('.listen-bar').forEach(function (listenBar) {
+          var btn = listenBar.querySelector('.listen-toggle');
+          var audio = listenBar.querySelector('audio');
+          btn.addEventListener('click', function () {
+            if (audio.paused) { audio.play(); } else { audio.pause(); }
+          });
+          audio.addEventListener('play', function () {
+            listenBar.classList.add('playing');
+            btn.setAttribute('aria-pressed', 'true');
+          });
+          function stopped() {
+            listenBar.classList.remove('playing');
+            btn.setAttribute('aria-pressed', 'false');
+          }
+          audio.addEventListener('pause', stopped);
+          audio.addEventListener('ended', stopped);
+        });
+      })();
+    </script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d3d9c0c884e4b5b827d30970f4bb08a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

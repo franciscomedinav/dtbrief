@@ -40,6 +40,17 @@ entries.append(("/from-the-source/", newest, "daily", "0.6"))
 entries.append(("/newsroom/", newest, "weekly", "0.6"))
 # Spanish portfolio (Dec 9, 2026): standalone page, was missing too.
 entries.append(("/es/", "2026-12-09", "monthly", "0.4"))
+# Spanish pilot (Dec 12, 2026): lessons archive + Saturday recap.
+entries.append(("/es/aprende/", newest, "weekly", "0.7"))
+for p in sorted(glob.glob(os.path.join(ROOT, "es", "aprende", "*.html")),
+                reverse=True):
+    if os.path.basename(p) != "index.html":
+        entries.append(("/es/aprende/" + os.path.basename(p),
+                        date_of(p), "monthly", "0.7"))
+for p in sorted(glob.glob(os.path.join(ROOT, "es", "posts", "*.html")),
+                reverse=True):
+    entries.append(("/es/posts/" + os.path.basename(p),
+                    date_of(p), "monthly", "0.8"))
 # Learning Paths plans (Dec 12, 2026 fix): real public pages.
 for p in sorted(glob.glob(os.path.join(ROOT, "plans", "*.html"))):
     entries.append(("/plans/" + os.path.basename(p), "2026-12-10",

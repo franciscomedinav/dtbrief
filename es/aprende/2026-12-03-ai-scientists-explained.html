@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Daily Tech Briefing" href="https://dtbrief.com/feed.xml" />
+    <meta name="theme-color" content="#0A0F1E" />
+    <meta name="description" content="Los científicos de IA explicados en lenguaje claro — qué es el ciclo de descubrimiento, cómo la IA corre experimentos por sí sola y dónde todavía necesita a un humano. Del Daily Tech Briefing de hoy." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Daily Tech Briefing" />
+    <meta property="og:title" content="Científicos de IA, explicados — Daily Tech Briefing" />
+    <meta property="og:description" content="Jeff Dean levantó $1.2B para construir una IA que hace ciencia ella misma. Qué es el ciclo de descubrimiento — y dónde todavía necesita a un humano." />
+    <meta property="og:url" content="https://dtbrief.com/es/aprende/2026-12-03-ai-scientists-explained.html" />
+    <meta property="og:locale" content="es_ES" />
+    <link rel="canonical" href="https://dtbrief.com/es/aprende/2026-12-03-ai-scientists-explained.html" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://dtbrief.com/learn/2026-12-03-ai-scientists-explained.html" />
+    <link rel="alternate" hreflang="es" href="https://dtbrief.com/es/aprende/2026-12-03-ai-scientists-explained.html" />
+    <link rel="alternate" hreflang="x-default" href="https://dtbrief.com/learn/2026-12-03-ai-scientists-explained.html" />
+    <!-- /hreflang -->
+    <meta property="og:image" content="https://dtbrief.com/assets/og/2026-12-03-ai-scientists-explained.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="https://dtbrief.com/assets/og/2026-12-03-ai-scientists-explained.jpg" />
+    <meta property="article:published_time" content="2026-12-03" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Científicos de IA, explicados: cómo la IA corre todo el ciclo de investigación","description":"Los científicos de IA explicados en lenguaje claro — qué es el ciclo de descubrimiento, cómo la IA corre experimentos por sí sola y dónde todavía necesita a un humano. Del Daily Tech Briefing de hoy.","datePublished":"2026-12-03","dateModified":"2026-12-03","inLanguage":"es","author":{"@type":"Person","name":"Francisco Medina","jobTitle":"Editor, Daily Tech Briefing","url":"https://dtbrief.com/newsroom/"},"publisher":{"@type":"Organization","name":"Daily Tech Briefing","url":"https://dtbrief.com/"},"image":"https://dtbrief.com/assets/og/2026-12-03-ai-scientists-explained.jpg","mainEntityOfPage":"https://dtbrief.com/es/aprende/2026-12-03-ai-scientists-explained.html"}
+    </script>
+    <title>Científicos de IA, explicados &mdash; Aprende &mdash; Daily Tech Briefing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root, :root[data-theme="dark"] {
+        --paper: #0A0F1E;
+        --ink: #EDF1F8;
+        --ink-soft: #C7D3E8;
+        --ink-faint: #93A0B8;
+        --rule: #263350;
+        --accent: #00C2FF;
+        --accent-soft: rgba(0, 194, 255, 0.12);
+        --card: #101A30;
+        --chip-bg: #EDF1F8;
+        --chip-ink: #0A0F1E;
+      }
+      :root[data-theme="light"] {
+        --paper: #EDF1F8;
+        --ink: #0A0F1E;
+        --ink-soft: #2E3A52;
+        --ink-faint: #5A6478;
+        --rule: #D3DAE6;
+        --accent: #0090C8;
+        --accent-soft: rgba(0, 144, 200, 0.08);
+        --card: #ffffff;
+        --chip-bg: #0A0F1E;
+        --chip-ink: #F4F6F8;
+      }
+      
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .sans { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+
+      #progress {
+        position: fixed;
+        top: 0; left: 0;
+        height: 3px;
+        width: 0%;
+        background: #00C2FF;
+        z-index: 50;
+      }
+
+      /* ---------- Masthead ---------- */
+      .masthead { border-bottom: 3px solid var(--ink); }
+      .masthead-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 26px 24px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+      }
+      .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); }
+      .brand-mark { width: 46px; height: 46px; flex: none; display: grid; place-items: center; }
+      .brand-mark svg { width: 46px; height: 46px; }
+      .brand-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 31px; letter-spacing: -0.015em; line-height: 1.02; display: block; text-align: left; }
+      .brand-dot { color: var(--accent); }
+      .brand-tag { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12.5px; color: var(--ink-faint); margin-top: 3px; display: block; text-align: left; }
+      .masthead-meta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint); text-align: center; line-height: 1.5; }
+      .masthead-meta strong { color: var(--ink); font-weight: 600; }
+
+      /* ---------- Layout ---------- */
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      article {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 44px 0 8px;
+      }
+
+      .dateline-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .kicker {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .sample-chip {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: var(--chip-bg);
+        color: var(--chip-ink);
+        padding: 4px 9px;
+        border-radius: 999px;
+      }
+
+      h1 {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(34px, 5.4vw, 54px);
+        line-height: 1.04;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        margin: 0 0 18px;
+      }
+      h1 .money { color: var(--accent); }
+      .deck {
+        font-size: clamp(19px, 2.6vw, 22px);
+        line-height: 1.45;
+        font-style: italic;
+        color: var(--ink-soft);
+        margin: 0 0 26px;
+      }
+      .byline {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: var(--ink-faint);
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        padding: 12px 0;
+        margin-bottom: 34px;
+      }
+      .byline .who { color: var(--ink); font-weight: 600; }
+      .byline .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-faint); }
+
+      /* ---------- Key numbers ---------- */
+      .keynums {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 40px;
+      }
+      .keynum {
+        padding: 20px 20px 16px;
+      }
+      .keynum + .keynum { border-left: 1px solid var(--rule); }
+      .keynum .fig {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(24px, 3.4vw, 32px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .keynum .fig em { font-style: normal; color: var(--accent); }
+      .keynum .lbl {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--ink-faint);
+        margin-top: 8px;
+      }
+
+      /* ---------- Body copy ---------- */
+      section { margin-bottom: 38px; }
+      h2 {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin: 0 0 16px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      h2 .num {
+        font-family: "Sora", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0;
+        color: var(--accent);
+        line-height: 1;
+      }
+      p {
+        font-size: 19px;
+        line-height: 1.68;
+        color: var(--ink-soft);
+        margin: 0 0 18px;
+      }
+      p strong { color: var(--ink); font-weight: 700; }
+      p a, .source-card a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .inline-icon { width: 16px; height: 16px; vertical-align: -2px; }
+
+      .pull {
+        border-left: 3px solid var(--accent);
+        padding: 4px 0 4px 20px;
+        margin: 28px 0;
+        font-size: 22px;
+        line-height: 1.4;
+        font-weight: 500;
+        font-style: italic;
+        color: var(--ink);
+      }
+
+      ul.watch {
+        list-style: none;
+        margin: 0 0 18px;
+        padding: 0;
+      }
+      ul.watch li {
+        font-size: 19px;
+        line-height: 1.6;
+        color: var(--ink-soft);
+        padding: 12px 0 12px 0;
+        border-top: 1px solid var(--rule);
+        display: grid;
+        grid-template-columns: 132px 1fr;
+        gap: 14px;
+      }
+      ul.watch li:first-child { border-top: none; padding-top: 2px; }
+      ul.watch .w-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+        padding-top: 5px;
+      }
+
+      /* ---------- Source + episode ---------- */
+      .source-card {
+        background: var(--accent-soft);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 44px 0 18px;
+      }
+      .source-card .sc-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .source-card p { font-size: 17px; margin: 0; line-height: 1.55; }
+
+      .episode-note {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin-bottom: 48px;
+        background: var(--card);
+      }
+      .play-btn {
+        width: 42px; height: 42px;
+        flex: none;
+        border-radius: 50%;
+        background: #00C2FF;
+        display: grid;
+        place-items: center;
+      }
+      .episode-note p { font-size: 16.5px; margin: 0; line-height: 1.55; }
+      .episode-note .ep-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        margin-bottom: 4px;
+      }
+
+      .listen-bar {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin: 0 0 28px;
+        background: var(--card);
+      }
+      .listen-toggle {
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+      .listen-toggle .icon-pause { display: none; }
+      .listen-bar.playing .listen-toggle .icon-play { display: none; }
+      .listen-bar.playing .listen-toggle .icon-pause { display: block; }
+      .listen-label {
+        font-family: "Sora", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+        line-height: 1.3;
+      }
+      .listen-meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        color: var(--ink-faint);
+        margin-top: 3px;
+      }
+
+      footer {
+        border-top: 2px solid var(--ink);
+        margin-top: 8px;
+      }
+      .footer-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 24px 34px;
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        line-height: 1.6;
+      }
+
+      @media (max-width: 620px) {
+        .keynums { grid-template-columns: 1fr; }
+        .keynum + .keynum { border-left: none; border-top: 1px solid var(--rule); }
+        ul.watch li { grid-template-columns: 1fr; gap: 2px; }
+        ul.watch .w-label { padding-top: 0; }
+        .masthead-meta { text-align: left; }
+        article { padding-top: 32px; }
+      }
+
+      /* Learning Center extras: figures, loop diagram, comparison cards */
+      .figure { margin: 28px 0; }
+      .figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); }
+      .figure figcaption { font-size: 13.5px; color: var(--ink-faint); margin-top: 10px; line-height: 1.5; }
+      .loop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+      .loop-step { background: var(--accent-soft); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; }
+      .loop-step .loop-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--chip-bg); color: var(--chip-ink); font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+      .loop-step strong { display: block; font-family: "Sora", sans-serif; font-size: 17px; margin-bottom: 4px; }
+      .loop-step span { display: block; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+      .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+      .vs-card { border: 1px solid var(--rule); border-radius: 12px; padding: 18px; background: var(--card); }
+      .vs-card.agent { border-color: var(--accent); background: var(--accent-soft); }
+      .vs-card strong { display: block; font-family: "Sora", sans-serif; font-size: 18px; margin-bottom: 6px; }
+      .vs-card span { display: block; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+      @media (max-width: 560px) {
+        .loop-grid, .vs-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261212-3" />
+    <script src="/assets/v3.js?v=20261212-3" defer></script>
+    <!-- breadcrumbs -->
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://dtbrief.com/"},{"@type":"ListItem","position":2,"name":"Aprende","item":"https://dtbrief.com/es/aprende/"},{"@type":"ListItem","position":3,"name":"Científicos de IA, explicados: cómo la IA corre todo el ciclo de investigación","item":"https://dtbrief.com/es/aprende/2026-12-03-ai-scientists-explained.html"}]}
+    </script>
+    <!-- /breadcrumbs -->
+  </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+
+<!-- site-topnav -->
+<style>
+  /* Signal Room masthead, inner pages (v3 fix pass, Dec 4, 2026): the
+     homepage masthead — tile + wordmark, tagline, date slot, Dark/Light
+     pill, mono nav rows — reusing the .sr-* rules in /assets/v3.css.
+     Only the inner-page container, the secondary section nav and the
+     Listen dropdown are styled here. Colors come from the --sr-*
+     variables in /assets/v3.css (dark values as fallbacks). */
+  .srm-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .srm-secnav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); }
+  .srm-secnav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); text-decoration: none; padding: 10px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .srm-secnav > a:hover, .sitehdr-listen-label:hover { color: var(--sr-signal, #00C2FF); }
+  .srm-secnav > a.active { color: var(--sr-signal, #00C2FF); border-bottom-color: var(--sr-signal, #00C2FF); }
+  .sitehdr-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF5A3C; margin-right: 6px; vertical-align: 2px; animation: sitehdr-pulse 1.6s ease-in-out infinite; }
+  @keyframes sitehdr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .sitehdr-dot { animation: none; } }
+  .sitehdr-listen { position: relative; display: inline-block; }
+  .sitehdr-listen-label { cursor: pointer; display: inline-block; }
+  .sitehdr-drop { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 12px; box-shadow: 0 10px 30px rgba(10, 15, 30, .14); padding: 8px; z-index: 60; }
+  .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  .sitehdr-drop a { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: var(--sr-air, #EDF1F8); text-decoration: none; padding: 9px 11px; border-radius: 8px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+  .sitehdr-drop a:hover { background: var(--sr-step-on-bg, rgba(0, 194, 255, .1)); color: var(--sr-signal, #00C2FF); }
+  @media (max-width: 620px) {
+    .srm-inner { padding: 0 16px; }
+    .sitehdr-drop { position: static; border: none; box-shadow: none; background: none; padding: 0 0 4px 16px; min-width: 0; }
+    .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  }
+</style>
+    <header class="sr-masthead">
+      <div class="srm-inner">
+      <div class="sr-mast-top">
+        <a class="sr-brand" href="../../index.html" aria-label="Daily Tech Briefing home">
+          <span class="sr-brand-tile" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+          <span>
+            <span class="sr-brand-name">DT<span>Brief</span></span>
+            <span class="sr-brand-tag">Your daily dose of tech news — signal, not noise.</span>
+          </span>
+        </a>
+        <div class="sr-mast-right">
+          <div class="sr-mast-date"><strong>Aprende</strong><span>Una tecnología, explicada en lenguaje claro</span></div>
+          <div class="sr-theme-toggle" role="group" aria-label="Color theme">
+            <button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button>
+            <button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button>
+          </div>
+        </div>
+      </div>
+      <nav class="sr-mainnav" aria-label="Site">
+        <a href="../../index.html">Briefing</a>
+        <a href="../../learn/" class="sr-active" aria-current="page">Learning Center</a>
+        <a href="../../events/">Events</a>
+        <a href="../../from-the-source/">From the Source</a>
+        <a href="../../takes/">Editor's Take</a>
+        <a href="../../newsroom/">Newsroom</a>
+        <a href="../../archive.html">Archive</a>
+        <button class="sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>&nbsp;Search</button>
+      </nav>
+      <nav class="srm-secnav" aria-label="Sections">
+        <a href="../../archive.html" data-nav="latest">Today</a>
+        <a href="../../sections/ai.html" data-nav="ai">AI</a>
+        <a href="../../sections/chips.html" data-nav="chips">Chips & Hardware</a>
+        <a href="../../sections/big-tech.html" data-nav="big-tech">Big Tech</a>
+        <a href="../../sections/business.html" data-nav="business">Business & Markets</a>
+        <a href="../../sections/security.html" data-nav="security">Security & Privacy</a>
+        <a href="../../learn/" data-nav="learn" class="active" aria-current="page">Learn</a>
+        <a href="../../events/" data-nav="events">Events</a>
+        <a href="../../from-the-source/" data-nav="source">From the Source</a>
+        <a href="../../breaking/" data-nav="breaking"><span class="sitehdr-dot" aria-hidden="true"></span>Breaking</a>
+          <span class="sitehdr-listen">
+            <span class="sitehdr-listen-label" tabindex="0">Listen &#9662;</span>
+            <span class="sitehdr-drop">
+              <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
+              <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+            </span>
+          </span>
+      </nav>
+      <div class="sr-searchrow sitehdr-searchrow" id="sitehdr-searchrow" hidden>
+        <div class="sr-searchinner">
+          <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search stories &mdash; try &ldquo;Anthropic&rdquo; or &ldquo;Apple&rdquo;" autocomplete="off" aria-label="Search the briefing" />
+          <p id="hdr-search-meta" class="sr-searchmeta" aria-live="polite"></p>
+          <div id="hdr-search-results" class="sr-search-results"></div>
+        </div>
+      </div>
+      </div>
+    </header>
+<script>
+    (function () {
+      var hdr = document.currentScript.previousElementSibling;
+      if (!hdr) return;
+      var PREFIX = "../../";
+      var row = hdr.querySelector('.sitehdr-searchrow');
+      var toggle = hdr.querySelector('.sitehdr-searchbtn');
+      var input = hdr.querySelector('#hdr-search');
+      var meta = hdr.querySelector('#hdr-search-meta');
+      var resultsBox = hdr.querySelector('#hdr-search-results');
+      var index = null, loaded = false, loading = false;
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function words(q) {
+        return q.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 0; });
+      }
+      function matches(item, ws) {
+        var hay = (item.title + ' ' + item.excerpt + ' ' + item.date).toLowerCase();
+        return ws.every(function (w) { return hay.indexOf(w) !== -1; });
+      }
+      function render() {
+        var query = (input.value || '').trim();
+        if (!query) { resultsBox.innerHTML = ''; meta.textContent = ''; return; }
+        if (!loaded) { meta.textContent = 'Search is still loading\u2026'; return; }
+        var list = index.filter(function (item) { return matches(item, words(query)); });
+        meta.textContent = list.length + (list.length === 1 ? ' result' : ' results') +
+          ' for \u201c' + query + '\u201d';
+        var html = '';
+        list.forEach(function (item) {
+          html += '<a class="pcard" href="' + esc(PREFIX + item.url) + '">' +
+            '<span class="pkicker">Top Story</span>' +
+            '<h3>' + esc(item.title) + '</h3>' +
+            '<p>' + esc(item.excerpt) + '</p>' +
+            '<span class="meta">' + esc(item.date) + ' &middot; Episode ' + esc(item.episode) + '</span></a>';
+        });
+        resultsBox.innerHTML = html;
+      }
+      function loadIndex() {
+        if (loaded || loading) return;
+        loading = true;
+        fetch(PREFIX + 'search-index.json')
+          .then(function (r) { if (!r.ok) throw new Error('index HTTP ' + r.status); return r.json(); })
+          .then(function (data) { index = data; loaded = true; loading = false; render(); })
+          .catch(function () { loading = false; meta.textContent = 'Search is unavailable right now.'; });
+      }
+      toggle.addEventListener('click', function () {
+        var show = row.hidden;
+        row.hidden = !show;
+        toggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+        if (show) { loadIndex(); input.focus(); }
+      });
+      input.addEventListener('input', function () { loadIndex(); render(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !row.hidden) {
+          row.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+    </script>
+<!-- /site-topnav -->
+
+    <div class="wrap">
+      <article>
+        <div class="dateline-row">
+          <span class="kicker">Aprende &middot; Lección 18</span>
+        </div>
+
+        <h1>Científicos de IA, explicados: cómo la IA corre todo el ciclo de investigación</h1>
+
+        <p class="deck">La startup nueva de Jeff Dean acaba de levantar $1.2 billion para construir una IA que hace ciencia por sí sola. Esto es lo que un científico de IA es en realidad, cómo funciona el ciclo de descubrimiento y dónde todavía necesita a un humano en la sala.</p>
+
+        <!-- byline -->
+        <div class="author-byline">
+          <img class="author-tile" src="/assets/francisco-medina.jpg" alt="Francisco Medina" width="44" height="44" />
+          <div class="author-byline-text">
+            <div class="author-byline-name">Por <a href="/newsroom/">Francisco Medina</a></div>
+            <div class="author-byline-meta">Editor, Daily Tech Briefing &middot; <span>3 de diciembre de 2026</span> &middot; <span>4 min de lectura</span></div>
+          </div>
+        </div>
+        <!-- /byline -->
+
+        <figure class="figure">
+          <img src="../../learn/assets/ai-scientists-hero.webp" alt="Un cerebro de IA pequeño y brillante que dirige brazos robóticos en una mesa de laboratorio, corriendo experimentos en vasos de precipitado mientras las pantallas de datos se llenan de gráficas, sobre un fondo azul marino profundo con acentos cian y amarillo cálido" width="2048" height="1152" />
+          <figcaption>Un científico de IA no responde preguntas de ciencia. Hace las suyas — y luego corre el experimento.</figcaption>
+        </figure>
+        <div class="keynums" role="group" aria-label="Ideas clave">
+          <div class="keynum">
+            <div class="fig">$1.2B</div>
+            <div class="lbl">Ronda semilla de Discovery Loop, 2 de diciembre de 2026 — una de las rondas semilla más grandes de la historia, para una IA que automatiza el descubrimiento científico</div>
+          </div>
+          <div class="keynum">
+            <div class="fig">5,000+</div>
+            <div class="lbl">Ciclos automatizados de mejora que Discovery Loop dice haber corrido ya, con agentes de IA mejorando sus propios modelos e infraestructura</div>
+          </div>
+          <div class="keynum">
+            <div class="fig">$15</div>
+            <div class="lbl">Lo que Sakana AI estimó que costó un artículo de investigación generado por completo por IA en 2024 — la economía que hace la idea difícil de ignorar</div>
+          </div>
+        </div>
+
+        <section aria-labelledby="s1">
+          <h2 id="s1"><span class="num">1</span> Qué es</h2>
+          <p>Un <strong>científico de IA</strong> es un sistema de IA que corre el método científico por sí solo, de principio a fin: se le ocurre una hipótesis, diseña un experimento para probarla, corre el experimento, estudia los resultados y escribe lo que encontró. Un chatbot responde tus preguntas de ciencia. Un científico de IA hace sus propias preguntas — y luego hace el trabajo para responderlas.</p>
+          <p>La idea dejó de ser un experimento mental en agosto de 2024, cuando el laboratorio tokiota Sakana AI lanzó <strong>The AI Scientist</strong>, el primer sistema construido para correr todo el ciclo de investigación sin un humano en cada paso. Desde entonces el campo se ha movido rápido: Sakana publicó una segunda versión en abril de 2025, un artículo del sistema en la revista Nature en marzo de 2026, y una tercera generación, <strong>The Agentic Scientist</strong>, en octubre de 2026. Google tiene su propia versión, el AI co-scientist, que sugiere hipótesis para que investigadores humanos las prueben.</p>
+          <p>El gancho de la noticia es el dinero. El 2 de diciembre de 2026, <strong>Discovery Loop</strong> — la startup que Jeff Dean fundó en agosto tras dejar Google, donde cofundó el equipo Google Brain — cerró una <strong>ronda semilla de $1.2 billion</strong>, una de las rondas semilla más grandes de la historia. Su misión son agentes de IA que automatizan el ciclo de descubrimiento científico, y dice haber corrido ya más de 5,000 ciclos automatizados de mejora sobre sus propios modelos e infraestructura. Cuando la persona que ayudó a construir la IA moderna levanta mil millones de dólares para automatizar la ciencia, el concepto ya salió del laboratorio.</p>
+        </section>
+
+        <section aria-labelledby="s2">
+          <h2 id="s2"><span class="num">2</span> Cómo funciona</h2>
+          <p>Todo científico de IA es un ciclo de cuatro pasos, y el ciclo es toda la idea. Un solo experimento es solo automatización. Un sistema que aprende de cada experimento y propone el siguiente está haciendo ciencia.</p>
+          <p>El primer paso es el más difícil de hacer bien. El sistema tiene que proponer ideas que sean nuevas y comprobables a la vez, así que busca en la literatura publicada — el sistema de Sakana verifica la novedad contra Semantic Scholar — antes de comprometerse con un experimento. Luego lo corre: en investigación de aprendizaje automático eso significa escribir y ejecutar código, con un asistente de código que reescribe el código cuando falla y lo intenta otra vez. En química o biología, el mismo ciclo puede dirigir equipo robótico de laboratorio.</p>
+          <div class="loop-grid" role="img" aria-label="El ciclo del agente: proponer una idea, correr el experimento, estudiar los resultados, escribirlo, y repetir, y repetir">
+            <div class="loop-step"><span class="loop-num">1</span><strong>Proponer una idea</strong><span>El sistema lee la literatura y los resultados hasta el momento, y luego propone una idea comprobable — y verifica que de verdad sea nueva</span></div>
+            <div class="loop-step"><span class="loop-num">2</span><strong>Correr el experimento</strong><span>Escribe el código o las instrucciones de laboratorio, corre el experimento y registra todo lo que pasa</span></div>
+            <div class="loop-step"><span class="loop-num">3</span><strong>Estudiar los resultados</strong><span>Grafica los datos, los compara con la hipótesis y decide si la idea funcionó, falló o necesita una variante nueva</span></div>
+            <div class="loop-step"><span class="loop-num">4</span><strong>Escribirlo, y repetir</strong><span>Los hallazgos van a un archivo que alimenta la siguiente ronda de ideas — y el sistema escribe el resultado como un artículo</span></div>
+          </div>
+          <p>El último paso es lo que hace que el ciclo se componga. Los resultados se guardan en un archivo que crece, y la siguiente ronda de ideas se construye sobre ellos — igual que una comunidad humana de investigación se construye sobre artículos publicados. El sistema original de Sakana incluso incluía un paso de <strong>revisión por pares automatizada</strong>, un revisor de IA que puntuaba cada artículo generado y escribía comentarios para la siguiente iteración.</p>
+        </section>
+
+        <section aria-labelledby="s3">
+          <h2 id="s3"><span class="num">3</span> Científico de IA frente a chatbot — y frente a automatización de laboratorio</h2>
+          <p>La confusión es el nombre. &ldquo;Científico de IA&rdquo; suena a un chatbot más listo, pero la diferencia es lo que el sistema tiene permitido hacer, no lo ingeniosas que sean sus respuestas.</p>
+        <figure class="figure">
+          <img src="../../learn/assets/ai-scientists-loop.webp" alt="Un diagrama circular del ciclo de descubrimiento: una bombilla para la idea, un matraz para el experimento, una gráfica para los resultados y un documento para el texto, conectados en un ciclo con flechas, sobre un fondo azul marino profundo con acentos cian y amarillo cálido" width="2048" height="1152" loading="lazy" />
+          <figcaption>Proponer, correr, estudiar, escribir — y luego el archivo alimenta la idea siguiente. El ciclo es el científico.</figcaption>
+        </figure>
+          <p>Un chatbot espera tu pregunta y responde desde lo que ya sabe. Un científico de IA parte de una meta, genera sus propias preguntas y crea conocimiento nuevo corriendo experimentos que el mundo no ha corrido antes. Por eso también es distinto de la automatización común de laboratorio: un robot que pipetea muestras todo el día sigue un guion que escribió un humano. Un científico de IA escribe el guion.</p>
+          <div class="vs-grid">
+            <div class="vs-card agent"><strong>Científico de IA: Sakana, Discovery Loop, co-scientist de Google</strong><span>Propone sus propias hipótesis, corre experimentos, estudia los resultados y los escribe. El ciclo corre sin un humano en el medio — los humanos ponen la meta y revisan el resultado.</span></div>
+            <div class="vs-card"><strong>Chatbot: ChatGPT, Claude, Gemini</strong><span>Responde preguntas desde lo que ya sabe. Puede explicar un experimento de maravilla, pero no corre nada, no mide nada y no crea evidencia nueva.</span></div>
+          </div>
+          <div class="pull">Un chatbot responde tu pregunta. Un científico de IA hace la suya — y luego corre el experimento para responderla.</div>
+        </section>
+
+        <section aria-labelledby="s4">
+          <h2 id="s4"><span class="num">4</span> Por qué todo el mundo los está construyendo ahora</h2>
+          <p>Primero, <strong>llegó el dinero</strong>. La ronda semilla de $1.2 billion de Discovery Loop, liderada por Radical Ventures y Khosla Ventures con participación de Alphabet, es una apuesta a que el ciclo mismo es el producto — y viene de la gente que construyó el campo. Jeff Dean cofundó Google Brain; sus cofundadores Sanjay Ghemawat, Oriol Vinyals y Quoc Le también son veteranos de Google.</p>
+          <p>Segundo, <strong>los resultados se están volviendo reales</strong>. El AI co-scientist de Google sugirió un fármaco, vorinostat, que redujo un cambio relacionado con la fibrosis en 91% en tejido hepático cultivado en laboratorio. En Berkeley Lab, el robot A-Lab sintetizó 36 de 57 materiales nuevos buscados durante 17 días continuos. En Carnegie Mellon, el sistema Coscientist optimizó de forma autónoma una reacción química catalizada por paladio en seis tareas de demostración. Son victorias estrechas, pero son victorias medidas en el mundo real, no en una prueba de referencia.</p>
+          <p>Tercero, <strong>la economía es absurda</strong>. Sakana estimó que su primer sistema podía producir un artículo de investigación completo por unos $15 de cómputo. Aunque los artículos sean ásperos, un experimento de $15 cambia qué vale la pena intentar: ideas demasiado especulativas para una solicitud de fondos se vuelven lo bastante baratas para probarlas por capricho.</p>
+        </section>
+
+        <section aria-labelledby="s5">
+          <h2 id="s5"><span class="num">5</span> La parte honesta</h2>
+          <p><strong>La verificación es el campo de batalla.</strong> La reseña de dev.to de los cuatro artículos de Sakana lo dice claro: la pelea se movió de la capacidad de crear a los mecanismos que verifican. Las ideas generadas pueden estar poco desarrolladas, las implementaciones pueden tener errores, y un sistema que se pone su propia nota — un revisor de IA dentro del mismo sistema — es un control débil. El resultado estrella del A-Lab necesitó después una corrección, justo el tipo de falla que un laboratorio humano atrapa en revisión.</p>
+          <p>La vara de la revisión por pares también importa. El sistema de segunda generación de Sakana produjo un artículo que sacó 6.33 de 10 en un taller de ICLR 2025 — por encima de la vara promedio de aceptación de ese espacio — pero una pista de taller acepta de 60 a 70% de los envíos, frente a 32% de la conferencia principal, y Sakana retiró el artículo voluntariamente en vez de dejarlo como resultado aceptado.</p>
+          <p>Y el ciclo solo funciona donde los resultados pueden verificarse automáticamente. El aprendizaje automático y parte de la química encajan; un ensayo clínico no. Un científico de IA es un motor poderoso para ideas que pueden probarse en código o en un laboratorio robot — y todavía, por ahora, un colega junior que necesita a un humano leyendo su trabajo antes de que alguien le crea.</p>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Términos clave</h2>
+          <ul class="watch">
+            <li>
+              <span class="w-label">Ciclo de descubrimiento</span>
+              <span>El ciclo proponer–correr–estudiar–escribir que repite un científico de IA: los resultados de cada experimento alimentan la siguiente ronda de ideas.</span>
+            </li>
+            <li>
+              <span class="w-label">Hipótesis</span>
+              <span>Una conjetura comprobable sobre cómo funciona algo — el punto de partida de cada experimento que corre un científico de IA.</span>
+            </li>
+            <li>
+              <span class="w-label">Revisión por pares automatizada</span>
+              <span>Un sistema de IA que puntúa y critica un artículo generado, como hace el AI Scientist de Sakana — un control cuya independencia es la pregunta abierta del campo.</span>
+            </li>
+            <li>
+              <span class="w-label">Modelo fundacional</span>
+              <span>Un modelo grande de IA de propósito general, como los que están detrás de ChatGPT o Claude, que un científico de IA usa para proponer ideas, escribir código e interpretar resultados.</span>
+            </li>
+            <li>
+              <span class="w-label">Verificación</span>
+              <span>Comprobar que un experimento de verdad probó la idea que decía probar — y que los resultados son reales, no un artefacto de un error.</span>
+            </li>
+            <li>
+              <span class="w-label">Búsqueda en árbol agéntica</span>
+              <span>El método de segunda generación de Sakana: explorar muchas ramas de experimentos en paralelo, como un árbol, y refinar las más prometedoras.</span>
+            </li>
+          </ul>
+        </section>
+
+        <div class="source-card">
+          <div class="sc-label">Del briefing de hoy</div>
+          <p>Esta lección viene del Daily Tech Briefing de hoy (Episodio 51, 3 de diciembre de 2026): El cara a cara de Huang en el Senado, la ronda semilla de $1.2B de Dean y el giro de OpenAI con SpaceX. Lee el briefing completo (en inglés): <a href="../../posts/2026-12-03-huang-senate-testimony.html">Huang va al Senado — Daily Tech Briefing</a>.</p>
+        </div>
+
+        <div class="source-card">
+          <div class="sc-label">Fuentes</div>
+          <p>Reuters, “Ex-Google chief scientist Jeff Dean’s AI startup Discovery Loop raises $1.2 billion in seed round” (2 de diciembre de 2026) — la ronda de $1.2 billion, Radical Ventures y Khosla Ventures liderando, 43 personas, 5,000+ ciclos automatizados de mejora; Sakana AI, “The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery” (13 de agosto de 2024) — el ciclo de cuatro etapas, $15 por artículo, revisión por pares automatizada; Sakana AI, “The Agentic Scientist” (octubre de 2026) — orquestación de agentes de código, presentación oral en ALIFE 2026; AI.info, “AI as Autonomous Scientist” — resultado de vorinostat 91% del co-scientist de Google, seis tareas de Coscientist, 36 de 57 compuestos del A-Lab en 17 días; DEV Community, “How Far Has the ‘AI Writes the Paper’ Era Actually Come?” (noviembre de 2026) — nota 6.33/10 en taller ICLR, aceptación 60–70% en taller frente a 32% en conferencia principal, la verificación como campo de batalla.</p>
+        </div>
+
+        <!-- author-box -->
+        <div class="author-box">
+          <img class="author-tile" src="/assets/francisco-medina.jpg" alt="Francisco Medina" width="64" height="64" />
+          <div class="author-box-text">
+            <div class="author-box-eyebrow">Sobre el autor</div>
+            <div class="author-box-name">Francisco Medina</div>
+            <p class="author-box-bio">Editor del Daily Tech Briefing. Construyo esta publicación con IA cada mañana y pongo mi nombre en cada historia: señal, no ruido, en lenguaje claro.</p>
+            <div class="author-box-links"><a href="/newsroom/">Más de Francisco</a><span class="sep"> &middot; </span><a href="https://www.linkedin.com/in/francisco-medina-42778320" target="_blank" rel="noopener">LinkedIn</a><span class="sep"> &middot; </span><a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener">Recibe el correo diario</a></div>
+          </div>
+        </div>
+        <!-- /author-box -->
+        <!-- related-lessons -->
+        <div class="related-lessons">
+          <div class="rel-eyebrow">Sigue aprendiendo</div>
+          <ul class="rel-list">
+            <li><a href="2026-11-12-alphagenome-dna.html"><strong>Cómo la IA lee el ADN, explicado: AlphaGenome 2 y el mapa de enfermedades célula por célula</strong></a><span class="rel-date">12 de noviembre de 2026</span></li>
+            <li><a href="2026-12-11-neuralese-explained.html"><strong>El neuralese, explicado: el lenguaje de máquinas que los humanos no pueden leer</strong></a><span class="rel-date">11 de diciembre de 2026</span></li>
+            <li><a href="2026-12-10-agent-search-explained.html"><strong>La búsqueda para agentes, explicada: el buscador construido para máquinas, no para personas</strong></a><span class="rel-date">10 de diciembre de 2026</span></li>
+          </ul>
+          <div class="rel-all"><a href="index.html">Todas las lecciones &rarr;</a></div>
+        </div>
+        <!-- /related-lessons -->
+
+        <div class="newsletter-band nl-band"><div class="nl-h">El Daily Tech Briefing, en tu correo antes de las 7 AM</div><p class="nl-p">De lunes a viernes: las 8&ndash;10 historias de tecnología que importan, explicadas en lenguaje claro en unos 4 minutos. El sábado: la semana en resumen. Gratis, sin spam, cancela cuando quieras.</p><a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" class="nl-btn">Suscríbete</a><div class="nl-more"><a href="/subscribe/">Mira lo que recibes &rarr;</a></div></div>
+        <div class="share-row" style="margin:28px 0 8px;padding-top:18px;border-top:1px solid #D8DEE7;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5A6478;">Comparte esta lección</span>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdtbrief.com%2Fes%2Faprende%2F2026-12-03-ai-scientists-explained.html&text=Cient%C3%ADficos%20de%20IA%2C%20explicados%3A%20c%C3%B3mo%20la%20IA%20corre%20todo%20el%20ciclo%20de%20investigaci%C3%B3n" target="_blank" rel="noopener" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">Publicar en X</a>
+            <a href="https://wa.me/?text=Cient%C3%ADficos%20de%20IA%2C%20explicados%3A%20c%C3%B3mo%20la%20IA%20corre%20todo%20el%20ciclo%20de%20investigaci%C3%B3n%20https%3A%2F%2Fdtbrief.com%2Fes%2Faprende%2F2026-12-03-ai-scientists-explained.html" target="_blank" rel="noopener" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">WhatsApp</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdtbrief.com%2Fes%2Faprende%2F2026-12-03-ai-scientists-explained.html" target="_blank" rel="noopener" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">Facebook</a>
+            <a href="#" onclick="navigator.clipboard.writeText('https://dtbrief.com/es/aprende/2026-12-03-ai-scientists-explained.html');this.textContent='Enlace copiado';return false;" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">Copiar enlace</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- site-footer -->
+<style>
+  /* Signal Room footer (v3 fidelity pass, Dec 4, 2026): theme-following,
+     tile + wordmark, mono micro-labels; colors from the --sr-* variables
+     in /assets/v3.css (dark values as fallbacks). */
+  footer.site-footer { border-top: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); background: transparent; color: var(--sr-air, #EDF1F8); margin-top: 56px; }
+  .site-footer-inner { max-width: 1080px; margin: 0 auto; padding: 34px 24px 30px; }
+  .site-footer-top { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start; }
+  .site-footer-brand { display: flex; gap: 13px; align-items: center; text-decoration: none; color: inherit; }
+  .site-footer-tile { width: 40px; height: 40px; border-radius: 9px; background: var(--sr-signal, #00C2FF); display: flex; align-items: center; justify-content: center; flex: none; }
+  .site-footer-tile svg { display: block; }
+  .site-footer-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 21px; line-height: 1; display: block; }
+  .site-footer-name span { color: var(--sr-signal, #00C2FF); }
+  .site-footer-tag { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--sr-air-faint, #6E7B99); display: block; margin-top: 5px; letter-spacing: .04em; }
+  .site-footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+  .site-footer-links a { color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14px; padding: 8px 2px; display: inline-flex; align-items: center; }
+  .site-footer-links a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 32px; }
+  @media (max-width: 860px) { .site-footer-cols { grid-template-columns: 1fr 1fr; } }
+  .site-footer h4 { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); margin: 0 0 13px; }
+  .site-footer-cols a { display: block; color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14.5px; line-height: 1.5; margin-bottom: 9px; }
+  .site-footer-cols a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-bottom { border-top: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); margin-top: 30px; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px 18px; flex-wrap: wrap; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sr-air-faint, #6E7B99); }
+  .site-footer-social a.social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 999px; color: var(--sr-air-dim, #A9B4CC); font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: none; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  .site-footer-social a.social-btn:hover { border-color: var(--sr-signal, #00C2FF); color: var(--sr-signal, #00C2FF); }
+  .site-footer-social a.social-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+</style>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="site-footer-top">
+          <a class="site-footer-brand" href="../../index.html" aria-label="Daily Tech Briefing home">
+            <span class="site-footer-tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+            <span>
+              <span class="site-footer-name">DT<span>Brief</span></span>
+              <span class="site-footer-tag">Your daily dose of tech news &mdash; signal, not noise.</span>
+            </span>
+          </a>
+          <nav class="site-footer-links" aria-label="Footer">
+            <a href="../../index.html">Briefing</a>
+            <a href="../../learn/">Learning Center</a>
+            <a href="../../events/">Events</a>
+            <a href="../../from-the-source/">From the Source</a>
+            <a href="../../newsroom/">Newsroom</a>
+            <a href="../../archive.html">Archive</a>
+            <a href="mailto:info@dtbrief.com">info@dtbrief.com</a>
+          </nav>
+        </div>
+        <div class="site-footer-cols">
+          <div>
+            <h4>Sections</h4>
+            <a href="../../sections/ai.html">AI</a>
+            <a href="../../sections/chips.html">Chips &amp; Hardware</a>
+            <a href="../../sections/big-tech.html">Big Tech</a>
+            <a href="../../sections/business.html">Business &amp; Markets</a>
+            <a href="../../sections/security.html">Security &amp; Privacy</a>
+          </div>
+          <div>
+            <h4>Site</h4>
+            <a href="../../archive.html">Archive</a>
+            <a href="../../breaking/">Breaking News archive</a>
+            <a href="../../learn/">Learning Center</a>
+            <a href="../../standards.html">How we pick stories</a>
+          </div>
+          <div>
+            <h4>Listen</h4>
+            <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
+            <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+          </div>
+          <div>
+            <h4>More</h4>
+            <a href="../../advertise.html">Advertise</a>
+            <a href="../../contact.html">Contact</a>
+            <a href="../../privacy.html">Privacy Policy</a>
+            <a href="../../terms.html">Terms of Use</a>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>&copy; 2026 DTBrief &middot; Daily Tech Briefing</span>
+          <span>AI-assisted and human-directed.</span>
+          <span class="site-footer-social">
+            <a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>@dtbrief</span></a>
+          </span>
+        </div>
+      </div>
+    </footer>
+<!-- /site-footer -->
+
+    <script>
+      (function () {
+        var bar = document.getElementById('progress');
+        function onScroll() {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+          bar.style.width = pct + '%';
+        }
+        document.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        /* Listen-aloud: toggle the story audio on the play button. */
+        document.querySelectorAll('.listen-bar').forEach(function (listenBar) {
+          var btn = listenBar.querySelector('.listen-toggle');
+          var audio = listenBar.querySelector('audio');
+          btn.addEventListener('click', function () {
+            if (audio.paused) { audio.play(); } else { audio.pause(); }
+          });
+          audio.addEventListener('play', function () {
+            listenBar.classList.add('playing');
+            btn.setAttribute('aria-pressed', 'true');
+          });
+          function stopped() {
+            listenBar.classList.remove('playing');
+            btn.setAttribute('aria-pressed', 'false');
+          }
+          audio.addEventListener('pause', stopped);
+          audio.addEventListener('ended', stopped);
+        });
+      })();
+    </script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d3d9c0c884e4b5b827d30970f4bb08a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

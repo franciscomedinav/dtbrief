@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Daily Tech Briefing" href="https://dtbrief.com/feed.xml" />
+    <meta name="theme-color" content="#0A0F1E" />
+    <meta name="description" content="La criptografía poscuántica explicada en lenguaje claro — qué son los retículos, cómo funcionan ML-KEM y ML-DSA, y por qué la IA de Anthropic encontró una grieta en ellos. Del Daily Tech Briefing de hoy." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Daily Tech Briefing" />
+    <meta property="og:title" content="Criptografía poscuántica, explicada — Daily Tech Briefing" />
+    <meta property="og:description" content="Las computadoras cuánticas podrían algún día romper el cifrado de hoy. El reemplazo ya está estandarizado — y esta semana una IA encontró una grieta en él." />
+    <meta property="og:url" content="https://dtbrief.com/es/aprende/2026-12-01-post-quantum-cryptography-explained.html" />
+    <meta property="og:locale" content="es_ES" />
+    <link rel="canonical" href="https://dtbrief.com/es/aprende/2026-12-01-post-quantum-cryptography-explained.html" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://dtbrief.com/learn/2026-12-01-post-quantum-cryptography-explained.html" />
+    <link rel="alternate" hreflang="es" href="https://dtbrief.com/es/aprende/2026-12-01-post-quantum-cryptography-explained.html" />
+    <link rel="alternate" hreflang="x-default" href="https://dtbrief.com/learn/2026-12-01-post-quantum-cryptography-explained.html" />
+    <!-- /hreflang -->
+    <meta property="og:image" content="https://dtbrief.com/assets/og/2026-12-01-post-quantum-cryptography-explained.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="https://dtbrief.com/assets/og/2026-12-01-post-quantum-cryptography-explained.jpg" />
+    <meta property="article:published_time" content="2026-12-01" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Criptografía poscuántica, explicada: la matemática nueva que protege tus datos de las computadoras cuánticas","description":"La criptografía poscuántica explicada en lenguaje claro — qué son los retículos, cómo funcionan ML-KEM y ML-DSA, y por qué la IA de Anthropic encontró una grieta en ellos. Del Daily Tech Briefing de hoy.","datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"es","author":{"@type":"Person","name":"Francisco Medina","jobTitle":"Editor, Daily Tech Briefing","url":"https://dtbrief.com/newsroom/"},"publisher":{"@type":"Organization","name":"Daily Tech Briefing","url":"https://dtbrief.com/"},"image":"https://dtbrief.com/assets/og/2026-12-01-post-quantum-cryptography-explained.jpg","mainEntityOfPage":"https://dtbrief.com/es/aprende/2026-12-01-post-quantum-cryptography-explained.html"}
+    </script>
+    <title>Criptografía poscuántica, explicada &mdash; Aprende &mdash; Daily Tech Briefing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root, :root[data-theme="dark"] {
+        --paper: #0A0F1E;
+        --ink: #EDF1F8;
+        --ink-soft: #C7D3E8;
+        --ink-faint: #93A0B8;
+        --rule: #263350;
+        --accent: #00C2FF;
+        --accent-soft: rgba(0, 194, 255, 0.12);
+        --card: #101A30;
+        --chip-bg: #EDF1F8;
+        --chip-ink: #0A0F1E;
+      }
+      :root[data-theme="light"] {
+        --paper: #EDF1F8;
+        --ink: #0A0F1E;
+        --ink-soft: #2E3A52;
+        --ink-faint: #5A6478;
+        --rule: #D3DAE6;
+        --accent: #0090C8;
+        --accent-soft: rgba(0, 144, 200, 0.08);
+        --card: #ffffff;
+        --chip-bg: #0A0F1E;
+        --chip-ink: #F4F6F8;
+      }
+      
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .sans { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+
+      #progress {
+        position: fixed;
+        top: 0; left: 0;
+        height: 3px;
+        width: 0%;
+        background: #00C2FF;
+        z-index: 50;
+      }
+
+      /* ---------- Masthead ---------- */
+      .masthead { border-bottom: 3px solid var(--ink); }
+      .masthead-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 26px 24px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+      }
+      .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); }
+      .brand-mark { width: 46px; height: 46px; flex: none; display: grid; place-items: center; }
+      .brand-mark svg { width: 46px; height: 46px; }
+      .brand-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 31px; letter-spacing: -0.015em; line-height: 1.02; display: block; text-align: left; }
+      .brand-dot { color: var(--accent); }
+      .brand-tag { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12.5px; color: var(--ink-faint); margin-top: 3px; display: block; text-align: left; }
+      .masthead-meta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint); text-align: center; line-height: 1.5; }
+      .masthead-meta strong { color: var(--ink); font-weight: 600; }
+
+      /* ---------- Layout ---------- */
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      article {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 44px 0 8px;
+      }
+
+      .dateline-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .kicker {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .sample-chip {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: var(--chip-bg);
+        color: var(--chip-ink);
+        padding: 4px 9px;
+        border-radius: 999px;
+      }
+
+      h1 {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(34px, 5.4vw, 54px);
+        line-height: 1.04;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        margin: 0 0 18px;
+      }
+      h1 .money { color: var(--accent); }
+      .deck {
+        font-size: clamp(19px, 2.6vw, 22px);
+        line-height: 1.45;
+        font-style: italic;
+        color: var(--ink-soft);
+        margin: 0 0 26px;
+      }
+      .byline {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: var(--ink-faint);
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        padding: 12px 0;
+        margin-bottom: 34px;
+      }
+      .byline .who { color: var(--ink); font-weight: 600; }
+      .byline .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-faint); }
+
+      /* ---------- Key numbers ---------- */
+      .keynums {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 40px;
+      }
+      .keynum {
+        padding: 20px 20px 16px;
+      }
+      .keynum + .keynum { border-left: 1px solid var(--rule); }
+      .keynum .fig {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(24px, 3.4vw, 32px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .keynum .fig em { font-style: normal; color: var(--accent); }
+      .keynum .lbl {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--ink-faint);
+        margin-top: 8px;
+      }
+
+      /* ---------- Body copy ---------- */
+      section { margin-bottom: 38px; }
+      h2 {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin: 0 0 16px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      h2 .num {
+        font-family: "Sora", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0;
+        color: var(--accent);
+        line-height: 1;
+      }
+      p {
+        font-size: 19px;
+        line-height: 1.68;
+        color: var(--ink-soft);
+        margin: 0 0 18px;
+      }
+      p strong { color: var(--ink); font-weight: 700; }
+      p a, .source-card a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .inline-icon { width: 16px; height: 16px; vertical-align: -2px; }
+
+      .pull {
+        border-left: 3px solid var(--accent);
+        padding: 4px 0 4px 20px;
+        margin: 28px 0;
+        font-size: 22px;
+        line-height: 1.4;
+        font-weight: 500;
+        font-style: italic;
+        color: var(--ink);
+      }
+
+      ul.watch {
+        list-style: none;
+        margin: 0 0 18px;
+        padding: 0;
+      }
+      ul.watch li {
+        font-size: 19px;
+        line-height: 1.6;
+        color: var(--ink-soft);
+        padding: 12px 0 12px 0;
+        border-top: 1px solid var(--rule);
+        display: grid;
+        grid-template-columns: 132px 1fr;
+        gap: 14px;
+      }
+      ul.watch li:first-child { border-top: none; padding-top: 2px; }
+      ul.watch .w-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+        padding-top: 5px;
+      }
+
+      /* ---------- Source + episode ---------- */
+      .source-card {
+        background: var(--accent-soft);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 44px 0 18px;
+      }
+      .source-card .sc-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .source-card p { font-size: 17px; margin: 0; line-height: 1.55; }
+
+      .episode-note {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin-bottom: 48px;
+        background: var(--card);
+      }
+      .play-btn {
+        width: 42px; height: 42px;
+        flex: none;
+        border-radius: 50%;
+        background: #00C2FF;
+        display: grid;
+        place-items: center;
+      }
+      .episode-note p { font-size: 16.5px; margin: 0; line-height: 1.55; }
+      .episode-note .ep-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        margin-bottom: 4px;
+      }
+
+      .listen-bar {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin: 0 0 28px;
+        background: var(--card);
+      }
+      .listen-toggle {
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+      .listen-toggle .icon-pause { display: none; }
+      .listen-bar.playing .listen-toggle .icon-play { display: none; }
+      .listen-bar.playing .listen-toggle .icon-pause { display: block; }
+      .listen-label {
+        font-family: "Sora", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+        line-height: 1.3;
+      }
+      .listen-meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        color: var(--ink-faint);
+        margin-top: 3px;
+      }
+
+      footer {
+        border-top: 2px solid var(--ink);
+        margin-top: 8px;
+      }
+      .footer-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 24px 34px;
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        line-height: 1.6;
+      }
+
+      @media (max-width: 620px) {
+        .keynums { grid-template-columns: 1fr; }
+        .keynum + .keynum { border-left: none; border-top: 1px solid var(--rule); }
+        ul.watch li { grid-template-columns: 1fr; gap: 2px; }
+        ul.watch .w-label { padding-top: 0; }
+        .masthead-meta { text-align: left; }
+        article { padding-top: 32px; }
+      }
+
+      /* Learning Center extras: figures, loop diagram, comparison cards */
+      .figure { margin: 28px 0; }
+      .figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); }
+      .figure figcaption { font-size: 13.5px; color: var(--ink-faint); margin-top: 10px; line-height: 1.5; }
+      .loop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+      .loop-step { background: var(--accent-soft); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; }
+      .loop-step .loop-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--chip-bg); color: var(--chip-ink); font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+      .loop-step strong { display: block; font-family: "Sora", sans-serif; font-size: 17px; margin-bottom: 4px; }
+      .loop-step span { display: block; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+      .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+      .vs-card { border: 1px solid var(--rule); border-radius: 12px; padding: 18px; background: var(--card); }
+      .vs-card.agent { border-color: var(--accent); background: var(--accent-soft); }
+      .vs-card strong { display: block; font-family: "Sora", sans-serif; font-size: 18px; margin-bottom: 6px; }
+      .vs-card span { display: block; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+      @media (max-width: 560px) {
+        .loop-grid, .vs-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261212-3" />
+    <script src="/assets/v3.js?v=20261212-3" defer></script>
+    <!-- breadcrumbs -->
+    <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://dtbrief.com/"},{"@type":"ListItem","position":2,"name":"Aprende","item":"https://dtbrief.com/es/aprende/"},{"@type":"ListItem","position":3,"name":"Criptografía poscuántica, explicada: la matemática nueva que protege tus datos de las computadoras cuánticas","item":"https://dtbrief.com/es/aprende/2026-12-01-post-quantum-cryptography-explained.html"}]}
+    </script>
+    <!-- /breadcrumbs -->
+  </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+
+<!-- site-topnav -->
+<style>
+  /* Signal Room masthead, inner pages (v3 fix pass, Dec 4, 2026): the
+     homepage masthead — tile + wordmark, tagline, date slot, Dark/Light
+     pill, mono nav rows — reusing the .sr-* rules in /assets/v3.css.
+     Only the inner-page container, the secondary section nav and the
+     Listen dropdown are styled here. Colors come from the --sr-*
+     variables in /assets/v3.css (dark values as fallbacks). */
+  .srm-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .srm-secnav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); }
+  .srm-secnav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); text-decoration: none; padding: 10px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .srm-secnav > a:hover, .sitehdr-listen-label:hover { color: var(--sr-signal, #00C2FF); }
+  .srm-secnav > a.active { color: var(--sr-signal, #00C2FF); border-bottom-color: var(--sr-signal, #00C2FF); }
+  .sitehdr-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF5A3C; margin-right: 6px; vertical-align: 2px; animation: sitehdr-pulse 1.6s ease-in-out infinite; }
+  @keyframes sitehdr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .sitehdr-dot { animation: none; } }
+  .sitehdr-listen { position: relative; display: inline-block; }
+  .sitehdr-listen-label { cursor: pointer; display: inline-block; }
+  .sitehdr-drop { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 12px; box-shadow: 0 10px 30px rgba(10, 15, 30, .14); padding: 8px; z-index: 60; }
+  .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  .sitehdr-drop a { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: var(--sr-air, #EDF1F8); text-decoration: none; padding: 9px 11px; border-radius: 8px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+  .sitehdr-drop a:hover { background: var(--sr-step-on-bg, rgba(0, 194, 255, .1)); color: var(--sr-signal, #00C2FF); }
+  @media (max-width: 620px) {
+    .srm-inner { padding: 0 16px; }
+    .sitehdr-drop { position: static; border: none; box-shadow: none; background: none; padding: 0 0 4px 16px; min-width: 0; }
+    .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  }
+</style>
+    <header class="sr-masthead">
+      <div class="srm-inner">
+      <div class="sr-mast-top">
+        <a class="sr-brand" href="../../index.html" aria-label="Daily Tech Briefing home">
+          <span class="sr-brand-tile" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+          <span>
+            <span class="sr-brand-name">DT<span>Brief</span></span>
+            <span class="sr-brand-tag">Your daily dose of tech news — signal, not noise.</span>
+          </span>
+        </a>
+        <div class="sr-mast-right">
+          <div class="sr-mast-date"><strong>Aprende</strong><span>Una tecnología, explicada en lenguaje claro</span></div>
+          <div class="sr-theme-toggle" role="group" aria-label="Color theme">
+            <button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button>
+            <button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button>
+          </div>
+        </div>
+      </div>
+      <nav class="sr-mainnav" aria-label="Site">
+        <a href="../../index.html">Briefing</a>
+        <a href="../../learn/" class="sr-active" aria-current="page">Learning Center</a>
+        <a href="../../events/">Events</a>
+        <a href="../../from-the-source/">From the Source</a>
+        <a href="../../takes/">Editor's Take</a>
+        <a href="../../newsroom/">Newsroom</a>
+        <a href="../../archive.html">Archive</a>
+        <button class="sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>&nbsp;Search</button>
+      </nav>
+      <nav class="srm-secnav" aria-label="Sections">
+        <a href="../../archive.html" data-nav="latest">Today</a>
+        <a href="../../sections/ai.html" data-nav="ai">AI</a>
+        <a href="../../sections/chips.html" data-nav="chips">Chips & Hardware</a>
+        <a href="../../sections/big-tech.html" data-nav="big-tech">Big Tech</a>
+        <a href="../../sections/business.html" data-nav="business">Business & Markets</a>
+        <a href="../../sections/security.html" data-nav="security">Security & Privacy</a>
+        <a href="../../learn/" data-nav="learn" class="active" aria-current="page">Learn</a>
+        <a href="../../events/" data-nav="events">Events</a>
+        <a href="../../from-the-source/" data-nav="source">From the Source</a>
+        <a href="../../breaking/" data-nav="breaking"><span class="sitehdr-dot" aria-hidden="true"></span>Breaking</a>
+          <span class="sitehdr-listen">
+            <span class="sitehdr-listen-label" tabindex="0">Listen &#9662;</span>
+            <span class="sitehdr-drop">
+              <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
+              <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+            </span>
+          </span>
+      </nav>
+      <div class="sr-searchrow sitehdr-searchrow" id="sitehdr-searchrow" hidden>
+        <div class="sr-searchinner">
+          <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search stories &mdash; try &ldquo;Anthropic&rdquo; or &ldquo;Apple&rdquo;" autocomplete="off" aria-label="Search the briefing" />
+          <p id="hdr-search-meta" class="sr-searchmeta" aria-live="polite"></p>
+          <div id="hdr-search-results" class="sr-search-results"></div>
+        </div>
+      </div>
+      </div>
+    </header>
+<script>
+    (function () {
+      var hdr = document.currentScript.previousElementSibling;
+      if (!hdr) return;
+      var PREFIX = "../../";
+      var row = hdr.querySelector('.sitehdr-searchrow');
+      var toggle = hdr.querySelector('.sitehdr-searchbtn');
+      var input = hdr.querySelector('#hdr-search');
+      var meta = hdr.querySelector('#hdr-search-meta');
+      var resultsBox = hdr.querySelector('#hdr-search-results');
+      var index = null, loaded = false, loading = false;
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function words(q) {
+        return q.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 0; });
+      }
+      function matches(item, ws) {
+        var hay = (item.title + ' ' + item.excerpt + ' ' + item.date).toLowerCase();
+        return ws.every(function (w) { return hay.indexOf(w) !== -1; });
+      }
+      function render() {
+        var query = (input.value || '').trim();
+        if (!query) { resultsBox.innerHTML = ''; meta.textContent = ''; return; }
+        if (!loaded) { meta.textContent = 'Search is still loading\u2026'; return; }
+        var list = index.filter(function (item) { return matches(item, words(query)); });
+        meta.textContent = list.length + (list.length === 1 ? ' result' : ' results') +
+          ' for \u201c' + query + '\u201d';
+        var html = '';
+        list.forEach(function (item) {
+          html += '<a class="pcard" href="' + esc(PREFIX + item.url) + '">' +
+            '<span class="pkicker">Top Story</span>' +
+            '<h3>' + esc(item.title) + '</h3>' +
+            '<p>' + esc(item.excerpt) + '</p>' +
+            '<span class="meta">' + esc(item.date) + ' &middot; Episode ' + esc(item.episode) + '</span></a>';
+        });
+        resultsBox.innerHTML = html;
+      }
+      function loadIndex() {
+        if (loaded || loading) return;
+        loading = true;
+        fetch(PREFIX + 'search-index.json')
+          .then(function (r) { if (!r.ok) throw new Error('index HTTP ' + r.status); return r.json(); })
+          .then(function (data) { index = data; loaded = true; loading = false; render(); })
+          .catch(function () { loading = false; meta.textContent = 'Search is unavailable right now.'; });
+      }
+      toggle.addEventListener('click', function () {
+        var show = row.hidden;
+        row.hidden = !show;
+        toggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+        if (show) { loadIndex(); input.focus(); }
+      });
+      input.addEventListener('input', function () { loadIndex(); render(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !row.hidden) {
+          row.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+    </script>
+<!-- /site-topnav -->
+
+    <div class="wrap">
+      <article>
+        <div class="dateline-row">
+          <span class="kicker">Aprende &middot; Lección 16</span>
+        </div>
+
+        <h1>Criptografía poscuántica, explicada: la matemática nueva que protege tus datos de las computadoras cuánticas</h1>
+
+        <p class="deck">Una computadora cuántica podría algún día romper el cifrado que protege tu banco, tus mensajes y tu historial médico. El reemplazo ya está estandarizado — y esta semana una IA encontró una grieta en él. Esto es la criptografía poscuántica, cómo funciona y por qué la carrera por cambiar ya empezó.</p>
+
+        <!-- byline -->
+        <div class="author-byline">
+          <img class="author-tile" src="/assets/francisco-medina.jpg" alt="Francisco Medina" width="44" height="44" />
+          <div class="author-byline-text">
+            <div class="author-byline-name">Por <a href="/newsroom/">Francisco Medina</a></div>
+            <div class="author-byline-meta">Editor, Daily Tech Briefing &middot; <span>1 de diciembre de 2026</span> &middot; <span>4 min de lectura</span></div>
+          </div>
+        </div>
+        <!-- /byline -->
+
+        <figure class="figure">
+          <img src="../../learn/assets/post-quantum-cryptography-hero.webp" alt="Un candado brillante construido con una cuadrícula de retículo de luz, con la silueta de una computadora cuántica detrás, sobre un fondo azul marino profundo con acentos cian y amarillo cálido" width="2048" height="1152" />
+          <figcaption>La cerradura está cambiando antes de que llegue el ladrón. La criptografía poscuántica reconstruye el cifrado sobre matemática que una computadora cuántica no puede romper.</figcaption>
+        </figure>
+        <div class="keynums" role="group" aria-label="Ideas clave">
+          <div class="keynum">
+            <div class="fig">2030</div>
+            <div class="lbl">El NIST depreca RSA y la criptografía de curva elíptica después de 2030, y los prohíbe bajo sus estándares después de 2035</div>
+          </div>
+          <div class="keynum">
+            <div class="fig">256</div>
+            <div class="lbl">El grado de anillo que usan ML-KEM y ML-DSA — el nuevo ataque de Anthropic solo gana con tamaños de clave mucho mayores que ese</div>
+          </div>
+          <div class="keynum">
+            <div class="fig">Ago 2024</div>
+            <div class="lbl">Cuando el NIST finalizó los tres primeros estándares poscuánticos, tras una competencia abierta que empezó en 2016</div>
+          </div>
+        </div>
+
+        <section aria-labelledby="s1">
+          <h2 id="s1"><span class="num">1</span> Qué es</h2>
+          <p>La <strong>criptografía poscuántica</strong> es cifrado de reemplazo: algoritmos nuevos, construidos sobre matemática distinta, diseñados para sobrevivir a una computadora que todavía no existe. Casi todo lo que haces en línea está protegido por criptografía de clave pública &mdash; RSA y criptografía de curva elíptica &mdash; que mantiene privados tu acceso al banco, tus mensajes y tu historial médico. Ambas descansan en problemas matemáticos difíciles para las computadoras comunes: factorizar un número enorme en dos primos, o resolver un rompecabezas en una curva elíptica.</p>
+          <p>Una computadora cuántica lo bastante grande rompe las dos. En 1994, el matemático Peter Shor demostró que una computadora cuántica podría factorizar números enormes rápido &mdash; el <strong>algoritmo de Shor</strong> convierte un problema que a una computadora clásica le tomaría más que la edad del universo en algo que una máquina cuántica podría hacer en horas. Ninguna computadora cuántica de hoy se acerca a ser lo bastante grande o estable para correrlo sobre claves de cifrado reales. Pero la amenaza tiene un giro feo llamado <strong>recolectar ahora, descifrar después</strong>: un adversario puede grabar tu tráfico cifrado hoy y simplemente esperar. Si los datos todavía importan en diez o quince años &mdash; secretos de Estado, historiales de salud, secretos comerciales &mdash; una computadora cuántica futura podría abrirlos.</p>
+          <p>Así que el mundo está cambiando las cerraduras antes de que llegue el ladrón. El Instituto Nacional de Estándares y Tecnología de Estados Unidos, el NIST, organizó una competencia abierta desde 2016 y finalizó los tres primeros estándares poscuánticos el <strong>13 de agosto de 2024</strong>. Son algoritmos clásicos comunes, que corren en computadoras comunes &mdash; no hace falta hardware cuántico. Solo están construidos sobre problemas matemáticos para los que no se conoce ningún ataque cuántico eficiente. Esa es toda la idea: cambiar la matemática, quedarse con las máquinas.</p>
+        </section>
+
+        <section aria-labelledby="s2">
+          <h2 id="s2"><span class="num">2</span> Cómo funciona: esconder un secreto en ecuaciones con ruido</h2>
+          <p>La mayoría de los estándares nuevos están construidos sobre <strong>retículos</strong>, y la intuición es más simple que el nombre. Imagina una cuadrícula de puntos que se extiende en cientos de dimensiones. Dos preguntas sobre esa cuadrícula son brutalmente difíciles: encontrar el punto más cercano al origen, o encontrar el punto más cercano a un punto dado. En dos dimensiones un niño podría hacerlo. En cientos de dimensiones, los mejores ataques conocidos &mdash; clásicos o cuánticos &mdash; toman un tiempo que crece exponencialmente con el tamaño de la cuadrícula.</p>
+          <p>El truco que convierte una cuadrícula difícil en cifrado es el ruido. Toma una lista secreta de números y un conjunto de ecuaciones construido a partir de ella. Sin ruido, recuperar el secreto es álgebra de primer año. Ahora añade un pequeño error aleatorio a cada respuesta. El ruido es diminuto, pero destruye el álgebra: cada paso de la solución amplifica los errores hasta que el resultado no significa nada. Eso es el <strong>aprendizaje con errores</strong> (Learning With Errors). Quien tiene la clave legítima, en cambio, conoce el secreto y puede restar el ruido. El mismo ruido que ciega a un atacante es invisible para el dueño.</p>
+          <div class="loop-grid" role="img" aria-label="El ciclo del agente: esconder un secreto en una cuadrícula, revolverlo con ruido, solo quien tiene la clave lo desrevuelve, acordar una clave y cifrar rápido, y repetir">
+            <div class="loop-step"><span class="loop-num">1</span><strong>Esconder un secreto en una cuadrícula</strong><span>Empiezas con un secreto: una lista de números que solo tú conoces, escondida dentro de una cuadrícula de puntos llamada retículo</span></div>
+            <div class="loop-step"><span class="loop-num">2</span><strong>Revolverlo con ruido</strong><span>Publicas un conjunto de ecuaciones construido a partir del secreto, pero añades un pequeño error aleatorio a cada respuesta &mdash; aprendizaje con errores, de Oded Regev en 2005</span></div>
+            <div class="loop-step"><span class="loop-num">3</span><strong>Solo quien tiene la clave lo desrevuelve</strong><span>Cualquiera puede usar tus ecuaciones públicas para cerrar un mensaje, pero solo tú, con el secreto, puedes quitar el ruido y leerlo</span></div>
+            <div class="loop-step"><span class="loop-num">4</span><strong>Acordar una clave y cifrar rápido</strong><span>ML-KEM acuerda una clave secreta compartida entre dos partes, y luego un cifrado simétrico rápido como AES hace el cifrado de verdad</span></div>
+          </div>
+          <p>ML-KEM, el estándar para establecer claves, trabaja con polinomios de 256 coeficientes cada uno, haciendo aritmética módulo 3,329 &mdash; el 256 es el grado de anillo sobre el que oirás discutir a los criptógrafos esta semana. ML-DSA, el estándar de firmas, usa la misma familia de retículos para probar quién firmó un mensaje. Y el mundo simétrico casi no cambia: AES y los hashes SHA se quedan, así que toda la transición es reemplazar la criptografía de clave pública, no reconstruir el cifrado desde cero.</p>
+        </section>
+
+        <section aria-labelledby="s3">
+          <h2 id="s3"><span class="num">3</span> Criptografía nueva frente a la vieja</h2>
+          <p>La criptografía vieja y la nueva hacen los mismos dos trabajos: acordar una clave secreta y probar quién firmó algo. Lo que cambia es la matemática debajo &mdash; y el tamaño de las claves que esa matemática produce.</p>
+          <p>Bajo el sistema viejo, la seguridad venía de la factorización y las curvas elípticas, problemas que han resistido a las computadoras clásicas por décadas pero caen ante el algoritmo de Shor en una computadora cuántica. Las claves son pequeñas &mdash; una clave pública RSA es de unos cientos de bytes &mdash; y el sistema está probado en batalla: ha custodiado internet por más de cuarenta años.</p>
+          <div class="vs-grid">
+            <div class="vs-card"><strong>Vieja: RSA y ECC</strong><span>RSA y criptografía de curva elíptica: seguridad a partir de factorizar números enormes y rompecabezas de curva elíptica. Claves pequeñas, probadas por décadas &mdash; pero rotas por el algoritmo de Shor en una computadora cuántica grande.</span></div>
+            <div class="vs-card agent"><strong>Nueva: retículos</strong><span>ML-KEM y ML-DSA: seguridad a partir de problemas de retículos con ruido añadido. Claves y firmas más grandes, estandarizadas en 2024 &mdash; y sin ataque cuántico conocido, aunque sin prueba de que nunca existirá uno.</span></div>
+          </div>
+          <div class="pull">La cerradura cambia. La puerta se queda igual.</div>
+        </section>
+
+        <section aria-labelledby="s4">
+          <h2 id="s4"><span class="num">4</span> Por qué todo el mundo está cambiando ahora</h2>
+          <p>El gancho de la noticia es el anuncio del lunes de Anthropic. Sus modelos Claude encontraron un algoritmo cuántico teórico que ataca la matemática de retículos detrás de ML-KEM y ML-DSA más rápido que los métodos anteriores &mdash; pero solo con tamaños de clave mucho mayores de los que usa cualquiera. Con el grado de anillo de 256 que usan ambos estándares, el método nuevo sigue siendo dramáticamente más lento que los ataques que los criptógrafos ya conocen. Anthropic compartió sus borradores con criptógrafos externos y con el gobierno de Estados Unidos antes de publicar, y los revisores coincidieron: los estándares actuales están intactos.</p>
+        <figure class="figure">
+          <img src="../../learn/assets/post-quantum-cryptography-lattice.webp" alt="Una cuadrícula inmensa de puntos brillantes que se extiende a lo lejos, con un camino de luz que la atraviesa, sobre un fondo azul marino profundo con acentos cian y amarillo cálido" width="2048" height="1152" loading="lazy" />
+          <figcaption>Un retículo en cientos de dimensiones: encontrar el punto más cercano es fácil en dos dimensiones e inviable en cientos.</figcaption>
+        </figure>
+          <p>Lo que sí cambió fue la confianza. Anthropic dijo que el hallazgo reduce su confianza a largo plazo en los retículos <strong>estructurados</strong>, el tipo del que dependen ML-KEM y ML-DSA, mientras sus otros artículos aumentan la confianza en los retículos <strong>no estructurados</strong>. Por eso el NIST repartió sus apuestas a propósito: junto a los estándares de retículos finalizó un estándar de firma basado en hashes, SLH-DSA, y seleccionó un respaldo basado en códigos, HQC, en marzo de 2025. Si una familia de matemática cae algún día, las demás siguen en pie.</p>
+          <p>Y el reloj ya está corriendo. El informe de transición del NIST del 27 de octubre de 2026 depreca RSA y la criptografía de curva elíptica después de 2030 y los prohíbe después de 2035. El gobierno de Estados Unidos fijó plazos de 2030 y 2031 para que los sistemas federales se vuelvan resistentes a lo cuántico, y Google adelantó su propio plazo a 2029. Tu navegador quizá ya usa la matemática nueva: las conexiones TLS negocian cada vez más un grupo híbrido que combina el intercambio viejo de curva elíptica con ML-KEM, así que la conexión sigue segura aunque uno de los dos se rompa.</p>
+        </section>
+
+        <section aria-labelledby="s5">
+          <h2 id="s5"><span class="num">5</span> La parte honesta</h2>
+          <p>Aquí está la letra pequeña. Primero, <strong>nada de esto está probado como irrompible</strong>. Poscuántico no significa seguro para siempre probado; significa que no se conoce ningún ataque práctico. El hallazgo de Anthropic es la prueba: apareció una grieta teórica en los mismos estándares a los que el mundo está migrando, y la confianza se movió. La forma honesta de decirlo no es &ldquo;seguro&rdquo;, es &ldquo;lo más seguro que conocemos, por ahora&rdquo;.</p>
+          <p>Segundo, <strong>las claves nuevas son más grandes</strong>. Una clave pública ML-KEM pasa de un kilobyte, donde una clave pública RSA es de unos cientos de bytes, y las firmas también son más grandes. Para una página web eso es trivial. Para un sensor diminuto, una tarjeta inteligente o un enlace satelital, cada byte cuesta &mdash; y cada sistema que toca la criptografía tiene que actualizarse para manejar los tamaños nuevos.</p>
+          <p>Tercero, <strong>la migración es la parte difícil</strong>. La matemática está estandarizada; internet no ha cambiado. Navegadores, servidores, teléfonos, pasaportes, terminales de pago y satélites tienen que moverse todos, y algunos tardarán una década. Por eso el campo habla de agilidad criptográfica: construir sistemas para que el algoritmo pueda cambiarse otra vez, porque la lección de esta semana es que incluso el reemplazo puede necesitar reemplazo algún día.</p>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Términos clave</h2>
+          <ul class="watch">
+            <li>
+              <span class="w-label">Criptografía poscuántica</span>
+              <span>Cifrado construido sobre problemas matemáticos que se creen difíciles tanto para computadoras cuánticas como clásicas — el reemplazo de RSA y la criptografía de curva elíptica.</span>
+            </li>
+            <li>
+              <span class="w-label">Retículo</span>
+              <span>Una cuadrícula regular de puntos en muchas dimensiones. Encontrar el punto más corto o el más cercano es fácil en dos dimensiones e inviable en cientos — el problema difícil sobre el que descansan los estándares nuevos.</span>
+            </li>
+            <li>
+              <span class="w-label">Aprendizaje con errores (LWE)</span>
+              <span>Un problema construido con ecuaciones a las que se añade un pequeño error aleatorio en cada respuesta. Sin el ruido es álgebra fácil; con él, recuperar el secreto es inviable incluso para una computadora cuántica.</span>
+            </li>
+            <li>
+              <span class="w-label">ML-KEM</span>
+              <span>El estándar del NIST (FIPS 203) para acordar una clave secreta compartida entre dos partes. Reemplaza el transporte de claves RSA y el intercambio Diffie-Hellman.</span>
+            </li>
+            <li>
+              <span class="w-label">ML-DSA</span>
+              <span>El estándar del NIST (FIPS 204) para firmas digitales — probar quién firmó un mensaje. Reemplaza las firmas RSA y ECDSA.</span>
+            </li>
+            <li>
+              <span class="w-label">Algoritmo de Shor</span>
+              <span>Un algoritmo cuántico de 1994 que factoriza números grandes rápido. Es la razón por la que RSA y la criptografía de curva elíptica necesitan reemplazo, y la razón por la que las computadoras cuánticas son una fecha límite para el cifrado.</span>
+            </li>
+          </ul>
+        </section>
+
+        <div class="source-card">
+          <div class="sc-label">Del briefing de hoy</div>
+          <p>Esta lección viene del Daily Tech Briefing de hoy (Episodio 49, 1 de diciembre de 2026): La keynote para desarrolladores de AWS, la grieta de Anthropic en el cifrado y los llamados a frenar la IA. Lee el briefing completo (en inglés): <a href="../../posts/2026-12-01-aws-reinvent-developer-keynote.html">La keynote para desarrolladores de AWS re:Invent — Daily Tech Briefing</a>.</p>
+        </div>
+
+        <div class="source-card">
+          <div class="sc-label">Fuentes</div>
+          <p>Wall Street Journal, “Anthropic’s AI Finds Crack in Quantum-Proof Encryption Standards” (30 de noviembre de 2026) — el hallazgo, la salvedad de escala, la evaluación del Cryptography Incident Review Group; Reuters, primer reporte de los hallazgos de Anthropic; Anthropic en X (30 de noviembre de 2026) — “no practical, real-world consequences for today’s security systems”; NIST, “NIST Releases First 3 Finalized Post-Quantum Encryption Standards”, 13 de agosto de 2024, y NIST IR 8547 (27 de octubre de 2026) — la deprecación en 2030 y la prohibición en 2035; Effortless Math, “Post-Quantum Cryptography Explained: Lattices and ML-KEM” — aprendizaje con errores, grado de anillo 256, mod q = 3,329; Kinda Technical, “Post-Quantum Cryptography: ML-KEM, ML-DSA and the NIST Standards” — FIPS 203/204/205, respaldo HQC, ML-KEM-768 como opción por defecto en TLS.</p>
+        </div>
+
+        <!-- author-box -->
+        <div class="author-box">
+          <img class="author-tile" src="/assets/francisco-medina.jpg" alt="Francisco Medina" width="64" height="64" />
+          <div class="author-box-text">
+            <div class="author-box-eyebrow">Sobre el autor</div>
+            <div class="author-box-name">Francisco Medina</div>
+            <p class="author-box-bio">Editor del Daily Tech Briefing. Construyo esta publicación con IA cada mañana y pongo mi nombre en cada historia: señal, no ruido, en lenguaje claro.</p>
+            <div class="author-box-links"><a href="/newsroom/">Más de Francisco</a><span class="sep"> &middot; </span><a href="https://www.linkedin.com/in/francisco-medina-42778320" target="_blank" rel="noopener">LinkedIn</a><span class="sep"> &middot; </span><a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener">Recibe el correo diario</a></div>
+          </div>
+        </div>
+        <!-- /author-box -->
+        <!-- related-lessons -->
+        <div class="related-lessons">
+          <div class="rel-eyebrow">Sigue aprendiendo</div>
+          <ul class="rel-list">
+            <li><a href="2026-11-25-quantum-computing-explained.html"><strong>Computación cuántica, explicada: una computadora que prueba cada camino a la vez</strong></a><span class="rel-date">25 de noviembre de 2026</span></li>
+            <li><a href="2026-11-24-formal-verification-explained.html"><strong>Verificación formal, explicada: cómo las máquinas revisan pruebas que los humanos no pueden leer</strong></a><span class="rel-date">24 de noviembre de 2026</span></li>
+            <li><a href="2026-12-11-neuralese-explained.html"><strong>El neuralese, explicado: el lenguaje de máquinas que los humanos no pueden leer</strong></a><span class="rel-date">11 de diciembre de 2026</span></li>
+          </ul>
+          <div class="rel-all"><a href="index.html">Todas las lecciones &rarr;</a></div>
+        </div>
+        <!-- /related-lessons -->
+
+        <div class="newsletter-band nl-band"><div class="nl-h">El Daily Tech Briefing, en tu correo antes de las 7 AM</div><p class="nl-p">De lunes a viernes: las 8&ndash;10 historias de tecnología que importan, explicadas en lenguaje claro en unos 4 minutos. El sábado: la semana en resumen. Gratis, sin spam, cancela cuando quieras.</p><a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" class="nl-btn">Suscríbete</a><div class="nl-more"><a href="/subscribe/">Mira lo que recibes &rarr;</a></div></div>
+        <div class="share-row" style="margin:28px 0 8px;padding-top:18px;border-top:1px solid #D8DEE7;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5A6478;">Comparte esta lección</span>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdtbrief.com%2Fes%2Faprende%2F2026-12-01-post-quantum-cryptography-explained.html&text=Criptograf%C3%ADa%20poscu%C3%A1ntica%2C%20explicada%3A%20la%20matem%C3%A1tica%20nueva%20que%20protege%20tus%20datos%20de%20las%20computadoras%20cu%C3%A1nticas" target="_blank" rel="noopener" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">Publicar en X</a>
+            <a href="https://wa.me/?text=Criptograf%C3%ADa%20poscu%C3%A1ntica%2C%20explicada%3A%20la%20matem%C3%A1tica%20nueva%20que%20protege%20tus%20datos%20de%20las%20computadoras%20cu%C3%A1nticas%20https%3A%2F%2Fdtbrief.com%2Fes%2Faprende%2F2026-12-01-post-quantum-cryptography-explained.html" target="_blank" rel="noopener" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">WhatsApp</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdtbrief.com%2Fes%2Faprende%2F2026-12-01-post-quantum-cryptography-explained.html" target="_blank" rel="noopener" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">Facebook</a>
+            <a href="#" onclick="navigator.clipboard.writeText('https://dtbrief.com/es/aprende/2026-12-01-post-quantum-cryptography-explained.html');this.textContent='Enlace copiado';return false;" style="display:inline-block;background:#0A0F1E;color:#F4F6F8;border-radius:999px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;">Copiar enlace</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- site-footer -->
+<style>
+  /* Signal Room footer (v3 fidelity pass, Dec 4, 2026): theme-following,
+     tile + wordmark, mono micro-labels; colors from the --sr-* variables
+     in /assets/v3.css (dark values as fallbacks). */
+  footer.site-footer { border-top: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); background: transparent; color: var(--sr-air, #EDF1F8); margin-top: 56px; }
+  .site-footer-inner { max-width: 1080px; margin: 0 auto; padding: 34px 24px 30px; }
+  .site-footer-top { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start; }
+  .site-footer-brand { display: flex; gap: 13px; align-items: center; text-decoration: none; color: inherit; }
+  .site-footer-tile { width: 40px; height: 40px; border-radius: 9px; background: var(--sr-signal, #00C2FF); display: flex; align-items: center; justify-content: center; flex: none; }
+  .site-footer-tile svg { display: block; }
+  .site-footer-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 21px; line-height: 1; display: block; }
+  .site-footer-name span { color: var(--sr-signal, #00C2FF); }
+  .site-footer-tag { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--sr-air-faint, #6E7B99); display: block; margin-top: 5px; letter-spacing: .04em; }
+  .site-footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+  .site-footer-links a { color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14px; padding: 8px 2px; display: inline-flex; align-items: center; }
+  .site-footer-links a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 32px; }
+  @media (max-width: 860px) { .site-footer-cols { grid-template-columns: 1fr 1fr; } }
+  .site-footer h4 { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); margin: 0 0 13px; }
+  .site-footer-cols a { display: block; color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14.5px; line-height: 1.5; margin-bottom: 9px; }
+  .site-footer-cols a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-bottom { border-top: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); margin-top: 30px; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px 18px; flex-wrap: wrap; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sr-air-faint, #6E7B99); }
+  .site-footer-social a.social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 999px; color: var(--sr-air-dim, #A9B4CC); font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: none; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  .site-footer-social a.social-btn:hover { border-color: var(--sr-signal, #00C2FF); color: var(--sr-signal, #00C2FF); }
+  .site-footer-social a.social-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+</style>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="site-footer-top">
+          <a class="site-footer-brand" href="../../index.html" aria-label="Daily Tech Briefing home">
+            <span class="site-footer-tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+            <span>
+              <span class="site-footer-name">DT<span>Brief</span></span>
+              <span class="site-footer-tag">Your daily dose of tech news &mdash; signal, not noise.</span>
+            </span>
+          </a>
+          <nav class="site-footer-links" aria-label="Footer">
+            <a href="../../index.html">Briefing</a>
+            <a href="../../learn/">Learning Center</a>
+            <a href="../../events/">Events</a>
+            <a href="../../from-the-source/">From the Source</a>
+            <a href="../../newsroom/">Newsroom</a>
+            <a href="../../archive.html">Archive</a>
+            <a href="mailto:info@dtbrief.com">info@dtbrief.com</a>
+          </nav>
+        </div>
+        <div class="site-footer-cols">
+          <div>
+            <h4>Sections</h4>
+            <a href="../../sections/ai.html">AI</a>
+            <a href="../../sections/chips.html">Chips &amp; Hardware</a>
+            <a href="../../sections/big-tech.html">Big Tech</a>
+            <a href="../../sections/business.html">Business &amp; Markets</a>
+            <a href="../../sections/security.html">Security &amp; Privacy</a>
+          </div>
+          <div>
+            <h4>Site</h4>
+            <a href="../../archive.html">Archive</a>
+            <a href="../../breaking/">Breaking News archive</a>
+            <a href="../../learn/">Learning Center</a>
+            <a href="../../standards.html">How we pick stories</a>
+          </div>
+          <div>
+            <h4>Listen</h4>
+            <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
+            <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+          </div>
+          <div>
+            <h4>More</h4>
+            <a href="../../advertise.html">Advertise</a>
+            <a href="../../contact.html">Contact</a>
+            <a href="../../privacy.html">Privacy Policy</a>
+            <a href="../../terms.html">Terms of Use</a>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>&copy; 2026 DTBrief &middot; Daily Tech Briefing</span>
+          <span>AI-assisted and human-directed.</span>
+          <span class="site-footer-social">
+            <a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>@dtbrief</span></a>
+          </span>
+        </div>
+      </div>
+    </footer>
+<!-- /site-footer -->
+
+    <script>
+      (function () {
+        var bar = document.getElementById('progress');
+        function onScroll() {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+          bar.style.width = pct + '%';
+        }
+        document.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        /* Listen-aloud: toggle the story audio on the play button. */
+        document.querySelectorAll('.listen-bar').forEach(function (listenBar) {
+          var btn = listenBar.querySelector('.listen-toggle');
+          var audio = listenBar.querySelector('audio');
+          btn.addEventListener('click', function () {
+            if (audio.paused) { audio.play(); } else { audio.pause(); }
+          });
+          audio.addEventListener('play', function () {
+            listenBar.classList.add('playing');
+            btn.setAttribute('aria-pressed', 'true');
+          });
+          function stopped() {
+            listenBar.classList.remove('playing');
+            btn.setAttribute('aria-pressed', 'false');
+          }
+          audio.addEventListener('pause', stopped);
+          audio.addEventListener('ended', stopped);
+        });
+      })();
+    </script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d3d9c0c884e4b5b827d30970f4bb08a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
