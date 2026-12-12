@@ -481,6 +481,20 @@ def regen_sitemap_feed():
                        check=True)
 
 
+def _add_byline(path):
+    """Visible byline + author box (Pepe approved Dec 12, 2026).
+
+    Delegates to tools/add-byline.py so the markup lives in one place.
+    """
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "add_byline", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                   "add-byline.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    print("byline: %s" % mod.process(path))
+
+
 def main():
     if len(sys.argv) == 2 and sys.argv[1] == "--reindex":
         registry = load_registry()
@@ -502,6 +516,7 @@ def main():
     out = os.path.join(LEARN_DIR, lesson["slug"] + ".html")
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
+    _add_byline(out)
     registry = load_registry()
     entry = {"date": lesson["date"], "date_long": lesson["date_long"],
              "slug": lesson["slug"], "title": lesson["title"],

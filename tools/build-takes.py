@@ -269,6 +269,20 @@ def take_page(tk):
     return page
 
 
+def _add_byline(path):
+    """Visible byline + author box (Pepe approved Dec 12, 2026).
+
+    Delegates to tools/add-byline.py so the markup lives in one place.
+    """
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "add_byline", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                   "add-byline.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    print("byline: %s" % mod.process(path))
+
+
 def main():
     data = json.load(open(REGISTRY, encoding="utf-8"))
     takes = sorted(data["takes"], key=lambda t: t["date"], reverse=True)
@@ -280,6 +294,7 @@ def main():
         p = take_page(tk)
         out = os.path.join(OUT_DIR, tk["slug"] + ".html")
         open(out, "w", encoding="utf-8").write(p)
+        _add_byline(out)
         print("takes/%s.html written: %d bytes" % (tk["slug"], len(p)))
     return 0
 

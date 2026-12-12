@@ -454,3 +454,33 @@ body.sr-home, .sr-statusbar, .sr-card, .sr-player, .sr-pipeline-box, .sr-lesson-
 .lesson-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--sr-line); border-radius: var(--sr-radius); background: #000; }
 .lesson-video-noscript { margin: 0; font-size: 15px; }
 .lesson-video-noscript a { color: var(--sr-signal); }
+
+/* ---------- byline + author box (Dec 12, 2026, Pepe approved) ----------
+   Visible "By Francisco Medina" byline row under the deck and an author
+   box before the newsletter band on every article page (posts, lessons,
+   Editor's Takes). Inserted/refreshed by tools/add-byline.py between
+   <!-- byline --> / <!-- author-box --> markers. The .author-tile is a
+   CSS initials tile until Pepe supplies a photo — swap the tile div for
+   an <img class="author-tile"> and nothing else changes. */
+.author-byline { display: flex; align-items: center; gap: 12px; padding: 14px 0; margin: 0 0 26px; border-top: 1px solid var(--sr-line-soft, rgba(237,241,248,.09)); border-bottom: 1px solid var(--sr-line-soft, rgba(237,241,248,.09)); font-family: "IBM Plex Sans", system-ui, sans-serif; }
+.author-tile { flex: none; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; display: flex; align-items: center; justify-content: center; font-family: "Sora", sans-serif; font-weight: 700; font-size: 16px; letter-spacing: .02em; object-fit: cover; }
+.author-byline-text { line-height: 1.4; min-width: 0; }
+.author-byline-name { font-size: 15px; color: var(--sr-air, #EDF1F8); }
+.author-byline-name a { color: inherit; font-weight: 700; text-decoration: none; }
+.author-byline-name a:hover { color: var(--sr-signal, #00C2FF); }
+.author-byline-meta { font-size: 13px; color: var(--sr-air-dim, #A9B4CC); }
+.author-box { display: flex; gap: 16px; align-items: flex-start; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line-soft, rgba(237,241,248,.09)); border-radius: var(--sr-radius, 14px); box-shadow: var(--sr-card-shadow, none); padding: 20px; margin: 34px 0 4px; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+.author-box .author-tile { width: 64px; height: 64px; font-size: 22px; }
+.author-box-text { min-width: 0; }
+.author-box-eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--sr-signal, #00C2FF); }
+.author-box-name { font-family: "Sora", sans-serif; font-size: 19px; font-weight: 700; color: var(--sr-air, #EDF1F8); margin: 4px 0 6px; }
+.author-box-bio { font-size: 14.5px; line-height: 1.55; color: var(--sr-air-dim, #A9B4CC); margin: 0 0 10px; }
+.author-box-links { font-size: 14px; }
+.author-box-links a { color: var(--sr-signal, #00C2FF); font-weight: 600; text-decoration: none; }
+.author-box-links a:hover { text-decoration: underline; }
+.author-box-links .sep { color: var(--sr-air-faint, #6E7B99); }
+@media (max-width: 560px) {
+  .author-box { padding: 16px; gap: 13px; }
+  .author-box .author-tile { width: 52px; height: 52px; font-size: 18px; }
+  .author-byline-meta { font-size: 12.5px; }
+}
