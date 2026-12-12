@@ -150,6 +150,21 @@ body.sr-home button { font-family: inherit; cursor: pointer; }
    fill color (invisible). Keep every own-color link rule prefixed. */
 body.sr-home .sr-statusbar a, .sr-statusbar a { color: var(--sr-air); text-decoration: none; }
 body.sr-home .sr-statusbar a:hover, .sr-statusbar a:hover { color: var(--sr-signal); text-decoration: underline; }
+/* Packt live-workshop strip: blink/nudge to draw the eye (Pepe, Dec 12,
+   2026). Targets only the promo link; opacity/transform/text-shadow
+   only, so no layout shift. Pauses on hover so it stays easy to click. */
+.sr-statusbar a[href*="DTBRIEF20"] {
+  display: inline-block;
+  animation: sr-promo-blink 1.2s ease-in-out infinite;
+}
+.sr-statusbar a[href*="DTBRIEF20"]:hover { animation-play-state: paused; opacity: 1; }
+@keyframes sr-promo-blink {
+  0%, 100% { opacity: 1; transform: translateX(0); text-shadow: 0 0 0 rgba(0, 194, 255, 0); }
+  50% { opacity: .45; transform: translateX(3px); text-shadow: 0 0 12px rgba(0, 194, 255, .9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sr-statusbar a[href*="DTBRIEF20"] { animation: none; }
+}
 
 /* ---------- 2. masthead ---------- */
 .sr-masthead { padding: 26px 0 0; }
