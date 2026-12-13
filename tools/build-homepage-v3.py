@@ -45,7 +45,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 HOME = os.path.join(ROOT, "index.html")
-BEEHIIV = "https://franciscos-newsletter-df7908.beehiiv.com/subscribe"
+BEEHIIV = "/subscribe/"
 PROMO_URL = ("https://www.eventbrite.co.uk/e/build-ai-research-agents-"
              "with-langgraph-react-planning-and-memory-tickets-2003503477835"
              "?aff=dtbrief&discount=DTBRIEF20")
@@ -169,8 +169,8 @@ def head(data):
       rel="stylesheet"
     />
   <script>(function(){{try{{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261213-4" />
-    <script src="/assets/v3.js?v=20261213-4" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261213-5" />
+    <script src="/assets/v3.js?v=20261213-5" defer></script>
   </head>"""
 
 
@@ -514,9 +514,9 @@ def newsband():
         <p>Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p>
         <p class="nl-more-home"><a href="/subscribe/">See what you get &rarr;</a></p>
       </div>
-      <form class="sr-news-form" action="{BEEHIIV}" method="get" target="_blank" rel="noopener">
+      <form class="sr-news-form" data-nl-form>
         <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" />
-        <button type="submit">Subscribe</button>
+        <button type="submit">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>"""

@@ -17,7 +17,7 @@ import re
 import sys
 
 BASE = os.path.expanduser("~/workspace/dtbrief-blog")
-BEEHIIV = "https://franciscos-newsletter-df7908.beehiiv.com/subscribe"
+BEEHIIV = "/subscribe/"
 MONTHS = ["January", "February", "March", "April", "May", "June",
           "July", "August", "September", "October", "November",
           "December"]
@@ -62,7 +62,7 @@ def article_html():
         <p class="deck">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p>
 
         <div class="sub-cta">
-          <a href="%s" target="_blank" rel="noopener" class="nl-btn">Subscribe free</a>
+          <form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe free</button><p class="nl-msg" role="status" aria-live="polite"></p></form>
           <p class="sub-fine">One email each weekday morning. No weekend email. No spam, no selling your address, unsubscribe in one click.</p>
         </div>
 
@@ -107,10 +107,10 @@ def article_html():
         </section>
 
         <div class="sub-cta">
-          <a href="%s" target="_blank" rel="noopener" class="nl-btn">Subscribe free</a>
+          <form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe free</button><p class="nl-msg" role="status" aria-live="polite"></p></form>
           <p class="sub-fine">Free forever for the daily briefing. Unsubscribe anytime.</p>
         </div>
-      </article>""" % (BEEHIIV, items, BEEHIIV)
+      </article>""" % (items,)
 
 
 def main():

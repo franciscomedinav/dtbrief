@@ -274,12 +274,45 @@
     }
   }
 
+
+  function initNewsletterForms() {
+    document.querySelectorAll("form[data-nl-form]").forEach(function (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var input = form.querySelector('input[type="email"]');
+        var msg = form.querySelector(".nl-msg");
+        var btn = form.querySelector('button[type="submit"]');
+        var email = (input.value || "").trim();
+        if (!email) return;
+        btn.disabled = true;
+        if (msg) msg.textContent = "Subscribing\u2026";
+        fetch("https://dtbrief-newsletter.dtbrief.workers.dev/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, source: location.pathname })
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          if (d.status === "already_subscribed") {
+            if (msg) msg.textContent = "You are already subscribed. See you weekday mornings.";
+          } else if (d.ok) {
+            if (msg) msg.textContent = "Check your inbox and click the confirmation link.";
+            input.value = "";
+          } else {
+            if (msg) msg.textContent = "That email did not look right. Try again.";
+          }
+        }).catch(function () {
+          if (msg) msg.textContent = "Something went wrong. Try again in a minute.";
+        }).finally(function () { btn.disabled = false; });
+      });
+    });
+  }
+
   function init() {
     initTheme();
     initPlayer();
     initPipeline();
     initLessonVideos();
     initPromoStrip();
+    initNewsletterForms();
   }
 
   if (document.readyState === "loading") {

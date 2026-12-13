@@ -212,7 +212,7 @@ def main():
 
     # Signup form -> the real beehiiv subscribe page
     body = body.replace('action="https://franciscos-newsletter-df7908.beehiiv.com"',
-                        'action="https://franciscos-newsletter-df7908.beehiiv.com/subscribe"')
+                        'action="/subscribe/"')
 
     # ---------- Footer: transplant the shared site footer verbatim ----------
     footer = re.search(r"<!-- site-footer -->.*?<!-- /site-footer -->", old, re.S).group(0)

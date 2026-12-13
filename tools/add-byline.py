@@ -39,7 +39,7 @@ BIO = ("Editor of the Daily Tech Briefing. I build this publication "
        "with AI every morning and put my name on every story — "
        "signal, not noise, in plain English.")
 LINKEDIN = "https://www.linkedin.com/in/francisco-medina-42778320"
-BEEHIIV_FALLBACK = "https://franciscos-newsletter-df7908.beehiiv.com/subscribe"
+BEEHIIV_FALLBACK = "/subscribe/"
 
 BYLINE_RE = re.compile(r"<!-- byline -->.*?<!-- /byline -->", re.S)
 AUTHOR_BOX_RE = re.compile(r"<!-- author-box -->.*?<!-- /author-box -->", re.S)

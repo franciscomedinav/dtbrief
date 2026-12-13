@@ -57,7 +57,7 @@ END = "<!-- /site-topnav -->"
 
 SPOTIFY = "https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls"
 APPLE = "https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922"
-SUBSCRIBE = "https://franciscos-newsletter-df7908.beehiiv.com/subscribe"
+SUBSCRIBE = "/subscribe/"
 
 NAV_ITEMS = [
     ("latest", "Today", "archive.html"),

@@ -537,3 +537,9 @@ body.sr-home, .sr-statusbar, .sr-card, .sr-player, .sr-pipeline-box, .sr-lesson-
   .sub-author-photo { width: 76px; height: 76px; }
   .sub-cta .nl-btn { max-width: none; }
 }
+.nl-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.nl-form input[type="email"] { flex: 1 1 220px; background: #0E1528; border: 1px solid rgba(0,194,255,.3); border-radius: 999px; color: #EDF1F8; padding: 12px 18px; font-size: 15px; font-family: inherit; min-height: 48px; }
+.nl-form input::placeholder { color: #6E7B99; }
+.nl-form .nl-btn { border: none; cursor: pointer; flex: 0 0 auto; }
+.nl-form .nl-msg { flex-basis: 100%; margin: 2px 0 0; font-size: 14px; color: #7FD8FF; min-height: 1em; }
+.sr-news-form .nl-msg { flex-basis: 100%; margin: 2px 0 0; font-size: 14px; color: #7FD8FF; }

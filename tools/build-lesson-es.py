@@ -38,7 +38,7 @@ AUTHOR = {"@type": "Person", "name": "Francisco Medina",
 PUBLISHER = {"@type": "Organization", "name": "Daily Tech Briefing",
              "url": "https://dtbrief.com/"}
 GENERIC_OG = "https://dtbrief.com/assets/og-card-1200x630.png"
-BEEHIIV = "https://franciscos-newsletter-df7908.beehiiv.com/subscribe"
+BEEHIIV = "/subscribe/"
 LINKEDIN = "https://www.linkedin.com/in/francisco-medina-42778320"
 
 TOPIC_ES = {
@@ -202,11 +202,10 @@ def newsletter_block():
             'de tecnología que importan, explicadas en lenguaje claro en '
             'unos 4 minutos. El sábado: la semana en resumen. Gratis, sin '
             'spam, cancela cuando quieras.</p>'
-            '<a href="%s" target="_blank" rel="noopener" '
-            'class="nl-btn">Suscríbete</a>'
+            '<form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="tu@ejemplo.com" aria-label="Correo electrónico"><button type="submit" class="nl-btn">Suscríbete</button><p class="nl-msg" role="status" aria-live="polite"></p></form>'
             '<div class="nl-more"><a href="/subscribe/">Mira lo que '
             'recibes &rarr;</a></div>'
-            '</div>' % BEEHIIV)
+            '</div>')
 
 
 def share_row(url, title, label):

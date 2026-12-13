@@ -97,7 +97,7 @@ BAND = """
         <div class="nl-band">
           <div class="nl-h nl-h-sm">The Daily Tech Briefing, in your inbox by 7 AM</div>
           <p class="nl-p">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p>
-          <a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener" class="nl-btn">Subscribe</a>
+          <form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p></form>
           <div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a></div>
         </div>
 """
