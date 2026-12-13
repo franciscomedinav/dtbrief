@@ -43,11 +43,11 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --sr-ink: #EDF1F8;
-  --sr-ink2: #FFFFFF;
-  --sr-ink3: #FFFFFF;
-  --sr-panel: #FFFFFF;
-  --sr-panel2: #F7F9FD;
+  --sr-ink: #E9EDF5;
+  --sr-ink2: #F7F9FD;
+  --sr-ink3: #F7F9FD;
+  --sr-panel: #F7F9FD;
+  --sr-panel2: #EEF2F9;
   --sr-line: rgba(0, 144, 200, .38);
   --sr-line-soft: rgba(10, 15, 30, .11);
   --sr-signal: #0090C8;
@@ -56,8 +56,8 @@
   --sr-volt-text: #7A5C00;
   --sr-coral: #D93A1E;
   --sr-air: #0A0F1E;
-  --sr-air-dim: #3D4A66;
-  --sr-air-faint: #5B6A8A;
+  --sr-air-dim: #232E47;
+  --sr-air-faint: #3D4A66;
   --sr-on-signal: #FFFFFF;
   --sr-on-volt: #0A0F1E;
   --sr-status-bg: rgba(255, 255, 255, .94);
