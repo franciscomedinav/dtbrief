@@ -509,7 +509,7 @@ def newsband():
     <div class="sr-wrap">
       <div>
         <h2>The Daily Tech Briefing, in your inbox by 7 AM</h2>
-        <p>Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Saturday: the week in review. Free, no spam, unsubscribe anytime.</p>
+        <p>Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p>
         <p class="nl-more-home"><a href="/subscribe/">See what you get &rarr;</a></p>
       </div>
       <form class="sr-news-form" action="{BEEHIIV}" method="get" target="_blank" rel="noopener">

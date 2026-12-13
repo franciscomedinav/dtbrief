@@ -59,11 +59,11 @@ def article_html():
 
         <h1>The Daily Tech Briefing, in your inbox by 7 AM</h1>
 
-        <p class="deck">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Saturday: the week in review. Free, no spam, unsubscribe anytime.</p>
+        <p class="deck">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p>
 
         <div class="sub-cta">
           <a href="%s" target="_blank" rel="noopener" class="nl-btn">Subscribe free</a>
-          <p class="sub-fine">One email each weekday morning, one on Saturday. No spam, no selling your address, unsubscribe in one click.</p>
+          <p class="sub-fine">One email each weekday morning. No weekend email. No spam, no selling your address, unsubscribe in one click.</p>
         </div>
 
         <section aria-labelledby="what">
@@ -78,8 +78,8 @@ def article_html():
               <span><strong>The daily lesson.</strong> One technology from that day&rsquo;s news, explained from zero in the <a href="../learn/">Learning Center</a> &mdash; what it is, how it works, why it matters.</span>
             </li>
             <li>
-              <span class="w-label">Saturday</span>
-              <span><strong>The week in review.</strong> The five briefings distilled into one recap, so a busy week doesn&rsquo;t mean a missed story.</span>
+              <span class="w-label">Fridays at noon</span>
+              <span><strong>The week in tech, discussed.</strong> Melody and Ted argue over the week&rsquo;s biggest stories in a Friday podcast, so a busy week doesn&rsquo;t mean a missed story.</span>
             </li>
             <li>
               <span class="w-label">Mondays</span>
@@ -128,7 +128,7 @@ def main():
 
     desc = ("Subscribe to the Daily Tech Briefing: the 8-10 tech stories "
             "that matter, in plain English, in your inbox by 7 AM every "
-            "weekday. Saturday week in review. Free.")
+            "weekday. Friday: the week discussed. Free.")
     h = sub_once(h, r'<meta name="description" content="[^"]*" />',
                  '<meta name="description" content="%s" />' % desc,
                  "meta description")
