@@ -118,6 +118,8 @@ def previous_cards(current_home):
         if not m or m.group(1) in seen:
             continue
         seen.add(m.group(1))
+        # Thumbnails removed Dec 13, 2026 at Pepe's order (kept in assets/thumbs/ for a possible return).
+        c = re.sub(r'<img class="post-thumb"[^>]*>', '', c)
         out.append(c)
     # Pepe's order, Dec 7, 2026: show only the previous seven briefings.
     # Sort by the date in the post slug (the carried-over order in the
@@ -167,8 +169,8 @@ def head(data):
       rel="stylesheet"
     />
   <script>(function(){{try{{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261213-2" />
-    <script src="/assets/v3.js?v=20261213-2" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261213-3" />
+    <script src="/assets/v3.js?v=20261213-3" defer></script>
   </head>"""
 
 

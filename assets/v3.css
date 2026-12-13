@@ -360,8 +360,6 @@ body.sr-home a.sr-lesson-tile:hover { border-color: var(--sr-line); }
 /* ---------- previous briefings (homepage archive list) ---------- */
 .sr-prev-list { display: grid; gap: 12px; }
 .sr-prev .post-card { display: grid; grid-template-columns: 112px 1fr; column-gap: 16px; align-items: start; }
-.sr-prev .post-card .post-thumb { grid-row: 1 / span 4; width: 112px; height: 59px; object-fit: cover; border-radius: 8px; margin-top: 2px; }
-@media (max-width: 560px) { .sr-prev .post-card { grid-template-columns: 84px 1fr; column-gap: 12px; } .sr-prev .post-card .post-thumb { width: 84px; height: 44px; } }
 .sr-prev .post-card { display: grid; background: var(--sr-panel); border: 1px solid var(--sr-line-soft); border-radius: var(--sr-radius); padding: 18px 20px; text-decoration: none; color: var(--sr-air); box-shadow: var(--sr-card-shadow); }
 .sr-prev .post-card:hover { border-color: var(--sr-line); }
 .sr-prev .post-card .kicker { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--sr-signal); }
