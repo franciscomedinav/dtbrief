@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-14",
+    "date_long": "December 14, 2026",
+    "slug": "2026-12-14-native-multimodality-explained",
+    "title": "Native Multimodality, Explained: How a Model Learns to See and Hear for Itself",
+    "deck_short": "Sound, motion and words in one token stream \u2014 how a model learns to see and hear for itself.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "Streams of glowing tokens \u2014 sound waves, video frames and text lines \u2014 merging into one sequence inside a central AI core on a deep navy background",
+      "caption": "Native multimodality turns every sense into tokens. The model does not read a transcript of the world; it reads the world, token by token.",
+      "index_alt": "Sound, video and text token streams merging into one AI core",
+      "index_caption": "Today&rsquo;s lesson: native multimodality &mdash; how a model learns to see and hear for itself.",
+      "src": "assets/native-multimodality-hero.webp"
+    },
+    "topic": "AI Models"
+  },
+  {
     "date": "2026-12-11",
     "date_long": "December 11, 2026",
     "slug": "2026-12-11-neuralese-explained",

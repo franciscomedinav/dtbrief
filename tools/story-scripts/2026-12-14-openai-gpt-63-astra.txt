@@ -1,0 +1,29 @@
+Anchor: You're listening to the Daily Tech Briefing. Today's top story: Open A I Ships GPT-six point three Astra, Its First Flagship That Watches Video and Hears Audio Directly.
+
+Anchor: What happened.
+
+Anchor: Open A I released GPT-six point three Astra on Friday, December eleven, barely three weeks after GPT-six point two Astra drew unusually harsh criticism from developers and enterprise power users. It is rolling out in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users, and in the A P I as g p t six point three astra, at exactly the same prices as its predecessor: eight dollars per million input tokens, zero point four zero dollars cached, forty dollars output. Serving is about twenty-five percent faster, and Plus, Pro and Business subscribers get three times the Astra usage.
+
+Anchor: The headline change is perception. For the first time, an Astra model sees motion and hears sound directly. Audio is processed as tokens, the way text is; video frames are encoded together instead of one still at a time. Earlier models worked from leftovers, a transcript of the speech, a handful of frames from the video. Astra can now notice a change in a speaker's tone, a background noise a transcript would drop, or movement too subtle for a still. In Open A I's demo it followed a tennis rally, players, ball, and the sound of racket hits, and rebuilt the sequence. On an hour-long-video benchmark it scored ninety point six percent at an estimated zero point two six dollars per answer, against eighty-nine point five percent at five point one one dollars for GPT-six point two.
+
+Anchor: The second change is persistent mode, in Codex and the Responses A P I: the model can spend far longer on one request than even maximum effort allowed, often more than twenty-four hours, testing its own assumptions and learning from each attempt. Open A I says Astra leads on Terminal-Bench four point one, a hard coding benchmark, at sixty-seven point three percent and roughly one-tenth of Claude Fable five point two's cost per task; Artificial Analysis ranks it second on its Intelligence Index, about a point behind Fable five point two at about a quarter of the cost. Its safety ratings are unchanged from GPT-six point two: Critical for cybersecurity, High for biological and chemical capabilities and for A I self-improvement.
+
+Anchor: Why it matters.
+
+Anchor: First, the senses are the product now. The work is moving to meetings, calls, screens and footage, and a transcript-and-stills pipeline throws away exactly the signals that matter there, tone, timing, motion. When an hour of video drops from five dollars a question to twenty-six cents, reviewing every support call and training session stops being a budget decision. Google built Gemini natively multimodal in twenty twenty-three; Astra was the holdout. That gap just closed, and native senses are now table stakes at the frontier.
+
+Anchor: A transcript tells the model what was said. Native tokens let it hear how it was said, and see what happened while it was being said.
+
+Anchor: Second, this is a rescue mission with a clock on it. The same Friday, the Wall Street Journal reported Open A I missed most of its November revenue targets, its business product forty-two percent behind its fourth-quarter goal, annualized revenue stalled around fifty billion dollars, and tied much of the miss to GPT-six point two, which three major customers nearly stopped buying. C E O Sam Altman conceded there was stuff people didn't like about six point two. Holding price, tripling usage and shipping three weeks later is not a normal launch cadence; it is a company that needs this model to restart growth before a possible twenty twenty-seven listing.
+
+Anchor: Third, persistence changes the unit of work. A model that runs for a day on one problem is no longer a faster typist; it is a junior researcher you assign and check on tomorrow. That raises the value of a good brief, a good test suite, and a good reviewer, and it raises the stakes of the Critical cybersecurity rating, because a patient model with native senses is also a more capable attacker.
+
+Anchor: What to watch next.
+
+Anchor: Does spending come back?: GitHub, Jane Street and OpenRouter cut GPT-six point two spending by ninety-five percent. Watch whether Astra six point three wins those budgets back in December, that is the revenue story.
+
+Anchor: Persistent mode in the wild: Day-long autonomous runs are new. Watch what they cost in tokens, how often they finish, and who is responsible when one goes wrong at hour twenty.
+
+Anchor: The rivals' answer: Anthropic's Fable five point two still leads the independent index, and Google raised Gemini prices last week. Watch the next flagship from each, senses and persistence are now the checklist.
+
+Anchor: Safety thresholds: Astra sits at Critical for cybersecurity, the same as its predecessor. Watch whether regulators treat native perception plus persistence as a new category, not just a better model.

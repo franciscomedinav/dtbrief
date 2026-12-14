@@ -1,0 +1,134 @@
+{
+ "briefing": {
+  "episode": 60,
+  "label": "GPT-6.3 Astra — Daily Tech Briefing",
+  "summary": "OpenAI's GPT-6.3 Astra watches video and hears audio directly, and can work a full day on one problem",
+  "url": "../posts/2026-12-14-openai-gpt-63-astra.html"
+ },
+ "date": "2026-12-14",
+ "date_long": "December 14, 2026",
+ "deck": "Most AI models do not really see or hear. They read a transcript, or look at still frames a tool picked for them. A natively multimodal model skips the middlemen: sound, motion, images and words all become tokens in one stream, and one network reasons over them together. Here is how that works, and why it changes what a model can notice.",
+ "deck_short": "Sound, motion and words in one token stream — how a model learns to see and hear for itself.",
+ "hero": {
+  "alt": "Streams of glowing tokens — sound waves, video frames and text lines — merging into one sequence inside a central AI core on a deep navy background",
+  "caption": "Native multimodality turns every sense into tokens. The model does not read a transcript of the world; it reads the world, token by token.",
+  "index_alt": "Sound, video and text token streams merging into one AI core",
+  "index_caption": "Today&rsquo;s lesson: native multimodality &mdash; how a model learns to see and hear for itself.",
+  "src": "assets/native-multimodality-hero.webp"
+ },
+ "key_ideas": [
+  {
+   "fig": "Dec 11, 2026",
+   "lbl": "OpenAI's GPT-6.3 Astra becomes the first Astra model to perceive motion and sound directly, not via transcripts and stills"
+  },
+  {
+   "fig": "<em>One token stream</em>",
+   "lbl": "Text, image patches, audio frames and video all become tokens one transformer attends over together"
+  },
+  {
+   "fig": "90.6%",
+   "lbl": "Astra's score answering questions about hour-long video, at an estimated $0.26 per answer versus $5.11 before"
+  }
+ ],
+ "lesson_no": 25,
+ "meta_description": "Native multimodality explained in plain English — how models like GPT-6.3 Astra turn audio and video into tokens, how that differs from transcripts and still frames, and what it still cannot do.",
+ "og_description": "Sound, motion and words in one token stream — how a model learns to see and hear for itself.",
+ "og_title": "Native Multimodality, Explained — Daily Tech Briefing",
+ "read_time": "4 min read",
+ "sections": [
+  {
+   "num": 1,
+   "title": "What it is",
+   "paras": [
+    "<p>A <strong>modality</strong> is a kind of input: text is one, images another, audio and video two more. A model is <strong>multimodal</strong> if it can take in more than one. It is <strong>natively multimodal</strong> when those senses are not bolted on afterward, but built into the model from the start &mdash; trained together, in one network, over one shared stream of <strong>tokens</strong>.</p>",
+    "<p>That last word is the trick. A transformer does not consume words; it consumes tokens, numbered chunks turned into vectors. Nothing says a chunk has to be text. Cut an image into patches and each patch is a token. Slice audio into short time windows and each window is a token. Video is frames plus sound across time, so it becomes a long sequence of both. Once a photo, a voice and a sentence are all tokens in one space, the model can attend across them together &mdash; a token from the corner of a chart can directly shape how it reads the question typed beneath it.</p>"
+   ]
+  },
+  {
+   "num": 2,
+   "title": "How it works",
+   "loop_after": 1,
+   "loop": {
+    "steps": [
+     {
+      "t": "Tokenize every sense",
+      "d": "Text, image patches, audio frames and video segments all become tokens in one vocabulary"
+     },
+     {
+      "t": "Interleave the stream",
+      "d": "Tokens from different senses sit side by side in a single sequence, in time order"
+     },
+     {
+      "t": "Attend across senses",
+      "d": "One transformer reads the whole stream; a sound token can change what a frame token means"
+     },
+     {
+      "t": "Answer in any sense",
+      "d": "The same network predicts the next token, whether that is a word, an image or a sound"
+     }
+    ]
+   },
+   "paras": [
+    "<p>The pipeline has four moves, and the order is the whole idea:</p>",
+    "<p>Training is where &lsquo;native&rsquo; earns its name. In an <strong>early-fusion</strong> design, the mixed stream is there from the first training step, so the senses co-evolve: the model learns what a racket hitting a ball sounds like at the same time as it learns what the swing looks like. In the older <strong>late-fusion</strong> design, a finished vision encoder and a finished language model are trained separately and bridged afterward &mdash; the senses only meet deep in the stack, after each has already compressed what it saw.</p>"
+   ]
+  },
+  {
+   "num": 3,
+   "title": "How it differs from the nearest familiar thing",
+   "paras": [
+    "<p>The familiar version is the <strong>transcript-and-stills</strong> pipeline, and until this month it was how OpenAI's flagship worked. Ask about a video and tools went first: speech became a transcript, motion became a handful of still frames, and the model reasoned over those leftovers. Everything the transcript dropped &mdash; a change in tone, a background noise, the exact moment a sound matched an action &mdash; was gone before the model ever saw it.</p>",
+    "<p>Native perception keeps those signals. GPT-6.3 Astra, released December 11, 2026, processes sound directly as tokens and encodes video frames together, using fewer tokens than reading each frame alone. In OpenAI's tennis demo, the model followed the players and the ball while listening for racket hits, rebuilding the rally without intermediate conversions. On an hour-long-video benchmark it scored 90.6 percent at an estimated twenty-six cents per answer, against eighty-nine point five percent at five dollars eleven for its predecessor. Same question, a twentieth of the cost &mdash; because the model stopped paying to read the video one still at a time.</p>"
+   ],
+   "pull": "A transcript tells the model what was said. Native tokens let it hear how it was said, and see what happened while it was being said."
+  },
+  {
+   "num": 4,
+   "title": "Why everyone's building it now",
+   "paras": [
+    "<p>Because the work is moving to where the senses are. Agents that sit in meetings, watch screens, review footage or listen to calls cannot afford a lossy translation step in the middle &mdash; and the cost curve just bent. When hour-long video drops from five dollars to twenty-six cents a question, reviewing every support call, every training session and every camera feed stops being a budget decision.</p>",
+    "<p>Google built Gemini natively multimodal from the ground up in 2023, and Meta's Chameleon formalized the early-fusion recipe in open research in 2024. OpenAI's Astra line was the holdout, perceiving through tools. December 11 closed that gap, which is why this week's release matters beyond one model: native senses are now table stakes at the frontier, not a differentiator.</p>"
+   ]
+  },
+  {
+   "num": 5,
+   "title": "The honest part",
+   "paras": [
+    "<p>Native does not mean human. The model still sees tokens, not the world &mdash; a compressed, sampled version of it, and compression always throws something away. It can misalign sound and action, miss the one frame that mattered, and describe a video confidently and wrongly. Benchmarks like the video score above are vendor-reported and measure answering questions, not understanding a scene the way you do.</p>",
+    "<p>There is also a cost on the other side. A model that hears tone and watches motion is a model that can be pointed at people &mdash; meetings, calls, streets &mdash; and extract more from the recording than anyone said out loud. And the same release that added senses kept Astra at OpenAI's <strong>Critical</strong> cybersecurity threshold. Better perception and greater capability arrive in the same package; you do not get to order them separately.</p>",
+    "<p>The takeaway: when a model claims to watch or listen, ask how. If a transcript and a few stills stand between it and the world, it is reading about the event. If sound and motion enter as tokens, it was, in the only sense a model can be, there.</p>"
+   ]
+  }
+ ],
+ "slug": "2026-12-14-native-multimodality-explained",
+ "sources": "OpenAI, “Introducing GPT-6.3 Astra” (December 11, 2026); The Verge reporting on GPT-6.3 Astra's native audio and video understanding (December 11, 2026); VentureBeat, “OpenAI launches GPT-6.3 Astra with native audio-video perception and 24-hour Persistent mode” (December 11, 2026); Meta FAIR, Chameleon: Mixed-Modal Early-Fusion Foundation Models (2024); Google DeepMind, Gemini technical report (2023).",
+ "terms": [
+  {
+   "term": "Modality",
+   "def": "A kind of input or output — text, image, audio and video are the four common ones."
+  },
+  {
+   "term": "Token",
+   "def": "A numbered chunk of input a transformer reads. Chunks can be word pieces, image patches, or slices of audio and video."
+  },
+  {
+   "term": "Native multimodality",
+   "def": "Training one network on several modalities together from the start, over a single shared token stream."
+  },
+  {
+   "term": "Early fusion",
+   "def": "Mixing modalities at the token level from the first layer, so the senses interact throughout the network."
+  },
+  {
+   "term": "Late fusion",
+   "def": "Training separate encoders per modality and merging their outputs afterward — senses bolted on, not built in."
+  },
+  {
+   "term": "Persistent mode",
+   "def": "Astra's new setting that lets one request run for hours, often more than a day, testing its own assumptions."
+  }
+ ],
+ "title": "Native Multimodality, Explained: How a Model Learns to See and Hear for Itself",
+ "title_short": "Native Multimodality, Explained",
+ "topic": "AI Models"
+}
