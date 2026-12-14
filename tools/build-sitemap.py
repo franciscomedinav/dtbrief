@@ -25,6 +25,8 @@ entries.append(("/archive.html", newest, "daily", "0.5"))
 entries.append(("/glossary/", newest, "weekly", "0.7"))
 # Learning Paths (Dec 14, 2026): agentic-AI journey section.
 entries.append(("/paths/", newest, "weekly", "0.7"))
+for _n in range(1, 17):
+    entries.append(("/paths/week-%d/" % _n, newest, "monthly", "0.6"))
 # Subscribe page (Dec 12, 2026): the newsletter offer page.
 entries.append(("/subscribe/", newest, "weekly", "0.7"))
 entries.append(("/breaking/", newest, "weekly", "0.6"))

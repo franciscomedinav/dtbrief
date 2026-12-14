@@ -1,0 +1,1147 @@
+{
+ "weeks": [
+  {
+   "week": 1,
+   "title": "Cloud Concepts",
+   "phase": "Phase 1 — Cloud Foundations",
+   "phase_goal": "understand compute, storage, networking, identity and access management (IAM), and billing well enough to deploy safely — and end with a mini-project live in a free-tier account. Learn by doing, not by studying for an exam.",
+   "deck": "The first week of the free 16-week path to becoming a cloud consultant in agentic AI. Learn what the cloud actually is — compute, storage, networking, identity — in plain English, from free resources, and end the week able to explain it without notes.",
+   "goal": "Week 1 is the concepts: what the cloud is, and the names of its building blocks.",
+   "sessions": [
+    {
+     "meta": "Learn · Main track (AWS)",
+     "title": "AWS Skill Builder — Cloud Essentials",
+     "body": "AWS's own free learning library. Start with the Cloud Practitioner / cloud essentials learning: what the cloud is, compute, storage, networking, and the shared-responsibility model. Complete the cloud essentials modules this week; you'll re-do the IAM, shared-responsibility and billing sections in Week 3.",
+     "links": [
+      {
+       "label": "Open AWS Skill Builder →",
+       "url": "https://skillbuilder.aws",
+       "solid": true,
+       "free": "Free courses"
+      }
+     ]
+    },
+    {
+     "meta": "Learn · Alternative track (Azure)",
+     "title": "Microsoft Learn — Azure Fundamentals (AZ-900)",
+     "body": "The Azure twin of this phase, if the jobs near you are mostly Microsoft shops. Complete the AZ-900 learning modules on cloud concepts, architecture and services. Pick one cloud first — AWS or Azure — and stay with it. (The AZ-900 exam itself is paid and optional.)",
+     "links": [
+      {
+       "label": "Open Microsoft Learn →",
+       "url": "https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/",
+       "solid": false,
+       "free": "Free modules"
+      }
+     ]
+    },
+    {
+     "meta": "Parallel track · 20 min/day, Weeks 1–4",
+     "title": "freeCodeCamp — Scientific Computing with Python",
+     "body": "Agents are mostly built in Python. If Python is new to you, spend 20 minutes a day alongside the cloud work. Aim for functions, APIs, JSON and virtual environments — not advanced algorithms.",
+     "links": [
+      {
+       "label": "Open freeCodeCamp Python →",
+       "url": "https://www.freecodecamp.org/learn/scientific-computing-with-python/",
+       "solid": false,
+       "free": "Free"
+      }
+     ]
+    },
+    {
+     "meta": "Build · Tue / Thu",
+     "title": "Draw the cloud you already use",
+     "body": "Sketch a system you know — boxes and arrows — and label each part with this week's words: compute, storage, networking, identity, region. If you run anything in the cloud already, use that. The point is naming real things, not memorizing definitions.",
+     "links": []
+    },
+    {
+     "meta": "Ship · Saturday",
+     "title": "Explain it in your own words",
+     "body": "Write 5–10 lines: “What the cloud is,” using a real example. If you can explain compute, storage, a VPC, IAM and a region without notes, Week 1 did its job. If a week produced nothing you can show, repeat the build — not the videos.",
+     "links": []
+    }
+   ],
+   "concepts": [
+    {
+     "title": "The cloud",
+     "body": "Renting computing power, storage and ready-made building blocks over the internet instead of buying and running your own servers. You use what you need, when you need it."
+    },
+    {
+     "title": "Compute",
+     "body": "Rented computing power: a server or a function that runs your code. In Week 2 that means EC2 (a rented server) and Lambda (a function that runs only when called)."
+    },
+    {
+     "title": "Storage",
+     "body": "Where files and data live in the cloud. The plan's example is S3 — simple storage for files of almost any kind."
+    },
+    {
+     "title": "Networking / VPC",
+     "body": "Your private, fenced-off corner of the cloud, and how the parts connect safely. VPC = Virtual Private Cloud: your own network inside the provider's network."
+    },
+    {
+     "title": "IAM",
+     "body": "Identity and access management — who is allowed to do what: accounts, roles and permissions. The Week 3 skill is the least-privilege habit: an account that can only do what it needs to, nothing more."
+    },
+    {
+     "title": "Region",
+     "body": "The physical area of the world where your cloud resources actually run. You pick a region when you deploy; closer usually means faster for your users."
+    },
+    {
+     "title": "Shared responsibility",
+     "body": "Security is split in two: the provider secures the cloud itself — its buildings, hardware and network — and you secure what you put in it: your accounts, your data, your settings. Most beginner mistakes happen on your side of that line."
+    }
+   ],
+   "checklist": [
+    "I completed the cloud essentials modules (AWS Skill Builder, or the AZ-900 concepts modules on the Azure track)",
+    "I can explain, without notes, what compute, storage, a VPC / virtual network, IAM, and a region are",
+    "I drew a real system as boxes and arrows and labeled compute, storage, identity and region on it",
+    "I wrote my 5–10 line “what the cloud is” note in my own words",
+    "Python track started — 20 minutes a day (if Python is new to me)"
+   ],
+   "selfcheck": [
+    "In one sentence each: what are compute, storage, and IAM?",
+    "What is a VPC, in plain words?",
+    "What does “least-privilege” mean for an account or role?",
+    "What is a region — and who picks it?",
+    "Where does the provider's security responsibility end and yours begin?"
+   ],
+   "why": "Every agent you will ever sell runs on these building blocks. Clients don't pay for the word “cloud” — they pay for someone who can say which block does what, what it costs, and who is allowed to touch it. Week 1 is where that vocabulary becomes yours. Next week (Week 2, Core Services) you meet the actual services: EC2/Lambda, S3, databases, VPC basics."
+  },
+  {
+   "week": 2,
+   "title": "Core Services",
+   "phase": "Phase 1 — Cloud Foundations",
+   "phase_goal": "understand compute, storage, networking, identity and access management (IAM), and billing well enough to deploy safely — and end with a mini-project live in a free-tier account. Learn by doing, not by studying for an exam.",
+   "deck": "Week 1 gave you the words. Week 2 gives you the actual services: compute, storage, databases and networking — the building blocks every agent you deploy later will run on.",
+   "goal": "Name the core services and say, in one sentence each, what they do.",
+   "sessions": [
+    {
+     "meta": "Learn · Main track",
+     "title": "freeCodeCamp — AWS Certified Cloud Practitioner course",
+     "body": "The full course (about 14 hours) behind this week — free on YouTube / freeCodeCamp. Use it at 1.25x and skip exam-only sections; this week is about the services, not the exam.",
+     "links": [
+      {
+       "label": "Open the freeCodeCamp course →",
+       "url": "https://www.freecodecamp.org/news/aws-certified-cloud-practitioner-study-course-pass-the-exam-with-this-free-13-hour-course/",
+       "solid": true,
+       "free": "Free · YouTube"
+      }
+     ]
+    },
+    {
+     "meta": "Learn · Focus chapters",
+     "title": "Compute, storage, databases, networking",
+     "body": "Focus chapters: compute (EC2 / Lambda concepts), storage (S3), databases, and networking (VPC basics). Those four are the week; everything else can wait.",
+     "links": []
+    },
+    {
+     "meta": "Parallel track · 20 min/day",
+     "title": "freeCodeCamp — Python",
+     "body": "Keep the parallel Python track going: functions, APIs, JSON, virtual environments.",
+     "links": [
+      {
+       "label": "Open freeCodeCamp Python →",
+       "url": "https://www.freecodecamp.org/learn/scientific-computing-with-python/",
+       "solid": false,
+       "free": "Free"
+      }
+     ]
+    },
+    {
+     "meta": "Ship · Saturday",
+     "title": "One sentence each",
+     "body": "Write the one-sentence version of each core service from memory. If a sentence needs jargon to work, you don't own it yet — re-watch that chapter, not the whole course.",
+     "links": []
+    }
+   ],
+   "concepts": [
+    {
+     "title": "EC2",
+     "body": "A rented server in the cloud: you pick its size, it runs your code, you are responsible for what's on it."
+    },
+    {
+     "title": "Lambda",
+     "body": "A function that runs only when called — no server to manage, you pay per run. The serverless end of compute."
+    },
+    {
+     "title": "S3",
+     "body": "Simple storage for files of almost any kind: documents, images, backups, the data your agents read."
+    },
+    {
+     "title": "Databases",
+     "body": "Where structured data lives and gets queried — the difference between storing files and storing records you can search."
+    },
+    {
+     "title": "VPC basics",
+     "body": "Your private network inside the provider's network: what can talk to what, and what stays fenced off."
+    }
+   ],
+   "checklist": [
+    "I worked the compute, storage, databases and networking chapters (exam-only sections skipped)",
+    "I can name the core services and say in one sentence each what they do",
+    "Python track: 20 minutes a day kept up"
+   ],
+   "selfcheck": [
+    "EC2 or Lambda — when would you pick each?",
+    "What is S3 for, in one sentence?",
+    "Files vs records: when do you need a database instead of storage?",
+    "What does a VPC fence off, and from whom?"
+   ],
+   "why": "These services are the building blocks that every agent you deploy later will run on. A consultant who can name them plainly can scope a deployment; one who can't is guessing."
+  },
+  {
+   "week": 3,
+   "title": "Identity, Security, Billing",
+   "phase": "Phase 1 — Cloud Foundations",
+   "phase_goal": "understand compute, storage, networking, identity and access management (IAM), and billing well enough to deploy safely — and end with a mini-project live in a free-tier account. Learn by doing, not by studying for an exam.",
+   "deck": "The unglamorous week that makes you consulting-grade from day one: a guarded account, MFA on, a billing alert set, and the least-privilege habit.",
+   "goal": "A safe, guarded cloud account — and a habit most beginners skip.",
+   "sessions": [
+    {
+     "meta": "Learn · Re-do the sections",
+     "title": "IAM, shared responsibility, billing",
+     "body": "Re-do the IAM, shared-responsibility and billing sections in Skill Builder / Microsoft Learn. This time they are not concepts — you are about to apply them to your own account.",
+     "links": [
+      {
+       "label": "Open AWS Skill Builder →",
+       "url": "https://skillbuilder.aws",
+       "solid": true,
+       "free": "Free courses"
+      },
+      {
+       "label": "Open Microsoft Learn →",
+       "url": "https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/",
+       "solid": false,
+       "free": "Free modules"
+      }
+     ]
+    },
+    {
+     "meta": "Build · Your account",
+     "title": "Create your free-tier account — safely",
+     "body": "Create your free-tier account. Turn on multi-factor authentication — an extra login check beyond your password. Create a billing alert, so you get warned before any surprise charge. Free tiers can bill you if resources are left running; the alert is day-one equipment, not an afterthought.",
+     "links": []
+    },
+    {
+     "meta": "Build · Least privilege",
+     "title": "Practise a least-privilege user / role",
+     "body": "Practise making a least-privilege user / role — an account that can only do what it needs to, nothing more. This is the Phase 1 habit at full strength; Phase 4 applies it to agents.",
+     "links": []
+    },
+    {
+     "meta": "Parallel track · 20 min/day",
+     "title": "freeCodeCamp — Python",
+     "body": "Keep the Python track going alongside the account work.",
+     "links": [
+      {
+       "label": "Open freeCodeCamp Python →",
+       "url": "https://www.freecodecamp.org/learn/scientific-computing-with-python/",
+       "solid": false,
+       "free": "Free"
+      }
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "title": "IAM",
+     "body": "Who is allowed to do what: accounts, roles and permissions."
+    },
+    {
+     "title": "Least privilege",
+     "body": "An account or role that can only do what it needs to — nothing more."
+    },
+    {
+     "title": "MFA",
+     "body": "Multi-factor authentication: an extra login check beyond your password, so a stolen password alone can't open your account."
+    },
+    {
+     "title": "Billing alert",
+     "body": "A warning you set on a cloud account so you're told before a surprise charge arrives."
+    },
+    {
+     "title": "Shared responsibility",
+     "body": "The provider secures the cloud itself; you secure what you put in it — accounts, data, settings. This week is your side of the line."
+    }
+   ],
+   "checklist": [
+    "My free-tier account exists with MFA on",
+    "A billing alert is set",
+    "I created a least-privilege user / role and can say what it can and cannot do",
+    "I can explain where the provider's responsibility ends and mine begins"
+   ],
+   "selfcheck": [
+    "Why does the plan insist on a billing alert on day one?",
+    "What does “least-privilege” mean for an account or role?",
+    "What does MFA protect against that a strong password doesn't?"
+   ],
+   "why": "This habit is consulting-grade from day one. Preventing security and billing mistakes is exactly what clients pay for — and the first thing they will trust you with is an account."
+  },
+  {
+   "week": 4,
+   "title": "Deploy Something",
+   "phase": "Phase 1 — Cloud Foundations",
+   "phase_goal": "understand compute, storage, networking, identity and access management (IAM), and billing well enough to deploy safely — and end with a mini-project live in a free-tier account. Learn by doing, not by studying for an exam.",
+   "deck": "Phase 1 ends with proof: a small thing, deployed by you, live at a link you can send someone — with logs on and a billing alert watching it.",
+   "goal": "A live link to something you deployed yourself, plus a one-paragraph write-up.",
+   "sessions": [
+    {
+     "meta": "Build · Mini-project (required)",
+     "title": "Deploy a small static site or serverless function",
+     "body": "Deploy a small static site or serverless function backed by cloud storage, with logs on and a billing alert set. Small is fine. Live is the point.",
+     "links": []
+    },
+    {
+     "meta": "Ship · Saturday",
+     "title": "Document the architecture",
+     "body": "Document the architecture in one diagram and one paragraph: what it does, what each service is for, and what it would cost at small scale.",
+     "links": []
+    },
+    {
+     "meta": "Parallel track · 20 min/day",
+     "title": "freeCodeCamp — Python",
+     "body": "Last week of the parallel Python track — functions, APIs, JSON, virtual environments should feel familiar now.",
+     "links": [
+      {
+       "label": "Open freeCodeCamp Python →",
+       "url": "https://www.freecodecamp.org/learn/scientific-computing-with-python/",
+       "solid": false,
+       "free": "Free"
+      }
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "title": "Deploy",
+     "body": "Putting your code or site onto cloud services so other people can reach it at a real link."
+    },
+    {
+     "title": "Logs",
+     "body": "The record of what your deployed thing did — your first debugging tool when it misbehaves."
+    },
+    {
+     "title": "Free tier",
+     "body": "The provider's free allowance. Learning is free; resources left running can bill. Keep them off when not in use and rely on your billing alert."
+    }
+   ],
+   "checklist": [
+    "I have a link to something I deployed myself",
+    "Logs are on and a billing alert is set",
+    "One diagram + one paragraph: what it does, what each service is for, what it would cost at small scale",
+    "Phase 1 done: I can explain compute, storage, a VPC / virtual network, IAM, and a region without notes"
+   ],
+   "selfcheck": [
+    "Walk me through your diagram: which block is compute, which is storage, who can touch it?",
+    "What would this cost at small scale — and what would make the bill jump?"
+   ],
+   "why": "Proof beats promises. This is the first thing you can actually show another person — and the first line of the portfolio Phase 5 assembles."
+  },
+  {
+   "week": 5,
+   "title": "How GenAI Works",
+   "phase": "Phase 2 — Generative AI Fundamentals",
+   "phase_goal": "explain large language models (LLMs) in plain English to a non-technical client — tokens, context windows, embeddings, retrieval-augmented generation (RAG), and why models hallucinate — plus make your first API calls.",
+   "deck": "Phase 2 is the plain-English phase: what generative AI can do, what it cannot, and how to say both without jargon.",
+   "goal": "A plain-English picture of what generative AI can do — and what it cannot.",
+   "sessions": [
+    {
+     "meta": "Learn · Main track",
+     "title": "DeepLearning.AI — Generative AI for Everyone",
+     "body": "Andrew Ng's plain-English overview of capabilities, limits and business uses — free to watch / audit. Complete the full course; it is the shape of the explanation you'll later give clients.",
+     "links": [
+      {
+       "label": "Open Generative AI for Everyone →",
+       "url": "https://learn.deeplearning.ai/courses/generative-ai-for-everyone",
+       "solid": true,
+       "free": "Free to watch"
+      }
+     ]
+    },
+    {
+     "meta": "Learn · Google path",
+     "title": "Google — Introduction to Generative AI learning path",
+     "body": "Google's free introductory path: Introduction to Generative AI, Introduction to LLMs, and Responsible AI. Complete the whole path this week — the first course takes about 45 minutes.",
+     "links": [
+      {
+       "label": "Open Google's GenAI path →",
+       "url": "https://skills.google/paths/118",
+       "solid": false,
+       "free": "Free path"
+      }
+     ]
+    },
+    {
+     "meta": "Ship · Saturday",
+     "title": "Explain it to a non-technical owner",
+     "body": "Write 5–10 lines explaining what generative AI is good at and where it fails, as if to a small-business owner. This feeds the one-page explainer due in Week 7.",
+     "links": []
+    }
+   ],
+   "concepts": [
+    {
+     "title": "LLM",
+     "body": "A large language model: the engine behind the chat window. It reads your text and writes a reply, predicting one token at a time."
+    },
+    {
+     "title": "Token & context window",
+     "body": "A token is a small chunk of text; the context window is how much text the model can hold in mind at once. That is why long inputs cost more — and can still be forgotten."
+    },
+    {
+     "title": "Hallucination",
+     "body": "A model can sound confident and still be wrong — that confident wrongness is a hallucination."
+    }
+   ],
+   "checklist": [
+    "I completed Generative AI for Everyone",
+    "I completed Google's Introduction to Generative AI path",
+    "I can say what GenAI can do and what it cannot, in plain English"
+   ],
+   "selfcheck": [
+    "What is a token — and why do long inputs cost more?",
+    "What is a hallucination, in one sentence a client would understand?"
+   ],
+   "why": "You cannot scope or sell what you cannot explain simply. This week builds that explanation."
+  },
+  {
+   "week": 6,
+   "title": "Prompting and APIs",
+   "phase": "Phase 2 — Generative AI Fundamentals",
+   "phase_goal": "explain large language models (LLMs) in plain English to a non-technical client — tokens, context windows, embeddings, retrieval-augmented generation (RAG), and why models hallucinate — plus make your first API calls.",
+   "deck": "From chat windows to code: prompting patterns you can reuse, and your first real API calls — how agents in client work are actually built.",
+   "goal": "Your first real API calls, and a set of prompting patterns you can reuse.",
+   "sessions": [
+    {
+     "meta": "Learn · Prompting",
+     "title": "DeepLearning.AI — ChatGPT Prompt Engineering for Developers",
+     "body": "The free short course built with OpenAI: prompting patterns, summarising, inferring, transforming. Complete the patterns and reuse them in your own API calls.",
+     "links": [
+      {
+       "label": "Open Prompt Engineering →",
+       "url": "https://learn.deeplearning.ai/courses/chatgpt-prompt-eng",
+       "solid": true,
+       "free": "Free short course"
+      }
+     ]
+    },
+    {
+     "meta": "Build · APIs, two providers",
+     "title": "OpenAI API docs + Cookbook, and Claude docs",
+     "body": "Compare how two providers describe the same ideas. OpenAI: the quickstart and tool-calling / structured-output guides, plus the Cookbook's worked examples — run them, don't just read them. Claude: the introduction and first API call.",
+     "links": [
+      {
+       "label": "OpenAI API docs →",
+       "url": "https://platform.openai.com/docs",
+       "solid": false,
+       "free": "Free docs"
+      },
+      {
+       "label": "OpenAI Cookbook →",
+       "url": "https://github.com/openai/openai-cookbook",
+       "solid": false,
+       "free": "Free · GitHub"
+      },
+      {
+       "label": "Claude docs →",
+       "url": "https://docs.claude.com",
+       "solid": false,
+       "free": "Free docs"
+      }
+     ]
+    },
+    {
+     "meta": "Ship · Saturday",
+     "title": "Keep your patterns",
+     "body": "Save the prompting patterns you used and the calls that worked. Phase 2's checklist asks for exactly that.",
+     "links": []
+    }
+   ],
+   "concepts": [
+    {
+     "title": "API",
+     "body": "How software talks to a model. Agents in real client work are built on API calls, not chat windows."
+    },
+    {
+     "title": "Temperature",
+     "body": "How creative the model's output is — a dial you control, not a mystery."
+    },
+    {
+     "title": "Structured output",
+     "body": "Controlling the exact shape of the model's answer, so other software can rely on it."
+    },
+    {
+     "title": "Tool calling",
+     "body": "Letting the model use tools — the bridge from Phase 2 to the agents of Phase 3."
+    }
+   ],
+   "checklist": [
+    "I made my first real API calls",
+    "I kept the prompting patterns I used",
+    "I can compare how OpenAI and Anthropic describe the same ideas"
+   ],
+   "selfcheck": [
+    "What is tool calling?",
+    "Temperature, structured output, tool calling — what does each one control?"
+   ],
+   "why": "An API is how software talks to a model. Agents in real client work are built on API calls, not chat windows."
+  },
+  {
+   "week": 7,
+   "title": "Embeddings and RAG",
+   "phase": "Phase 2 — Generative AI Fundamentals",
+   "phase_goal": "explain large language models (LLMs) in plain English to a non-technical client — tokens, context windows, embeddings, retrieval-augmented generation (RAG), and why models hallucinate — plus make your first API calls.",
+   "deck": "The most common first project businesses actually ask for: answer from real documents, with citations — built by hand, no framework yet.",
+   "goal": "A small working system that answers questions from your own documents, with sources cited.",
+   "sessions": [
+    {
+     "meta": "Learn · Claude Academy",
+     "title": "Anthropic Academy — Claude 101 and API courses",
+     "body": "Anthropic's free course catalog — Claude 101 and the API / platform courses if live in your region (formerly Anthropic Academy). Complete Claude 101 this week if it is available to you.",
+     "links": [
+      {
+       "label": "Open Anthropic Academy →",
+       "url": "https://anthropic.skilljar.com",
+       "solid": true,
+       "free": "Free courses"
+      }
+     ]
+    },
+    {
+     "meta": "Build · Tiny RAG notebook",
+     "title": "Embed, retrieve, answer with citations",
+     "body": "Build a tiny RAG notebook — embed 10–20 of your own documents, retrieve the top matches, and answer questions with citations to the source chunks. No framework yet; Phase 3 adds those.",
+     "links": []
+    },
+    {
+     "meta": "Ship · Portfolio piece number one",
+     "title": "Your one-page explainer",
+     "body": "Write the one-page explainer — “What is an AI agent, and how is it different from a chatbot?” — that a small-business owner could understand. Keep it: you will reuse it with clients, and a cleaned-up version becomes portfolio piece number one.",
+     "links": []
+    }
+   ],
+   "concepts": [
+    {
+     "title": "Embedding",
+     "body": "Text turned into numbers, so a computer can find pieces of text with similar meanings. Embeddings are what make retrieval — and therefore RAG — possible."
+    },
+    {
+     "title": "RAG",
+     "body": "Retrieval-augmented generation: retrieve the right documents first, then answer from those sources — with citations."
+    },
+    {
+     "title": "Evaluation",
+     "body": "Testing answers properly: “it sounded right” is not a test. Phase 4 does this in earnest."
+    }
+   ],
+   "checklist": [
+    "I built a tiny RAG notebook over my own documents that answers with citations",
+    "I wrote the one-page explainer: “What is an AI agent, and how is it different from a chatbot?”",
+    "Phase 2 done: I can explain token, context window, embedding, RAG and hallucination without notes"
+   ],
+   "selfcheck": [
+    "What is an embedding used for?",
+    "How does RAG keep answers grounded in real documents?",
+    "Why is “it sounded right” not a test?"
+   ],
+   "why": "RAG — answer from real documents, not from the model's memory — is the most common first project businesses actually ask for. You now have a small one with your name on it."
+  },
+  {
+   "week": 8,
+   "title": "Agents Course — Units 1–2",
+   "phase": "Phase 3 — Agentic AI, the Core",
+   "phase_goal": "build agents, not just prompts. An agent plans, calls tools, observes results, and loops until a task is done — with limits, logging and a human checkpoint where it matters. This is the longest phase on purpose; it ends with four agent projects on GitHub.",
+   "deck": "Phase 3 begins: agent fundamentals, tools, and the loop — from the Hugging Face course and Microsoft's pattern lessons.",
+   "goal": "Agent fundamentals started, Project 1 underway.",
+   "sessions": [
+    {
+     "meta": "Learn · Main course",
+     "title": "Hugging Face AI Agents Course — Units 1–2",
+     "body": "Your main course for this phase: agent fundamentals, tools, and frameworks (smolagents, LlamaIndex, LangGraph), ending in a build-and-certify project. Free, including its certificates. Complete Units 1–2 across Weeks 8–9.",
+     "links": [
+      {
+       "label": "Open the HF Agents Course →",
+       "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+       "solid": true,
+       "free": "Free + certificate"
+      }
+     ]
+    },
+    {
+     "meta": "Learn · Patterns",
+     "title": "Microsoft — AI Agents for Beginners",
+     "body": "18 lessons with code: design patterns, tool use, RAG, multi-agent workflows and production notes. Complete the pattern and tool-use lessons alongside the Hugging Face units. (Reading is free; running samples needs an Azure account.)",
+     "links": [
+      {
+       "label": "Open AI Agents for Beginners →",
+       "url": "https://github.com/microsoft/ai-agents-for-beginners",
+       "solid": false,
+       "free": "Free · GitHub"
+      }
+     ]
+    },
+    {
+     "meta": "Build · Project 1 starts",
+     "title": "Tool-using single agent — first version",
+     "body": "Start Project 1: an agent that uses 2–3 real tools — for example web search, a calculator / spreadsheet, and a calendar or file tool — to complete a multi-step task. Add a max-steps limit and logging from the first version.",
+     "links": []
+    }
+   ],
+   "concepts": [
+    {
+     "title": "Agent vs chatbot",
+     "body": "A chatbot answers once. An agent plans, calls tools, observes results, and loops until a task is done — with limits, logging and a human checkpoint where it matters."
+    },
+    {
+     "title": "The loop (ReAct)",
+     "body": "Reason, act (call a tool), observe the result, repeat — and know when to stop. A max-steps limit is not optional: an agent that loops forever is both a bug and a bill."
+    },
+    {
+     "title": "Tools",
+     "body": "The real-world actions an agent can take: web search, a calculator or spreadsheet, a calendar or file tool. Tool calling, from Phase 2, is how the model asks for them."
+    }
+   ],
+   "checklist": [
+    "HF Agents Course Units 1–2 underway or done",
+    "Microsoft pattern + tool-use lessons read",
+    "Project 1 started: tools chosen, max-steps limit and logging in place"
+   ],
+   "selfcheck": [
+    "How is an agent different from a chatbot?",
+    "Walk through the loop: what are the steps, and what decides when it stops?"
+   ],
+   "why": "The loop is the whole difference between a demo and a system. Everything in Phase 3 is this loop, with better tools, memory and guardrails."
+  },
+  {
+   "week": 9,
+   "title": "Project 1: Tool-Using Single Agent",
+   "phase": "Phase 3 — Agentic AI, the Core",
+   "phase_goal": "build agents, not just prompts. An agent plans, calls tools, observes results, and loops until a task is done — with limits, logging and a human checkpoint where it matters. This is the longest phase on purpose; it ends with four agent projects on GitHub.",
+   "deck": "Finish the first of four projects: one agent, real tools, a multi-step task — on GitHub with a README a client can understand in two minutes.",
+   "goal": "Project 1 shipped: tool calling, planning loops, error handling — proven.",
+   "sessions": [
+    {
+     "meta": "Learn · Finish Units 1–2",
+     "title": "Hugging Face AI Agents Course",
+     "body": "Complete Units 1–2 this week if they spilled over, and keep going into the full course and its final project across the phase.",
+     "links": [
+      {
+       "label": "Open the HF Agents Course →",
+       "url": "https://huggingface.co/learn/agents-course/unit0/introduction",
+       "solid": true,
+       "free": "Free + certificate"
+      }
+     ]
+    },
+    {
+     "meta": "Build · Project 1",
+     "title": "Tool-using single agent",
+     "body": "Finish the agent: 2–3 real tools completing a multi-step task, max-steps limit, logging. Handle the errors you actually hit — error handling is part of what this project proves.",
+     "links": []
+    },
+    {
+     "meta": "Ship · Saturday",
+     "title": "GitHub + README",
+     "body": "Each project goes on GitHub with a short README: the problem, an architecture diagram, how to run it, what it costs to run, and one failure you fixed. READMEs are consulting work.",
+     "links": []
+    }
+   ],
+   "concepts": [
+    {
+     "title": "Planning loop",
+     "body": "The agent deciding its next step from what it just observed — and knowing when the task is done."
+    },
+    {
+     "title": "Error handling",
+     "body": "What the agent does when a tool fails or returns nonsense. In client work this is not polish; it is the product."
+    },
+    {
+     "title": "Logging",
+     "body": "The step-by-step record of what the agent did. Phase 4 turns this into tracing; start the habit now."
+    }
+   ],
+   "checklist": [
+    "Project 1 on GitHub with README: problem, diagram, how to run, cost, one failure fixed",
+    "Max-steps limit and logging working",
+    "I can demo the multi-step task end to end"
+   ],
+   "selfcheck": [
+    "What stops your agent from looping forever?",
+    "Show me a failure it hit — and what you changed."
+   ],
+   "why": "Project 1 proves tool calling, planning loops and error handling. It is also the agent Project 4 rebuilds in a second framework — build it like you'll meet it again."
+  },
+  {
+   "week": 10,
+   "title": "Project 2: RAG Agent Over Real Documents",
+   "phase": "Phase 3 — Agentic AI, the Core",
+   "phase_goal": "build agents, not just prompts. An agent plans, calls tools, observes results, and loops until a task is done — with limits, logging and a human checkpoint where it matters. This is the longest phase on purpose; it ends with four agent projects on GitHub.",
+   "deck": "Week 7's notebook grows up: an agent that answers only from a real document set, cites its sources, and knows when to say it doesn't know.",
+   "goal": "Project 2 shipped: embeddings, retrieval quality, grounding — proven.",
+   "sessions": [
+    {
+     "meta": "Build · Project 2",
+     "title": "RAG agent over real documents",
+     "body": "An agent that answers only from a real document set (manuals, policies, or your own notes), with citations and an “I don't have that in the sources” fallback. Test it with 10 questions, including 2 it should refuse.",
+     "links": []
+    },
+    {
+     "meta": "Ship · Saturday",
+     "title": "GitHub + README + test questions",
+     "body": "README as always — problem, diagram, how to run, cost, one failure fixed — plus the 10 test questions and how it did. Phase 4 scores this project properly; keep the questions.",
+     "links": []
+    }
+   ],
+   "concepts": [
+    {
+     "title": "Memory",
+     "body": "Short-term memory is what the agent holds during one task; long-term memory is what it keeps between tasks. Memory is also a security surface — what an agent remembers, it can leak or be tricked into using."
+    },
+    {
+     "title": "Grounding",
+     "body": "Answers tied to retrieved sources, with citations — and a refusal when the sources don't contain the answer."
+    },
+    {
+     "title": "Retrieval quality",
+     "body": "Whether the chunks you fetch are the right chunks. Most RAG failures are retrieval failures wearing a model costume."
+    }
+   ],
+   "checklist": [
+    "Project 2 on GitHub with README",
+    "Answers cite sources; the fallback fires when sources don't cover the question",
+    "Tested with 10 questions, including 2 it should refuse"
+   ],
+   "selfcheck": [
+    "How do you know an answer came from the documents and not the model's memory?",
+    "What does your agent say when the sources don't have it?"
+   ],
+   "why": "Document Q&A is the project businesses ask for first. A version that cites and refuses is the difference between a demo and something a client can trust."
+  },
+  {
+   "week": 11,
+   "title": "Project 3: Multi-Agent Workflow (+ Tiny MCP Server)",
+   "phase": "Phase 3 — Agentic AI, the Core",
+   "phase_goal": "build agents, not just prompts. An agent plans, calls tools, observes results, and loops until a task is done — with limits, logging and a human checkpoint where it matters. This is the longest phase on purpose; it ends with four agent projects on GitHub.",
+   "deck": "LangGraph week: stateful, controllable agents — plus the open standard clients will ask for by name, and a small team of agents with a human checkpoint.",
+   "goal": "Project 3 shipped: orchestration, hand-offs, human-in-the-loop — proven. Plus one tiny MCP server of your own.",
+   "sessions": [
+    {
+     "meta": "Learn · LangGraph",
+     "title": "LangChain Academy — Introduction to LangGraph",
+     "body": "Stateful, controllable agents in Python: state and memory, human-in-the-loop, deployment. 55 lessons, about 6 hours of video. Complete the course this week. (Only its separate certification exam is paid.)",
+     "links": [
+      {
+       "label": "Open Introduction to LangGraph →",
+       "url": "https://academy.langchain.com/courses/intro-to-langgraph",
+       "solid": true,
+       "free": "Free course"
+      }
+     ]
+    },
+    {
+     "meta": "Learn + Build · MCP",
+     "title": "Model Context Protocol — official docs",
+     "body": "The open standard itself, from the source. Complete the introduction and the server/client concepts — then build one tiny MCP server, as the plan asks.",
+     "links": [
+      {
+       "label": "Open the MCP docs →",
+       "url": "https://modelcontextprotocol.io",
+       "solid": false,
+       "free": "Free docs"
+      }
+     ]
+    },
+    {
+     "meta": "Build · Project 3",
+     "title": "Multi-agent workflow",
+     "body": "A small team — for example researcher → writer → reviewer — that produces a finished brief or report, with a human approval step before anything is “sent”. Build it in LangGraph or CrewAI. Ship with the usual README.",
+     "links": []
+    }
+   ],
+   "concepts": [
+    {
+     "title": "MCP",
+     "body": "The Model Context Protocol — the open standard for connecting agents to tools and data. An MCP server exposes tools and data in the standard way; an MCP client (your agent or app) connects and uses them. Clients will ask for MCP by name."
+    },
+    {
+     "title": "Orchestration",
+     "body": "Coordinating several agents: who does what, in what order, and where a human approves before anything leaves."
+    },
+    {
+     "title": "Human-in-the-loop",
+     "body": "A checkpoint where a person approves before the agent's work is sent or acted on. Phase 4 makes this a security habit."
+    }
+   ],
+   "checklist": [
+    "LangGraph course completed",
+    "One tiny MCP server built",
+    "Project 3 on GitHub with README; human approval step working"
+   ],
+   "selfcheck": [
+    "What does an MCP server do — and what does the client do?",
+    "Where does the human checkpoint sit in your workflow, and why there?"
+   ],
+   "why": "Multi-agent is where demos get impressive and systems get fragile. The human checkpoint is what makes yours sellable."
+  },
+  {
+   "week": 12,
+   "title": "Project 4: Same Agent, Second Framework",
+   "phase": "Phase 3 — Agentic AI, the Core",
+   "phase_goal": "build agents, not just prompts. An agent plans, calls tools, observes results, and loops until a task is done — with limits, logging and a human checkpoint where it matters. This is the longest phase on purpose; it ends with four agent projects on GitHub.",
+   "deck": "Comparison week: rebuild Project 1 in a different framework and write up what was framework and what was principle — the core future-proofing exercise in the whole plan.",
+   "goal": "Project 4 shipped: you are not locked to one vendor — proven.",
+   "sessions": [
+    {
+     "meta": "Learn · The comparison set",
+     "title": "CrewAI, AutoGen and AG2 — official docs",
+     "body": "The multi-agent approaches to compare with LangGraph. CrewAI: crews of role-playing agents inside controlled flows — introduction and first crew tutorial. AutoGen: Microsoft's original framework docs (Microsoft has archived AutoGen and points new users to its Agent Framework; the docs remain the reference). AG2: the community continuation — key concepts if you pick it for Project 4.",
+     "links": [
+      {
+       "label": "CrewAI docs →",
+       "url": "https://docs.crewai.com",
+       "solid": false,
+       "free": "Free docs"
+      },
+      {
+       "label": "AutoGen docs →",
+       "url": "https://microsoft.github.io/autogen",
+       "solid": false,
+       "free": "Free docs"
+      },
+      {
+       "label": "AG2 docs →",
+       "url": "https://docs.ag2.ai",
+       "solid": false,
+       "free": "Free docs"
+      }
+     ]
+    },
+    {
+     "meta": "Build · Project 4",
+     "title": "Same agent, second framework",
+     "body": "Rebuild Project 1 in a different framework (if Project 1 was LangGraph, use smolagents, CrewAI or AutoGen / AG2 — and vice versa). Write 300 words on what was framework and what was principle.",
+     "links": []
+    }
+   ],
+   "concepts": [
+    {
+     "title": "Frameworks",
+     "body": "Libraries that give you the loop, the state and the tool wiring so you don't build them from scratch. The principles outlive all of them. Learn one deeply; Project 4 proves you can move."
+    },
+    {
+     "title": "Guardrails & structured output",
+     "body": "Checks on what goes into and out of an agent: the exact shape of a tool's inputs and outputs, and rules that stop bad data or bad instructions from flowing through."
+    },
+    {
+     "title": "When NOT to use an agent",
+     "body": "A simple workflow or a single prompt is often cheaper and more reliable. Knowing when to say so is a consulting skill, not a concession."
+    }
+   ],
+   "checklist": [
+    "Project 4 on GitHub with README",
+    "300 words written: what was framework, what was principle",
+    "Phase 3 done: ReAct loop, memory, guardrails, MCP, and when NOT to use an agent — all owned"
+   ],
+   "selfcheck": [
+    "Why does Project 4 rebuild the same agent in a second framework?",
+    "When should you NOT use an agent at all?"
+   ],
+   "why": "Frameworks change; the loop, the tools and the guardrails don't. This week is how you prove — to yourself and to clients — that you learned principles, not a product."
+  },
+  {
+   "week": 13,
+   "title": "Security Audit (OWASP) + Cloud Agent Platforms",
+   "phase": "Phase 4 — Production Skills",
+   "phase_goal": "learn the things clients actually pay consultants for — security, evaluation, guardrails, deployment patterns, and cost control. A demo that cannot be trusted in production is not a sellable service.",
+   "deck": "Phase 4 is what clients pay for. Week 13: audit two of your own projects against the industry security list, fix real issues, and meet the three cloud agent platforms.",
+   "goal": "Two of your own projects checked against the OWASP list with real fixes committed; one agent deployed on a real cloud agent platform, notes comparing all three.",
+   "sessions": [
+    {
+     "meta": "Learn + Audit · OWASP",
+     "title": "OWASP Top 10 for LLM and GenAI",
+     "body": "The free official list and mitigations: prompt injection, sensitive-information disclosure, excessive agency, unbounded consumption, and more. Read all ten risks, then audit Projects 2 and 3 against the list and fix one issue in each.",
+     "links": [
+      {
+       "label": "Open the OWASP LLM Top 10 →",
+       "url": "https://genai.owasp.org/initiatives/top-10-for-llm-and-genai/",
+       "solid": true,
+       "free": "Free · official list"
+      }
+     ]
+    },
+    {
+     "meta": "Learn · Three platforms, deploy on one",
+     "title": "Bedrock Agents, Azure AI Foundry, Vertex AI Agent Builder",
+     "body": "Read the free getting-started docs for all three, deploy on one. Note: free tiers / trial credits are trial-only — production use is paid cloud usage, priced by the vendor.",
+     "links": [
+      {
+       "label": "Amazon Bedrock Agents docs →",
+       "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html",
+       "solid": false,
+       "free": "Free docs"
+      },
+      {
+       "label": "Azure AI Foundry Agent Service →",
+       "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/agents/overview",
+       "solid": false,
+       "free": "Free docs"
+      },
+      {
+       "label": "Vertex AI Agent Builder →",
+       "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/agent-builder/overview",
+       "solid": false,
+       "free": "Free docs"
+      }
+     ]
+    }
+   ],
+   "concepts": [
+    {
+     "title": "Prompt injection",
+     "body": "Text crafted to trick the model into altering its behaviour — ignoring its instructions or doing something it shouldn't. The attack can hide in a user message or inside a document the agent reads."
+    },
+    {
+     "title": "Sensitive-information disclosure",
+     "body": "The application — or the model — revealing information it should not: private data, other users' content, or internal details. What an agent can access, it can potentially repeat."
+    },
+    {
+     "title": "Excessive agency",
+     "body": "An LLM-based system granted too much agency: too many tools, too much permission, too little human checking. The fix is the Phase 1 habit at agent scale — least privilege, plus a human checkpoint where it matters."
+    },
+    {
+     "title": "Unbounded consumption",
+     "body": "No limits on how much the system can consume — calls, tokens, compute. An agent that loops forever is both a bug and a bill; step and token limits are a security control, not just a cost one."
+    },
+    {
+     "title": "Deployment pattern",
+     "body": "How an agent reaches real users on a cloud platform. Free tiers and trial credits are trial-only; production use is paid cloud usage."
+    }
+   ],
+   "checklist": [
+    "Security checklist applied to Projects 2 and 3, one fix committed in each",
+    "One agent deployed on a real cloud agent platform",
+    "Notes comparing all three platforms; deployment diagram with guardrails and human checkpoints marked"
+   ],
+   "selfcheck": [
+    "What is prompt injection — and where can the attack hide?",
+    "What makes agency “excessive”?"
+   ],
+   "why": "A demo that cannot be trusted in production is not a sellable service. This week is where your projects become services."
+  },
+  {
+   "week": 14,
+   "title": "Evaluation Set + Cost Note",
+   "phase": "Phase 4 — Production Skills",
+   "phase_goal": "learn the things clients actually pay consultants for — security, evaluation, guardrails, deployment patterns, and cost control. A demo that cannot be trusted in production is not a sellable service.",
+   "deck": "Prove it works and state what it costs: a scored test set for your RAG agent, tracing on a real run, and a one-page cost note a client could read.",
+   "goal": "A scored test set for your RAG agent — proof of quality, not just opinion — and a one-page cost note: what one run costs, and how you made it cheaper.",
+   "sessions": [
+    {
+     "meta": "Build · Evaluation",
+     "title": "LangSmith tracing + RAGAS scoring",
+     "body": "LangSmith: free tier for tracing and evaluating LangChain / LangGraph agents (check current free-tier limits). RAGAS: free open-source docs for evaluating RAG — faithfulness, answer relevance, context precision. Add 10 test questions with expected answers to Project 2 and score it.",
+     "links": [
+      {
+       "label": "LangSmith docs →",
+       "url": "https://docs.smith.langchain.com",
+       "solid": true,
+       "free": "Free tier"
+      },
+      {
+       "label": "RAGAS docs →",
+       "url": "https://docs.ragas.io",
+       "solid": false,
+       "free": "Free · open source"
+      }
+     ]
+    },
+    {
+     "meta": "Build · Cost and latency",
+     "title": "Log it, then make it cheaper",
+     "body": "No course needed — do the work: log tokens, latency and cost per run for each project; try a smaller model, shorter context, and caching on one project and record the trade-off. Write it as a one-page “cost note” a client could read.",
+     "links": []
+    }
+   ],
+   "concepts": [
+    {
+     "title": "Evaluation",
+     "body": "Testing an agent with a fixed set of questions, expected answers, and scores. For RAG, RAGAS measures faithfulness (does the answer stick to the sources?), answer relevance, and context precision (did retrieval bring back the right chunks?)."
+    },
+    {
+     "title": "Observability & tracing",
+     "body": "Seeing inside a run. A trace is the step-by-step record of what an agent did — which tools it called, with what, and what came back. Without traces, debugging is guesswork."
+    },
+    {
+     "title": "Cost & latency control",
+     "body": "Log tokens, latency and cost per run for every project. Then the plan's three levers: a smaller model, shorter context, and caching — recorded in a one-page cost note."
+    },
+    {
+     "title": "The consultant's habit",
+     "body": "For every agent, answer four questions in writing: What can it access? What can it do without a human? How do we know it is right? What does one run cost? If you cannot answer all four, it is not production-ready."
+    }
+   ],
+   "checklist": [
+    "Evaluation set (questions + expected answers + scores) for my RAG agent",
+    "Tracing set up on one agent; a full run inspected",
+    "Cost note: cost per task, and two ways I reduced it",
+    "Phase 4 deliverables complete: security checklist, evaluation set, deployment diagram, cost note"
+   ],
+   "selfcheck": [
+    "Ask the consultant's four questions about one of your own agents. Can you answer all four in writing?",
+    "How do you evaluate a RAG agent properly — what do you need before you can score it?",
+    "Name two levers that can cut an agent's running cost."
+   ],
+   "why": "“It sounded right” is not a test, and “it costs something” is not a quote. Scores and a cost per run are what turn your work into something a client can buy."
+  },
+  {
+   "week": 15,
+   "title": "Portfolio + Two Niche Demos",
+   "phase": "Phase 5 — Become a Consultant",
+   "phase_goal": "turn skills into a credible first offer. Clients hire proof and clarity, not course lists.",
+   "deck": "Phase 5 turns skills into a credible first offer. Week 15: the public portfolio, one starter niche, and two demos aimed at it.",
+   "goal": "A public portfolio and two demos aimed at one clear niche.",
+   "sessions": [
+    {
+     "meta": "Build · Portfolio",
+     "title": "GitHub portfolio: pin Projects 1–4",
+     "body": "Pin Projects 1–4, each with its README, diagram, cost note and evaluation results. Add your Phase 2 plain-English explainer.",
+     "links": [
+      {
+       "label": "Open GitHub →",
+       "url": "https://github.com",
+       "solid": true,
+       "free": "Free · your portfolio home"
+      }
+     ]
+    },
+    {
+     "meta": "Decide · Starter niche",
+     "title": "Pick one niche",
+     "body": "Small-business automation is a good first niche — owners feel the pain, scopes stay small, and results are easy to show. Other good starters: support inbox triage, document Q&A for a trade or profession, lead follow-up, or internal knowledge search.",
+     "links": []
+    },
+    {
+     "meta": "Build · Two demos",
+     "title": "Demos aimed at that niche",
+     "body": "For example (1) a document Q&A agent over sample invoices / manuals, and (2) an inbox / enquiry triage agent with human approval before replying. Use fictional or your own data only — never a real business's private data in a public demo.",
+     "links": []
+    }
+   ],
+   "concepts": [
+    {
+     "title": "Portfolio",
+     "body": "Your proof, in public: Projects 1–4 pinned, each README with the problem, a diagram, how to run it, what it costs, one failure you fixed — plus your Phase 2 explainer."
+    },
+    {
+     "title": "Niche",
+     "body": "One audience you aim your demos at, instead of “anyone with a problem”. A niche's owners feel a specific pain, scopes stay small, and results are easy to show."
+    }
+   ],
+   "checklist": [
+    "Projects 1–4 pinned with READMEs, diagrams, cost notes, evaluation results",
+    "Phase 2 explainer in the portfolio",
+    "One starter niche picked",
+    "Two demos built for that niche, fictional or own data only"
+   ],
+   "selfcheck": [
+    "What belongs in every project README in your portfolio?",
+    "Why does the plan insist on one starter niche instead of “any business”?"
+   ],
+   "why": "This is the moment your learning turns into something a client can look at and judge. Clients hire proof and clarity, not course lists."
+  },
+  {
+   "week": 16,
+   "title": "One-Page Pilot Offer + Build-in-Public Summary",
+   "phase": "Phase 5 — Become a Consultant",
+   "phase_goal": "turn skills into a credible first offer. Clients hire proof and clarity, not course lists.",
+   "deck": "The finish line: discovery, scoping and ROI basics, a one-page scoped pilot offer ready for a first client, and your 16 weeks published in public.",
+   "goal": "A one-page scoped pilot offer, ready to put in front of a first client.",
+   "sessions": [
+    {
+     "meta": "Learn · Discovery, scoping, ROI",
+     "title": "Free material: YouTube + partner learning",
+     "body": "Learn free on YouTube and vendor partner-learning pages: search for “discovery call”, “scope of work”, and “AI ROI” — all have free material on framing a problem, estimating time saved, and pricing a pilot.",
+     "links": [
+      {
+       "label": "Search YouTube: discovery call →",
+       "url": "https://www.youtube.com/results?search_query=discovery+call+consulting",
+       "solid": true,
+       "free": "Free"
+      },
+      {
+       "label": "Search YouTube: scope of work →",
+       "url": "https://www.youtube.com/results?search_query=scope+of+work+consulting",
+       "solid": false,
+       "free": "Free"
+      },
+      {
+       "label": "Search YouTube: AI ROI →",
+       "url": "https://www.youtube.com/results?search_query=AI+ROI+small+business",
+       "solid": false,
+       "free": "Free"
+      }
+     ]
+    },
+    {
+     "meta": "Ship · The pilot offer",
+     "title": "Write your one-page pilot offer",
+     "body": "The problem, what you will build in 2–3 weeks, what the client must provide, how success will be measured, what it will not do, and a fixed next step. Price is your decision — this plan does not invent one for you.",
+     "links": [
+      {
+       "label": "The Free Learning Plan (PDF) →",
+       "url": "https://dtbrief.com/plans/agentic-ai-cloud-consultant.pdf",
+       "solid": false,
+       "free": "The companion plan"
+      },
+      {
+       "label": "The plan page →",
+       "url": "https://dtbrief.com/plans/agentic-ai-cloud-consultant.html",
+       "solid": false,
+       "free": "Episode 1 page"
+      }
+     ]
+    },
+    {
+     "meta": "Ship · Build in public",
+     "title": "Publish your 16-week summary",
+     "body": "Publish your build-in-public summary: what you built over 16 weeks, with links. Share it in one community where your niche actually gathers.",
+     "links": []
+    },
+    {
+     "meta": "Optional · Paid",
+     "title": "One associate-level certification exam — only when ready",
+     "body": "The only paid item in this plan: typically about $150–$300 depending on vendor and level, paid to the vendor. Not required to start. Take it only if target clients or job ads in your niche ask for it, and only after your portfolio is done. Free prep is in Phase 1.",
+     "links": []
+    }
+   ],
+   "concepts": [
+    {
+     "title": "Discovery",
+     "body": "The conversation before any building: learning the client's real problem well enough to frame it — what it costs them, in time or money, and what “fixed” would look like."
+    },
+    {
+     "title": "Scoping & the pilot offer",
+     "body": "Writing down exactly what a small first engagement — a pilot — will and won't do. Six parts: the problem; what you will build in 2–3 weeks; what the client must provide; how success will be measured; what it will not do; a fixed next step."
+    },
+    {
+     "title": "ROI",
+     "body": "Return on investment, in plain words: what the client gains versus what it costs — the time a build saves, set against what the pilot costs."
+    }
+   ],
+   "checklist": [
+    "One-page pilot offer written: problem, 2–3 week build, client inputs, success measure, exclusions, fixed next step",
+    "Build-in-public summary published with links, shared in one niche community",
+    "Finish line: I can deploy and secure a small workload with billing alerts and least-privilege access",
+    "I can explain LLMs, RAG, agents and MCP in plain English, without jargon",
+    "Four agent projects on GitHub, across two frameworks, with READMEs and diagrams",
+    "OWASP LLM Top 10 applied to my own work, real issues fixed",
+    "I can evaluate an agent with a test set and state its cost per run",
+    "Two demos aimed at one niche, and a one-page scoped pilot offer",
+    "I know when to recommend not building an agent — and can say why"
+   ],
+   "selfcheck": [
+    "Name the six parts of the one-page pilot offer.",
+    "Is the certification exam required to start? When would you take it?"
+   ],
+   "why": "A clear, small, well-scoped offer is what turns “I learned AI” into paid work. Sixteen weeks ago this was a plan. Now it's proof, clarity, and a first offer."
+  }
+ ]
+}

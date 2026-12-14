@@ -52,6 +52,16 @@ EPISODES = [
 ]
 
 # Phase wording from plans/agentic-ai-cloud-consultant.html.
+PHASE_WEEKS = [(1, 4), (5, 7), (8, 12), (13, 14), (15, 16)]
+WEEK_TITLES = {}
+try:
+    import json as _json
+    WEEK_TITLES = {w["week"]: w["title"] for w in _json.load(
+        open(os.path.join(BASE, "tools", "paths-weeks.json"),
+             encoding="utf-8"))["weeks"]}
+except Exception:
+    WEEK_TITLES = {}
+
 PHASES = [
     ("Cloud foundations", "Weeks 1&ndash;4",
      "Compute, storage, networking, identity and access management "
@@ -94,6 +104,7 @@ PATHS_CSS = """
       .path-phase .num { font-family: "IBM Plex Mono", monospace; font-weight: 700; color: var(--accent); font-size: 16px; }
       .path-phase b { display: block; font-size: 15.5px; margin-bottom: 2px; }
       .path-phase .weeks { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+      .path-phase p.path-weeklinks { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; line-height: 1.9; }
       .path-phase p { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); margin: 4px 0 0; }
 """
 
@@ -234,12 +245,18 @@ def build_paths():
     article += ['        <h2><span class="num">5</span> The five '
                 'phases</h2>', '']
     for i, (name, weeks, text) in enumerate(PHASES, 1):
+        lo, hi = PHASE_WEEKS[i - 1]
+        week_links = " &middot; ".join(
+            '<a href="week-%d/">Week %d: %s</a>'
+            % (n, n, WEEK_TITLES.get(n, ""))
+            for n in range(lo, hi + 1))
         article += [
             '        <div class="path-phase">',
             '          <span class="num">%d</span>' % i,
             '          <div><b>%s</b> '
-            '<span class="weeks">%s</span><p>%s</p></div>'
-            % (name, weeks, text),
+            '<span class="weeks">%s</span><p>%s</p>'
+            '<p class="path-weeklinks">%s</p></div>'
+            % (name, weeks, text, week_links),
             '        </div>']
     article += ['',
                 '        <p style="margin-top:20px;">New episodes land '
