@@ -489,6 +489,20 @@ def build_index(registry):
                 '          <span class="dot" aria-hidden="true"></span>',
                 '          <span>Updated every weekday</span>',
                 '        </div>',
+                '',
+                # Learning Paths (Pepe, Dec 14, 2026): public agentic-AI
+                # journey section, linked from Learning Center.
+                '        <section class="latest-lesson" '
+                'aria-label="Learning Paths">',
+                '          <span class="w-label">Learning Paths</span>',
+                '          <h2><a href="../paths/"><strong>Learning '
+                'Agentic AI, in Public</strong></a></h2>',
+                '          <p>My 16-week path to cloud consultant in '
+                'agentic AI &mdash; the plan, the study guide, the '
+                'videos, and my progress. Free resources only.</p>',
+                '          <a class="read-latest" href="../paths/">'
+                'Follow the path &rarr;</a>',
+                '        </section>',
                 '']
     # Grouped by topic (Dec 12, 2026): newest first inside each group.
     topics = lesson_topics()

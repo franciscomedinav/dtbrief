@@ -23,6 +23,8 @@ for p in lessons:
 entries.append(("/archive.html", newest, "daily", "0.5"))
 # Glossary (Dec 14, 2026): one defined term per lesson.
 entries.append(("/glossary/", newest, "weekly", "0.7"))
+# Learning Paths (Dec 14, 2026): agentic-AI journey section.
+entries.append(("/paths/", newest, "weekly", "0.7"))
 # Subscribe page (Dec 12, 2026): the newsletter offer page.
 entries.append(("/subscribe/", newest, "weekly", "0.7"))
 entries.append(("/breaking/", newest, "weekly", "0.6"))

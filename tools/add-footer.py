@@ -87,6 +87,7 @@ def footer_html(prefix):
             <a href="{p}breaking/">Breaking News archive</a>
             <a href="{p}learn/">Learning Center</a>
             <a href="{p}glossary/">Glossary</a>
+            <a href="{p}paths/">Learning Paths</a>
             <a href="{p}standards.html">How we pick stories</a>
           </div>
           <div>
@@ -118,7 +119,10 @@ OLD_FOOTER = re.compile(r'<footer>\s*<div class="footer-inner">.*?</div>\s*</foo
 BLOCK_RE = re.compile(r'<!-- site-footer -->.*?<!-- /site-footer -->', re.S)
 
 targets = []
-for pat in ["*.html", "breaking/index.html", "posts/*.html", "learn/*.html", "sections/*.html"]:
+for pat in ["*.html", "breaking/index.html", "posts/*.html", "learn/*.html", "sections/*.html",
+            "glossary/index.html", "paths/index.html", "takes/*.html", "events/*.html",
+            "from-the-source/index.html", "newsroom/index.html", "subscribe/index.html",
+            "plans/*.html"]:
     targets.extend(glob.glob(os.path.join(ROOT, pat)))
 targets = sorted(set(t for t in targets if os.path.basename(t) != "404.html"))
 
