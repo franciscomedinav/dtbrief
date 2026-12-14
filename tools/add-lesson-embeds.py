@@ -33,7 +33,7 @@ EMBED = """        <!-- lesson-video -->
 """
 
 # Anchor: end of the byline block (the byline div closes, then hero figure).
-BYLINE_END = re.compile(r'(<div class="byline">.*?</div>\n)', re.S)
+BYLINE_END = re.compile(r'(<!-- /byline -->\n|<div class="byline">.*?</div>\n)', re.S)
 
 
 def main():
