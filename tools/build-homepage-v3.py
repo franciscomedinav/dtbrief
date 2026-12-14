@@ -169,8 +169,8 @@ def head(data):
       rel="stylesheet"
     />
   <script>(function(){{try{{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261213-6" />
-    <script src="/assets/v3.js?v=20261213-6" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261213-7" />
+    <script src="/assets/v3.js?v=20261213-7" defer></script>
   </head>"""
 
 
@@ -478,14 +478,28 @@ def takes_section():
           <h2 class="sr-sec-title">The Editor&rsquo;s Take</h2>
           <span class="sr-sec-note"><a href="takes/">ALL TAKES &rarr;</a></span>
         </div>
-        <div class="sr-lesson-main">
+        <div class="sr-take-grid">
+        <div class="sr-lesson-main sr-take-main">
           <div class="sr-prov">
             <span class="sr-src">The document · {esc(doc['author'])}</span>
             <span class="sr-spot">{esc(tk['date_label'])}</span>
           </div>
-          <h3>{esc(tk['headline'])}</h3>
-          <p>{esc(tk['dek'])}</p>
+          <div class="sr-take-text">
+            <h3>{esc(tk['headline'])}</h3>
+            <p>{esc(tk['dek'])}</p>
+          </div>
           <a class="sr-btn-signal" href="{url}">Read the take</a>
+        </div>
+        <aside class="sr-editor-card">
+          <img src="/assets/francisco-medina.jpg" alt="Francisco Medina" width="128" height="128" loading="lazy">
+          <div>
+            <div class="sr-editor-eyebrow">The Editor</div>
+            <h3>Francisco Medina</h3>
+            <div class="sr-editor-role">Editor, Daily Tech Briefing</div>
+            <p class="sr-editor-bio">25+ years in IT. Born in Puerto Plata, Dominican Republic, living in New Jersey. A name on every story.</p>
+            <a href="newsroom/">Meet the editor &rarr;</a>
+          </div>
+        </aside>
         </div>
       </section>"""
 
