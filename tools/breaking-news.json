@@ -1,6 +1,25 @@
 {
   "items": [
     {
+      "date": "2026-12-14",
+      "date_label": "Monday, December 14, 2026",
+      "time_label": "12:41 PM ET",
+      "headline": "AI hacking wave hits NASA, Energy Department and nearly 80 agencies",
+      "summary": "An AI-powered hacking wave hit NASA, the Department of Energy, the Patent Office and nearly 80 other federal, state and local agencies through a recently disclosed Microsoft IIS vulnerability, Reuters reported, with victims including Oak Ridge National Laboratory and the Nevada National Security Site. Hackers' data shows NASA credentials and mailbox files were stolen; the severity of the breaches has not yet been ascertained.",
+      "live": true,
+      "links": [
+        {
+          "href": "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/",
+          "label": "Reuters report"
+        },
+        {
+          "href": "breaking/",
+          "label": "Past breaking news",
+          "site": true
+        }
+      ]
+    },
+    {
       "date": "2026-12-07",
       "date_label": "Monday, December 7, 2026",
       "headline": "State Department payment system SHIFTS shut down after hack",
