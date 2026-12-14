@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-11T13:07:03+00:00",
+ "generated_at": "2026-12-14T13:07:04+00:00",
  "latest_run": "2026-12-11-daily",
  "today": {
-  "date": "2026-12-11",
-  "ep": 58,
+  "date": "2026-12-14",
+  "ep": 60,
   "kind": "daily",
-  "title": "Microsoft's neuralese warning, Anthropic's secret language & Amodei's Person of the Year",
-  "duration": "11:24",
-  "qc_dev": 19.2,
-  "spotify": "https://open.spotify.com/episode/5wESeA7UPIWxbtq34pbpqz",
-  "post": "https://dtbrief.com/posts/2026-12-11-microsoft-neuralese-warning.html",
+  "title": "Astra sees and hears, a Riemann proof claim & WhatsApp cuts rivals",
+  "duration": "11:58",
+  "qc_dev": 18.8,
+  "spotify": "https://open.spotify.com/episode/3x7BlCR50gypfH3qyo69hS",
+  "post": "https://dtbrief.com/posts/2026-12-14-openai-gpt-63-astra.html",
   "lesson": {
-   "title": "Neuralese, Explained: The Machine Language Humans Can't Read",
-   "url": "https://dtbrief.com/learn/2026-12-11-neuralese-explained.html"
+   "title": "Native Multimodality, Explained: How a Model Learns to See and Hear for Itself",
+   "url": "https://dtbrief.com/learn/2026-12-14-native-multimodality-explained.html"
   }
  },
  "floor": [
@@ -436,6 +436,31 @@
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-14",
+   "ep": 60,
+   "kind": "daily",
+   "title": "Astra sees and hears, a Riemann proof claim & WhatsApp cuts rivals",
+   "duration": "11:58",
+   "qc_dev": 18.8,
+   "spotify": "https://open.spotify.com/episode/3x7BlCR50gypfH3qyo69hS",
+   "post": "https://dtbrief.com/posts/2026-12-14-openai-gpt-63-astra.html",
+   "lesson": {
+    "title": "Native Multimodality, Explained: How a Model Learns to See and Hear for Itself",
+    "url": "https://dtbrief.com/learn/2026-12-14-native-multimodality-explained.html"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "ep": 59,
+   "kind": "daily",
+   "title": "Weekly Recap: Nvidia's reckoning, neuralese & the merger that died",
+   "duration": "11:23",
+   "qc_dev": null,
+   "spotify": "https://open.spotify.com/episode/4KiHyGR7Q7Ve2JV8dwnChD",
+   "post": "https://dtbrief.com/posts/2026-12-12-weekly-recap.html",
+   "lesson": null
+  },
   {
    "date": "2026-12-11",
    "ep": 58,
