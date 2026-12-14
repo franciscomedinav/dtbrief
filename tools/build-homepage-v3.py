@@ -246,11 +246,11 @@ def masthead(data):
       <nav class="sr-mainnav" aria-label="Site">
         <a href="index.html" class="sr-active" aria-current="page">Briefing</a>
         <a href="learn/">Learning Center</a>
-        <a href="glossary/">Glossary</a>
-        <a href="events/">Events</a>
-        <a href="from-the-source/">From the Source</a>
         <a href="takes/">Editor&rsquo;s Take</a>
         <a href="newsroom/">Newsroom</a>
+        <a href="from-the-source/">From the Source</a>
+        <a href="events/">Events</a>
+        <a href="glossary/">Glossary</a>
         <a href="archive.html">Archive</a>
         <button class="sr-searchbtn" type="button" aria-expanded="false" aria-controls="sr-searchrow">{SEARCH_SVG}&nbsp;Search</button>
       </nav>

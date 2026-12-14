@@ -187,11 +187,11 @@ SCRIPT = """<script>
 MAINNAV = [
     ("main-briefing", "Briefing", "index.html"),
     ("main-learn", "Learning Center", "learn/"),
-    ("main-glossary", "Glossary", "glossary/"),
-    ("main-events", "Events", "events/"),
-    ("main-source", "From the Source", "from-the-source/"),
     ("main-takes", "Editor's Take", "takes/"),
     ("main-newsroom", "Newsroom", "newsroom/"),
+    ("main-source", "From the Source", "from-the-source/"),
+    ("main-events", "Events", "events/"),
+    ("main-glossary", "Glossary", "glossary/"),
     ("main-archive", "Archive", "archive.html"),
 ]
 PRIMARY_ACTIVE = {"learn": "main-learn", "glossary": "main-glossary", "events": "main-events",
