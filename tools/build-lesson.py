@@ -42,6 +42,14 @@ EXTRA_CSS = """
       .figure { margin: 28px 0; }
       .figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); }
       .figure figcaption { font-size: 13.5px; color: var(--ink-faint); margin-top: 10px; line-height: 1.5; }
+      .figure a { display: block; text-decoration: none; }
+      .latest-lesson { border: 1px solid var(--accent); border-radius: 14px; background: var(--accent-soft); padding: 18px 20px; margin: 24px 0 4px; }
+      .latest-lesson .w-label { display: block; margin-bottom: 6px; font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+      .latest-lesson h2 { font-family: "Sora", sans-serif; font-size: 23px; line-height: 1.3; margin: 0 0 8px; }
+      .latest-lesson h2 a { color: var(--ink); text-decoration: none; }
+      .latest-lesson h2 a:hover { text-decoration: underline; }
+      .latest-lesson p { font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 10px; }
+      .latest-lesson .read-latest { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; }
       .loop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
       .loop-step { background: var(--accent-soft); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; }
       .loop-step .loop-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--chip-bg); color: var(--chip-ink); font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
@@ -447,12 +455,34 @@ def build_index(registry):
                '&mdash; no jargon, no hype, just what it is, how it works, '
                'and why it matters. Browse by topic below.</p>',
                '']
+    # Latest lesson up top (Pepe, Dec 14, 2026): today's lesson used to
+    # sit buried in its topic group with an unlinked hero — clicking
+    # Learning Center showed no obvious today's post. Linked title
+    # block + linked hero, before the topic sections.
+    article += ['        <section class="latest-lesson" '
+                'aria-label="Today&rsquo;s lesson">',
+                '          <span class="w-label">Today&rsquo;s lesson '
+                '&middot; %s &middot; %s</span>'
+                % (latest["date_long"], latest["read_time"]),
+                '          <h2><a href="%s.html"><strong>%s</strong></a></h2>'
+                % (latest["slug"], latest["title"]),
+                '          <p>%s</p>' % latest["deck_short"],
+                '          <a class="read-latest" href="%s.html">'
+                'Read today&rsquo;s lesson &rarr;</a>' % latest["slug"],
+                '        </section>',
+                '']
     hero = latest.get("hero")
     if hero:
         hero = dict(hero)
         hero["alt"] = hero.get("index_alt", hero["alt"])
         hero["caption"] = hero.get("index_caption", hero["caption"])
-        article.append(figure_html(hero))
+        fig = figure_html(hero)
+        fig = fig.replace('<figure class="figure">',
+                          '<figure class="figure">\n'
+                          '          <a href="%s.html">' % latest["slug"], 1)
+        fig = fig.replace('</figcaption>',
+                          '</figcaption>\n          </a>', 1)
+        article.append(fig)
         article.append('')
     article += ['        <div class="byline">',
                 '          <span class="who">Daily Tech Briefing</span>',
