@@ -64,6 +64,7 @@ def footer_html(prefix):
           <nav class="site-footer-links" aria-label="Footer">
             <a href="{p}index.html">Briefing</a>
             <a href="{p}learn/">Learning Center</a>
+            <a href="{p}glossary/">Glossary</a>
             <a href="{p}events/">Events</a>
             <a href="{p}from-the-source/">From the Source</a>
             <a href="{p}newsroom/">Newsroom</a>
@@ -85,6 +86,7 @@ def footer_html(prefix):
             <a href="{p}archive.html">Archive</a>
             <a href="{p}breaking/">Breaking News archive</a>
             <a href="{p}learn/">Learning Center</a>
+            <a href="{p}glossary/">Glossary</a>
             <a href="{p}standards.html">How we pick stories</a>
           </div>
           <div>

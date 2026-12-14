@@ -187,13 +187,14 @@ SCRIPT = """<script>
 MAINNAV = [
     ("main-briefing", "Briefing", "index.html"),
     ("main-learn", "Learning Center", "learn/"),
+    ("main-glossary", "Glossary", "glossary/"),
     ("main-events", "Events", "events/"),
     ("main-source", "From the Source", "from-the-source/"),
     ("main-takes", "Editor's Take", "takes/"),
     ("main-newsroom", "Newsroom", "newsroom/"),
     ("main-archive", "Archive", "archive.html"),
 ]
-PRIMARY_ACTIVE = {"learn": "main-learn", "events": "main-events",
+PRIMARY_ACTIVE = {"learn": "main-learn", "glossary": "main-glossary", "events": "main-events",
                   "source": "main-source",
                   "takes": "main-takes",
                   "latest": "main-archive"}
@@ -397,6 +398,8 @@ def active_for(rel, topics):
         return topics.get(parts[1])
     if parts[0] == "learn":
         return "learn"
+    if parts[0] == "glossary":
+        return "glossary"
     if parts[0] == "breaking":
         return "breaking"
     if parts[0] == "events":
@@ -415,7 +418,7 @@ def targets():
     out = []
     for pat in ["*.html", "breaking/index.html", "posts/*.html",
                 "learn/*.html", "sections/*.html", "events/*.html",
-                "takes/*.html", "from-the-source/*.html",
+                "takes/*.html", "from-the-source/*.html", "glossary/index.html",
                 "newsroom/*.html", "plans/*.html"]:
         out.extend(glob.glob(os.path.join(ROOT, pat)))
     # 404.html is a standalone page (no masthead/nav) — same exclusion as

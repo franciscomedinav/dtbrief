@@ -551,7 +551,8 @@ def regen_sitemap_feed():
     the lesson lands, closes the gap at the source. The step-10 push
     should include sitemap.xml and feed.xml."""
     here = os.path.dirname(os.path.abspath(__file__))
-    for script in ("build-sitemap.py", "build-feed.py"):
+    for script in ("build-glossary.py", "build-sitemap.py",
+                   "build-feed.py"):
         subprocess.run([sys.executable, os.path.join(here, script)],
                        check=True)
 
