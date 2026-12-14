@@ -2,6 +2,30 @@
  "note": "DTBrief 'The Editor's Take' registry (Pepe, Dec 5, 2026). One entry per take; build-takes.py generates dtbrief.com/takes/ from this file, and build-homepage-v3.py surfaces the newest take on the homepage. Format: a notable letter, essay or report — and the editor's answer to it, in the editor's own first-person voice (do NOT polish the body into generic commentary). Fields: slug (YYYY-MM-DD-name), date + date_label, headline, dek, document {author, title, kind, summary, url}, linkedin_url (the discussion thread, or null), body (paragraphs of plain text; bare URLs are linkified by the builder).",
  "takes": [
   {
+   "slug": "2026-12-14-brad-smith-ai-safety",
+   "date": "2026-12-14",
+   "date_label": "December 14, 2026",
+   "headline": "Microsoft Just Asked Congress to Regulate AI. Read the Fine Print Before You Cheer.",
+   "dek": "Brad Smith says AI is slipping beyond our control and the sector won't save itself. He's right. The question is who the rules he wants would actually land on.",
+   "document": {
+    "author": "Brad Smith",
+    "title": "AI safety can't wait",
+    "kind": "A post and white paper from Microsoft's president and vice chair (Official Microsoft Blog, December 8, 2026)",
+    "summary": "Microsoft's president published a post and a white paper on December 8 asking Congress to pass AI safety legislation in the first half of 2027: legal limits on the most dangerous capabilities, government evaluations of frontier models with the power to halt a release, know-your-customer checks at cloud providers, incident response, and international coordination.",
+    "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
+   },
+   "linkedin_url": null,
+   "body": [
+    "I run agents every morning. They read the overnight news, they draft, they build the site, they publish. I check their work the way you'd check a new hire who is fast and confident and occasionally wrong in ways that sound right. So when Brad Smith, Microsoft's president, writes that AI is slipping beyond our control, I don't read that as a headline. I read it as a job description I already have.",
+    "His document is not a press release. It's a post and a white paper, published December 8, and the ask is specific: Congress should pass AI safety legislation in the first half of 2027. Legal limits on the most dangerous capabilities. Government evaluations of frontier models before release, with real authority to halt or delay one. Cloud providers required to know who is buying serious compute. Incident response that exists before the incident. And rules that line up across countries instead of fifty different regimes.",
+    "The part I keep coming back to is his admission that the sector will not save itself. Not because the people in it are villains. Because nobody in it can afford to be first to slow down. I wrote about that last week with Zarkesh's letter, from inside Anthropic. Smith is saying the same thing from the other end of the industry, in a suit, with a white paper. When the ex-researcher and the Microsoft president land on the same diagnosis in the same month, I pay attention.",
+    "He also says something that hit home for a different reason: agents should be governed like potential insider risks. Each one with its own identity, explicit permissions, controls that sit outside the model. That's not abstract for me. That's Tuesday. If my agents can't be trusted with a publish button without a check, I have no trouble believing a frontier lab's agents need the same treatment at a scale I can't imagine.",
+    "Now the part where I slow down. Microsoft is a cloud provider. Know-your-customer checks at cloud providers, government evaluations that only the biggest labs can staff for, compliance regimes with real legal departments — every one of those lands softest on the companies that already have the infrastructure. Smith knows this. He even says the evaluation requirement shouldn't fall on open-weight models or smaller developers, and I'll give him credit for writing that down. But a sentence in a white paper is not a line in a law. The whole fight, when Congress actually writes this, will be over where \"the frontier\" starts. Set that line wrong and safety law becomes a moat: the giants get regulated, which they can afford, and everybody building underneath them gets priced out of building at all.",
+    "I'm not against the law. Voluntary promises have had their run, and the results are in his paper. I just don't want the cure written by the biggest patient in the hospital.",
+    "So yes, Congress should act in 2027. And the first question I want answered isn't whether. It's where the line is, and who drew it."
+   ]
+  },
+  {
    "slug": "2026-12-07-zarkesh-anthropic-letter",
    "date": "2026-12-07",
    "date_label": "December 7, 2026",
