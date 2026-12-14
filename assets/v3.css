@@ -166,6 +166,43 @@ body.sr-home .sr-statusbar a:hover, .sr-statusbar a:hover { color: var(--sr-sign
   .sr-statusbar a[href*="DTBRIEF20"] { animation: none; }
 }
 
+/* Breaking News strip (Pepe approved Dec 14, 2026): thin strip in the
+   promo-strip spot, above the affiliate strip, same blink effect with a
+   coral/red glow. Rendered by build-homepage-v3.py only when
+   tools/breaking-news.json has a live:true item; absent otherwise. */
+.sr-breaking-strip { border-bottom-color: var(--sr-coral); }
+.sr-breaking-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--sr-coral); flex: none;
+  box-shadow: 0 0 0 0 rgba(255, 90, 60, .55);
+  animation: sr-breaking-pulse 1.6s infinite;
+}
+@keyframes sr-breaking-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 90, 60, .5); }
+  70% { box-shadow: 0 0 0 9px rgba(255, 90, 60, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 90, 60, 0); }
+}
+.sr-breaking-label { color: var(--sr-coral); font-weight: 700; }
+body.sr-home .sr-breaking-strip a.sr-breaking-headline,
+.sr-breaking-strip a.sr-breaking-headline {
+  display: inline-block;
+  animation: sr-breaking-blink 1.2s ease-in-out infinite;
+}
+body.sr-home .sr-breaking-strip a.sr-breaking-headline:hover,
+.sr-breaking-strip a.sr-breaking-headline:hover {
+  animation-play-state: paused; opacity: 1; color: var(--sr-coral);
+}
+@keyframes sr-breaking-blink {
+  0%, 100% { opacity: 1; transform: translateX(0); text-shadow: 0 0 0 rgba(255, 90, 60, 0); }
+  50% { opacity: .45; transform: translateX(3px); text-shadow: 0 0 12px rgba(255, 90, 60, .9); }
+}
+.sr-breaking-time { color: var(--sr-air-faint); }
+@media (prefers-reduced-motion: reduce) {
+  .sr-breaking-dot,
+  body.sr-home .sr-breaking-strip a.sr-breaking-headline,
+  .sr-breaking-strip a.sr-breaking-headline { animation: none; }
+}
+
 /* ---------- 2. masthead ---------- */
 .sr-masthead { padding: 26px 0 0; }
 .sr-mast-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
