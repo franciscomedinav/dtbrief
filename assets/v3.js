@@ -294,7 +294,7 @@
           if (d.status === "already_subscribed") {
             if (msg) msg.textContent = "You are already subscribed. See you weekday mornings.";
           } else if (d.ok) {
-            if (msg) msg.textContent = "Check your inbox and click the confirmation link.";
+            if (msg) msg.textContent = "Check your inbox and click the confirmation link. If it's not there in a minute, check spam or promotions.";
             input.value = "";
           } else {
             if (msg) msg.textContent = "That email did not look right. Try again.";
