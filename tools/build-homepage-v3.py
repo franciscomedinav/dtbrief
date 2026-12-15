@@ -191,9 +191,11 @@ def head(data):
     <meta name="twitter:title" content="Daily Tech Briefing — Your daily dose of tech news" />
     <meta name="twitter:description" content="Tech news, in plain English. Every weekday, the Daily Tech Briefing picks the stories that actually matter and explains what they mean." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Daily Tech Briefing" href="https://dtbrief.com/feed.xml" />
     <script type="application/ld+json">
-    {{"@context":"https://schema.org","@type":"Blog","name":"Daily Tech Briefing","url":"https://dtbrief.com/","description":"Tech news, in plain English. A weekday briefing on the stories that matter, with the full podcast episode linked from every post."}}
+    {{"@context":"https://schema.org","@type":"WebSite","name":"Daily Tech Briefing","alternateName":"dtbrief.com","url":"https://dtbrief.com/","publisher":{"@type":"Organization","name":"Daily Tech Briefing","url":"https://dtbrief.com/","logo":{"@type":"ImageObject","url":"https://dtbrief.com/assets/logo-512.png","width":512,"height":512}}}}
     </script>
     <title>Daily Tech Briefing — Your daily dose of tech news</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

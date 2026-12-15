@@ -6,8 +6,8 @@ on every article page is Francisco Medina (Person), not the
 Organization; publisher stays the Organization. Each page also gets
 dateModified, description (from its meta description) and image (its
 own https://dtbrief.com/assets/og/<slug>.jpg, made by
-tools/make-og-image.py). Editor's Takes, which had no JSON-LD, get an
-Article block. og:image/twitter:image are pointed at the same image.
+tools/make-og-image.py). Editor's Takes get a
+NewsArticle block (Dec 14, 2026 Google News fix). og:image/twitter:image are pointed at the same image.
 
 Everything is derived from the page itself (og:title, meta
 description, slug date / existing datePublished), so a page that
@@ -37,8 +37,11 @@ AUTHOR = {"@type": "Person", "name": "Francisco Medina",
           "jobTitle": "Editor, Daily Tech Briefing",
           "url": "https://dtbrief.com/newsroom/"}
 PUBLISHER = {"@type": "Organization", "name": "Daily Tech Briefing",
-             "url": "https://dtbrief.com/"}
-TYPES = {"posts": "NewsArticle", "learn": "Article", "takes": "Article"}
+             "url": "https://dtbrief.com/",
+             "logo": {"@type": "ImageObject",
+                      "url": "https://dtbrief.com/assets/logo-512.png",
+                      "width": 512, "height": 512}}
+TYPES = {"posts": "NewsArticle", "learn": "Article", "takes": "NewsArticle"}
 LD_RE = re.compile(
     r'(?P<indent>[ ]*)<script type="application/ld\+json">\n'
     r'.*?'
