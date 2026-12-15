@@ -305,7 +305,20 @@ OLD_NAV_HTML = re.compile(
 BLOCK_RE = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
 
 
+def _png_favicon(html):
+    """PNG favicon + apple-touch-icon (Dec 14, 2026 Google News fix:
+    Google News uses the favicon as the publication logo; SVG alone
+    is not enough). Idempotent."""
+    if "favicon-512.png" in html:
+        return html
+    return re.sub(r'(<link rel="icon" type="image/svg\+xml" href="[^"]*favicon\.svg" />)',
+                  r'\1\n    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />'
+                  r'\n    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />',
+                  html, count=1)
+
+
 def apply_to_html(html, prefix, active):
+    html = _png_favicon(html)
     """Return html carrying the new masthead block for (prefix, active).
 
     Handles all starting states: the new or old marked block already
