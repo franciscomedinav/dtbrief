@@ -56,6 +56,46 @@
   ],
   "entries": [
     {
+      "date": "2026-12-15",
+      "company": "Apple",
+      "headline": "Apple starts shipping Mac mini assembled in Houston, doubling its site there",
+      "summary": "Apple said Mac mini final assembly has begun at its Houston facility, with units reaching U.S. customers next week — the first time the desktop ships from that site. The Mac mini factory, announced in February, doubles the footprint of Apple's Houston site, which already ships advanced AI servers for Apple data centers. Apple says its Houston operations will create thousands of jobs altogether.",
+      "key_number": "Houston site footprint doubled; part of Apple's $600 billion U.S. commitment and more than $60 billion planned Texas investment for 2025-2028.",
+      "not_saying": "This is final assembly with components sourced from around the world, and Apple gives no unit volume or exact job count for the Mac mini line — 'thousands' covers all Houston operations.",
+      "source_url": "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-15",
+      "company": "Amazon",
+      "headline": "Amazon Now 30-minute delivery expands to more than 300 cities and towns in 18 states",
+      "summary": "Amazon said its Amazon Now ultrafast delivery service has grown from a few dozen communities earlier this year to more than 300 cities and towns across 18 states, with most locations operating 24 hours a day. Customers can order thousands of items, including fresh groceries and, where permitted, alcohol. Through year-end, Prime members get free delivery on orders above $25 in most areas.",
+      "key_number": "300-plus cities and towns in 18 states; after the holiday waiver, $3.99 per order for Prime members and $13.99 without Prime.",
+      "not_saying": "Amazon gives no order volumes or delivery-time performance figures for the expanded network, and the free-delivery offer ends with the year.",
+      "source_url": "https://www.aboutamazon.com/news/retail/amazon-now-expansion-300-cities-30-minute-delivery",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-14",
+      "company": "Google",
+      "headline": "Google launches a free consumer Gemini agent in four countries, in one continuous conversation",
+      "summary": "Google introduced a new Gemini agent that handles quick questions, ongoing plans and background errands in a single continuous conversation in a new Agent tab, rolling out at no cost to eligible users in the U.S., Canada, Australia and South Korea across mobile, web, macOS and Windows. It can work across Gmail, Calendar, Drive and the web, call businesses, sign in with permission via Google Password Manager, and check out with Google Pay after user approval. Gemini Live also gained agentic capabilities powered by the Gemini 4 Live model, free in more than 70 languages.",
+      "key_number": "Free in 4 launch countries to start, more early next year; Gemini Live agentic features in 70-plus languages.",
+      "not_saying": "The agent is limited to eligible users in four countries at launch, some features are beta or 'soon' — text-message help and UCP checkout among them — and Google publishes no usage or task-success numbers.",
+      "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "briefing_url": "posts/2026-12-15-openai-skydive-mac.html"
+    },
+    {
+      "date": "2026-12-14",
+      "company": "OpenAI",
+      "headline": "OpenAI says it is not pursuing full recursive self-improvement, and will require human owners to attest they understand safety cases",
+      "summary": "OpenAI published a policy post arguing that preserving human understanding should be an explicit goal alongside capability gains, even at the cost of slower progress. It said it is not pursuing full recursive self-improvement — a closed loop where AI systems design, train and use successive generations of models without humans assessing the research. Internally, it said, human owners must review safety cases and attest that they understand the jobs covered, the protections mandated, and why the evidence supports their assessment.",
+      "key_number": "No numbers: the commitment is categorical — no full recursive self-improvement, with named human attestation on safety cases.",
+      "not_saying": "OpenAI says it is still developing quantitative measures of researchers' understanding and control, and publishes no thresholds that would trigger slowing or pausing development.",
+      "source_url": "https://openai.com/index/preserving-human-understanding/",
+      "briefing_url": null
+    },
+    {
       "date": "2026-12-11",
       "company": "OpenAI",
       "headline": "OpenAI launches GPT-6.3 Astra, its first flagship that hears and watches natively",
