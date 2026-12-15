@@ -196,7 +196,10 @@ AUTHOR = {"@type": "Person", "name": "Francisco Medina",
           "jobTitle": "Editor, Daily Tech Briefing",
           "url": "https://dtbrief.com/newsroom/"}
 PUBLISHER = {"@type": "Organization", "name": "Daily Tech Briefing",
-             "url": "https://dtbrief.com/"}
+             "url": "https://dtbrief.com/",
+             "logo": {"@type": "ImageObject",
+                      "url": "https://dtbrief.com/assets/logo-512.png",
+                      "width": 512, "height": 512}}
 
 
 def take_page(tk):
@@ -213,7 +216,7 @@ def take_page(tk):
         top, n = re.subn(tag, lambda m: m.group(0).split('content="')[0]
                          + 'content="%s" />' % og_image, top, count=1)
         assert n == 1, "share-image tag missing in takes shell"
-    schema = {"@context": "https://schema.org", "@type": "Article",
+    schema = {"@context": "https://schema.org", "@type": "NewsArticle",
               "headline": tk["headline"], "description": tk["dek"],
               "datePublished": tk["date"], "dateModified": tk["date"],
               "author": AUTHOR, "publisher": PUBLISHER,
