@@ -108,6 +108,7 @@ def footer_html(prefix):
           <span>AI-assisted and human-directed.</span>
           <span class="site-footer-social">
             <a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)">{X_SVG}<span>@dtbrief</span></a>
+            <a class="social-btn" href="https://whatsapp.com/channel/0029VbEElQg59PwPjHt18P2r" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on WhatsApp"><span>WhatsApp</span></a>
           </span>
         </div>
       </div>
@@ -120,7 +121,8 @@ BLOCK_RE = re.compile(r'<!-- site-footer -->.*?<!-- /site-footer -->', re.S)
 
 targets = []
 for pat in ["*.html", "breaking/index.html", "posts/*.html", "learn/*.html", "sections/*.html",
-            "glossary/index.html", "paths/index.html", "takes/*.html", "events/*.html",
+            "glossary/index.html", "paths/index.html", "paths/*/index.html", "press/index.html",
+            "takes/*.html", "events/*.html",
             "from-the-source/index.html", "newsroom/index.html", "subscribe/index.html",
             "plans/*.html"]:
     targets.extend(glob.glob(os.path.join(ROOT, pat)))
