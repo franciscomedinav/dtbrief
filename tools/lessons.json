@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-15",
+    "date_long": "December 15, 2026",
+    "slug": "2026-12-15-computer-use-explained",
+    "title": "Computer Use, Explained: How AI Learned to Drive Your Computer",
+    "deck_short": "Look, decide, click, look again \u2014 how AI learned to drive a computer, and why a live feed changed it.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "A glowing AI cursor hand hovering over a desktop screen with app windows, a live video stream ribbon flowing from the screen into a central AI core on a deep navy background",
+      "caption": "Computer use is a loop: the model sees the screen, chooses an action, and sees the result. Skydive turned the snapshots into a live feed.",
+      "index_alt": "An AI cursor driving a desktop while a live screen feed streams to the model",
+      "index_caption": "Today&rsquo;s lesson: computer use &mdash; how AI learned to drive your computer.",
+      "src": "assets/computer-use-hero.webp"
+    },
+    "topic": "Agents"
+  },
+  {
     "date": "2026-12-14",
     "date_long": "December 14, 2026",
     "slug": "2026-12-14-native-multimodality-explained",

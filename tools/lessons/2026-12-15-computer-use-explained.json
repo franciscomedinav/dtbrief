@@ -1,0 +1,134 @@
+{
+  "briefing": {
+    "episode": 61,
+    "label": "OpenAI Skydive \u2014 Daily Tech Briefing",
+    "summary": "OpenAI's Skydive lets ChatGPT drive your Mac from a live video feed at 17 times the old speed",
+    "url": "../posts/2026-12-15-openai-skydive-mac.html"
+  },
+  "date": "2026-12-15",
+  "date_long": "December 15, 2026",
+  "deck": "Computer use is how an AI stops answering questions about your computer and starts operating it: it looks at the screen, decides the next click or keystroke, acts, and looks again. Yesterday OpenAI replaced the screenshots with a live video feed. Here is how the loop works, and why speed changed everything.",
+  "deck_short": "Look, decide, click, look again \u2014 how AI learned to drive a computer, and why a live feed changed it.",
+  "hero": {
+    "alt": "A glowing AI cursor hand hovering over a desktop screen with app windows, a live video stream ribbon flowing from the screen into a central AI core on a deep navy background",
+    "caption": "Computer use is a loop: the model sees the screen, chooses an action, and sees the result. Skydive turned the snapshots into a live feed.",
+    "index_alt": "An AI cursor driving a desktop while a live screen feed streams to the model",
+    "index_caption": "Today&rsquo;s lesson: computer use &mdash; how AI learned to drive your computer.",
+    "src": "assets/computer-use-hero.webp"
+  },
+  "key_ideas": [
+    {
+      "fig": "Dec 14, 2026",
+      "lbl": "OpenAI's Skydive replaces screenshots with a live screen feed, responding 17 times faster than the old computer use"
+    },
+    {
+      "fig": "<em>Look, act, look</em>",
+      "lbl": "The whole technique is a loop: perceive the screen, emit a click or keystroke, perceive the result, repeat"
+    },
+    {
+      "fig": "12% to 85%+",
+      "lbl": "OSWorld desktop-task success, from the best model in April 2024 to frontier systems clearing the 72 percent human baseline"
+    }
+  ],
+  "lesson_no": 26,
+  "meta_description": "Computer use explained in plain English \u2014 how AI agents see a screen, click and type in a loop, how OpenAI Skydive's live feed differs from screenshots, and what still goes wrong.",
+  "og_description": "Look, decide, click, look again \u2014 how AI learned to drive a computer.",
+  "og_title": "Computer Use, Explained \u2014 Daily Tech Briefing",
+  "read_time": "4 min read",
+  "sections": [
+    {
+      "num": 1,
+      "title": "What it is",
+      "paras": [
+        "<p><strong>Computer use</strong> is a model capability: the AI perceives a computer screen and issues mouse and keyboard actions to operate software the way a person does &mdash; across any application, not just a browser or an app with an integration. The model never touches the machine directly. It requests actions &mdash; click at these coordinates, type this text, press this key &mdash; and software around it carries them out.</p>",
+        "<p>That indirection is the point. An integration works only where a developer built one. A screen works everywhere, because every program already has an interface designed for eyes and hands. Computer use gives the model eyes and hands, and suddenly the whole desktop &mdash; the video editor, the legacy accounting tool, the settings page nobody documented &mdash; is in reach.</p>"
+      ]
+    },
+    {
+      "num": 2,
+      "title": "How it works",
+      "loop_after": 1,
+      "loop": {
+        "steps": [
+          {
+            "t": "Look at the screen",
+            "d": "A screenshot \u2014 or, with Skydive, a live video feed \u2014 goes to the model as images"
+          },
+          {
+            "t": "Decide the next action",
+            "d": "The model plans one step: click here, type this, scroll, switch apps"
+          },
+          {
+            "t": "Act",
+            "d": "Software executes the click or keystroke on the real or virtual desktop"
+          },
+          {
+            "t": "Look again",
+            "d": "The new screen state returns to the model, and the loop repeats until done"
+          }
+        ]
+      },
+      "paras": [
+        "<p>The loop has four moves, repeated hundreds of times for a real task:</p>",
+        "<p>Two details decide whether it works. The first is <strong>grounding</strong>: turning &lsquo;the blue Save button&rsquo; into exact pixel coordinates. Early systems failed here constantly, clicking near the right thing instead of on it. The second is <strong>latency</strong>: how long each look-decide-act cycle takes. With screenshots, every step costs a round trip, so a fifty-step task crawls. OpenAI&rsquo;s Skydive, launched December 14, attacks latency directly &mdash; a continuous live video feed plus live speech, so the model reacts seventeen times faster and can start acting while you are still talking.</p>"
+      ]
+    },
+    {
+      "num": 3,
+      "title": "How it differs from the nearest familiar thing",
+      "paras": [
+        "<p>The familiar version is the <strong>chatbot with tools</strong>: it answers, or calls a tidy function a developer defined &mdash; search the web, query the database, send the email. Fast and reliable, but only inside walls someone built. Computer use has no walls and no tidiness. It sees pixels, guesses coordinates, and discovers the interface the way you do, including the pop-ups.</p>",
+        "<p>It also differs from old-fashioned <strong>automation scripts</strong>, which replay fixed steps and break when a button moves. A computer-use agent re-reads the screen after every action, so it can adapt &mdash; and can also adapt wrongly, confidently clicking through a dialog it misread. Adaptability and unpredictability are the same property.</p>"
+      ],
+      "pull": "An integration gives the model a door. Computer use gives it eyes, hands, and the whole building."
+    },
+    {
+      "num": 4,
+      "title": "Why everyone's building it now",
+      "paras": [
+        "<p>Because the scores crossed a line. On OSWorld, the standard desktop-task benchmark, the best model managed about twelve percent in April 2024 against a seventy-two percent human baseline. By 2026 frontier systems clear that baseline on the verified task set, which is why the benchmark&rsquo;s makers built a harder successor of hour-long workflows. When the loop got good enough, every lab shipped it: Anthropic&rsquo;s computer use, Google&rsquo;s agent running background tasks in isolated virtual machines, and now Skydive at human speed.</p>",
+        "<p>The same week tells the story. Google&rsquo;s free Gemini agent does computer use in the cloud, on its machines, with your passwords. Skydive does it on your Mac, in front of you, at a price. Cloud or desktop, free or rationed &mdash; the interface being automated is no longer the API. It is the screen.</p>"
+      ]
+    },
+    {
+      "num": 5,
+      "title": "The honest part",
+      "paras": [
+        "<p>The loop still fails in human ways and inhuman ones. It misreads small text, loses track across apps, loops on the same action, and can be steered by instructions planted on the screen itself &mdash; a web page that tells the agent to ignore you is a real attack, called prompt injection. That is why serious setups run agents in sandboxes without credentials, and ask a person before irreversible steps like sending or paying.</p>",
+        "<p>And the meter is real. Watching video and listening continuously is expensive: Skydive&rsquo;s five hours a week on a hundred-dollar plan is what that cost looks like as a product. Speed claims, too, are vendor-reported until independent tests land.</p>",
+        "<p>The takeaway: when an agent offers to &lsquo;just do it on your computer,&rsquo; ask three questions. What can it see? What is it allowed to do without asking? And how do you stop it? If those have clear answers, computer use is the most useful trick AI has learned yet. If they do not, keep your hand on the mouse.</p>"
+      ]
+    }
+  ],
+  "slug": "2026-12-15-computer-use-explained",
+  "sources": "TechCrunch, \u201cOpenAI's Skydive offers high-speed voice-controlled computer use\u201d (December 14, 2026); MacRumors, \u201cOpenAI Launches Skydive for Real-Time Mac Control in ChatGPT\u201d (December 14, 2026); Anthropic computer use tool documentation; OSWorld benchmark (Xie et al., 2024) and OSWorld-Verified leaderboard.",
+  "terms": [
+    {
+      "term": "Computer use",
+      "def": "A model operating software through its graphical interface \u2014 seeing the screen and issuing clicks and keystrokes."
+    },
+    {
+      "term": "Grounding",
+      "def": "Turning a description like 'the Save button' into exact pixel coordinates to click."
+    },
+    {
+      "term": "Agent loop",
+      "def": "The repeating cycle of perceive, decide, act, and perceive again until the task is done."
+    },
+    {
+      "term": "Sandbox",
+      "def": "An isolated virtual desktop where an agent can act without touching your real files or credentials."
+    },
+    {
+      "term": "Prompt injection",
+      "def": "Instructions planted in content the agent reads \u2014 a page, a document \u2014 that try to override your instructions."
+    },
+    {
+      "term": "OSWorld",
+      "def": "The standard benchmark of real desktop tasks used to measure computer-use agents."
+    }
+  ],
+  "title": "Computer Use, Explained: How AI Learned to Drive Your Computer",
+  "topic": "Agents",
+  "title_short": "Computer Use, Explained"
+}

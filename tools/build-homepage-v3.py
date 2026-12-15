@@ -195,7 +195,7 @@ def head(data):
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Daily Tech Briefing" href="https://dtbrief.com/feed.xml" />
     <script type="application/ld+json">
-    {{"@context":"https://schema.org","@type":"WebSite","name":"Daily Tech Briefing","alternateName":"dtbrief.com","url":"https://dtbrief.com/","publisher":{"@type":"Organization","name":"Daily Tech Briefing","url":"https://dtbrief.com/","logo":{"@type":"ImageObject","url":"https://dtbrief.com/assets/logo-512.png","width":512,"height":512}}}}
+    {{"@context":"https://schema.org","@type":"WebSite","name":"Daily Tech Briefing","alternateName":"dtbrief.com","url":"https://dtbrief.com/","publisher":{{"@type":"Organization","name":"Daily Tech Briefing","url":"https://dtbrief.com/","logo":{{"@type":"ImageObject","url":"https://dtbrief.com/assets/logo-512.png","width":512,"height":512}}}}}}
     </script>
     <title>Daily Tech Briefing — Your daily dose of tech news</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
