@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://dtbrief.com/sitemap.xml
+Sitemap: https://dtbrief.com/news-sitemap.xml
