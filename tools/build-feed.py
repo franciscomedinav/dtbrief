@@ -47,6 +47,34 @@ def lesson_items():
     return items
 
 
+def page_info(url):
+    """og:image + body text from the local page, for Flipboard-ready feed."""
+    rel = url.replace(BASE + "/", "")
+    path = os.path.join(ROOT, rel)
+    if not os.path.exists(path):
+        return None, ""
+    txt = open(path, encoding="utf-8").read()
+    m = re.search(r'property="og:image" content="([^"]*)"', txt)
+    img = m.group(1) if m else None
+    paras = re.findall(r"<p[^>]*>(.*?)</p>", txt, re.S)
+    body = " ".join(re.sub(r"<[^>]+>", " ", p) for p in paras)
+    body = html.unescape(re.sub(r"\s+", " ", body)).strip()
+    return img, body
+
+
+def long_desc(desc, body):
+    desc = desc.strip()
+    if len(desc) >= 300:
+        return desc
+    extra = body
+    if desc and extra.startswith(desc[:60]):
+        extra = extra[len(desc):].strip()
+    out = (desc + " " + extra).strip()
+    if len(out) > 420:
+        out = out[:420].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return out
+
+
 entries = [{"date_iso": e["date_iso"], "kind": 0, "title": e["title"],
             "url": BASE + "/" + e["url"].lstrip("/"),
             "description": e["excerpt"]} for e in idx]
@@ -55,14 +83,23 @@ entries.sort(key=lambda e: (e["date_iso"], -e["kind"]), reverse=True)
 
 items = []
 for e in entries:
+    img, body = page_info(e["url"])
+    desc = long_desc(e["description"], body)
+    enc = ""
+    if img:
+        local = os.path.join(ROOT, img.replace(BASE + "/", ""))
+        size = os.path.getsize(local) if os.path.exists(local) else 0
+        enc = '<enclosure url="%s" length="%d" type="image/jpeg"/>' % (img, size)
+    cat = "Artificial Intelligence" if "/learn/" in e["url"] else "Technology"
     items.append(
         "    <item><title>%s</title><link>%s</link><guid isPermaLink=\"true\">%s</guid>"
-        "<pubDate>%s</pubDate><description>%s</description></item>"
+        "<pubDate>%s</pubDate><dc:creator>Francisco Medina</dc:creator>"
+        "<category>%s</category><description>%s</description>%s</item>"
         % (escape(e["title"]), e["url"], e["url"], rfc822(e["date_iso"]),
-           escape(e["description"])))
+           cat, escape(desc), enc))
 newest = entries[0]["date_iso"] if entries else "2026-11-12"
 feed = """<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Daily Tech Briefing</title>
     <link>%s/</link>
