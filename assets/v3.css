@@ -404,6 +404,39 @@ body.sr-home .sr-editor-card a { color: var(--sr-signal); font-weight: 600; text
 .sr-news-form input::placeholder { color: #6E7B99; }
 .sr-news-form button { background: var(--sr-volt); color: #0A0F1E; border: none; font-weight: 700; font-size: 15px; padding: 12px 24px; border-radius: 9px; min-height: 48px; cursor: pointer; font-family: inherit; }
 
+/* ---------- 8b. slim homepage-top subscribe band (Pepe approved Dec 14, 2026)
+   Homepage only; other pages keep full .nl-band/.sr-newsband unchanged.
+   Dark: black band. Light: light-blue band, dark text. ---------- */
+.sr-newsband-slim { margin: 14px 0; background: #000; border: 1px solid var(--sr-line); border-radius: 12px; color: #EDF1F8; position: relative; z-index: 1; }
+.sr-newsband-slim .in { display: flex; align-items: center; gap: 20px; padding: 12px 18px; }
+.sr-newsband-slim .txt { min-width: 0; flex: 1 1 auto; }
+.sr-newsband-slim h2 { font-family: "Sora", sans-serif; font-size: 16.5px; font-weight: 700; line-height: 1.25; margin: 0; color: #EDF1F8; }
+.sr-newsband-slim p { margin: 1px 0 0; font-size: 13px; line-height: 1.35; color: #A9B4CC; }
+.sr-newsband-slim p a { color: #FFC800; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; white-space: nowrap; padding: 4px 2px; margin: -4px -2px; }
+.sr-newsband-slim p a:hover, .sr-newsband-slim p a:focus-visible { color: #FFD94D; outline: 2px solid #FFC800; outline-offset: 2px; border-radius: 3px; }
+.sr-newsband-slim form { display: flex; gap: 8px; margin-left: auto; flex: none; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.sr-newsband-slim input { background: #0E1528; border: 1px solid rgba(0, 194, 255, .3); border-radius: 8px; color: #EDF1F8; padding: 0 14px; font-size: 14.5px; font-family: inherit; height: 40px; width: 240px; }
+.sr-newsband-slim input::placeholder { color: #6E7B99; }
+.sr-newsband-slim button { background: var(--sr-volt); color: #0A0F1E; border: 0; font-weight: 700; font-size: 14.5px; padding: 0 20px; border-radius: 8px; height: 40px; cursor: pointer; font-family: inherit; }
+.sr-newsband-slim .nl-msg { flex-basis: 100%; font-size: 13px; color: #7FD8FF; margin: 0; text-align: right; }
+html[data-theme="light"] .sr-newsband-slim { background: #D7EFFC; border-color: rgba(0, 144, 200, .45); color: #0A0F1E; }
+html[data-theme="light"] .sr-newsband-slim h2 { color: #0A0F1E; }
+html[data-theme="light"] .sr-newsband-slim p { color: #232E47; }
+html[data-theme="light"] .sr-newsband-slim p a { color: #005A87; }
+html[data-theme="light"] .sr-newsband-slim p a:hover, html[data-theme="light"] .sr-newsband-slim p a:focus-visible { color: #004A70; outline-color: #005A87; }
+html[data-theme="light"] .sr-newsband-slim input { background: #FFFFFF; border-color: rgba(0, 90, 135, .5); color: #0A0F1E; }
+html[data-theme="light"] .sr-newsband-slim input::placeholder { color: #3D4A66; }
+html[data-theme="light"] .sr-newsband-slim button { border: 1px solid rgba(10, 15, 30, .55); }
+html[data-theme="light"] .sr-newsband-slim .nl-msg { color: #005A87; }
+@media (max-width: 900px) { .sr-newsband-slim h2, .sr-newsband-slim p { white-space: normal; } }
+@media (max-width: 680px) {
+  .sr-newsband-slim .in { flex-direction: column; align-items: stretch; gap: 9px; padding: 12px 14px; }
+  .sr-newsband-slim form { margin-left: 0; justify-content: flex-start; }
+  .sr-newsband-slim input { flex: 1; width: auto; min-width: 0; }
+  .sr-newsband-slim h2 { font-size: 15.5px; }
+  .sr-newsband-slim .nl-msg { text-align: left; }
+}
+
 /* ---------- 9. glass newsroom ---------- */
 .sr-glass-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
 .sr-stat { background: var(--sr-panel); border: 1px solid var(--sr-line-soft); border-radius: var(--sr-radius); padding: 22px; text-align: left; box-shadow: var(--sr-card-shadow); }

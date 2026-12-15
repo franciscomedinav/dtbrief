@@ -203,8 +203,8 @@ def head(data):
       rel="stylesheet"
     />
   <script>(function(){{try{{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261214-1" />
-    <script src="/assets/v3.js?v=20261214-1" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261214-2" />
+    <script src="/assets/v3.js?v=20261214-2" defer></script>
   </head>"""
 
 
@@ -558,8 +558,21 @@ def events_section(events_mod):
 def newsband(top=False):
     # Pepe Dec 14, 2026: band at top before main briefing (below
     # masthead + Breaking/Packt strips); lower duplicate removed.
-    style = ' style="margin-top:18px;margin-bottom:18px;border-radius:14px"' if top else ''
-    return f"""  <div class="newsletter-band sr-newsband"{style}>
+    # Slim variant approved same evening: black dark / light-blue light.
+    if top:
+        return """  <div class="newsletter-band sr-newsband-slim">
+    <div class="in">
+      <div class="txt">
+        <h2>The Daily Tech Briefing, in your inbox by 7 AM</h2>
+        <p>Weekday tech in plain English, ~4 minutes. Free, no spam, unsubscribe anytime. <a href="/subscribe/">See what you get &rarr;</a></p>
+      </div>
+      <form data-nl-form>
+        <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" />
+        <button type="submit">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>"""
+    return f"""  <div class="newsletter-band sr-newsband">
     <div class="sr-wrap">
       <div>
         <h2>The Daily Tech Briefing, in your inbox by 7 AM</h2>
