@@ -156,6 +156,12 @@ def main():
                  "twitter image")
     h = re.sub(r'<meta property="article:[^"]*" content="[^"]*" />\n?', "",
                h)
+    # Strip the source post's episode/breadcrumb schema blocks; the
+    # subscribe page is a WebPage, not that day's episode.
+    h = re.sub(r'\s*<!-- podcast-schema -->.*?<!-- /podcast-schema -->',
+               "", h, flags=re.S)
+    h = re.sub(r'\s*<!-- breadcrumbs -->.*?<!-- /breadcrumbs -->',
+               "", h, flags=re.S)
     schema = {"@context": "https://schema.org", "@type": "WebPage",
               "name": "Subscribe — Daily Tech Briefing",
               "url": "https://dtbrief.com/subscribe/",
