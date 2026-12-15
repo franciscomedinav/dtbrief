@@ -124,6 +124,23 @@ def sub_once(html, pattern, repl, name):
     return new
 
 
+# Subscribe band (Pepe, Dec 14, 2026): exact existing nl-band markup
+# (build-lesson.py newsletter_block), form handled by v3.js -> owned
+# Worker /subscribe. Added so these pages carry the signup form.
+SUBSCRIBE_BAND = (
+    '<div class="newsletter-band nl-band">'
+    '<div class="nl-h">The Daily Tech Briefing, in your inbox by 7 AM</div>'
+    '<p class="nl-p">Weekday mornings: the 8&ndash;10 tech stories that '
+    'matter, explained in plain English in about 4 minutes. Friday at '
+    'noon: Melody and Ted discuss the week. Free, no spam, unsubscribe '
+    'anytime.</p>'
+    '<form class="nl-form" data-nl-form><input type="email" name="email" '
+    'required placeholder="you@example.com" aria-label="Email address">'
+    '<button type="submit" class="nl-btn">Subscribe</button>'
+    '<p class="nl-msg" role="status" aria-live="polite"></p></form>'
+    '<div class="nl-more"><a href="/subscribe/">See what you get '
+    '&rarr;</a></div></div>')
+
 def build_paths():
     posts = sorted(glob.glob(os.path.join(BASE, "posts",
                                           "????-??-??-*.html")))
@@ -263,6 +280,8 @@ def build_paths():
                 'here as I work through the weeks. The daily lessons '
                 'in the <a href="../learn/">Learning Center</a> are '
                 'the short version; this is the long road.</p>',
+                '',
+                '        ' + SUBSCRIBE_BAND,
                 '      </article>']
     h = sub_once(h, r"      <article>.*?</article>",
                  "\n".join(article), "paths article")

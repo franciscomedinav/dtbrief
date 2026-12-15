@@ -555,8 +555,11 @@ def events_section(events_mod):
       </section>"""
 
 
-def newsband():
-    return f"""  <div class="newsletter-band sr-newsband">
+def newsband(top=False):
+    # Pepe Dec 14, 2026: band at top before main briefing (below
+    # masthead + Breaking/Packt strips); lower duplicate removed.
+    style = ' style="margin-top:18px;margin-bottom:18px;border-radius:14px"' if top else ''
+    return f"""  <div class="newsletter-band sr-newsband"{style}>
     <div class="sr-wrap">
       <div>
         <h2>The Daily Tech Briefing, in your inbox by 7 AM</h2>
@@ -702,6 +705,7 @@ def main():
     if promo:
         page_parts.append(promo)
     page_parts += [
+        newsband(top=True),
         "    <main>",
         hero(data),
         pipeline(data),
@@ -711,9 +715,6 @@ def main():
         takes_section(),
         events_section(events_mod),
         "    </main>",
-        "  </div>",
-        newsband(),
-        '  <div class="sr-wrap">',
         newsroom(data),
         previous(cards),
         "  </div>",
