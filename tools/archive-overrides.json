@@ -123,7 +123,9 @@
     "pymnts.com": "PYMNTS",
     "i10x.ai": "i10X",
     "gadget411.com": "Gadget411",
-    "huggingface.co": "Hugging Face"
+    "huggingface.co": "Hugging Face",
+    "washingtontechnology.com": "Washington Technology",
+    "metr.org": "METR"
   },
   "url_replacements": {
     "2026-11-06": {

@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-16",
+    "date_long": "December 16, 2026",
+    "slug": "2026-12-16-interpretability-explained",
+    "title": "Interpretability, Explained: How Researchers Read an AI Model's Mind",
+    "deck_short": "Features, circuits and sparse autoencoders \u2014 how researchers reverse-engineer what a model is really doing inside.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "A glowing neural network on deep navy, one layer opened up to reveal labeled feature nodes connected by cyan circuits, a magnifying lens over the wiring",
+      "caption": "Interpretability treats a model like unfamiliar software: decompose it into components, work out what each does, map the wiring.",
+      "index_alt": "An opened neural network layer with glowing feature nodes and circuits under a lens",
+      "index_caption": "Today&rsquo;s lesson: interpretability &mdash; how researchers read a model&rsquo;s mind.",
+      "src": "assets/interpretability-hero.webp"
+    },
+    "topic": "AI Models"
+  },
+  {
     "date": "2026-12-15",
     "date_long": "December 15, 2026",
     "slug": "2026-12-15-computer-use-explained",
