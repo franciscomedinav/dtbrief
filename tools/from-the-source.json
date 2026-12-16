@@ -56,6 +56,36 @@
   ],
   "entries": [
     {
+      "date": "2026-12-16",
+      "company": "Meta",
+      "headline": "Meta says a joint operation cut connectivity to Myanmar scam centers, removing 245,000 accounts",
+      "summary": "Meta said its fifth Joint Disruption Week in Bangkok, run with the Royal Thai Police and the FBI from December 2 to 4, removed more than 245,000 Facebook and Instagram accounts tied to criminal scam networks and disrupted unauthorized internet access to more than 18,000 IP addresses along the Thailand-Myanmar border. Authorities identified 422 digital wallets, froze about $6.8 million in digital assets, and confirmed 50 arrests across 36 online fraud cases. Meta says it has now removed more than 17.7 million scam-center accounts over the past year.",
+      "key_number": "More than 245,000 accounts removed and 18,286-plus IP addresses cut off in this operation; $6.8 million frozen.",
+      "not_saying": "The figures are Meta's and its partners' own counts from one operation, investigations are ongoing, and the post gives no estimate of how many scam centers remain active or how quickly disrupted ones relocate.",
+      "source_url": "https://about.fb.com/news/2026/12/disrupting-the-connectivity-behind-myanmar-based-scam-center/",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-15",
+      "company": "Google",
+      "headline": "Google launches Lyria 4 music model that plans a song, builds on your recordings and edits single sections",
+      "summary": "Google introduced Lyria 4, its newest music model, rolling out in Google Flow Music, the Gemini API and Google AI Studio, as an early preview for eligible Google AI Ultra subscribers in the Gemini app, and in private preview for Gemini for business. The model maps a timestamped song plan before generating, can build a track around an uploaded stem, hummed melody or vocal take, and lets users rework a single section, instrument or lyric line without regenerating the whole song. Tracks run from 45 seconds to five minutes at 48kHz, with lyric translation across six named languages.",
+      "key_number": "Tracks up to five minutes at 48kHz; Gemini app access is Ultra-only early preview at launch.",
+      "not_saying": "Google publishes no pricing or usage numbers, vocal uploads are not yet supported in the API, and it lists short edits in dense mixes, fine-grained mixing and some lyric pronunciation as still improving.",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-15",
+      "company": "OpenAI",
+      "headline": "OpenAI data: agents now produce 76% of enterprise output tokens, and the frontier gap widened to 8.1x",
+      "summary": "OpenAI reported that by the end of November 2026, agentic products including ChatGPT Work, Codex and Dots accounted for 76% of enterprise output tokens, up from 38% six months earlier and 3% a year earlier. It said frontier firms, the top 10% by output tokens per active user, generated 8.1 times as many tokens per person as typical firms in November, up from 4.9 times in May. Enterprise customers can now sign in to compare their organization against its benchmarks.",
+      "key_number": "76% of enterprise output tokens from agentic products in November 2026, versus 3% a year earlier.",
+      "not_saying": "The measure is output tokens per active user on OpenAI's own products, not productivity or revenue, and OpenAI notes it revised how it calculates the frontier gap since its last release.",
+      "source_url": "https://openai.com/index/enterprise-ai-in-2027/",
+      "briefing_url": null
+    },
+    {
       "date": "2026-12-15",
       "company": "Apple",
       "headline": "Apple starts shipping Mac mini assembled in Houston, doubling its site there",
