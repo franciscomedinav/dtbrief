@@ -6,7 +6,7 @@
       "time_label": "6:48 PM ET",
       "headline": "Allstate says AI-driven cyberattacks caused its November outage",
       "summary": "Allstate admitted in an SEC filing Tuesday that what it now believes were AI-driven cyberattacks, first spotted November 18, forced it to take applications offline and suspend access to other systems — the outage that locked customers and agents out around Thanksgiving with no cause given. The insurer says the full scope, nature and impact are still unknown, it is working with law enforcement and regulators, and it does not expect a material financial impact.",
-      "live": true,
+      "live": false,
       "links": [
         {
           "href": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
