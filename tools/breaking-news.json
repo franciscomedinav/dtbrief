@@ -1,6 +1,29 @@
 {
   "items": [
     {
+      "date": "2026-12-15",
+      "date_label": "Tuesday, December 15, 2026",
+      "time_label": "6:48 PM ET",
+      "headline": "Allstate says AI-driven cyberattacks caused its November outage",
+      "summary": "Allstate admitted in an SEC filing Tuesday that what it now believes were AI-driven cyberattacks, first spotted November 18, forced it to take applications offline and suspend access to other systems — the outage that locked customers and agents out around Thanksgiving with no cause given. The insurer says the full scope, nature and impact are still unknown, it is working with law enforcement and regulators, and it does not expect a material financial impact.",
+      "live": true,
+      "links": [
+        {
+          "href": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+          "label": "TechCrunch report"
+        },
+        {
+          "href": "https://www.insurancejournal.com/news/national/2026/12/15/895995.htm",
+          "label": "Insurance Journal coverage"
+        },
+        {
+          "href": "breaking/",
+          "label": "Past breaking news",
+          "site": true
+        }
+      ]
+    },
+    {
       "date": "2026-12-14",
       "date_label": "Monday, December 14, 2026",
       "time_label": "12:41 PM ET",
