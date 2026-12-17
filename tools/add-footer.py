@@ -104,6 +104,7 @@ def footer_html(prefix):
             <h4>More</h4>
             <a href="{p}advertise.html">Advertise</a>
             <a href="{p}contact.html">Contact</a>
+            <a href="{p}contact.html#suggest">Suggest a story or lesson</a>
             <a href="{p}privacy.html">Privacy Policy</a>
             <a href="{p}terms.html">Terms of Use</a>
           </div>
