@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-16T13:07:17+00:00",
+ "generated_at": "2026-12-17T13:07:16+00:00",
  "latest_run": "2026-12-11-daily",
  "today": {
-  "date": "2026-12-16",
-  "ep": 62,
+  "date": "2026-12-17",
+  "ep": 63,
   "kind": "daily",
-  "title": "Nvidia halts China chips, OpenAI pitches an AI agency & AI lures men to war",
-  "duration": "12:34",
-  "qc_dev": 20.9,
-  "spotify": "https://open.spotify.com/episode/7z6nCKepzMVBRmhmrxOBHL",
-  "post": "https://dtbrief.com/posts/2026-12-16-nvidia-china-chip-halt.html",
+  "title": "Four states sue to pause AI, Google's locked-down cyber model & a $1B classroom settlement",
+  "duration": "11:42",
+  "qc_dev": 17.5,
+  "spotify": "https://open.spotify.com/episode/5MFkvDPJwYHrUis4lNE907",
+  "post": "https://dtbrief.com/posts/2026-12-17-four-states-sue-ai.html",
   "lesson": {
-   "title": "Interpretability, Explained: How Researchers Read an AI Model's Mind",
-   "url": "https://dtbrief.com/learn/2026-12-16-interpretability-explained.html"
+   "title": "Zero-Day Vulnerabilities, Explained: The Flaw Nobody Has Patched Yet",
+   "url": "https://dtbrief.com/learn/2026-12-17-zero-day-vulnerabilities-explained.html"
   }
  },
  "floor": [
@@ -436,6 +436,20 @@
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-17",
+   "ep": 63,
+   "kind": "daily",
+   "title": "Four states sue to pause AI, Google's locked-down cyber model & a $1B classroom settlement",
+   "duration": "11:42",
+   "qc_dev": 17.5,
+   "spotify": "https://open.spotify.com/episode/5MFkvDPJwYHrUis4lNE907",
+   "post": "https://dtbrief.com/posts/2026-12-17-four-states-sue-ai.html",
+   "lesson": {
+    "title": "Zero-Day Vulnerabilities, Explained: The Flaw Nobody Has Patched Yet",
+    "url": "https://dtbrief.com/learn/2026-12-17-zero-day-vulnerabilities-explained.html"
+   }
+  },
   {
    "date": "2026-12-16",
    "ep": 62,
@@ -1191,7 +1205,7 @@
    "time_label": "6:48 PM ET",
    "headline": "Allstate says AI-driven cyberattacks caused its November outage",
    "summary": "Allstate admitted in an SEC filing Tuesday that what it now believes were AI-driven cyberattacks, first spotted November 18, forced it to take applications offline and suspend access to other systems \u2014 the outage that locked customers and agents out around Thanksgiving with no cause given. The insurer says the full scope, nature and impact are still unknown, it is working with law enforcement and regulators, and it does not expect a material financial impact.",
-   "live": true,
+   "live": false,
    "links": [
     {
      "href": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
