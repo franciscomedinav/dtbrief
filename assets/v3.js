@@ -306,12 +306,30 @@
     });
   }
 
+  function initClickCounting() {
+    // Sponsor click counter (Dec 17, 2026): count clicks on Packt links
+    // (strip + any on-site copy) without changing the destination.
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="DTBRIEF20"]');
+      if (!a) return;
+      var body = JSON.stringify({ page: location.pathname });
+      var url = "https://dtbrief-newsletter.dtbrief.workers.dev/click/packt";
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url, new Blob([body], { type: "application/json" }));
+      } else {
+        fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+                     body: body, keepalive: true }).catch(function () {});
+      }
+    }, true);
+  }
+
   function init() {
     initTheme();
     initPlayer();
     initPipeline();
     initLessonVideos();
     initPromoStrip();
+    initClickCounting();
     initNewsletterForms();
   }
 
