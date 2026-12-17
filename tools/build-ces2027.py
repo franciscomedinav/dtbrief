@@ -76,7 +76,16 @@ EXTRA_CSS = """
       .ces-card p { color: var(--ink-soft); line-height: 1.6; margin: 0; font-size: 15px; }
       .ces-live-dot {
         display: inline-block; width: 9px; height: 9px; border-radius: 50%;
-        background: #FF5A3C; margin-right: 8px;
+        background: #FF3B30; margin-right: 8px;
+        box-shadow: 0 0 0 0 rgba(255, 59, 48, .55);
+        animation: ces-live-blink 1.4s ease-in-out infinite;
+      }
+      @keyframes ces-live-blink {
+        0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 59, 48, .55); }
+        50% { opacity: .25; box-shadow: 0 0 0 7px rgba(255, 59, 48, 0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ces-live-dot { animation: none; }
       }
       .ces-update { border-left: 3px solid #0090C8; padding: 2px 0 2px 18px; margin: 20px 0; }
       .ces-update h3 { font-family: "Sora", sans-serif; margin: 4px 0; color: var(--ink); }
