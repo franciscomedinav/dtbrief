@@ -589,6 +589,100 @@
           <p>This is a small, human-directed newsroom with AI help, not a call center. Replies usually land within a couple of weekdays.</p>
         </section>
 
+
+        <section id="suggest">
+          <h2>Suggest a story or lesson</h2>
+          <p>What should we cover, explain, or fix? Send it here — the editor reads every suggestion. Name and email are optional; leave an email only if you want a reply.</p>
+          <style>
+            .suggest-form { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 22px; margin: 0 0 8px; }
+            .suggest-form label { display: block; font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 7px; }
+            .suggest-form select, .suggest-form textarea, .suggest-form input[type="text"], .suggest-form input[type="email"] { width: 100%; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 16px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); margin: 0 0 16px; }
+            .suggest-form textarea { min-height: 130px; resize: vertical; line-height: 1.55; }
+            .suggest-form select:focus, .suggest-form textarea:focus, .suggest-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+            .suggest-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+            @media (max-width: 620px) { .suggest-row { grid-template-columns: 1fr; gap: 0; } }
+            .suggest-btn { background: var(--accent); color: #0A0F1E; border: none; border-radius: 999px; padding: 13px 28px; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; }
+            .suggest-btn:disabled { opacity: .55; cursor: wait; }
+            .suggest-msg { font-size: 15.5px; margin: 14px 0 0; display: none; }
+            .suggest-msg.ok { display: block; color: var(--accent); }
+            .suggest-msg.err { display: block; color: #FF5A3C; }
+            .suggest-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+          </style>
+          <form class="suggest-form" id="suggest-form" novalidate>
+            <label for="sg-type">Type</label>
+            <select id="sg-type" name="type">
+              <option value="story">Story suggestion</option>
+              <option value="lesson">Lesson topic</option>
+              <option value="correction">Correction</option>
+              <option value="other">Something else</option>
+            </select>
+            <label for="sg-message">Your suggestion</label>
+            <textarea id="sg-message" name="message" maxlength="2000" required placeholder="One clear idea is plenty. A link helps."></textarea>
+            <div class="suggest-row">
+              <div>
+                <label for="sg-name">Name (optional)</label>
+                <input type="text" id="sg-name" name="name" maxlength="100" autocomplete="name">
+              </div>
+              <div>
+                <label for="sg-email">Email (optional, for a reply)</label>
+                <input type="email" id="sg-email" name="email" autocomplete="email" placeholder="you@example.com">
+              </div>
+            </div>
+            <input type="text" name="honeypot" class="suggest-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit" class="suggest-btn" id="sg-btn">Send suggestion</button>
+            <p class="suggest-msg" id="sg-msg" role="status" aria-live="polite"></p>
+          </form>
+          <script>
+          (function () {
+            var form = document.getElementById('suggest-form');
+            if (!form) return;
+            var btn = document.getElementById('sg-btn');
+            var msg = document.getElementById('sg-msg');
+            form.addEventListener('submit', function (e) {
+              e.preventDefault();
+              var message = document.getElementById('sg-message').value.trim();
+              msg.className = 'suggest-msg';
+              if (!message) {
+                msg.textContent = 'Please write your suggestion first.';
+                msg.className = 'suggest-msg err';
+                return;
+              }
+              btn.disabled = true;
+              btn.textContent = 'Sending\u2026';
+              fetch('https://dtbrief-newsletter.dtbrief.workers.dev/suggest', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  type: document.getElementById('sg-type').value,
+                  message: message,
+                  name: document.getElementById('sg-name').value.trim(),
+                  email: document.getElementById('sg-email').value.trim(),
+                  honeypot: form.querySelector('[name="honeypot"]').value,
+                  page: location.pathname
+                })
+              }).then(function (r) {
+                return r.json().catch(function () { return {}; }).then(function (d) {
+                  if (r.ok && d.ok) {
+                    form.reset();
+                    msg.textContent = 'Got it \u2014 thank you. The editor reads every suggestion.';
+                    msg.className = 'suggest-msg ok';
+                  } else {
+                    msg.textContent = (d && d.error) ? d.error : 'Something went wrong. Please email info@dtbrief.com instead.';
+                    msg.className = 'suggest-msg err';
+                  }
+                });
+              }).catch(function () {
+                msg.textContent = 'Could not send right now. Please email info@dtbrief.com instead.';
+                msg.className = 'suggest-msg err';
+              }).finally(function () {
+                btn.disabled = false;
+                btn.textContent = 'Send suggestion';
+              });
+            });
+          })();
+          </script>
+        </section>
+
         <div class="newsletter-band nl-band"><div class="nl-h">The Daily Tech Briefing, in your inbox by 7 AM</div><p class="nl-p">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p><form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p></form><div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a></div></div>
       </article>
     </div>
@@ -669,6 +763,7 @@
             <h4>More</h4>
             <a href="advertise.html">Advertise</a>
             <a href="contact.html">Contact</a>
+            <a href="contact.html#suggest">Suggest a story or lesson</a>
             <a href="privacy.html">Privacy Policy</a>
             <a href="terms.html">Terms of Use</a>
           </div>
