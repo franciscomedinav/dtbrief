@@ -275,6 +275,9 @@ def index_page(events):
         if ev.get("watch_url"):
             links.append('<a href="%s" target="_blank" rel="noopener">How to watch</a>'
                          % html.escape(ev["watch_url"], quote=True))
+        cov = coverage_html(ev)
+        if cov:
+            links.append(cov)
         parts.append(
             '        <section class="ev-item">\n'
             '          <div class="ev-meta"><span class="ev-kicker">%s</span>'

@@ -252,6 +252,7 @@ def masthead(data):
         <a href="newsroom/">Newsroom</a>
         <a href="from-the-source/">From the Source</a>
         <a href="leaders/">The Leaders&rsquo; Desk</a>
+        <a href="ces-2027/">CES 2027</a>
         <a href="events/">Events</a>
         <a href="glossary/">Glossary</a>
         <a href="archive.html">Archive</a>
@@ -462,6 +463,25 @@ def promo_strip(data):
         <a href="{esc(PROMO_URL)}" target="_blank" rel="noopener">Build AI research agents with LangGraph &mdash; 20% off with code DTBRIEF20</a>
         <span class="sr-sep" aria-hidden="true">&middot;</span>
         <span>Affiliate link</span>
+      </div>
+    </div>"""
+
+
+def ces_strip(data):
+    """CES 2027 hub strip (Pepe approved Dec 17, 2026): thin band under
+    the masthead linking /ces-2027/, live from launch through the show
+    wrap (Jan 9, 2027), date-gated on data["date"] so it vanishes with
+    the Jan 10 rebuild. Existing v3 classes only; no CSS/token change."""
+    d = data.get("date", "")
+    if not ("2026-12-17" <= d <= "2027-01-09"):
+        return ""
+    label = "Live coverage" if d >= "2027-01-04" else "Special coverage"
+    return f"""    <div class="sr-statusbar">
+      <div class="sr-wrap">
+        <span class="sr-live-dot" aria-hidden="true"></span>
+        <span>CES 2027 &middot; Jan 4&ndash;9</span>
+        <span class="sr-sep" aria-hidden="true">&middot;</span>
+        <a href="ces-2027/">{label}: Media Days, the announcements that matter, plain English &mdash; credentialed media, covering online</a>
       </div>
     </div>"""
 
@@ -720,6 +740,9 @@ def main():
     promo = promo_strip(data)
     if promo:
         page_parts.append(promo)
+    ces = ces_strip(data)
+    if ces:
+        page_parts.append(ces)
     page_parts += [
         newsband(top=True),
         "    <main>",

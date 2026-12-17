@@ -68,7 +68,13 @@
     },
     {
       "city": "Las Vegas, NV",
-      "coverage": [],
+      "coverage": [
+        {
+          "label": "CES 2027 hub — live coverage",
+          "href": "ces-2027/",
+          "site": true
+        }
+      ],
       "end_utc": "2027-01-10T00:00:00Z",
       "expect_confirmed": [
         "Show floor runs Wednesday Jan 6 (10 AM Pacific) to Saturday Jan 9 (4 PM Pacific); Media Days are Monday Jan 4 and Tuesday Jan 5 at Mandalay Bay.",

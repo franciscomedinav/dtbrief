@@ -191,12 +191,13 @@ MAINNAV = [
     ("main-newsroom", "Newsroom", "newsroom/"),
     ("main-source", "From the Source", "from-the-source/"),
     ("main-leaders", "The Leaders' Desk", "leaders/"),
+    ("main-ces", "CES 2027", "ces-2027/"),
     ("main-events", "Events", "events/"),
     ("main-glossary", "Glossary", "glossary/"),
     ("main-archive", "Archive", "archive.html"),
 ]
 PRIMARY_ACTIVE = {"learn": "main-learn", "glossary": "main-glossary", "events": "main-events",
-                  "source": "main-source", "leaders": "main-leaders",
+                  "source": "main-source", "leaders": "main-leaders", "ces": "main-ces",
                   "takes": "main-takes",
                   "latest": "main-archive"}
 
@@ -422,6 +423,8 @@ def active_for(rel, topics):
         return "source"
     if parts[0] == "leaders":
         return "leaders"
+    if parts[0] == "ces-2027":
+        return "ces"
     if parts[0] == "takes":
         return "takes"
     if parts[0] == "sections":
@@ -434,7 +437,7 @@ def targets():
     out = []
     for pat in ["*.html", "breaking/index.html", "posts/*.html",
                 "learn/*.html", "sections/*.html", "events/*.html",
-                "takes/*.html", "from-the-source/*.html", "leaders/*.html",
+                "takes/*.html", "from-the-source/*.html", "leaders/*.html", "ces-2027/*.html",
                 "glossary/index.html",
                 "newsroom/*.html", "plans/*.html"]:
         out.extend(glob.glob(os.path.join(ROOT, pat)))
