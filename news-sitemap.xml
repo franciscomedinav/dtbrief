@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://dtbrief.com/posts/2026-12-17-four-states-sue-ai.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Daily Tech Briefing</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17</news:publication_date>
+      <news:title>Four States Sue to Halt Training and Release of High-Risk AI Models</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://dtbrief.com/posts/2026-12-16-nvidia-china-chip-halt.html</loc>
     <news:news>
       <news:publication>
@@ -20,28 +31,6 @@
       </news:publication>
       <news:publication_date>2026-12-15</news:publication_date>
       <news:title>OpenAI Skydive Lets ChatGPT Drive Your Mac From a Live Video Feed, at 17 Times the Old Speed</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://dtbrief.com/posts/2026-12-14-openai-gpt-63-astra.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Daily Tech Briefing</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14</news:publication_date>
-      <news:title>OpenAI Ships GPT-6.3 Astra, Its First Flagship That Watches Video and Hears Audio Directly</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://dtbrief.com/takes/2026-12-14-brad-smith-ai-safety.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Daily Tech Briefing</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14</news:publication_date>
-      <news:title>Microsoft Just Asked Congress to Regulate AI. Read the Fine Print Before You Cheer</news:title>
     </news:news>
   </url>
 </urlset>

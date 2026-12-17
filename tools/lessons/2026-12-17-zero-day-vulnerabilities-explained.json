@@ -1,0 +1,133 @@
+{
+  "briefing": {
+    "episode": 63,
+    "label": "Four states sue to pause AI — Daily Tech Briefing",
+    "summary": "Google launched Gemini Titanium, a frontier cyber model that reportedly found more than 100 zero-days in 48 hours — and only vetted partners may use it",
+    "url": "../posts/2026-12-17-four-states-sue-ai.html"
+  },
+  "date": "2026-12-17",
+  "date_long": "December 17, 2026",
+  "deck": "A zero-day is a flaw in software that attackers can use before the maker has a fix — defenders have had zero days to prepare. Yesterday Google said its new cyber model found more than 100 of them in 48 hours. Here is what that actually means.",
+  "deck_short": "The flaw nobody has patched yet — what zero-days are, how disclosure works, and why AI just changed the hunt.",
+  "hero": {
+    "alt": "A glowing shield of code panels on deep navy, a robot arm examining a bright crack with a lens while another arm fits a patch panel over it, small bugs caught in a net",
+    "caption": "A zero-day is the crack nobody knew about. Find it first, patch it fast, and it never becomes an attack.",
+    "index_alt": "A shield of code panels with a glowing crack being examined and patched by robot arms",
+    "index_caption": "Today&rsquo;s lesson: zero-days &mdash; the flaws nobody has patched yet.",
+    "src": "assets/zero-day-hero.webp"
+  },
+  "key_ideas": [
+    {
+      "fig": "100+ in 48h",
+      "lbl": "Previously unknown zero-days five outside research groups reportedly found with Google's Gemini Titanium, per Google"
+    },
+    {
+      "fig": "<em>Zero days</em>",
+      "lbl": "The name is about timing: the vendor has had zero days to prepare a fix before the flaw can be used"
+    },
+    {
+      "fig": "90 in 2025",
+      "lbl": "Zero-days Google counted exploited in the wild in 2025, 48% of them hitting enterprise products"
+    }
+  ],
+  "lesson_no": 28,
+  "meta_description": "Zero-day vulnerabilities explained in plain English — what they are, how coordinated disclosure works, what Google's Gemini Titanium found, and why patching is now the bottleneck.",
+  "og_description": "The flaw nobody has patched yet — zero-days, disclosure, and AI bug hunting explained.",
+  "og_title": "Zero-Day Vulnerabilities, Explained — Daily Tech Briefing",
+  "read_time": "4 min read",
+  "sections": [
+    {
+      "num": 1,
+      "title": "What it is",
+      "paras": [
+        "<p>A <strong>zero-day vulnerability</strong> is a security flaw in software, firmware or hardware that can be used before the maker has released a fix. NIST defines a zero-day attack as one that exploits a previously unknown vulnerability. The name is about <strong>timing, not severity</strong>: the vendor has had zero days to prepare. A flaw can be critical without being a zero-day, and a zero-day is not automatically catastrophic.</p>",
+        "<p>Three terms get mixed up. The <strong>vulnerability</strong> is the flaw itself — a mistake in code or design that lets someone do what the software never intended. An <strong>exploit</strong> is the working code or technique that abuses it. An <strong>attack</strong> is that exploit used against a real target. A vulnerability can sit in code for years with no exploit ever built; it becomes dangerous when someone finds it, proves it works, and gets there before the patch.</p>"
+      ]
+    },
+    {
+      "num": 2,
+      "title": "How it works",
+      "loop_after": 1,
+      "loop": {
+        "steps": [
+          {
+            "t": "Discovery",
+            "d": "A researcher, an internal team, an AI model — or an attacker — finds the flaw"
+          },
+          {
+            "t": "Coordinated disclosure",
+            "d": "The finder reports it privately and gives the vendor time, often 90 days, to build a fix"
+          },
+          {
+            "t": "Patch",
+            "d": "The vendor ships the fix and the flaw gets a public CVE identifier"
+          },
+          {
+            "t": "Adoption",
+            "d": "Users actually install the update — the step where protection becomes real"
+          }
+        ]
+      },
+      "paras": [
+        "<p>The safe path is <strong>coordinated disclosure</strong>. A researcher reports the flaw privately, the vendor builds a fix, and details go public only when a patch exists. Google's Project Zero, the best-known research team, gives vendors 90 days after notification before publishing technical details. Bug bounty programs pay independent researchers to take this route instead of selling or using what they find. Done right, the flaw was never a zero-day in attackers' hands at all.</p>",
+        "<p>The dangerous path is when <strong>attackers find it first</strong> and use it quietly, sometimes for months, before anyone notices. Defenders learn about it from a breach, and the clock starts at zero with exploitation already running. That is why CISA maintains its Known Exploited Vulnerabilities catalog: not every flaw, only ones with reliable evidence of real-world exploitation and a clear fix to apply.</p>"
+      ]
+    },
+    {
+      "num": 3,
+      "title": "How it differs from the nearest familiar thing",
+      "paras": [
+        "<p>The familiar version is an <strong>ordinary bug</strong>: found, reported, fixed, announced. Most vulnerabilities live and die that way, and only a tiny share are ever exploited — Google counted about 0.23% of 2026 disclosures, roughly 1 in 431, seen in active exploitation through August. A zero-day skips the orderly sequence. Either the attacker discovered it independently, or it leaked, or disclosure happened before a fix was ready.</p>",
+        "<p>It also differs from an <strong>n-day</strong>: a flaw with a patch available that attackers exploit anyway because users have not installed it. Google's 2026 data says the growth in exploitation this year is mostly n-days — known flaws weaponized fast after disclosure. The zero-day is the head start; the n-day is the uninstalled update. Both end the same way if patching is slow.</p>"
+      ],
+      "pull": "A zero-day is a head start for whoever finds it first. Disclosure decides whether that is the defender or the attacker."
+    },
+    {
+      "num": 4,
+      "title": "Why everyone's building it now",
+      "paras": [
+        "<p>Because AI just industrialized the hunt. On December 16, Google launched <strong>Gemini Titanium</strong>, a frontier model built only for security work — finding flaws, proving they are exploitable, penetration testing, patching, reverse engineering malware. Google says five outside research groups given the model for 48 hours uncovered <strong>more than 100 previously unknown zero-days</strong> in critical systems, all in responsible disclosure, and its Chrome team found 140 previously unknown Chromium flaws. Access is restricted to vetted partners, precisely because the same capability helps attackers.</p>",
+        "<p>The baseline shows why this matters. Google counted <strong>90 zero-days exploited in the wild in 2025</strong>, with a record 48% hitting enterprise products, and monthly zero-day exploitation rising from an average of 8 in 2025 to 11 in the first eight months of 2026. Finding flaws was the scarce skill. If models make discovery cheap, the scarce skill becomes fixing and deploying patches before the other side's model finds the same crack.</p>"
+      ]
+    },
+    {
+      "num": 5,
+      "title": "The honest part",
+      "paras": [
+        "<p>The Titanium numbers are <strong>Google's own</strong>: benchmarks and discovery counts reported by the company and its partners, not independently replicated, with no public list yet to check severity or maintainer confirmation. Treat 100 zero-days as a claim awaiting disclosure, not a verified census. And a found flaw is not a fixed flaw — every one of those reports starts a patch process that can take weeks, across maintainers who may be volunteers.</p>",
+        "<p>The deeper limit is symmetry. A model that finds zero-days for defenders finds them for attackers too, which is why Google rations Titanium by vetting instead of selling it. Vetting slows misuse; it does not end it, and defenders outside the list do not get the same tool. The honest summary: AI is collapsing the time to find the crack. Whether that makes software safer depends on the unglamorous half — disclosure, patching, and users installing the update.</p>"
+      ]
+    }
+  ],
+  "slug": "2026-12-17-zero-day-vulnerabilities-explained",
+  "sources": "TechCrunch, “Google launches Titanium, its first dedicated frontier cyber model” (December 16, 2026); Google, Gemini Titanium announcement (December 16, 2026); NIST glossary definitions of vulnerability and zero-day attack; CISA Known Exploited Vulnerabilities catalog and Coordinated Vulnerability Disclosure program; Google Threat Intelligence Group zero-day counts for 2025 and January–August 2026; Google Project Zero disclosure policy.",
+  "terms": [
+    {
+      "term": "Zero-day vulnerability",
+      "def": "A flaw usable before the vendor has a fix — defenders have had zero days to prepare."
+    },
+    {
+      "term": "Exploit",
+      "def": "Working code or a technique that abuses a vulnerability to do something the software never intended."
+    },
+    {
+      "term": "Coordinated disclosure",
+      "def": "Reporting a flaw privately and giving the vendor time to patch before details go public."
+    },
+    {
+      "term": "CVE",
+      "def": "The public identifier assigned to a known vulnerability, so everyone can refer to the same flaw."
+    },
+    {
+      "term": "Patch",
+      "def": "The vendor's fix. Protection only becomes real when users install it."
+    },
+    {
+      "term": "N-day",
+      "def": "A flaw with a patch available that attackers exploit anyway because the update was not installed."
+    }
+  ],
+  "title": "Zero-Day Vulnerabilities, Explained: The Flaw Nobody Has Patched Yet",
+  "title_short": "Zero-Day Vulnerabilities, Explained",
+  "topic": "Security & Quantum"
+}

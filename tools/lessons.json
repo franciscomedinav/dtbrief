@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-17",
+    "date_long": "December 17, 2026",
+    "slug": "2026-12-17-zero-day-vulnerabilities-explained",
+    "title": "Zero-Day Vulnerabilities, Explained: The Flaw Nobody Has Patched Yet",
+    "deck_short": "The flaw nobody has patched yet \u2014 what zero-days are, how disclosure works, and why AI just changed the hunt.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "A glowing shield of code panels on deep navy, a robot arm examining a bright crack with a lens while another arm fits a patch panel over it, small bugs caught in a net",
+      "caption": "A zero-day is the crack nobody knew about. Find it first, patch it fast, and it never becomes an attack.",
+      "index_alt": "A shield of code panels with a glowing crack being examined and patched by robot arms",
+      "index_caption": "Today&rsquo;s lesson: zero-days &mdash; the flaws nobody has patched yet.",
+      "src": "assets/zero-day-hero.webp"
+    },
+    "topic": "Security & Quantum"
+  },
+  {
     "date": "2026-12-16",
     "date_long": "December 16, 2026",
     "slug": "2026-12-16-interpretability-explained",

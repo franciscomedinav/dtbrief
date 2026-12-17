@@ -1,11 +1,20 @@
 [
   {
+    "title": "Four States Sue to Halt Training and Release of High-Risk AI Models.",
+    "excerpt": "Two Democrats and two Republicans asked a federal judge to stop the next generation of AI models until independent assessors verify they are safe — no fines, no ban on the chatbots you use, and a compute rule with real teeth.",
+    "date": "",
+    "date_iso": "2026-12-17",
+    "episode": 63,
+    "spotify": null,
+    "url": "posts/2026-12-17-four-states-sue-ai.html"
+  },
+  {
     "title": "Nvidia Halts Shipments to China of AI Chips It Is Allowed to Sell There.",
     "excerpt": "No new ban, no new rule — Nvidia itself told Chinese customers the compliant chips are stopping, with more than $35 billion in orders behind one cancelled card and no restart date.",
     "date": "",
     "date_iso": "2026-12-16",
     "episode": 62,
-    "spotify": null,
+    "spotify": "7z6nCKepzMVBRmhmrxOBHL",
     "url": "posts/2026-12-16-nvidia-china-chip-halt.html"
   },
   {
