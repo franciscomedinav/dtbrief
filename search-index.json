@@ -1,11 +1,20 @@
 [
   {
+    "title": "Lutnick Says US Will Require Tech to Brick AI Chips Smuggled Into China.",
+    "excerpt": "The Commerce Secretary wants GPS-like software inside export-restricted chips — when a restricted chip goes to China, it bricks and shuts down. The rule could land within weeks.",
+    "date": "",
+    "date_iso": "2026-12-18",
+    "episode": 64,
+    "spotify": "4WpbUuPHA0dPh2WVXAMSGK",
+    "url": "posts/2026-12-18-lutnick-brick-chips-china.html"
+  },
+  {
     "title": "Four States Sue to Halt Training and Release of High-Risk AI Models.",
     "excerpt": "Two Democrats and two Republicans asked a federal judge to stop the next generation of AI models until independent assessors verify they are safe — no fines, no ban on the chatbots you use, and a compute rule with real teeth.",
     "date": "",
     "date_iso": "2026-12-17",
     "episode": 63,
-    "spotify": null,
+    "spotify": "5MFkvDPJwYHrUis4lNE907",
     "url": "posts/2026-12-17-four-states-sue-ai.html"
   },
   {

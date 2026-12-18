@@ -1,0 +1,133 @@
+{
+  "briefing": {
+    "episode": 64,
+    "label": "Chips that brick themselves in China \u2014 Daily Tech Briefing",
+    "summary": "Micron posted a record $63.6 billion quarter and plans a $25 billion advanced packaging site in New York for future high-bandwidth memory",
+    "url": "../posts/2026-12-18-lutnick-brick-chips-china.html"
+  },
+  "date": "2026-12-18",
+  "date_long": "December 18, 2026",
+  "deck": "An AI chip is not one chip. It is a processor and stacks of memory joined so closely they behave like a single giant chip \u2014 and the joining step, advanced packaging, is now a $25 billion bet in New York. Here is why the package became the product.",
+  "deck_short": "The package became the product \u2014 how processors and memory stacks are joined, and why that step bottlenecks AI.",
+  "hero": {
+    "alt": "A large AI processor on a glowing silicon slab, flanked by towers of stacked memory chips connected by thousands of fine cyan wires",
+    "caption": "Advanced packaging joins a processor and its memory stacks on one slab of fine wiring, so they behave like a single giant chip.",
+    "index_alt": "An AI processor flanked by memory towers on a glowing interposer slab",
+    "index_caption": "Today&rsquo;s lesson: advanced packaging &mdash; the package became the product.",
+    "src": "assets/advanced-packaging-hero.webp"
+  },
+  "key_ideas": [
+    {
+      "fig": "$25B",
+      "lbl": "Micron's planned investment in Marcy, New York, for its first US advanced packaging site for high-bandwidth memory"
+    },
+    {
+      "fig": "<em>1,024+ wires</em>",
+      "lbl": "Connections between a processor and each HBM memory stack \u2014 far more than any circuit board can route"
+    },
+    {
+      "fig": "87%",
+      "lbl": "Micron's gross margin in its record quarter, with most of 2027 HBM supply already covered by agreements"
+    }
+  ],
+  "lesson_no": 29,
+  "meta_description": "Advanced packaging explained in plain English \u2014 interposers, HBM stacks, CoWoS, and why Micron is spending $25 billion in New York on the step that joins AI chips together.",
+  "og_description": "The package became the product \u2014 advanced packaging, interposers and HBM explained.",
+  "og_title": "Advanced Packaging, Explained \u2014 Daily Tech Briefing",
+  "read_time": "4 min read",
+  "sections": [
+    {
+      "num": 1,
+      "title": "What it is",
+      "paras": [
+        "<p><strong>Advanced packaging</strong> is the step that joins several finished chips \u2014 a processor, stacks of memory, sometimes smaller helper chips called chiplets \u2014 into one package that behaves like a single, giant chip. The name sounds like wrapping. It is closer to construction: the parts are bonded onto a shared slab covered in extremely fine wiring, and that slab is what lets them talk to each other fast enough to matter.</p>",
+        "<p>Why not just make one bigger chip? Two walls. A single chip can only be so large before manufacturing defects make it ruinously expensive, and an AI processor needs its memory <strong>millimetres away</strong>, connected by more than a thousand wires per memory stack. No circuit board can route that. Packaging is how the industry cheats both limits at once: build the pieces separately, then join them with chip-grade wiring.</p>"
+      ]
+    },
+    {
+      "num": 2,
+      "title": "How it works",
+      "loop_after": 1,
+      "loop": {
+        "steps": [
+          {
+            "t": "Make the dies",
+            "d": "Processor and memory chips are fabricated separately, each on its own wafer"
+          },
+          {
+            "t": "Stack the memory",
+            "d": "DRAM dies are stacked vertically into HBM towers with thousands of vertical connections"
+          },
+          {
+            "t": "Bond onto the interposer",
+            "d": "Processor and memory stacks are placed side by side on a slab of fine wiring"
+          },
+          {
+            "t": "Mount on substrate",
+            "d": "The assembly goes onto a package substrate that connects to the circuit board"
+          }
+        ]
+      },
+      "paras": [
+        "<p>The best-known version is TSMC&rsquo;s <strong>CoWoS</strong> \u2014 Chip-on-Wafer-on-Substrate. The name is the recipe. Finished dies, the processor and its <strong>HBM</strong> (high-bandwidth memory) stacks, are bonded onto an <strong>interposer</strong>: a thin slab, often silicon, carrying wiring far finer than any circuit board. Then that assembly is mounted on a conventional package substrate, which spreads the connections out to the board. Variants swap the silicon slab for cheaper organic wiring, or embed small silicon bridges only where the dense connections are needed.</p>",
+        "<p>The memory itself is a stack. HBM piles DRAM dies vertically and connects them with thousands of tiny vertical wires, giving each stack an interface <strong>1,024 bits wide or more</strong> \u2014 the reason it must sit on the interposer, millimetres from the processor, instead of across the board like ordinary memory. Short distance plus thousands of parallel wires equals enormous bandwidth at low energy per bit, which is exactly what feeding an AI model demands.</p>"
+      ]
+    },
+    {
+      "num": 3,
+      "title": "How it differs from the nearest familiar thing",
+      "paras": [
+        "<p>The familiar version is a <strong>chip on a circuit board</strong>: one processor in its package, memory chips soldered nearby, connected by copper traces. That works when a few hundred connections suffice. An AI accelerator with eight memory stacks needs <strong>more than sixteen thousand data lines</strong> leaving the processor. Board traces are simply too coarse and too power-hungry for that conversation, which is why the memory moved into the package.</p>",
+        "<p>It also differs from <strong>3D stacking</strong>, where dies sit directly on top of each other. Advanced packaging in the CoWoS style is often called 2.5D: the dies sit side by side on the interposer rather than stacked, while the memory towers inside are true 3D stacks. Side-by-side is easier to cool and to build large; stacking is denser. The industry uses both, sometimes in the same product.</p>"
+      ],
+      "pull": "The processor gets the headlines. The package decides whether it can be fed."
+    },
+    {
+      "num": 4,
+      "title": "Why everyone's building it now",
+      "paras": [
+        "<p>Because packaging capacity, not wafer capacity, has repeatedly limited how many AI accelerators ship. Every frontier GPU needs its interposer and its memory stacks joined in a specialized facility, and those lines take years to build. Yesterday Micron said it will invest <strong>$25 billion in Marcy, New York</strong> to build its first US advanced packaging site for future high-bandwidth memory \u2014 the same week it reported record revenue of $63.6 billion, gross margin near 87%, and agreements covering the vast majority of its 2027 HBM supply.</p>",
+        "<p>Read those numbers together. Memory makers are sold out a year ahead, and the scarce step is increasingly the joining: stacking the memory, bonding it beside the processor, testing the whole assembly. That is why a packaging plant now carries a price tag once reserved for fabs, and why governments court them like fabs too.</p>"
+      ]
+    },
+    {
+      "num": 5,
+      "title": "The honest part",
+      "paras": [
+        "<p>Advanced packaging is <strong>hard to yield</strong>. One bad bond can scrap an assembly containing a processor and memory stacks worth thousands of dollars, and testing a half-built package is its own science. Interposers keep growing \u2014 several times the area a lithography scanner prints in one shot \u2014 which pushes cost and defect risk up with every generation. The $25 billion Micron site is a plan, not a running line; packaging capacity announced today arrives years from now.</p>",
+        "<p>And packaging does not repeal physics. Moving data still costs energy, heat still has to escape a package where everything sits millimetres apart, and each new memory generation demands wider interfaces and finer wiring. The honest summary: the industry&rsquo;s center of gravity shifted from making transistors smaller to joining chips closer. That is a manufacturing race now, and it is being run in places like Marcy, New York.</p>"
+      ]
+    }
+  ],
+  "slug": "2026-12-18-advanced-packaging-explained",
+  "sources": "Reuters, \u201cMicron plans $25 billion US chip packaging site in New York\u201d and \u201cMicron forecasts second-quarter revenue above estimates\u201d (December 17, 2026); TSMC CoWoS technology descriptions; technical explainers on CoWoS variants, interposers and HBM interface widths.",
+  "terms": [
+    {
+      "term": "Advanced packaging",
+      "def": "Joining several finished chips into one package with chip-grade wiring, so they behave like a single giant chip."
+    },
+    {
+      "term": "Interposer",
+      "def": "The thin slab, often silicon, covered in fine wiring that connects the dies sitting on it."
+    },
+    {
+      "term": "HBM",
+      "def": "High-bandwidth memory: DRAM dies stacked vertically, with an interface over a thousand bits wide per stack."
+    },
+    {
+      "term": "CoWoS",
+      "def": "TSMC's Chip-on-Wafer-on-Substrate packaging: dies bonded on an interposer, then mounted on a substrate."
+    },
+    {
+      "term": "Chiplet",
+      "def": "A small specialized die designed to be joined with others in one package instead of one monolithic chip."
+    },
+    {
+      "term": "Substrate",
+      "def": "The package base that spreads the assembly's connections out to the circuit board."
+    }
+  ],
+  "title": "Advanced Packaging, Explained: Why the Package Became the Product",
+  "title_short": "Advanced Packaging, Explained",
+  "topic": "Chips & Hardware"
+}

@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-18",
+    "date_long": "December 18, 2026",
+    "slug": "2026-12-18-advanced-packaging-explained",
+    "title": "Advanced Packaging, Explained: Why the Package Became the Product",
+    "deck_short": "The package became the product \u2014 how processors and memory stacks are joined, and why that step bottlenecks AI.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "A large AI processor on a glowing silicon slab, flanked by towers of stacked memory chips connected by thousands of fine cyan wires",
+      "caption": "Advanced packaging joins a processor and its memory stacks on one slab of fine wiring, so they behave like a single giant chip.",
+      "index_alt": "An AI processor flanked by memory towers on a glowing interposer slab",
+      "index_caption": "Today&rsquo;s lesson: advanced packaging &mdash; the package became the product.",
+      "src": "assets/advanced-packaging-hero.webp"
+    },
+    "topic": "Chips & Hardware"
+  },
+  {
     "date": "2026-12-17",
     "date_long": "December 17, 2026",
     "slug": "2026-12-17-zero-day-vulnerabilities-explained",
