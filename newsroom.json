@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-17T13:07:16+00:00",
+ "generated_at": "2026-12-18T13:07:16+00:00",
  "latest_run": "2026-12-11-daily",
  "today": {
-  "date": "2026-12-17",
-  "ep": 63,
+  "date": "2026-12-18",
+  "ep": 64,
   "kind": "daily",
-  "title": "Four states sue to pause AI, Google's locked-down cyber model & a $1B classroom settlement",
-  "duration": "11:42",
-  "qc_dev": 17.5,
-  "spotify": "https://open.spotify.com/episode/5MFkvDPJwYHrUis4lNE907",
-  "post": "https://dtbrief.com/posts/2026-12-17-four-states-sue-ai.html",
+  "title": "Chips that brick themselves in China, Nvidia's 12% snapback & Micron's record quarter",
+  "duration": "12:18",
+  "qc_dev": 19.7,
+  "spotify": "https://open.spotify.com/episode/4WpbUuPHA0dPh2WVXAMSGK",
+  "post": "https://dtbrief.com/posts/2026-12-18-lutnick-brick-chips-china.html",
   "lesson": {
-   "title": "Zero-Day Vulnerabilities, Explained: The Flaw Nobody Has Patched Yet",
-   "url": "https://dtbrief.com/learn/2026-12-17-zero-day-vulnerabilities-explained.html"
+   "title": "Advanced Packaging, Explained: Why the Package Became the Product",
+   "url": "https://dtbrief.com/learn/2026-12-18-advanced-packaging-explained.html"
   }
  },
  "floor": [
@@ -436,6 +436,20 @@
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-18",
+   "ep": 64,
+   "kind": "daily",
+   "title": "Chips that brick themselves in China, Nvidia's 12% snapback & Micron's record quarter",
+   "duration": "12:18",
+   "qc_dev": 19.7,
+   "spotify": "https://open.spotify.com/episode/4WpbUuPHA0dPh2WVXAMSGK",
+   "post": "https://dtbrief.com/posts/2026-12-18-lutnick-brick-chips-china.html",
+   "lesson": {
+    "title": "Advanced Packaging, Explained: Why the Package Became the Product",
+    "url": "https://dtbrief.com/learn/2026-12-18-advanced-packaging-explained.html"
+   }
+  },
   {
    "date": "2026-12-17",
    "ep": 63,
