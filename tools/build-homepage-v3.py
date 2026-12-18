@@ -586,25 +586,25 @@ def newsband(top=False):
         return """  <div class="newsletter-band sr-newsband-slim">
     <div class="in">
       <div class="txt">
-        <h2>The Daily Tech Briefing, in your inbox by 7 AM</h2>
-        <p>Weekday tech in plain English, ~4 minutes. Free, no spam, unsubscribe anytime. <a href="/subscribe/">See what you get &rarr;</a></p>
+        <h2>Get the free CES 2027 guide + the daily briefing</h2>
+        <p><em>CES 2027: The 10 Announcements That Will Matter</em> (free PDF in your welcome email) + weekday tech in plain English, ~4 minutes. Free, no spam, unsubscribe anytime. <a href="/subscribe/">See what you get &rarr;</a></p>
       </div>
       <form data-nl-form>
         <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" />
-        <button type="submit">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p>
+        <button type="submit">Send my free guide</button><p class="nl-msg" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>"""
     return f"""  <div class="newsletter-band sr-newsband">
     <div class="sr-wrap">
       <div>
-        <h2>The Daily Tech Briefing, in your inbox by 7 AM</h2>
-        <p>Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p>
+        <h2>Get the free CES 2027 guide + the daily briefing</h2>
+        <p><em>CES 2027: The 10 Announcements That Will Matter</em> (free PDF, arrives with your welcome email) plus weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p>
         <p class="nl-more-home"><a href="/subscribe/">See what you get &rarr;</a></p>
       </div>
       <form class="sr-news-form" data-nl-form>
         <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" />
-        <button type="submit">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p>
+        <button type="submit">Send my free guide</button><p class="nl-msg" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>"""

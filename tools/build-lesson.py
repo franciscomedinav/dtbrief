@@ -273,8 +273,8 @@ def newsletter_block():
     markup styled by /assets/v3.css (.nl-band — black in both themes)."""
     return (
         '<div class="newsletter-band nl-band">'
-        '<div class="nl-h">The Daily Tech Briefing, in your inbox by 7 AM</div>'
-        '<p class="nl-p">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p>'
+        '<div class="nl-h">Get the free CES 2027 guide + the daily briefing</div>'
+        '<p class="nl-p"><em>CES 2027: The 10 Announcements That Will Matter</em> (free PDF, arrives with your welcome email) plus the 8&ndash;10 tech stories that matter, weekday mornings by 7 AM ET, in plain English in about 4 minutes. Free, no spam, unsubscribe anytime.</p>'
         '<form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p></form>'
         '<div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a></div>'
         '</div>')
@@ -351,6 +351,10 @@ def build_lesson(lesson):
     h = h[:start] + lesson_body(lesson) + "\n" + newsletter_block() + "\n" + share_row(
         "https://dtbrief.com/learn/%s.html" % slug,
         lesson["title"], "Share this lesson") + "\n" + h[end:]
+    # Exit-intent CES guide popup (Layer 2, Dec 17, 2026): inline, no
+    # shared-asset change. Lesson pages only, not the learn index.
+    import ces_guide_popup
+    h, _ = ces_guide_popup.apply_to_html(h)
     # Footer: the template's old "All posts" span belonged to the pre-Nov-14
     # minimal footer; pages now inherit the shared site footer as-is (it
     # already links the Learning Center), so there is nothing to swap.

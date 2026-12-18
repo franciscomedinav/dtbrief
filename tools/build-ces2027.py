@@ -97,9 +97,9 @@ EXTRA_CSS = """
 
 BAND = """
         <div class="nl-band">
-          <div class="nl-h nl-h-sm">CES week in your inbox by 7 AM</div>
-          <p class="nl-p">The Daily Tech Briefing &mdash; the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes, signed by a real editor. Free, no spam, unsubscribe anytime.</p>
-          <form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p></form>
+          <div class="nl-h nl-h-sm">Get the free CES 2027 guide + the daily briefing</div>
+          <p class="nl-p"><em>CES 2027: The 10 Announcements That Will Matter</em> &mdash; our free PDF guide to Media Days January 4&ndash;5 and the show floor January 6&ndash;9, in your welcome email when you confirm &mdash; plus CES week in your inbox by 7 AM: the 8&ndash;10 tech stories that matter, plain English, signed by a real editor. Free, no spam, unsubscribe anytime.</p>
+          <form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Send my free guide</button><p class="nl-msg" role="status" aria-live="polite"></p></form>
           <div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a> &middot; <a href="/contact.html#suggest">Suggest a story or lesson</a></div>
         </div>
 """
