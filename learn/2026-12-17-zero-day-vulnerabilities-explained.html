@@ -424,6 +424,14 @@
      Listen dropdown are styled here. Colors come from the --sr-*
      variables in /assets/v3.css (dark values as fallbacks). */
   .srm-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  /* CES 2027 strip (Dec 18, 2026): same .sr-statusbar band as the
+     homepage strip, inner row at the homepage strip's 1180px geometry so the band stays one line on desktop. */
+  .ces-strip-inner { max-width: 1180px; margin: 0 auto; padding: 9px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  @media (max-width: 620px) {
+    .ces-strip-inner { flex-wrap: nowrap; overflow-x: auto; gap: 10px; padding: 7px 16px; scrollbar-width: none; }
+    .ces-strip-inner::-webkit-scrollbar { display: none; }
+    .ces-strip-inner span, .ces-strip-inner a { white-space: nowrap; }
+  }
   .srm-secnav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); }
   .srm-secnav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); text-decoration: none; padding: 10px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
   .srm-secnav > a:hover, .sitehdr-listen-label:hover { color: var(--sr-signal, #00C2FF); }
@@ -564,6 +572,17 @@
       });
     })();
     </script>
+<!-- ces-2027-strip -->
+<div class="sr-statusbar ces-2027-strip">
+  <div class="ces-strip-inner">
+    <span class="sr-live-dot" aria-hidden="true"></span>
+    <span>CES 2027 &middot; Jan 4&ndash;9</span>
+    <span class="sr-sep" aria-hidden="true">&middot;</span>
+    <a href="../ces-2027/"><span data-ces-label>Special coverage</span>: Media Days, the announcements that matter, plain English &mdash; credentialed media, covering online</a>
+  </div>
+</div>
+<script>(function(){var s=document.currentScript.previousElementSibling;if(!s)return;try{var d=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());if(d<'2026-12-17'||d>'2027-01-09'){s.remove();return;}if(d>='2027-01-04'){var l=s.querySelector('[data-ces-label]');if(l)l.textContent='Live coverage';}}catch(e){}})();</script>
+<!-- /ces-2027-strip -->
 <!-- /site-topnav -->
 
     <div class="wrap">
