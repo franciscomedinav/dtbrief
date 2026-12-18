@@ -468,22 +468,16 @@ def promo_strip(data):
 
 
 def ces_strip(data):
-    """CES 2027 hub strip (Pepe approved Dec 17, 2026): thin band under
-    the masthead linking /ces-2027/, live from launch through the show
-    wrap (Jan 9, 2027), date-gated on data["date"] so it vanishes with
-    the Jan 10 rebuild. Existing v3 classes only; no CSS/token change."""
-    d = data.get("date", "")
-    if not ("2026-12-17" <= d <= "2027-01-09"):
-        return ""
-    label = "Live coverage" if d >= "2027-01-04" else "Special coverage"
-    return f"""    <div class="sr-statusbar">
-      <div class="sr-wrap">
-        <span class="sr-live-dot" aria-hidden="true"></span>
-        <span>CES 2027 &middot; Jan 4&ndash;9</span>
-        <span class="sr-sep" aria-hidden="true">&middot;</span>
-        <a href="ces-2027/">{label}: Media Days, the announcements that matter, plain English &mdash; credentialed media, covering online</a>
-      </div>
-    </div>"""
+    """CES 2027 hub strip (Pepe approved Dec 17, 2026; extended to ALL
+    pages Dec 18, 2026): thin band under the masthead linking
+    /ces-2027/, live Dec 17, 2026 through the show wrap Jan 9, 2027,
+    label switching to "Live coverage" Jan 4. Shared markup/gating in
+    tools/ces_strip.py (inner pages get the identical strip via
+    tools/set-topnav.py); here gated on data["date"]. Existing v3
+    classes only; no CSS/token change."""
+    mod = _load("ces_strip", "ces_strip.py")
+    return mod.strip_html("", inner_class="sr-wrap",
+                          date=data.get("date") or None)
 
 
 def learning(data):

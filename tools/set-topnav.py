@@ -40,6 +40,15 @@ Generators (build-lesson.py, build-sections.py, build-breaking-archive.py,
 build-events.py) import apply_to_html() from this file so rebuilt pages
 keep the header. Run from anywhere:  python3 tools/set-topnav.py
 
+CES 2027 strip (Pepe, Dec 18, 2026: on ALL pages beside the front
+page): header_block() appends the shared strip from tools/ces_strip.py
+directly under the masthead, inside the marked block, so every page
+carrying this header — and every builder importing apply_to_html —
+keeps it through daily rebuilds. Date-gated Dec 17, 2026–Jan 9, 2027
+(label switches to "Live coverage" Jan 4); the strip's inline script
+removes it after Jan 9 even on never-rebuilt pages, and builders
+render nothing outside the window, so post-wrap removal is automatic.
+
 Note: the search-result card's kicker class is "pkicker", not "kicker" —
 build-lesson.py swaps the first <span class="kicker"> in the template,
 and the header script must never be that first match.
@@ -54,6 +63,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 START = "<!-- site-topnav -->"
 END = "<!-- /site-topnav -->"
+
+def _ces_strip_html(prefix):
+    """Shared CES 2027 strip (tools/ces_strip.py), loaded by path so
+    builders importing this file from anywhere keep working."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "ces_strip", os.path.join(HERE, "ces_strip.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.strip_html(prefix, inner_class="ces-strip-inner", indent="")
+
 
 SPOTIFY = "https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls"
 APPLE = "https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922"
@@ -80,6 +100,14 @@ CSS = """<style>
      Listen dropdown are styled here. Colors come from the --sr-*
      variables in /assets/v3.css (dark values as fallbacks). */
   .srm-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  /* CES 2027 strip (Dec 18, 2026): same .sr-statusbar band as the
+     homepage strip, inner row at the homepage strip's 1180px geometry so the band stays one line on desktop. */
+  .ces-strip-inner { max-width: 1180px; margin: 0 auto; padding: 9px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  @media (max-width: 620px) {
+    .ces-strip-inner { flex-wrap: nowrap; overflow-x: auto; gap: 10px; padding: 7px 16px; scrollbar-width: none; }
+    .ces-strip-inner::-webkit-scrollbar { display: none; }
+    .ces-strip-inner span, .ces-strip-inner a { white-space: nowrap; }
+  }
   .srm-secnav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); }
   .srm-secnav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); text-decoration: none; padding: 10px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
   .srm-secnav > a:hover, .sitehdr-listen-label:hover { color: var(--sr-signal, #00C2FF); }
@@ -252,6 +280,8 @@ def header_block(prefix, active, meta=DEFAULT_META):
                               % (p, href, label))
     mainnav = "\n".join(main_links)
     script = SCRIPT.replace("__PREFIX__", p)
+    ces = _ces_strip_html(p)
+    ces_block = (ces + "\n") if ces else ""
     return f"""{START}
 {CSS}
     <header class="sr-masthead">
@@ -296,7 +326,7 @@ def header_block(prefix, active, meta=DEFAULT_META):
       </div>
     </header>
 {script}
-{END}"""
+{ces_block}{END}"""
 
 
 OLD_NAV_CSS = re.compile(
@@ -411,7 +441,7 @@ def active_for(rel, topics):
         return "latest"
     if parts[0] == "posts":
         return topics.get(parts[1])
-    if parts[0] == "learn":
+    if parts[0] in ("learn", "paths"):
         return "learn"
     if parts[0] == "glossary":
         return "glossary"
@@ -439,7 +469,9 @@ def targets():
                 "learn/*.html", "sections/*.html", "events/*.html",
                 "takes/*.html", "from-the-source/*.html", "leaders/*.html", "ces-2027/*.html",
                 "glossary/index.html",
-                "newsroom/*.html", "plans/*.html"]:
+                "newsroom/*.html", "plans/*.html",
+                "paths/index.html", "paths/week-*/index.html",
+                "subscribe/index.html", "press/index.html"]:
         out.extend(glob.glob(os.path.join(ROOT, pat)))
     # 404.html is a standalone page (no masthead/nav) — same exclusion as
     # tools/add-footer.py.
