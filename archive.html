@@ -573,6 +573,37 @@
         <div id="search-results" class="search-results"></div>
 
         <div id="browse-list">
+        <style>
+          .month-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 34px; }
+          .month-jump a {
+            font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+            letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+            color: var(--ink); background: var(--card); border: 1px solid var(--rule);
+            border-radius: 999px; padding: 8px 14px;
+          }
+          .month-jump a:hover { border-color: var(--accent); color: var(--accent); }
+          .month-jump .mj-count { color: var(--ink-faint); font-weight: 400; }
+          .month-head {
+            font-family: "Sora", sans-serif; font-size: 30px; font-weight: 800;
+            letter-spacing: -0.01em; text-transform: none; color: var(--ink);
+            border-top: 2px solid var(--ink); padding-top: 22px; margin: 44px 0 26px;
+            scroll-margin-top: 90px;
+          }
+          .month-head:first-of-type { margin-top: 0; }
+          .month-head .mh-count {
+            font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+          }
+        </style>
+
+        <nav class="month-jump" aria-label="Jump to month">
+          <a href="#2026-12">Dec 2026 <span class="mj-count">&middot; 129</span></a>
+          <a href="#2026-11">Nov 2026 <span class="mj-count">&middot; 190</span></a>
+          <a href="#2026-10">Oct 2026 <span class="mj-count">&middot; 6</span></a>
+        </nav>
+
+        <h2 class="month-head" id="2026-12">December 2026 <span class="mh-count">129 stories</span></h2>
+
         <section aria-labelledby="d-2026-12-17">
           <h2 id="d-2026-12-17">Thursday, December 17, 2026</h2>
           <p><a href="https://www.usatoday.com/story/tech/2026/12/16/attorneys-general-sue-ai-companies/93259977007/" target="_blank" rel="noopener"><strong>Four states sue to halt training and release of high-risk AI models</strong></a> &mdash; USA Today &middot; Dec 17, 2026</p>
@@ -753,6 +784,8 @@
           <p><a href="https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/" target="_blank" rel="noopener"><strong>A I rollup startup Aries Global lands $500 million in non-dilutive funding from General Catalyst</strong></a> &mdash; TechCrunch &middot; Dec 1, 2026</p>
           <p><a href="https://www.reuters.com/legal/litigation/rubio-tells-diplomats-defend-us-data-access-law-concern-over-american-reach-2026-11-30/" target="_blank" rel="noopener"><strong>Rubio tells diplomats to defend the United States data access law as concern over American reach grows</strong></a> &mdash; Reuters &middot; Dec 1, 2026</p>
         </section>
+
+        <h2 class="month-head" id="2026-11">November 2026 <span class="mh-count">190 stories</span></h2>
 
         <section aria-labelledby="d-2026-11-30">
           <h2 id="d-2026-11-30">Monday, November 30, 2026</h2>
@@ -1027,6 +1060,8 @@
           <p><a href="https://dealroom.co/news/168709-claude-wrote-a-remote-root-exploit-for-a-critical-linux-kernel-bug-and-u/" target="_blank" rel="noopener"><strong>A critical Linux flaw, an AI-written exploit, and a patch race</strong></a> &mdash; Dealroom &middot; Nov 2, 2026</p>
           <p><a href="https://www.reuters.com/world/china/chinas-robot-makers-have-mastered-moves-now-comes-race-brains-2026-11-01/" target="_blank" rel="noopener"><strong>China’s robot makers have mastered the moves — now comes the race for brains</strong></a> &mdash; Reuters &middot; Nov 2, 2026</p>
         </section>
+
+        <h2 class="month-head" id="2026-10">October 2026 <span class="mh-count">6 stories</span></h2>
 
         <section aria-labelledby="d-2026-10-30">
           <h2 id="d-2026-10-30">Friday, October 30, 2026</h2>

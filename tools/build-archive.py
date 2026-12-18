@@ -3,7 +3,8 @@
 
 Reads every ~/workspace/techbriefing/YYYY-MM-DD-briefing.md that has a
 published post in posts/, and rebuilds the day sections of archive.html:
-newest day first, one section per day, each story a bold linked headline +
+newest month first (jump bar + month headings, Pepe Dec 17, 2026),
+one section per day within each month, each story a bold linked headline +
 outlet credit + date. The page's title, intro, styles, masthead, search box
 and footer are left untouched — only the byline (date range + story count),
 the browse-list sections and the footer date are regenerated.
@@ -252,6 +253,57 @@ def domain_of(url):
 
 # --- rendering ---------------------------------------------------------------
 
+MONTH_CSS = """        <style>
+          .month-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 34px; }
+          .month-jump a {
+            font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+            letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+            color: var(--ink); background: var(--card); border: 1px solid var(--rule);
+            border-radius: 999px; padding: 8px 14px;
+          }
+          .month-jump a:hover { border-color: var(--accent); color: var(--accent); }
+          .month-jump .mj-count { color: var(--ink-faint); font-weight: 400; }
+          .month-head {
+            font-family: "Sora", sans-serif; font-size: 30px; font-weight: 800;
+            letter-spacing: -0.01em; text-transform: none; color: var(--ink);
+            border-top: 2px solid var(--ink); padding-top: 22px; margin: 44px 0 26px;
+            scroll-margin-top: 90px;
+          }
+          .month-head:first-of-type { margin-top: 0; }
+          .month-head .mh-count {
+            font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+          }
+        </style>"""
+
+
+def render_months(ordered, days):
+    """Jump bar + month headings wrapping the unchanged day sections."""
+    months = []
+    for d in ordered:
+        key = (d.year, d.month)
+        if not months or months[-1][0] != key:
+            months.append((key, []))
+        months[-1][1].append(d)
+    jump = ['        <nav class="month-jump" aria-label="Jump to month">']
+    for (y, m), mdays in months:
+        label = mdays[0].strftime("%b %Y")
+        n = sum(len(days[d]) for d in mdays)
+        jump.append(f'          <a href="#{y}-{m:02d}">{label} '
+                    f'<span class="mj-count">&middot; {n}</span></a>')
+    jump.append("        </nav>")
+    parts = [MONTH_CSS, "\n".join(jump)]
+    for (y, m), mdays in months:
+        label = mdays[0].strftime("%B %Y")
+        n = sum(len(days[d]) for d in mdays)
+        parts.append(
+            f'        <h2 class="month-head" id="{y}-{m:02d}">{label} '
+            f'<span class="mh-count">{n} '
+            f'{"story" if n == 1 else "stories"}</span></h2>')
+        parts.extend(render_section(d, days[d]) for d in mdays)
+    return "\n\n".join(parts)
+
+
 def render_section(day, stories):
     iso = day.isoformat()
     long_date = day.strftime("%A, %B ") + str(day.day) + f", {day.year}"
@@ -329,7 +381,7 @@ def main():
 
     ordered = sorted(days, reverse=True)
     total = sum(len(days[d]) for d in ordered)
-    sections = "\n\n".join(render_section(d, days[d]) for d in ordered)
+    sections = render_months(ordered, days)
 
     if ordered:
         first, last = ordered[-1], ordered[0]
