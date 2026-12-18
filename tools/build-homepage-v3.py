@@ -727,6 +727,7 @@ def main():
     events_mod = _load("build_events", "build-events.py")
     footer_mod = _load("add_footer", "add-footer.py")
     footer = footer_mod.footer_html("")
+    home_popup_mod = _load("home_popup", "home_popup.py")
     page_parts = [
         head(data),
         '  <body class="sr-home">',
@@ -760,6 +761,7 @@ def main():
         footer,
         "    " + CLOUDFLARE_BEACON,
         SEARCH_SCRIPT,
+        home_popup_mod.POPUP_HTML,
         "  </body>",
         "</html>",
         "",
