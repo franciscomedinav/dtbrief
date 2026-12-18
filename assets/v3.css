@@ -639,6 +639,7 @@ body.sr-home, .sr-statusbar, .sr-card, .sr-player, .sr-pipeline-box, .sr-lesson-
    (two speech bubbles, picked Dec 17). */
 .sr-shows-strip { margin-top: 16px; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line-soft, rgba(237,241,248,.09)); border-radius: var(--sr-radius, 14px); padding: 22px 26px; display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 26px; align-items: center; }
 .sr-shows-kicker { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--sr-volt-text, #FFC800); }
+.sr-shows-head { padding-left: 4px; }
 .sr-shows-head h2 { font-family: "Sora", sans-serif; font-size: 24px; margin: 4px 0 0; line-height: 1.15; color: var(--sr-air, #EDF1F8); }
 .sr-shows-show { border-left: 1px solid var(--sr-line-soft, rgba(237,241,248,.09)); padding-left: 26px; }
 .sr-shows-when { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--sr-signal, #00C2FF); }
@@ -651,7 +652,7 @@ body.sr-home, .sr-statusbar, .sr-card, .sr-player, .sr-pipeline-box, .sr-lesson-
 .shows-card { border: 1px solid var(--sr-line-soft, rgba(237,241,248,.09)); background: var(--sr-panel, #101830); border-radius: var(--sr-radius, 14px); padding: 22px; display: flex; flex-direction: column; }
 .shows-card-top { display: flex; gap: 16px; align-items: center; }
 .shows-cover { width: 112px; height: 112px; border-radius: 12px; object-fit: cover; flex: none; }
-.shows-badge { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--sr-signal, #00C2FF); border: 1px solid var(--sr-line, rgba(0,194,255,.22)); border-radius: 999px; padding: 3px 10px; display: inline-block; }
+.shows-badge { white-space: nowrap; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--sr-signal, #00C2FF); border: 1px solid var(--sr-line, rgba(0,194,255,.22)); border-radius: 999px; padding: 3px 10px; display: inline-block; }
 .shows-badge-volt { color: var(--sr-volt-text, #FFC800); border-color: var(--sr-volt-line, rgba(255,200,0,.4)); }
 .shows-card h2 { font-family: "Sora", sans-serif; font-size: 24px; line-height: 1.2; margin: 10px 0 4px; color: var(--sr-air, #EDF1F8); }
 .shows-hosts { margin: 0; color: var(--sr-air-dim, #A9B4CC); }
