@@ -57,6 +57,36 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "company": "Anthropic",
+      "headline": "Anthropic publishes Claude Conjectures, a catalog of AI-found biology leads, with up to $100 million in grants to test them",
+      "summary": "Anthropic released Claude Conjectures, an open catalog of several hundred candidate discoveries its molecular biology team produced with teams of Claude agents scanning public genomics data over two months, out of tens of thousands of candidates. The leads include genetic codes read eight letters at a time instead of three, a previously overlooked gene active in the human brain, and naturally occurring gene editors. Anthropic is offering up to $100 million in grants for scientists to test the conjectures experimentally, and says it already has preliminary lab evidence supporting four of them.",
+      "key_number": "Up to $100 million in grants; several hundred cataloged conjectures from tens of thousands of candidates.",
+      "not_saying": "By Anthropic's own definition these are unconfirmed — supported by evidence but not yet by experiment — and it concedes some will prove false or turn out to be already known to scientists.",
+      "source_url": "https://www.anthropic.com/conjectures",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-17",
+      "company": "Google",
+      "headline": "Google releases EmbeddingGemma for Biomedicine, an open model that searches medical images, notes and single-cell data offline",
+      "summary": "Google released EmbeddingGemma for Biomedicine, an open, lightweight multimodal embedding model that maps medical images, clinical text and single-cell gene expression profiles into a shared 768-dimensional space for private, on-device or on-premises search, classification and retrieval. The modular model loads 270 million parameters for text only or 440 million for text and images, with compressed on-device versions starting under 200 MB, and is available on Hugging Face, the Gemini platform and Kaggle. Google says it beat baselines on 32 of 33 primary biomedical benchmarks in its model card.",
+      "key_number": "32 of 33 biomedical benchmarks won, per Google; on-device versions start under 200 MB.",
+      "not_saying": "The benchmark wins are from Google's own model card, the headline 95.0% retrieval accuracy comes from a synthetic health-record benchmark, and Google notes the demos are illustrative, not finished or approved medical products.",
+      "source_url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-17",
+      "company": "Coinbase",
+      "headline": "Coinbase opens perpetual and dated futures to retail customers in Australia",
+      "summary": "Coinbase Australia expanded futures trading from wholesale to eligible retail customers, launching perpetual futures and dated futures linked to selected cryptoassets, commodities and listed equities under its local ASIC licence. The company says it now offers a locally licensed derivatives suite across all three asset classes alongside spot trading, staking and DeFi lending, with more markets coming.",
+      "key_number": "Three asset classes — crypto, equities and commodities — now open to eligible Australian retail customers, not just wholesale.",
+      "not_saying": "The post discloses no contract count, leverage limits or trading volumes, and Coinbase's own risk warning is blunt: leveraged positions can be closed automatically and customers could lose their entire balance.",
+      "source_url": "https://www.coinbase.com/blog/coinbase-australia-launches-retail-derivatives",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-17",
       "company": "TSMC",
       "headline": "TSMC plans a $22.6 billion 2-nanometer fab in Brazos County, Texas",
       "summary": "TSMC announced it will build and operate an advanced semiconductor fab in Brazos County, Texas, using its 2-nanometer technology, with support commitments from the U.S. federal government, the State of Texas and local stakeholders. The company says it has started buying land and placing orders for customized equipment and long-lead facility parts, and expects the plant to create more than 2,000 high-tech professional jobs plus tens of thousands of construction and indirect jobs. It would be TSMC's third manufacturing site in the United States, after Camas, Washington, and Phoenix, Arizona.",
