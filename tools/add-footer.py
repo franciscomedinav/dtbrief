@@ -67,6 +67,7 @@ def footer_html(prefix):
           </a>
           <nav class="site-footer-links" aria-label="Footer">
             <a href="{p}index.html">Briefing</a>
+            <a href="{p}shows/">Shows</a>
             <a href="{p}learn/">Learning Center</a>
             <a href="{p}newsroom/">Newsroom</a>
             <a href="{p}from-the-source/">From the Source</a>
@@ -132,7 +133,7 @@ targets = []
 for pat in ["*.html", "breaking/index.html", "posts/*.html", "learn/*.html", "sections/*.html",
             "glossary/index.html", "paths/index.html", "paths/*/index.html", "press/index.html",
             "takes/*.html", "events/*.html",
-            "from-the-source/index.html", "leaders/index.html", "ces-2027/index.html", "newsroom/index.html", "subscribe/index.html",
+            "from-the-source/index.html", "leaders/index.html", "shows/index.html", "ces-2027/index.html", "newsroom/index.html", "subscribe/index.html",
             "plans/*.html"]:
     targets.extend(glob.glob(os.path.join(ROOT, pat)))
 targets = sorted(set(t for t in targets if os.path.basename(t) != "404.html"))

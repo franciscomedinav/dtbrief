@@ -214,6 +214,7 @@ SCRIPT = """<script>
 
 MAINNAV = [
     ("main-briefing", "Briefing", "index.html"),
+    ("main-shows", "Shows", "shows/"),
     ("main-learn", "Learning Center", "learn/"),
     ("main-takes", "Editor's Take", "takes/"),
     ("main-newsroom", "Newsroom", "newsroom/"),
@@ -224,7 +225,7 @@ MAINNAV = [
     ("main-glossary", "Glossary", "glossary/"),
     ("main-archive", "Archive", "archive.html"),
 ]
-PRIMARY_ACTIVE = {"learn": "main-learn", "glossary": "main-glossary", "events": "main-events",
+PRIMARY_ACTIVE = {"shows": "main-shows", "learn": "main-learn", "glossary": "main-glossary", "events": "main-events",
                   "source": "main-source", "leaders": "main-leaders", "ces": "main-ces",
                   "takes": "main-takes",
                   "latest": "main-archive"}
@@ -451,6 +452,8 @@ def active_for(rel, topics):
         return "events"
     if parts[0] == "from-the-source":
         return "source"
+    if parts[0] == "shows":
+        return "shows"
     if parts[0] == "leaders":
         return "leaders"
     if parts[0] == "ces-2027":
@@ -467,7 +470,7 @@ def targets():
     out = []
     for pat in ["*.html", "breaking/index.html", "posts/*.html",
                 "learn/*.html", "sections/*.html", "events/*.html",
-                "takes/*.html", "from-the-source/*.html", "leaders/*.html", "ces-2027/*.html",
+                "takes/*.html", "from-the-source/*.html", "leaders/*.html", "shows/*.html", "ces-2027/*.html",
                 "glossary/index.html",
                 "newsroom/*.html", "plans/*.html",
                 "paths/index.html", "paths/week-*/index.html",

@@ -205,8 +205,8 @@ def head(data):
       rel="stylesheet"
     />
   <script>(function(){{try{{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261217-9" />
-    <script src="/assets/v3.js?v=20261217-9" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261218-2" />
+    <script src="/assets/v3.js?v=20261218-2" defer></script>
   </head>"""
 
 
@@ -247,6 +247,7 @@ def masthead(data):
       </div>
       <nav class="sr-mainnav" aria-label="Site">
         <a href="index.html" class="sr-active" aria-current="page">Briefing</a>
+        <a href="shows/">Shows</a>
         <a href="learn/">Learning Center</a>
         <a href="takes/">Editor&rsquo;s Take</a>
         <a href="newsroom/">Newsroom</a>
@@ -327,6 +328,30 @@ def hero(data):
           </noscript>
         </div>
         <script type="application/json" id="hp-chapters">{chapters_json}</script>
+      </section>"""
+
+
+def shows_strip():
+    """Shows strip (Pepe approved Dec 13, 2026; launched Dec 18, 2026
+    after Ep. 65, the first Friday Melody & Ted discussion, aired):
+    "One feed. Two voices." under the episode hero, linking /shows/.
+    Static copy; latest episodes live on the Shows page itself
+    (tools/shows.json + tools/build-shows.py). Styles: .sr-shows-*
+    in /assets/v3.css."""
+    return """      <section class="sr-shows-strip" aria-label="Shows">
+        <div class="sr-shows-head">
+          <div class="sr-shows-kicker">Two shows</div>
+          <h2>One feed.<br>Two voices.</h2>
+        </div>
+        <div class="sr-shows-show">
+          <div class="sr-shows-when">Weekdays &middot; by 7 AM ET</div>
+          <p><b>Melody briefs you in 11 minutes</b> &mdash; the top tech stories, plain English, before your coffee cools.</p>
+        </div>
+        <div class="sr-shows-show sr-shows-fri">
+          <div class="sr-shows-when">Fridays &middot; 12 PM ET</div>
+          <p><b>Melody and Ted argue about the week</b> &mdash; what actually mattered, and where they disagree.</p>
+        </div>
+        <a class="sr-shows-link" href="shows/">Meet the shows &rarr;</a>
       </section>"""
 
 
@@ -742,6 +767,7 @@ def main():
         newsband(top=True),
         "    <main>",
         hero(data),
+        shows_strip(),
         pipeline(data),
         story_grid(data),
         markets_section(data),

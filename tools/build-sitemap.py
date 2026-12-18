@@ -21,6 +21,8 @@ entries.append(("/learn/", newest, "weekly", "0.7"))
 for p in lessons:
     entries.append(("/learn/" + os.path.basename(p), date_of(p), "monthly", "0.7"))
 entries.append(("/archive.html", newest, "daily", "0.5"))
+# Shows section (Dec 18, 2026): weekday briefing + Friday discussion.
+entries.append(("/shows/", newest, "weekly", "0.7"))
 # Glossary (Dec 14, 2026): one defined term per lesson.
 entries.append(("/glossary/", newest, "weekly", "0.7"))
 # Learning Paths (Dec 14, 2026): agentic-AI journey section.
