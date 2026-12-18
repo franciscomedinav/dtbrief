@@ -289,7 +289,12 @@
         fetch("https://dtbrief-newsletter.dtbrief.workers.dev/subscribe", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: email, source: location.pathname })
+          body: JSON.stringify({ email: email, source: (function () {
+            var explicit = form.getAttribute("data-source");
+            if (explicit && /^[a-z0-9-]{1,40}$/.test(explicit)) return explicit;
+            var src = new URLSearchParams(location.search).get("src");
+            return (src && /^[a-z0-9-]{1,40}$/.test(src)) ? src : location.pathname;
+          })() })
         }).then(function (r) { return r.json(); }).then(function (d) {
           if (d.status === "already_subscribed") {
             if (msg) msg.textContent = "You are already subscribed. See you weekday mornings.";
