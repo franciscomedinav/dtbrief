@@ -477,6 +477,8 @@ def promo_strip(data):
     (the sr-statusbar bar pattern), so no CSS change and no asset-version
     bump. The tracked affiliate URL is Rohit's, verbatim from his Dec 7
     email — never shorten or alter it."""
+    # Removed Dec 19, 2026 at Pepe's order: all Packt workshop ads off.
+    return ""
     d = data.get("date", "")
     if not ("2026-12-08" <= d <= "2026-12-19"):
         return ""
