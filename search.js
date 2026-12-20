@@ -24,7 +24,7 @@
     return q.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 0; });
   }
   function matches(item, ws) {
-    var hay = (item.title + ' ' + item.excerpt + ' ' + item.date).toLowerCase();
+    var hay = (item.title + ' ' + item.excerpt + ' ' + item.date + ' ' + (item.type||'')).toLowerCase();
     return ws.every(function (w) { return hay.indexOf(w) !== -1; });
   }
   function render(q) {
@@ -52,10 +52,10 @@
     var html = '';
     list.forEach(function (item) {
       html += '<a class="post-card" href="' + esc(item.url) + '">' +
-        '<span class="kicker">Top Story</span>' +
+        '<span class="kicker">' + esc(item.type || 'Top Story') + '</span>' +
         '<h3>' + esc(item.title) + '</h3>' +
         '<p>' + esc(item.excerpt) + '</p>' +
-        '<span class="meta">' + esc(item.date) + ' &middot; Episode ' + esc(item.episode) + '</span></a>';
+        '<span class="meta">' + esc(item.date) + (item.episode ? ' &middot; Episode ' + esc(item.episode) : '') + '</span></a>';
     });
     resultsBox.innerHTML = html;
   }

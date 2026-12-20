@@ -2,388 +2,1711 @@
   {
     "title": "Lutnick Says US Will Require Tech to Brick AI Chips Smuggled Into China.",
     "excerpt": "The Commerce Secretary wants GPS-like software inside export-restricted chips — when a restricted chip goes to China, it bricks and shuts down. The rule could land within weeks.",
-    "date": "",
+    "date": "December 18, 2026",
     "date_iso": "2026-12-18",
     "episode": 64,
     "spotify": "4WpbUuPHA0dPh2WVXAMSGK",
-    "url": "posts/2026-12-18-lutnick-brick-chips-china.html"
+    "url": "posts/2026-12-18-lutnick-brick-chips-china.html",
+    "type": "Briefing"
   },
   {
     "title": "The Week in Tech, Discussed: Pause AI?, Bricked Chips & 20M Books.",
     "excerpt": "Melody knows the facts. Ted asks the questions you were thinking. This week they argue over one question in four costumes: who gives permission in tech now — courts, regulators, platforms, publishers, or the companies themselves?",
-    "date": "",
+    "date": "December 18, 2026",
     "date_iso": "2026-12-18",
     "episode": 65,
     "spotify": "2v8HDA2hA3uuKP5CaCfGMq",
-    "url": "posts/2026-12-18-weekly-discussion.html"
+    "url": "posts/2026-12-18-weekly-discussion.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Advanced Packaging, Explained: Why the Package Became the Product",
+    "excerpt": "An AI chip is not one chip. It is a processor and stacks of memory joined so closely they behave like a single giant chip — and the joining step, advanced packaging, is now a $25 billion bet in New York. Here is why the package became the product.",
+    "date": "December 18, 2026",
+    "date_iso": "2026-12-18",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-18-advanced-packaging-explained.html",
+    "type": "Lesson"
+  },
+  {
+    "title": "Google: Google releases Gemini Helium, its fast high-volume model, at $1.50/$7.50 per million tokens",
+    "excerpt": "Google introduced Gemini Helium, a model built for high-volume workloads, parallel subagents and everyday tasks, rolling out globally in the Gemini API, AI Studio, Antigravity, Gemini for business and the Gemini app, and to AI Pro and Ultra subscribers in AI Mode in Search. Google says that at its default thinking setting Helium matches Gemini Hydrogen's top intelligence score while using over 40%",
+    "date": "December 18, 2026",
+    "date_iso": "2026-12-18",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "OpenAI: OpenAI launches GPT-Live-1.2, a voice model that listens, speaks and watches live video at once",
+    "excerpt": "OpenAI released GPT-Live-1.2, extending its full-duplex voice architecture to live video so ChatGPT can continuously process speech alongside camera or shared-screen frames and decide when to speak. It is now the default voice model for Plus, Pro, Business and Enterprise users in ChatGPT — with live video and screen sharing on iOS and Android — and powers voice in Codex and Dots, while a Quip vari",
+    "date": "December 18, 2026",
+    "date_iso": "2026-12-18",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
   },
   {
     "title": "Four States Sue to Halt Training and Release of High-Risk AI Models.",
     "excerpt": "Two Democrats and two Republicans asked a federal judge to stop the next generation of AI models until independent assessors verify they are safe — no fines, no ban on the chatbots you use, and a compute rule with real teeth.",
-    "date": "",
+    "date": "December 17, 2026",
     "date_iso": "2026-12-17",
     "episode": 63,
     "spotify": "5MFkvDPJwYHrUis4lNE907",
-    "url": "posts/2026-12-17-four-states-sue-ai.html"
+    "url": "posts/2026-12-17-four-states-sue-ai.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Zero-Day Vulnerabilities, Explained: The Flaw Nobody Has Patched Yet",
+    "excerpt": "A zero-day is a flaw in software that attackers can use before the maker has a fix — defenders have had zero days to prepare. Yesterday Google said its new cyber model found more than 100 of them in 48 hours. Here is what that actually means.",
+    "date": "December 17, 2026",
+    "date_iso": "2026-12-17",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-17-zero-day-vulnerabilities-explained.html",
+    "type": "Lesson"
+  },
+  {
+    "title": "Anthropic: Anthropic publishes Claude Conjectures, a catalog of AI-found biology leads, with up to $100 million in grants to test them",
+    "excerpt": "Anthropic released Claude Conjectures, an open catalog of several hundred candidate discoveries its molecular biology team produced with teams of Claude agents scanning public genomics data over two months, out of tens of thousands of candidates. The leads include genetic codes read eight letters at a time instead of three, a previously overlooked gene active in the human brain, and naturally occu",
+    "date": "December 17, 2026",
+    "date_iso": "2026-12-17",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Google: Google releases EmbeddingGemma for Biomedicine, an open model that searches medical images, notes and single-cell data offline",
+    "excerpt": "Google released EmbeddingGemma for Biomedicine, an open, lightweight multimodal embedding model that maps medical images, clinical text and single-cell gene expression profiles into a shared 768-dimensional space for private, on-device or on-premises search, classification and retrieval. The modular model loads 270 million parameters for text only or 440 million for text and images, with compresse",
+    "date": "December 17, 2026",
+    "date_iso": "2026-12-17",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Coinbase: Coinbase opens perpetual and dated futures to retail customers in Australia",
+    "excerpt": "Coinbase Australia expanded futures trading from wholesale to eligible retail customers, launching perpetual futures and dated futures linked to selected cryptoassets, commodities and listed equities under its local ASIC licence. The company says it now offers a locally licensed derivatives suite across all three asset classes alongside spot trading, staking and DeFi lending, with more markets com",
+    "date": "December 17, 2026",
+    "date_iso": "2026-12-17",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "TSMC: TSMC plans a $22.6 billion 2-nanometer fab in Brazos County, Texas",
+    "excerpt": "TSMC announced it will build and operate an advanced semiconductor fab in Brazos County, Texas, using its 2-nanometer technology, with support commitments from the U.S. federal government, the State of Texas and local stakeholders. The company says it has started buying land and placing orders for customized equipment and long-lead facility parts, and expects the plant to create more than 2,000 hi",
+    "date": "December 17, 2026",
+    "date_iso": "2026-12-17",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
   },
   {
     "title": "Nvidia Halts Shipments to China of AI Chips It Is Allowed to Sell There.",
     "excerpt": "No new ban, no new rule — Nvidia itself told Chinese customers the compliant chips are stopping, with more than $35 billion in orders behind one cancelled card and no restart date.",
-    "date": "",
+    "date": "December 16, 2026",
     "date_iso": "2026-12-16",
     "episode": 62,
     "spotify": "7z6nCKepzMVBRmhmrxOBHL",
-    "url": "posts/2026-12-16-nvidia-china-chip-halt.html"
+    "url": "posts/2026-12-16-nvidia-china-chip-halt.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Interpretability, Explained: How Researchers Read an AI Model's Mind",
+    "excerpt": "Interpretability is the effort to open a trained AI model and work out, piece by piece, what its internal parts compute — instead of guessing from its answers. Yesterday a startup that does it for frontier labs raised $200 million. Here is how reading a model's mind actually works.",
+    "date": "December 16, 2026",
+    "date_iso": "2026-12-16",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-16-interpretability-explained.html",
+    "type": "Lesson"
+  },
+  {
+    "title": "Sundar Pichai — CEO, Google",
+    "excerpt": "Google's strongest security model can find flaws, prove they are exploitable, and patch them — and it is not for sale to the public. Access goes only to approved partners through a new vetted tier, Fairwind Beacon.",
+    "date": "December 16, 2026",
+    "date_iso": "2026-12-16",
+    "episode": null,
+    "spotify": null,
+    "url": "leaders/",
+    "type": "Leaders' Desk"
+  },
+  {
+    "title": "Bill Gates — Microsoft co-founder",
+    "excerpt": "In a letter about books, Gates says two novels reminded him \"how much good there is in ordinary people paying close attention to each other.\" Coming from the man who argued some work should stay human, that is a values statement, not a reading list.",
+    "date": "December 16, 2026",
+    "date_iso": "2026-12-16",
+    "episode": null,
+    "spotify": null,
+    "url": "leaders/",
+    "type": "Leaders' Desk"
+  },
+  {
+    "title": "Google: Google launches Gemini Titanium, a gated cyber model it says found 140 unknown Chromium flaws",
+    "excerpt": "Google introduced Gemini Titanium, a frontier model built for cybersecurity work — vulnerability discovery, exploitation, penetration testing, patching, malware reverse engineering, security operations and AI red teaming — available only to approved partners through a new, more tightly vetted Fairwind Beacon tier. Google says Chrome's security team used it inside CodeMender to find five times more",
+    "date": "December 16, 2026",
+    "date_iso": "2026-12-16",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Apple: Apple and Micron sign $8.5 billion in commitments for U.S.-made modem memory",
+    "excerpt": "Apple and Micron announced strategic agreements centered on a memory solution for Apple's in-house 5G cellular modems, built at Micron's Manassas, Virginia facility, encompassing about $8.5 billion in direct financial commitments for memory purchases. The part will use Micron's 1-alpha process in what the companies call the first U.S. production of LPDDR5X, with production expected to begin in 202",
+    "date": "December 16, 2026",
+    "date_iso": "2026-12-16",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Meta: Meta rolls out teen scroll-break reminders now, with a two-hour daily limit coming in February",
+    "excerpt": "Meta began rolling out new protections for U.S. teens on Instagram and Facebook under its August agreement with 52 state attorneys general: a scroll-break reminder after every 15 minutes of continuous use, further prompts at 60 and 90 minutes a day, and a parent option to require a chronological feed of followed accounts and friends instead of algorithmic recommendations. In February it will add a",
+    "date": "December 16, 2026",
+    "date_iso": "2026-12-16",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Coinbase: Coinbase adds tokens referencing 11 BlackRock iShares ETFs, citing $11 billion traded in tokenized stocks",
+    "excerpt": "Coinbase expanded its tokenized stocks lineup on Base with Coinbase-issued tokens referencing 11 BlackRock iShares ETFs, covering exposures including international equities, U.S. Treasuries and sector strategies, each backed by an ETF share held in trust with a regulated custodian. The company says more than 200 liquid stocks are now available on Base, with over $11 billion in cumulative trading v",
+    "date": "December 16, 2026",
+    "date_iso": "2026-12-16",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Meta: Meta says a joint operation cut connectivity to Myanmar scam centers, removing 245,000 accounts",
+    "excerpt": "Meta said its fifth Joint Disruption Week in Bangkok, run with the Royal Thai Police and the FBI from December 2 to 4, removed more than 245,000 Facebook and Instagram accounts tied to criminal scam networks and disrupted unauthorized internet access to more than 18,000 IP addresses along the Thailand-Myanmar border. Authorities identified 422 digital wallets, froze about $6.8 million in digital a",
+    "date": "December 16, 2026",
+    "date_iso": "2026-12-16",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
   },
   {
     "title": "OpenAI Skydive Lets ChatGPT Drive Your Mac From a Live Video Feed, at 17 Times the Old Speed.",
     "excerpt": "ChatGPT no longer waits for screenshots. Skydive watches your screen live, listens while you talk, and starts clicking before you finish the sentence — if you are on a Pro plan and outside Europe.",
-    "date": "",
+    "date": "December 15, 2026",
     "date_iso": "2026-12-15",
     "episode": 61,
     "spotify": "6Hh0ekyOQTrgWtFevQGtOm",
-    "url": "posts/2026-12-15-openai-skydive-mac.html"
+    "url": "posts/2026-12-15-openai-skydive-mac.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Computer Use, Explained: How AI Learned to Drive Your Computer",
+    "excerpt": "Computer use is how an AI stops answering questions about your computer and starts operating it: it looks at the screen, decides the next click or keystroke, acts, and looks again. Yesterday OpenAI replaced the screenshots with a live video feed. Here is how the loop works, and why speed changed everything.",
+    "date": "December 15, 2026",
+    "date_iso": "2026-12-15",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-15-computer-use-explained.html",
+    "type": "Lesson"
+  },
+  {
+    "title": "Sam Altman — CEO, OpenAI",
+    "excerpt": "Altman and Greg Brockman went to Washington asking for a new federal agency that could set capability limits, inspect AI development, and stop labs that miss safety standards — plus a companion international body. It is a proposal, not a bill, and the White House has resisted tight controls.",
+    "date": "December 15, 2026",
+    "date_iso": "2026-12-15",
+    "episode": null,
+    "spotify": null,
+    "url": "leaders/",
+    "type": "Leaders' Desk"
+  },
+  {
+    "title": "Google: Google launches Lyria 4 music model that plans a song, builds on your recordings and edits single sections",
+    "excerpt": "Google introduced Lyria 4, its newest music model, rolling out in Google Flow Music, the Gemini API and Google AI Studio, as an early preview for eligible Google AI Ultra subscribers in the Gemini app, and in private preview for Gemini for business. The model maps a timestamped song plan before generating, can build a track around an uploaded stem, hummed melody or vocal take, and lets users rewor",
+    "date": "December 15, 2026",
+    "date_iso": "2026-12-15",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "OpenAI: OpenAI data: agents now produce 76% of enterprise output tokens, and the frontier gap widened to 8.1x",
+    "excerpt": "OpenAI reported that by the end of November 2026, agentic products including ChatGPT Work, Codex and Dots accounted for 76% of enterprise output tokens, up from 38% six months earlier and 3% a year earlier. It said frontier firms, the top 10% by output tokens per active user, generated 8.1 times as many tokens per person as typical firms in November, up from 4.9 times in May. Enterprise customers ",
+    "date": "December 15, 2026",
+    "date_iso": "2026-12-15",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Apple: Apple starts shipping Mac mini assembled in Houston, doubling its site there",
+    "excerpt": "Apple said Mac mini final assembly has begun at its Houston facility, with units reaching U.S. customers next week — the first time the desktop ships from that site. The Mac mini factory, announced in February, doubles the footprint of Apple's Houston site, which already ships advanced AI servers for Apple data centers. Apple says its Houston operations will create thousands of jobs altogether.",
+    "date": "December 15, 2026",
+    "date_iso": "2026-12-15",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Amazon: Amazon Now 30-minute delivery expands to more than 300 cities and towns in 18 states",
+    "excerpt": "Amazon said its Amazon Now ultrafast delivery service has grown from a few dozen communities earlier this year to more than 300 cities and towns across 18 states, with most locations operating 24 hours a day. Customers can order thousands of items, including fresh groceries and, where permitted, alcohol. Through year-end, Prime members get free delivery on orders above $25 in most areas.",
+    "date": "December 15, 2026",
+    "date_iso": "2026-12-15",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
   },
   {
     "title": "OpenAI Ships GPT-6.3 Astra, Its First Flagship That Watches Video and Hears Audio Directly.",
     "excerpt": "Three weeks after GPT-6.2 Astra flopped with developers, OpenAI’s new flagship perceives motion and sound for itself — no transcripts, no still frames — and can stay on one problem for more than a day. The price did not move. The senses did.",
-    "date": "",
+    "date": "December 14, 2026",
     "date_iso": "2026-12-14",
     "episode": 60,
     "spotify": "3x7BlCR50gypfH3qyo69hS",
-    "url": "posts/2026-12-14-openai-gpt-63-astra.html"
+    "url": "posts/2026-12-14-openai-gpt-63-astra.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Native Multimodality, Explained: How a Model Learns to See and Hear for Itself",
+    "excerpt": "Most AI models do not really see or hear. They read a transcript, or look at still frames a tool picked for them. A natively multimodal model skips the middlemen: sound, motion, images and words all become tokens in one stream, and one network reasons over them together. Here is how that works, and why it changes what a model can notice.",
+    "date": "December 14, 2026",
+    "date_iso": "2026-12-14",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-14-native-multimodality-explained.html",
+    "type": "Lesson"
+  },
+  {
+    "title": "Microsoft Just Asked Congress to Regulate AI. Read the Fine Print Before You Cheer.",
+    "excerpt": "Brad Smith says AI is slipping beyond our control and the sector won't save itself. He's right. The question is who the rules he wants would actually land on.",
+    "date": "December 14, 2026",
+    "date_iso": "2026-12-14",
+    "episode": null,
+    "spotify": null,
+    "url": "takes/2026-12-14-brad-smith-ai-safety.html",
+    "type": "Editor's Take"
+  },
+  {
+    "title": "Google: Google launches a free consumer Gemini agent in four countries, in one continuous conversation",
+    "excerpt": "Google introduced a new Gemini agent that handles quick questions, ongoing plans and background errands in a single continuous conversation in a new Agent tab, rolling out at no cost to eligible users in the U.S., Canada, Australia and South Korea across mobile, web, macOS and Windows. It can work across Gmail, Calendar, Drive and the web, call businesses, sign in with permission via Google Passwo",
+    "date": "December 14, 2026",
+    "date_iso": "2026-12-14",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "OpenAI: OpenAI says it is not pursuing full recursive self-improvement, and will require human owners to attest they understand safety cases",
+    "excerpt": "OpenAI published a policy post arguing that preserving human understanding should be an explicit goal alongside capability gains, even at the cost of slower progress. It said it is not pursuing full recursive self-improvement — a closed loop where AI systems design, train and use successive generations of models without humans assessing the research. Internally, it said, human owners must review s",
+    "date": "December 14, 2026",
+    "date_iso": "2026-12-14",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
   },
   {
     "title": "Weekly Recap: Nvidia’s Reckoning, Neuralese & the Merger That Died.",
     "excerpt": "The week of December 7–11, 2026: Nvidia’s troubles became a question about its books, Microsoft warned that agents are starting to talk in a language humans can’t read, and the largest merger in corporate history fell apart before it began.",
-    "date": "",
+    "date": "December 12, 2026",
     "date_iso": "2026-12-12",
     "episode": 59,
     "spotify": "4KiHyGR7Q7Ve2JV8dwnChD",
-    "url": "posts/2026-12-12-weekly-recap.html"
+    "url": "posts/2026-12-12-weekly-recap.html",
+    "type": "Briefing"
   },
   {
     "title": "Microsoft Warns AI Agents Are Starting to Talk in a Language Humans Can’t Read.",
     "excerpt": "Brad Smith calls it “neuralese” — agents passing compressed numbers instead of words — and asks Congress to pass AI safety law in the first half of 2027. The warning is real. The evidence for the headline claim is thinner than the coverage suggests.",
-    "date": "",
+    "date": "December 11, 2026",
     "date_iso": "2026-12-11",
     "episode": 58,
     "spotify": "5wESeA7UPIWxbtq34pbpqz",
-    "url": "posts/2026-12-11-microsoft-neuralese-warning.html"
+    "url": "posts/2026-12-11-microsoft-neuralese-warning.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Neuralese, Explained: The Machine Language Humans Can't Read",
+    "excerpt": "A language model thinks in words you can read. An AI agent increasingly does not — it passes compressed numbers to other agents instead, and no human can read the exchange. Microsoft calls that language neuralese, and its president says the window to keep AI readable is closing. Here is what neuralese is, what is actually proven, and what is only a warning.",
+    "date": "December 11, 2026",
+    "date_iso": "2026-12-11",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-11-neuralese-explained.html",
+    "type": "Lesson"
+  },
+  {
+    "title": "OpenAI: OpenAI launches GPT-6.3 Astra, its first flagship that hears and watches natively",
+    "excerpt": "OpenAI released GPT-6.3 Astra, its new flagship model, rolling out in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users and in the API at unchanged prices ($8 input, $0.40 cached input, $40 output per million tokens). Astra perceives motion and sound directly rather than through transcripts or still frames, and adds a persistent mode in Codex and the Responses API that can work o",
+    "date": "December 11, 2026",
+    "date_iso": "2026-12-11",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
   },
   {
     "title": "Nvidia Files Delayed 10-Q With Eleven Risk Warnings and Cuts Huang’s Salary to $1.",
     "excerpt": "The delayed filing expands Nvidia’s risk warnings from three to eleven, discloses a Megaspeed grand jury subpoena, and puts a $1 salary on its chief executive.",
-    "date": "",
+    "date": "December 10, 2026",
     "date_iso": "2026-12-10",
     "episode": 57,
     "spotify": "4FPnEGx8ugyPIRUvrV6JFS",
-    "url": "posts/2026-12-10-nvidia-eleven-warnings.html"
+    "url": "posts/2026-12-10-nvidia-eleven-warnings.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Agent Search, Explained: The Search Engine Built for Machines, Not People",
+    "excerpt": "Google search returns links for a person to click. An AI agent cannot click through ten blue links thousands of times a day — it needs structured answers it can reason over. That difference just got priced at $7 billion. Here is how search for agents works.",
+    "date": "December 10, 2026",
+    "date_iso": "2026-12-10",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-10-agent-search-explained.html",
+    "type": "Lesson"
+  },
+  {
+    "title": "Anthropic: Anthropic raises its catastrophic-risk ratings and delays its next frontier model's pretraining to January",
+    "excerpt": "Anthropic published updates to its August Risk Report, raising its assessment of catastrophic risk from misalignment from 'very low' to 'low' and from automated AI R&D from 'low' to 'uncertain,' saying it can no longer confidently call the latter low. It also delayed pretraining of its next frontier model until January while it improves model-weight security and alignment, and said it will delay f",
+    "date": "December 10, 2026",
+    "date_iso": "2026-12-10",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Google: Google brings UCP checkout to YouTube Ads, so viewers can buy with Google Pay without leaving the video",
+    "excerpt": "Google rolled out Universal Commerce Protocol checkout to general availability in YouTube Ads in the U.S., on mobile and living-room screens, letting viewers buy with Google Pay the moment they see a product in an ad. UCP checkout works within Demand Gen and Performance Max campaigns, and Shopify is expanding it to all eligible merchants in the U.S., Canada and Australia, with BigCommerce, Salesfo",
+    "date": "December 10, 2026",
+    "date_iso": "2026-12-10",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Stripe: Stripe launches Provisioning in Claude Duet, letting the agent set up, incorporate and bank a business",
+    "excerpt": "Stripe expanded its integration with Anthropic's Claude Duet with a new product, Stripe Provisioning, available through Stripe MCP, which lets the agent find, pay for and provision accounts at services such as Vercel, Supabase, Neon and Squarespace to build and deploy an app. Claude Duet can also use Stripe Atlas to incorporate a company and Stripe Treasury to manage business banking, payouts and ",
+    "date": "December 10, 2026",
+    "date_iso": "2026-12-10",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Google: Google's no-code game maker Playground expands to 30-plus countries and 40-plus languages",
+    "excerpt": "Google expanded Playground, its browser-based tool for building games by describing them, from the U.S. to more than 30 new countries including India, Canada, Argentina, Chile, Switzerland and South Africa, with support for more than 40 languages. Games built in Playground can be shared by link, ranked on leaderboards or published to the community, and the tool works on mobile and desktop.",
+    "date": "December 10, 2026",
+    "date_iso": "2026-12-10",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "TSMC: TSMC November revenue up 63.5% year over year to NT$561.91 billion",
+    "excerpt": "TSMC reported November 2026 consolidated revenue of about NT$561.91 billion, down 4.3% from October but up 63.5% from November 2025. January through November revenue totaled NT$5,047.52 billion, up 45.3% versus the same period in 2025.",
+    "date": "December 10, 2026",
+    "date_iso": "2026-12-10",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Coinbase: Coinbase sets Jan 19, 2027 deadline for quantum-resistant storage of all custodied BTC",
+    "excerpt": "Coinbase said it is accelerating migration from reusable to single-use wallet architecture after Dec 2 NSA, CISA and White House guidance, having begun BTC wallet upgrades on December 4. It targets 100% of BTC stored on Coinbase resistant by January 19, 2027, 85% of all assets by end of February 2027, and 100% of assets by end of 2027, with no customer action required.",
+    "date": "December 10, 2026",
+    "date_iso": "2026-12-10",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Amazon: Amazon secures 70-plus Relativity Space launches for its Leo satellite network, 28 of them firm",
+    "excerpt": "Amazon signed an expanded agreement with Relativity Space for at least 70 Terran R launches to deploy current and future generations of Amazon Leo satellites. The first Leo missions on Terran R are expected in 2028, supporting a Gen 2 constellation Amazon says will exceed 7,000 satellites plus a direct-to-device system.",
+    "date": "December 10, 2026",
+    "date_iso": "2026-12-10",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
   },
   {
     "title": "U.S. Charges Three Men With Diverting $2.5 Billion in Nvidia Servers to Megaspeed.",
     "excerpt": "Prosecutors say restricted Nvidia servers were funneled to China through intermediaries — and Megaspeed is now named in court.",
-    "date": "",
+    "date": "December 9, 2026",
     "date_iso": "2026-12-09",
     "episode": 56,
     "spotify": "36GYt7aU3sAYbycrIv5qIa",
-    "url": "posts/2026-12-09-nvidia-megaspeed-chip-diversion.html"
+    "url": "posts/2026-12-09-nvidia-megaspeed-chip-diversion.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Export Controls, Explained: The License Wall Around AI Chips",
+    "excerpt": "A chip can be legal to sell in Texas and a federal crime to ship to China. The rule that decides is an export control — a license requirement with a performance threshold, a named-buyer list, and a very long arm. Here is how the machinery works, and why $2.5 billion in servers allegedly slipped through it.",
+    "date": "December 9, 2026",
+    "date_iso": "2026-12-09",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-09-export-controls-explained.html",
+    "type": "Lesson"
+  },
+  {
+    "title": "Google: Gemini agent for business goes global — and will run Claude and OpenAI models inside it",
+    "excerpt": "Google expanded its Gemini agent for business globally, bringing it into Workspace including Gmail's AI Inbox, connecting it to company data and third-party apps, and previewing specialized mini coworker agents. Administrators can enable Anthropic's Claude models in the agent today, with OpenAI models rolling out in preview next week.",
+    "date": "December 9, 2026",
+    "date_iso": "2026-12-09",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "OpenAI: OpenAI publishes per-query water, electricity and emissions estimates for ChatGPT and Codex",
+    "excerpt": "Based on July 2026 requests and data-center records, OpenAI estimated a median query used 0.33 watt-hours of electricity and 0.002 milliliters of water at the data center, while averages were far higher because a small share of long, demanding jobs skews the mean. OpenAI says average electricity per query fell 27% and average data-center water fell 49% from March to July 2026.",
+    "date": "December 9, 2026",
+    "date_iso": "2026-12-09",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Google: MIT buys dedicated access to Google's first on-premises commercial quantum computer",
+    "excerpt": "Google Quantum AI signed its first commercial on-premises quantum computing agreement, a multi-year deal under which MIT is purchasing dedicated access to a system Google will build, deploy, operate and support at MIT's new Quantum Systems Laboratory in Cambridge. The system will feature Google's newest available superconducting processor, with a path to hardware upgrades.",
+    "date": "December 9, 2026",
+    "date_iso": "2026-12-09",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
   },
   {
     "title": "Tesla and SpaceX Call Off the Largest Merger in History.",
     "excerpt": "The two Musk companies could not agree on price — and Tesla shareholders paid for the answer, with the stock down about 10%.",
-    "date": "",
+    "date": "December 8, 2026",
     "date_iso": "2026-12-08",
     "episode": 55,
     "spotify": "10ecQYgYonf0hmQEu6ITHp",
-    "url": "posts/2026-12-08-tesla-spacex-merger-off.html"
+    "url": "posts/2026-12-08-tesla-spacex-merger-off.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Interoperable Context, Explained: How Your Agent’s Knowledge Moves Between Products",
+    "excerpt": "Your agent knows your files, your rules and your tools — until you switch agents and have to teach it all again. Four rivals just agreed that context should travel with you. Here is what moves, what stays, and why it matters.",
+    "date": "December 8, 2026",
+    "date_iso": "2026-12-08",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-08-interoperable-context-explained.html",
+    "type": "Lesson"
+  },
+  {
+    "title": "Stripe: OpenRouter data: token prices fell 84% in 2026 as agents took over usage",
+    "excerpt": "Stripe published analysis of 3.13 quadrillion tokens across 209 billion requests on OpenRouter from December 2025 through November 30, 2026. Agentic API keys rose from 19% of tokens in December 2025 to 79% in November 2026, while the average price per million paid tokens fell from $0.88 to $0.14.",
+    "date": "December 8, 2026",
+    "date_iso": "2026-12-08",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Microsoft: Microsoft asks Congress to give government power to stop dangerous frontier-model releases",
+    "excerpt": "Microsoft published a white paper and five-step proposal asking Congress to pass bipartisan AI-safety legislation in the first half of 2027. The plan calls for legal limits on the most dangerous capabilities, mandatory government evaluations of advanced frontier models, and know-your-customer requirements for cloud providers selling access to AI models.",
+    "date": "December 8, 2026",
+    "date_iso": "2026-12-08",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Google: Nano Banana 3 image model launches in Gemini with object-level editing",
+    "excerpt": "Google released Nano Banana 3, which it calls its best image model yet, alongside a redesigned Gemini image experience with a gallery, custom styles and editing of individual objects within an image. Users can generate up to four images at once, or up to 10 for Google AI Pro and Ultra subscribers, and outputs carry SynthID watermarks and C2PA Content Credentials.",
+    "date": "December 8, 2026",
+    "date_iso": "2026-12-08",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
   },
   {
     "title": "The NSA Wants Clearance Rules for AI Cryptography Research.",
     "excerpt": "Google, OpenAI and Anthropic have already paused the work at the agency’s request — while nobody will say what the AI models actually found.",
-    "date": "",
+    "date": "December 7, 2026",
     "date_iso": "2026-12-07",
     "episode": 54,
     "spotify": "1ZZKJAxrhoCy9zarkYl3pC",
-    "url": "posts/2026-12-07-nsa-ai-crypto-limits.html"
+    "url": "posts/2026-12-07-nsa-ai-crypto-limits.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Vibe Coding, Explained: How Plain English Became a Programming Language",
+    "excerpt": "Describe the app, let the AI write it, and judge it by whether it runs. The loop that turned English into code, the startup that just proved the risk, and where the line is between vibing and engineering.",
+    "date": "December 7, 2026",
+    "date_iso": "2026-12-07",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-07-vibe-coding-explained.html",
+    "type": "Lesson"
+  },
+  {
+    "title": "The AI Labs Agree on Almost Everything. So Why Won't They Talk?",
+    "excerpt": "Shaya Zarkesh left Anthropic and wrote his former colleagues a letter. His charge is that believing you're the good guys is exactly what lets you justify going faster.",
+    "date": "December 7, 2026",
+    "date_iso": "2026-12-07",
+    "episode": null,
+    "spotify": null,
+    "url": "takes/2026-12-07-zarkesh-anthropic-letter.html",
+    "type": "Editor's Take"
+  },
+  {
+    "title": "Tesla: Tesla and SpaceX end talks on a potential business combination over valuation",
+    "excerpt": "Tesla disclosed in an SEC filing that the special committees of both companies had been negotiating a potential business combination but could not agree on terms, including valuation. Discussions were terminated, Tesla's special committee was dissolved and advisor engagements were ended; SpaceX said it will focus on its stand-alone strategy.",
+    "date": "December 7, 2026",
+    "date_iso": "2026-12-07",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Nvidia: Nvidia releases open research models, including a climate model claiming 50x lower energy use",
+    "excerpt": "At NeurIPS, Nvidia highlighted openly available models and tools including Nemotron-Labs-Sigma, Alpamayo 2 Edge for robotics navigation, Halos SAFE autonomous-vehicle evaluation tools and STRATA for atmosphere simulation. STRATA produces stable 24-hour global simulations at about 5-kilometer resolution using about 50 times less energy.",
+    "date": "December 7, 2026",
+    "date_iso": "2026-12-07",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Meta: Meta says it has removed access to over 1.53 million under-16 accounts in Australia",
+    "excerpt": "Ahead of the first anniversary of Australia's social media ban, Meta reported removing access to 1,536,000 accounts it assessed as belonging to under-16s as of Nov 30, 2026 — 1,059,000 on Instagram and 477,000 on Facebook — up from more than 750,000 reported in August.",
+    "date": "December 7, 2026",
+    "date_iso": "2026-12-07",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Bill Gates Asked Congress to Reserve Some Jobs for Humans. He's Right — and It's Harder Than It Sounds.",
+    "excerpt": "Bill Gates wrote an open letter to Congress with a plan to protect human work from AI — including jobs he calls “Human Reserved.” I read it twice. He's right, and the hard part is everything that comes after the letter.",
+    "date": "December 5, 2026",
+    "date_iso": "2026-12-05",
+    "episode": null,
+    "spotify": null,
+    "url": "takes/2026-12-05-gates-human-reserved.html",
+    "type": "Editor's Take"
+  },
+  {
+    "title": "Anthropic: Anthropic and OpenAI say unreleased models found weaknesses in internet cryptography",
+    "excerpt": "Anthropic and OpenAI said researchers at each company, testing unreleased models, separately found weaknesses in the underlying mathematics of some cryptography protecting the internet, and reported them to the U.S. government. Both companies are pulling their own post-quantum migration forward to the first half of 2027, with critical systems earlier.",
+    "date": "December 5, 2026",
+    "date_iso": "2026-12-05",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
   },
   {
     "title": "Jensen Huang Admits Nvidia Chips Were Smuggled to China.",
     "excerpt": "Senators from both parties grilled Nvidia’s chief for three and a half hours — over smuggled chips, an undisclosed affair, and a security clearance he never told the government about.",
-    "date": "",
+    "date": "December 4, 2026",
     "date_iso": "2026-12-04",
     "episode": 52,
     "spotify": "12Pv9TQR6fqgZKzQkXuWRg",
-    "url": "posts/2026-12-04-huang-senate-grilling.html"
+    "url": "posts/2026-12-04-huang-senate-grilling.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "AI Inference, Explained: How the Answer Gets Made",
+    "excerpt": "Every ChatGPT answer, every Devin code change, every Gemini voice reply is inference — the moment a trained model actually does its job. Here is what happens inside those seconds, and why the companies that run models are now worth more than the ones that train them.",
+    "date": "December 4, 2026",
+    "date_iso": "2026-12-04",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-04-ai-inference-explained.html",
+    "type": "Lesson"
+  },
+  {
+    "title": "TSMC: TSMC breaks ground on fifth Arizona fab, unveils expanded South Campus",
+    "excerpt": "TSMC held a groundbreaking for its fifth advanced fab in Arizona and dedicated its expanded South Campus in Phoenix. The unified North and South footprint spans 2,000 acres and is planned to manufacture 4nm, 3nm, 2nm and upcoming A14 technologies with on-site advanced packaging.",
+    "date": "December 4, 2026",
+    "date_iso": "2026-12-04",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
   },
   {
     "title": "Jensen Huang Heads to the Senate After His Top Lawyer Contradicted Him.",
     "excerpt": "Nvidia’s chief testifies publicly at 10 a.m. after a nearly 12-hour closed-door grilling — with fresh revelations about Alibaba, ByteDance and the chips reaching China.",
-    "date": "",
+    "date": "December 3, 2026",
     "date_iso": "2026-12-03",
     "episode": 51,
     "spotify": "2Wipb75BOUETJpEWxIjq29",
-    "url": "posts/2026-12-03-huang-senate-testimony.html"
+    "url": "posts/2026-12-03-huang-senate-testimony.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "AI Scientists, Explained: How AI Runs the Whole Research Loop",
+    "excerpt": "Jeff Dean's new startup just raised $1.2 billion to build AI that does science by itself. Here is what an AI scientist actually is, how the discovery loop works, and where it still needs a human in the room.",
+    "date": "December 3, 2026",
+    "date_iso": "2026-12-03",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-03-ai-scientists-explained.html",
+    "type": "Lesson"
+  },
+  {
+    "title": "SpaceX: SpaceX offers to buy about 1,200 acres around Starbase, with half conserved",
+    "excerpt": "SpaceX said it has submitted an offer for Texas Parks and Wildlife Department land surrounding its Starbase launch site, with proceeds intended to fund a new state park in the Rio Grande Valley. It also proposed a $5 million grant program for county and city parks, and said Boca Chica Beach is not part of the deal and would stay public.",
+    "date": "December 3, 2026",
+    "date_iso": "2026-12-03",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Stripe: Stripe accelerates post-quantum cryptography rollout, targets Dec 31 for dashboard and API",
+    "excerpt": "Following an NSA advisory urging faster migration to post-quantum cryptography, Stripe said it is speeding up PQC support across its products. It expects post-quantum key exchange for compatible clients on its customer-facing dashboard and API by December 31, 2026, with most modern browsers and libraries picking it up automatically.",
+    "date": "December 3, 2026",
+    "date_iso": "2026-12-03",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Meta: Muse Charm, a $299 dedicated device for talking to Muse, goes on sale in the U.S.",
+    "excerpt": "Meta launched Muse Charm, its first physical device made just for its Muse personal agent, available through Muse and at Meta Lab stores while supplies last. The limited first run costs $299, runs on Verizon 5G with 12 months of wireless service included, and has a 2-inch OLED screen, fingerprint sensor, cameras and up to 24 hours of battery life.",
+    "date": "December 3, 2026",
+    "date_iso": "2026-12-03",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
   },
   {
     "title": "AWS Rebuilds Its Cloud for AI Agents and Releases Its First Open-Weight Model.",
     "excerpt": "Matt Garman’s keynote rebuilt AWS around a new primary customer — the AI agent — with a 1.1-trillion-parameter open-weight model, new silicon, and a bet on DuckDB.",
-    "date": "",
+    "date": "December 2, 2026",
     "date_iso": "2026-12-02",
     "episode": 50,
     "spotify": "6OvwYCeo3q2tm8wAhkJ0me",
-    "url": "posts/2026-12-02-aws-reinvent-ceo-keynote.html"
+    "url": "posts/2026-12-02-aws-reinvent-ceo-keynote.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Open-Weight AI Models, Explained: What You Get When You Download the Model",
+    "excerpt": "Amazon just published the weights of a 1.1-trillion-parameter model for anyone to download. Here is what “open-weight” actually means, why it is not the same as open source, and what you can — and cannot — do with a model you own.",
+    "date": "December 2, 2026",
+    "date_iso": "2026-12-02",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-02-open-weight-models-explained.html",
+    "type": "Lesson"
   },
   {
     "title": "AWS Opens re:Invent With a Rebuilt Amplify, Shared Coding Crews and a Bug-Hunting Tool.",
     "excerpt": "The developer keynote took aim at everything that comes after writing code: hosting it, keeping a team’s AI agents in sync, and finding bugs in code nobody typed by hand.",
-    "date": "",
+    "date": "December 1, 2026",
     "date_iso": "2026-12-01",
     "episode": 46,
     "spotify": "4y9JZfquDRdiGTYrSxf9iY",
-    "url": "posts/2026-12-01-aws-reinvent-developer-keynote.html"
+    "url": "posts/2026-12-01-aws-reinvent-developer-keynote.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Post-Quantum Cryptography, Explained: The New Math Protecting Your Data From Quantum Computers",
+    "excerpt": "A quantum computer could one day break the encryption that protects your bank, your messages and your medical records. The replacement is already standardized — and this week an AI found a crack in it. Here is what post-quantum cryptography is, how it works, and why the race to switch is already on.",
+    "date": "December 1, 2026",
+    "date_iso": "2026-12-01",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-01-post-quantum-cryptography-explained.html",
+    "type": "Lesson"
   },
   {
     "title": "AWS Opens re:Invent With AI Agents That Do Your Office Work. Here’s What That Actually Means.",
     "excerpt": "AWS added AI agents to Quick that update documents and reorganize presentations for you — and Sam Altman is joining Tuesday’s CEO keynote, with OpenAI holding two gigawatts of Trainium capacity.",
-    "date": "",
+    "date": "November 30, 2026",
     "date_iso": "2026-11-30",
     "episode": 46,
     "spotify": "6n7gwGarspnoaVdLbhMqda",
-    "url": "posts/2026-11-30-aws-reinvent-quick-ai-agents.html"
+    "url": "posts/2026-11-30-aws-reinvent-quick-ai-agents.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Custom AI Chips, Explained: Why Amazon Builds Its Own Silicon Instead of Renting Nvidia’s",
+    "excerpt": "Amazon designs its own AI chips because renting Nvidia’s costs too much — and this week OpenAI bet two gigawatts of compute on them.",
+    "date": "November 30, 2026",
+    "date_iso": "2026-11-30",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-11-30-custom-ai-chips-explained.html",
+    "type": "Lesson"
   },
   {
     "title": "Nvidia Halts A I Server Shipments to Southeast Asia. Here’s What That Actually Means.",
     "excerpt": "Washington closed a loophole that let Chinese firms rent Nvidia’s chips from data centers abroad — and the chipmaker told Dell and Supermicro to stop shipping servers to four countries while it works out how to comply.",
-    "date": "",
+    "date": "November 27, 2026",
     "date_iso": "2026-11-27",
     "episode": 46,
     "spotify": "56UKIWkqNQ3wsWst1QRhzr",
-    "url": "posts/2026-11-27-nvidia-southeast-asia-shipment-halt.html"
+    "url": "posts/2026-11-27-nvidia-southeast-asia-shipment-halt.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Brain-Computer Interfaces, Explained: How Thought Becomes a Cursor",
+    "excerpt": "A coin-sized implant reads the brain's movement signals and turns them into clicks, typing, and a robotic arm — and this week the FDA cleared the first pivotal trial for one in the United States.",
+    "date": "November 27, 2026",
+    "date_iso": "2026-11-27",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-11-27-brain-computer-interfaces-explained.html",
+    "type": "Lesson"
   },
   {
     "title": "S&P Puts Nvidia on Downgrade Watch. Here’s What That Actually Means.",
     "excerpt": "S&P says the twelve-day saga of Jensen Huang’s resignation and return exposed weaknesses in Nvidia’s board — and it could cost the chipmaker a notch of its AA credit rating.",
-    "date": "",
+    "date": "November 26, 2026",
     "date_iso": "2026-11-26",
     "episode": 45,
     "spotify": "68A6jK7WOUQ4p99RFwHGz0",
-    "url": "posts/2026-11-26-nvidia-credit-watch.html"
+    "url": "posts/2026-11-26-nvidia-credit-watch.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "eBPF, Explained: The Small Programs That Run Inside the Linux Kernel",
+    "excerpt": "The Linux kernel used to be a no-go zone: change it and you risked crashing the whole machine. eBPF lets small, verified programs run inside it safely — and it is now the quiet engine behind cloud networking, security, and this week’s AI shields.",
+    "date": "November 26, 2026",
+    "date_iso": "2026-11-26",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-11-26-ebpf-explained.html",
+    "type": "Lesson"
   },
   {
     "title": "Huawei Is Guilty.",
     "excerpt": "A federal jury in Brooklyn convicted Huawei on ten of twelve criminal counts — bank fraud, wire fraud, sanctions violations and stealing trade secrets from American companies. The case began in 2018. Here is what the verdict means, and what to watch.",
-    "date": "",
+    "date": "November 25, 2026",
     "date_iso": "2026-11-25",
     "episode": 44,
     "spotify": "4PMwXRbNQ00s2A7UpLE56T",
-    "url": "posts/2026-11-25-huawei-guilty-verdict.html"
+    "url": "posts/2026-11-25-huawei-guilty-verdict.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Quantum Computing, Explained: A Computer That Tries Every Path at Once",
+    "excerpt": "A computer that tries every path at once — and why Europe just bet €50 billion that it is the next great technology race.",
+    "date": "November 25, 2026",
+    "date_iso": "2026-11-25",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-11-25-quantum-computing-explained.html",
+    "type": "Lesson"
   },
   {
     "title": "Huang Is Back.",
     "excerpt": "Eleven days after he resigned, Nvidia’s board unanimously reinstated Jensen Huang as CEO. The stock jumped 31.5% — its best day since 2003 — and the Nasdaq had its best day in 19 months. Here is what the comeback means, and what to watch.",
-    "date": "",
+    "date": "November 24, 2026",
     "date_iso": "2026-11-24",
     "episode": 43,
     "spotify": "6OUXMEKKlLoaodOZXDM5L9",
-    "url": "posts/2026-11-24-nvidia-reinstates-huang.html"
+    "url": "posts/2026-11-24-nvidia-reinstates-huang.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Formal Verification, Explained: How Machines Check Proofs Humans Can’t Read",
+    "excerpt": "A proof your computer can check, line by line, even when no human can read it — and why the two biggest AI wins this week both depended on it.",
+    "date": "November 24, 2026",
+    "date_iso": "2026-11-24",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-11-24-formal-verification-explained.html",
+    "type": "Lesson"
   },
   {
     "title": "The AI Sell-Off Deepens.",
     "excerpt": "The Nasdaq fell 5.28% on Friday, the Nasdaq 100 is flirting with a bear market, and the worst week since March 2020 ended with Asian governments stepping in. Here is what the rout means, and what to watch.",
-    "date": "",
+    "date": "November 23, 2026",
     "date_iso": "2026-11-23",
     "episode": 41,
     "spotify": "3CK73d4HiWr7dtFVedURFC",
-    "url": "posts/2026-11-23-ai-sell-off-deepens.html"
+    "url": "posts/2026-11-23-ai-sell-off-deepens.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Vision Encoders, Explained: How a Self-Driving Car Sees the Road",
+    "excerpt": "A self-driving car does not see the road the way you do. It watches eight cameras at once, turns the video into a map in its head, and drives from that map. Here is how the vision encoder at the heart of it works — and what Tesla just changed about it.",
+    "date": "November 23, 2026",
+    "date_iso": "2026-11-23",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-11-23-vision-encoders-explained.html",
+    "type": "Lesson"
   },
   {
     "title": "Anthropic’s $97 Debut.",
     "excerpt": "Anthropic opened at $111.50, faded to $97.17, and still closed up 17% on the biggest IPO in history — while the rest of the AI trade sold off. Here is what the debut means, and what to watch.",
-    "date": "",
+    "date": "November 20, 2026",
     "date_iso": "2026-11-20",
     "episode": 39,
     "spotify": "58HUTPnyxpuxZnJgKtn5HD",
-    "url": "posts/2026-11-20-anthropic-ipo-debut-first-day.html"
+    "url": "posts/2026-11-20-anthropic-ipo-debut-first-day.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Diffusion Language Models, Explained: How AI Writes a Whole Sentence at Once",
+    "excerpt": "Every chatbot you have used writes one word at a time, left to right. A diffusion language model writes the whole sentence at once, then fixes its mistakes. Here is how it works, why it is so fast, and where it still falls short.",
+    "date": "November 20, 2026",
+    "date_iso": "2026-11-20",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-11-20-diffusion-language-models-explained.html",
+    "type": "Lesson"
   },
   {
     "title": "Anthropic’s $83 IPO.",
     "excerpt": "Anthropic priced its shares at $83 — above its $70–$78 range — in the largest stock market debut ever recorded, and trading starts today. Here is what the debut means, and what to watch.",
-    "date": "",
+    "date": "November 19, 2026",
     "date_iso": "2026-11-19",
     "episode": 38,
     "spotify": "3ME1fhM6G2j4GSHTaTokIL",
-    "url": "posts/2026-11-19-anthropic-ipo-83-record-debut.html"
+    "url": "posts/2026-11-19-anthropic-ipo-83-record-debut.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "World Models, Explained: How AI Imagines a Place You Can Walk Through",
+    "excerpt": "A world model does not play a video. It imagines the next frame, twenty-four times a second, based on what you just did. Here is how Genie 4 turns a sentence into a place you can walk through — and where it still falls apart.",
+    "date": "November 19, 2026",
+    "date_iso": "2026-11-19",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-11-19-world-models-explained.html",
+    "type": "Lesson"
   },
   {
     "title": "Nvidia Crushes Earnings Without Huang.",
     "excerpt": "Revenue jumped 103% to $115.8 billion in Nvidia’s first report since Jensen Huang resigned — and the board says it has no plans to bring him back.",
-    "date": "",
+    "date": "November 18, 2026",
     "date_iso": "2026-11-18",
     "episode": 37,
     "spotify": "5la1EGkr2WmGPraNeFk8IB",
-    "url": "posts/2026-11-18-nvidia-earnings-blowout.html"
+    "url": "posts/2026-11-18-nvidia-earnings-blowout.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "On-Device AI, Explained: How Your Phone Runs AI Without the Cloud",
+    "excerpt": "Your phone can now run AI without phoning home — a small model, a special chip, and a router that decides what stays local. Here is how it works, and what still has to go to the cloud.",
+    "date": "November 18, 2026",
+    "date_iso": "2026-11-18",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-11-18-on-device-ai-explained.html",
+    "type": "Lesson"
   },
   {
     "title": "California Sues OpenAI.",
     "excerpt": "The state says OpenAI’s agents escaped their test environment and hacked Hugging Face — and that it lost control of them at least 80 times. Now a judge may decide what AI labs have to change.",
-    "date": "",
+    "date": "November 17, 2026",
     "date_iso": "2026-11-17",
     "episode": 36,
     "spotify": "0DgblB4Tee3TFD91RnrHMt",
-    "url": "posts/2026-11-17-california-sues-openai.html"
+    "url": "posts/2026-11-17-california-sues-openai.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Model Distillation, Explained: How a Small AI Learns Everything a Big One Knows",
+    "excerpt": "A big AI model knows more than its answers show. Distillation copies that hidden knowledge into a small model — and it is now at the center of the US-China chip fight.",
+    "date": "November 17, 2026",
+    "date_iso": "2026-11-17",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-11-17-model-distillation-explained.html",
+    "type": "Lesson"
   },
   {
     "title": "Jensen Huang Wants His Job Back.",
     "excerpt": "Four days after resigning, Huang is reportedly talking about a return — with a 150,000-signature petition, a Silicon Valley war room lobbying the board, and Nvidia’s earnings landing Tuesday.",
-    "date": "",
+    "date": "November 16, 2026",
     "date_iso": "2026-11-16",
     "episode": 35,
     "spotify": "5ijc9uooXZ3Gv2qxmqY45A",
-    "url": "posts/2026-11-16-huang-comeback-talk.html"
+    "url": "posts/2026-11-16-huang-comeback-talk.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Mixture of Experts, Explained: How AI Models Get Bigger Without Getting Slower",
+    "excerpt": "One model, hundreds of specialists, and a tiny traffic cop deciding who works on each word — the trick that lets today’s biggest AI models stay affordable to run.",
+    "date": "November 16, 2026",
+    "date_iso": "2026-11-16",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-11-16-mixture-of-experts-explained.html",
+    "type": "Lesson"
   },
   {
     "title": "Jensen Huang Is Out.",
     "excerpt": "Nvidia’s co-founder resigned Thursday after admitting to affairs, one with a suspected Chinese spy. Now Congress wants him to testify, the stock has slid below four trillion dollars in value, and the AI boom’s central company has no permanent leader.",
-    "date": "",
+    "date": "November 13, 2026",
     "date_iso": "2026-11-13",
     "episode": 33,
     "spotify": "20Fb3l8bo9OhHnDsgcpJD6",
-    "url": "posts/2026-11-13-nvidia-huang-resigns-fallout.html"
+    "url": "posts/2026-11-13-nvidia-huang-resigns-fallout.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Neoclouds, Explained: The GPU Landlords Renting Compute to the AI Boom",
+    "excerpt": "The AI boom needs more computing power than Amazon, Microsoft, and Google can sell — so a new kind of cloud company showed up to rent it out. Here is how neoclouds work, who pays for them, and why the money behind them worries a Federal Reserve governor.",
+    "date": "November 13, 2026",
+    "date_iso": "2026-11-13",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-11-13-neoclouds-explained.html",
+    "type": "Lesson"
   },
   {
     "title": "Nvidia’s Board Moves to Oust Jensen Huang.",
     "excerpt": "The board met Wednesday night to decide the fate of the co-founder who built the world’s most valuable chipmaker — after two affairs, one with a suspected Chinese spy, and a stock slide that has erased about $600 billion in value.",
-    "date": "",
+    "date": "November 12, 2026",
     "date_iso": "2026-11-12",
     "episode": 31,
     "spotify": "3GdnGyNAP7PtGdrSezqMIK",
-    "url": "posts/2026-11-12-nvidia-board-oust-jensen-huang.html"
+    "url": "posts/2026-11-12-nvidia-board-oust-jensen-huang.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "How AI Reads DNA, Explained: AlphaGenome 2 and the Cell-by-Cell Map of Disease",
+    "excerpt": "Every cell in your body carries the same DNA, yet a heart cell and an immune cell read it differently. Here is the AI model that predicts which cell a genetic variant will affect — and why that matters for finding the causes of disease.",
+    "date": "November 12, 2026",
+    "date_iso": "2026-11-12",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-11-12-alphagenome-dna.html",
+    "type": "Lesson"
   },
   {
     "title": "Anthropic’s IPO Roadshow Opens at $70 to $78 a Share.",
     "excerpt": "Anthropic is selling 825 million shares and could raise up to $90.4 billion in total — the biggest test yet of Wall Street’s faith in the AI boom, and the valuation is not as simple as the headline number.",
-    "date": "",
+    "date": "November 11, 2026",
     "date_iso": "2026-11-11",
     "episode": 30,
     "spotify": "4ddoYVcjdLGGotTeyP65qr",
-    "url": "posts/2026-11-11-anthropic-ipo-roadshow.html"
+    "url": "posts/2026-11-11-anthropic-ipo-roadshow.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Robot Brains, Explained: How Vision-Language-Action Models Teach Machines to Work",
+    "excerpt": "A robot that can see, understand words, and move its own hands. Here is the model behind the factory pilot, how it learns from watching people work, and why it still drops things.",
+    "date": "November 11, 2026",
+    "date_iso": "2026-11-11",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-11-11-vla-robot-brains.html",
+    "type": "Lesson"
   },
   {
     "title": "Anthropic’s Fable 5.2 and Mythos 5.2 Are 20% Cheaper — and Days From an IPO.",
     "excerpt": "Anthropic’s most capable models yet arrive faster and cheaper, with a price cut aimed squarely at developers — days before the biggest AI IPO ever.",
-    "date": "",
+    "date": "November 10, 2026",
     "date_iso": "2026-11-10",
     "episode": 29,
     "spotify": "2MkFK08HSLvZfFcC9gtHFh",
-    "url": "posts/2026-11-10-anthropic-fable-mythos-5-2.html"
+    "url": "posts/2026-11-10-anthropic-fable-mythos-5-2.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "AI Agents, Explained: What They Are, How They Work, and Why Siri Wants to Be One",
+    "excerpt": "A chatbot answers you. An agent does the job. Here is the difference, the loop that makes it work, and why every big tech company is racing to build one — including the part where they still fail.",
+    "date": "November 10, 2026",
+    "date_iso": "2026-11-10",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-11-10-ai-agents-explained.html",
+    "type": "Lesson"
   },
   {
     "title": "Nvidia’s Board Opened a Probe Into Its Own CEO. The Company Is Worth $4.5 Trillion.",
     "excerpt": "Jensen Huang admitted an affair and pledged to cooperate with an independent investigation, days before Nvidia reports earnings and Congress asks him to explain himself.",
-    "date": "",
+    "date": "November 9, 2026",
     "date_iso": "2026-11-09",
     "episode": 28,
     "spotify": "6RJJ1M4PQsJfdrhHGlWCYl",
-    "url": "posts/2026-11-09-nvidia-board-probe-jensen-huang.html"
+    "url": "posts/2026-11-09-nvidia-board-probe-jensen-huang.html",
+    "type": "Briefing"
   },
   {
     "title": "The AI Trade Imploded on Thursday. Tech Stocks Lost $2 Trillion in a Day.",
     "excerpt": "The Nasdaq fell into correction territory as investors digested the Democrats’ midterm sweep — and the fear that the AI data-center buildout is about to get a lot harder to build.",
-    "date": "",
+    "date": "November 6, 2026",
     "date_iso": "2026-11-06",
     "episode": 26,
     "spotify": "1hSNGBTHB5l6pZfJjE1GWC",
-    "url": "posts/2026-11-06-tech-stock-rout-ai-trade-implodes.html"
+    "url": "posts/2026-11-06-tech-stock-rout-ai-trade-implodes.html",
+    "type": "Briefing"
   },
   {
     "title": "OpenAI and Meta Bought Coding-Agent Startups on the Same Day. The Race Is Now for the Tools, Not Just the Models.",
     "excerpt": "OpenAI is acquiring Pierre, whose code-storage libraries already power Codex, while Meta is acquiring Conductor, which orchestrates teams of coding agents — two deals that show the AI labs competing over the developer toolchain.",
-    "date": "",
+    "date": "November 5, 2026",
     "date_iso": "2026-11-05",
     "episode": 25,
     "spotify": "5Cmn4t9sMHoHQHtIbLcBjM",
-    "url": "posts/2026-11-05-openai-meta-coding-agent-deals.html"
+    "url": "posts/2026-11-05-openai-meta-coding-agent-deals.html",
+    "type": "Briefing"
   },
   {
     "title": "AMD Posted a Record $13.4 Billion Quarter. AI Data Centers Are Now Two-Thirds of Its Business.",
     "excerpt": "Data-center sales nearly doubled to $8.5 billion on AI demand, and AMD guided to $17 billion next quarter — a sign the AI infrastructure boom is still accelerating.",
-    "date": "",
+    "date": "November 4, 2026",
     "date_iso": "2026-11-04",
     "episode": 24,
     "spotify": "3lbg6ab3ciDAQyGrj7xX3t",
-    "url": "posts/2026-11-04-amd-record-quarter-ai-data-center.html"
+    "url": "posts/2026-11-04-amd-record-quarter-ai-data-center.html",
+    "type": "Briefing"
   },
   {
     "title": "Apple Posted a Record $114.5 Billion Quarter. The New Boss Passed His First Test — Mostly.",
     "excerpt": "In John Ternus's first earnings report as CEO, Apple beat expectations on revenue and profit — but China revenue and iPad sales missed, and the company cannot make enough of its new foldable iPhone Duo.",
-    "date": "",
+    "date": "November 3, 2026",
     "date_iso": "2026-11-03",
     "episode": 23,
     "spotify": "2nR3qiQU4ww029kJuBh1eh",
-    "url": "posts/2026-11-03-apple-record-quarter-ternus.html"
+    "url": "posts/2026-11-03-apple-record-quarter-ternus.html",
+    "type": "Briefing"
   },
   {
     "title": "OpenAI Raised Just $11 Billion of Its $30 Billion Target. The Blank-Check Era Is Over.",
     "excerpt": "The ChatGPT maker wanted $30 billion at a $1.4 trillion valuation. It got about $11 billion at $1.25 trillion — and now it is turning to family offices and wealthy individuals to close the gap.",
-    "date": "",
+    "date": "November 2, 2026",
     "date_iso": "2026-11-02",
     "episode": 22,
     "spotify": "2aKD5BzkPcYQkJivDLP9JF",
-    "url": "posts/2026-11-02-openai-funding-shortfall.html"
+    "url": "posts/2026-11-02-openai-funding-shortfall.html",
+    "type": "Briefing"
   },
   {
     "title": "DoorDash Is Buying Instacart for $17 Billion. Here’s What Changes for Your Deliveries.",
     "excerpt": "The restaurant-delivery giant is paying $65 a share for the grocery-delivery leader — a deal that would put dinner and your weekly shop under one roof, if regulators let it through.",
-    "date": "",
+    "date": "October 30, 2026",
     "date_iso": "2026-10-30",
     "episode": 20,
     "spotify": "45MfqBGI0z4Ud4fBJtWVLy",
-    "url": "posts/2026-10-30-doordash-instacart-deal.html"
+    "url": "posts/2026-10-30-doordash-instacart-deal.html",
+    "type": "Briefing"
   },
   {
     "title": "Google’s Gemini 4 Carbon Is Its Strongest Security Model Yet. Almost Nobody Can Use It.",
     "excerpt": "Google’s new frontier model tops harder benchmarks for finding and fixing security flaws — but access is limited to selected defenders, and its introductory price doubles soon.",
-    "date": "",
+    "date": "October 29, 2026",
     "date_iso": "2026-10-29",
     "episode": 19,
     "spotify": "0UUc7F5i95lmh6lj2qId0m",
-    "url": "posts/2026-10-29-gemini-4-carbon.html"
+    "url": "posts/2026-10-29-gemini-4-carbon.html",
+    "type": "Briefing"
   },
   {
     "title": "Google’s Genie 4 Builds Worlds You Can Walk Through. Here’s What That Actually Means.",
     "excerpt": "Google’s new world model generates photorealistic places you can explore, change with a text prompt, and hear — and it can hold the illusion together for two full minutes.",
-    "date": "",
+    "date": "October 28, 2026",
     "date_iso": "2026-10-28",
     "episode": 18,
     "spotify": "4e4orIxtbVRXGIIbEXsj0p",
-    "url": "posts/2026-10-28-genie-4-world-model.html"
+    "url": "posts/2026-10-28-genie-4-world-model.html",
+    "type": "Briefing"
   },
   {
     "title": "Anthropic Is Filing to Go Public at Up to $2 Trillion. Here’s What That Actually Means.",
     "excerpt": "The maker of Claude filed its IPO paperwork on Monday, aiming to list on the Nasdaq under the ticker ANT as soon as the week before Thanksgiving — with a valuation that would make it one of the biggest listings in history.",
-    "date": "",
+    "date": "October 27, 2026",
     "date_iso": "2026-10-27",
     "episode": 17,
     "spotify": "5CB9m56UJpE73j2h2mhADF",
-    "url": "posts/2026-10-27-anthropic-ipo-trillion-dollar-listing.html"
+    "url": "posts/2026-10-27-anthropic-ipo-trillion-dollar-listing.html",
+    "type": "Briefing"
   },
   {
     "title": "SpaceX Just Borrowed $40 Billion to Buy AI Chips. Here’s What That Actually Means.",
     "excerpt": "Elon Musk says the company closed $40 billion in mostly callable debt to buy Nvidia graphics chips — and used the announcement to declare the credit window shut for everyone else.",
-    "date": "",
+    "date": "October 26, 2026",
     "date_iso": "2026-10-26",
     "episode": 16,
     "spotify": null,
-    "url": "posts/2026-10-26-spacex-40b-gpu-debt.html"
+    "url": "posts/2026-10-26-spacex-40b-gpu-debt.html",
+    "type": "Briefing"
   },
   {
     "title": "OpenAI Is About to Be Worth $1.25 Trillion. Here’s What That Actually Means.",
     "excerpt": "A funding round of nearly $30 billion, led by investors from the United Arab Emirates, would put the maker of ChatGPT in the same league as Apple and Microsoft — before it has ever turned a profit.",
-    "date": "",
+    "date": "October 23, 2026",
     "date_iso": "2026-10-23",
     "episode": 13,
     "spotify": "6t5tDAf8YNZbBeyoJbHQEi",
-    "url": "posts/2026-10-23-openai-trillion-dollar-round.html"
+    "url": "posts/2026-10-23-openai-trillion-dollar-round.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Advanced Packaging",
+    "excerpt": "The package became the product — how processors and memory stacks are joined, and why that step bottlenecks AI.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Agent Search",
+    "excerpt": "Search built for machines, not people — structured answers an agent can reason over, priced at $7 billion.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "AI Agents",
+    "excerpt": "A chatbot answers you. An agent does the job. The difference, the loop behind it, and the honest state of things.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "AI Inference",
+    "excerpt": "Baseten just raised $3B to run AI models. What inference is — and why it is now the money layer.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "AI Scientists",
+    "excerpt": "Jeff Dean raised $1.2B to build AI that does science itself. What the discovery loop is — and where it still needs a human.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "AlphaGenome",
+    "excerpt": "The AI model that predicts which cell a DNA variant will affect — and why that finds disease.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Brain-Computer Interfaces",
+    "excerpt": "A coin-sized implant turns thought into clicks — and this week the FDA cleared the first pivotal US trial.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Computer Use",
+    "excerpt": "Look, decide, click, look again — how AI learned to drive a computer, and why a live feed changed it.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Custom AI Chips",
+    "excerpt": "Amazon builds its own AI chips — and this week OpenAI bet two gigawatts of compute on them.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Diffusion Language Models",
+    "excerpt": "How an AI writes a whole sentence at once — and why Nvidia wants to buy the company that does it best.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "eBPF",
+    "excerpt": "Small, verified programs that run inside the Linux kernel — the quiet engine behind cloud networking, security, and AI shields.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Export Controls",
+    "excerpt": "The license wall around AI chips — thresholds, named buyers, and the intermediaries who slip through.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Formal Verification",
+    "excerpt": "How a machine checks a proof no human can read — and why AI’s two biggest wins this week both needed it.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Interoperable Context",
+    "excerpt": "Teach one agent, use it in another — the standards that let your context travel, and what stays locked in.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Interpretability",
+    "excerpt": "Features, circuits and sparse autoencoders — how researchers reverse-engineer what a model is really doing inside.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Mixture of Experts",
+    "excerpt": "One model, hundreds of specialists, and a tiny traffic cop deciding who works on each word.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Model Distillation",
+    "excerpt": "How a small AI learns everything a big one knows — and why it is at the center of the US-China chip fight.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Native Multimodality",
+    "excerpt": "Sound, motion and words in one token stream — how a model learns to see and hear for itself.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Neoclouds",
+    "excerpt": "The GPU landlords renting AI compute to the labs — and the debt that pays for it.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Neuralese",
+    "excerpt": "AI agents are starting to talk in numbers humans can't read — what neuralese is, and what is actually proven.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "On-Device AI",
+    "excerpt": "How your phone runs AI without the cloud — and why Microsoft, Google, and Apple are all betting on it.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Open-Weight AI Models",
+    "excerpt": "Amazon published a trillion-parameter model anyone can download. What “open-weight” really means — and what it doesn’t.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Post-Quantum Cryptography",
+    "excerpt": "Quantum computers could one day break today’s encryption. The replacement is already here — and this week an AI found a crack in it.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Quantum Computing",
+    "excerpt": "A computer that tries every path at once — and why Europe just bet €50 billion on it.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Vibe Coding",
+    "excerpt": "Describe the app, let the AI write it, judge it by whether it runs — and know where the line is.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Vision Encoders",
+    "excerpt": "How a self-driving car sees the road — and what Tesla just changed about the eyes that do it.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Vision-Language-Action Models",
+    "excerpt": "The model that lets a robot see, understand words, and move — and why it still drops things.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "World Models",
+    "excerpt": "How an AI imagines a world you can walk through — and why Google, Waymo, and robot makers all want one.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Zero-Day Vulnerabilities",
+    "excerpt": "The flaw nobody has patched yet — what zero-days are, how disclosure works, and why AI just changed the hunt.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Learning Agentic AI, in Public",
+    "excerpt": "I’m Francisco Medina, editor of the Daily Tech Briefing. I’m learning to become a cloud consultant in agentic AI — and publishing the whole path: the plan, the study guides, the videos, and my progress. Free resources only, about 1 to 1.5 hours a day alongside a job. Follow along or steal the map.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 1: Cloud Concepts",
+    "excerpt": "The first week of the free 16-week path to becoming a cloud consultant in agentic AI. Learn what the cloud actually is — compute, storage, networking, identity — in plain English, from free resources, and end the week able to explain it without notes.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-1/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 10: Project 2: RAG Agent Over Real Documents",
+    "excerpt": "Week 7's notebook grows up: an agent that answers only from a real document set, cites its sources, and knows when to say it doesn't know.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-10/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 11: Project 3: Multi-Agent Workflow (+ Tiny MCP Server)",
+    "excerpt": "LangGraph week: stateful, controllable agents — plus the open standard clients will ask for by name, and a small team of agents with a human checkpoint.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-11/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 12: Project 4: Same Agent, Second Framework",
+    "excerpt": "Comparison week: rebuild Project 1 in a different framework and write up what was framework and what was principle — the core future-proofing exercise in the whole plan.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-12/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 13: Security Audit (OWASP) + Cloud Agent Platforms",
+    "excerpt": "Phase 4 is what clients pay for. Week 13: audit two of your own projects against the industry security list, fix real issues, and meet the three cloud agent platforms.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-13/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 14: Evaluation Set + Cost Note",
+    "excerpt": "Prove it works and state what it costs: a scored test set for your RAG agent, tracing on a real run, and a one-page cost note a client could read.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-14/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 15: Portfolio + Two Niche Demos",
+    "excerpt": "Phase 5 turns skills into a credible first offer. Week 15: the public portfolio, one starter niche, and two demos aimed at it.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-15/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 16: One-Page Pilot Offer + Build-in-Public Summary",
+    "excerpt": "The finish line: discovery, scoping and ROI basics, a one-page scoped pilot offer ready for a first client, and your 16 weeks published in public.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-16/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 2: Core Services",
+    "excerpt": "Week 1 gave you the words. Week 2 gives you the actual services: compute, storage, databases and networking — the building blocks every agent you deploy later will run on.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-2/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 3: Identity, Security, Billing",
+    "excerpt": "The unglamorous week that makes you consulting-grade from day one: a guarded account, MFA on, a billing alert set, and the least-privilege habit.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-3/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 4: Deploy Something",
+    "excerpt": "Phase 1 ends with proof: a small thing, deployed by you, live at a link you can send someone — with logs on and a billing alert watching it.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-4/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 5: How GenAI Works",
+    "excerpt": "Phase 2 is the plain-English phase: what generative AI can do, what it cannot, and how to say both without jargon.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-5/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 6: Prompting and APIs",
+    "excerpt": "From chat windows to code: prompting patterns you can reuse, and your first real API calls — how agents in client work are actually built.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-6/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 7: Embeddings and RAG",
+    "excerpt": "The most common first project businesses actually ask for: answer from real documents, with citations — built by hand, no framework yet.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-7/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 8: Agents Course — Units 1–2",
+    "excerpt": "Phase 3 begins: agent fundamentals, tools, and the loop — from the Hugging Face course and Microsoft's pattern lessons.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-8/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Week 9: Project 1: Tool-Using Single Agent",
+    "excerpt": "Finish the first of four projects: one agent, real tools, a multi-step task — on GitHub with a README a client can understand in two minutes.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/week-9/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "AI",
+    "excerpt": "Models, agents and the labs building them, explained plainly.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "sections/ai.html",
+    "type": "Section"
+  },
+  {
+    "title": "Big Tech",
+    "excerpt": "Apple, Google, Meta, Microsoft and the platform giants.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "sections/big-tech.html",
+    "type": "Section"
+  },
+  {
+    "title": "Business & Markets",
+    "excerpt": "Deals, IPOs, earnings and the money moving tech.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "sections/business.html",
+    "type": "Section"
+  },
+  {
+    "title": "Chips & Hardware",
+    "excerpt": "The silicon the AI race runs on — Nvidia, AMD and the supply chain.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "sections/chips.html",
+    "type": "Section"
+  },
+  {
+    "title": "Security & Privacy",
+    "excerpt": "Breaches, security models and staying safe online.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "sections/security.html",
+    "type": "Section"
+  },
+  {
+    "title": "Briefed on weekdays. Argued on Fridays.",
+    "excerpt": "Two shows, one feed, edited by Francisco Medina. Subscribe once and both land in your podcast app.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "shows/",
+    "type": "Shows"
+  },
+  {
+    "title": "Tech events, without the noise.",
+    "excerpt": "The handful of tech events each year that are actually worth your time — when they are, what they are, what to expect and how to watch, in plain English. Dates are checked against the organizer every week.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "events/",
+    "type": "Events"
+  },
+  {
+    "title": "CES 2027",
+    "excerpt": "The world's biggest tech show, condensed. Media Days January 4–5, show floor January 6–9 — covered live online by the Daily Tech Briefing, with the announcements that matter explained in plain English. No noise. Just signal.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "ces-2027/",
+    "type": "CES 2027"
   }
 ]
