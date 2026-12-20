@@ -1,6 +1,29 @@
 {
   "items": [
     {
+      "date": "2026-12-20",
+      "date_label": "Sunday, December 20, 2026",
+      "time_label": "3:35 PM ET",
+      "headline": "Senate unanimously passes sweeping AI chip export controls aimed at China and Nvidia",
+      "summary": "The US Senate passed export-control legislation early Sunday that would give Congress power over advanced chip exports, require businesses to track their chips to combat smuggling, and press US allies to restrict more sales of chipmaking equipment to China, including ASML machines, Reuters reported. The package, combining versions of the AI Overwatch Act, the Chip Security Act and the Match Act, goes to the House on Monday and is not yet law; Nvidia did not immediately respond to a request for comment.",
+      "live": true,
+      "links": [
+        {
+          "href": "https://www.reuters.com/legal/government/us-senate-passes-export-control-legislation-amid-nvidia-concerns-2026-12-20/",
+          "label": "Reuters report"
+        },
+        {
+          "href": "https://foxbusiness.com/politics/senate-passes-bipartisan-ai-chip-export-controls-targeting-china-sends-package-house",
+          "label": "Fox Business coverage"
+        },
+        {
+          "href": "breaking/",
+          "label": "Past breaking news",
+          "site": true
+        }
+      ]
+    },
+    {
       "date": "2026-12-15",
       "date_label": "Tuesday, December 15, 2026",
       "time_label": "6:48 PM ET",
