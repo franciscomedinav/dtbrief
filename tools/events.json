@@ -70,8 +70,8 @@
       "city": "Las Vegas, NV",
       "coverage": [
         {
-          "label": "CES 2027 hub — live coverage",
           "href": "ces-2027/",
+          "label": "CES 2027 hub — live coverage",
           "site": true
         }
       ],
@@ -84,7 +84,7 @@
       "expect_reported": [
         "The big keynote names and product reveals are announced through December - this page is updated as the CTA confirms them."
       ],
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-20",
       "name": "CES 2027",
       "official_url": "https://www.ces.tech/",
       "organizer": "Consumer Technology Association (CTA)",
@@ -106,7 +106,7 @@
       "expect_reported": [
         "Timing: Samsung usually holds this Unpacked in late January. That is the pattern, not an announcement - no date is published here until Samsung confirms one."
       ],
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-20",
       "name": "Samsung Galaxy Unpacked",
       "official_url": null,
       "organizer": "Samsung",
@@ -130,7 +130,7 @@
         "Showcases focus on frontier AI, robotics and satellite (non-terrestrial network) connectivity."
       ],
       "expect_reported": [],
-      "last_verified": "2026-12-13",
+      "last_verified": "2026-12-20",
       "name": "MWC Barcelona 2027",
       "official_url": "https://www.mwcbarcelona.com/about",
       "organizer": "GSMA",
