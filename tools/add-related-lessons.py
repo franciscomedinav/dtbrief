@@ -58,7 +58,8 @@ def block_html(related):
             + items + "\n"
             "          </ul>\n"
             '          <div class="rel-all">'
-            '<a href="index.html">All lessons &rarr;</a></div>\n'
+            '<a href="index.html">All lessons &rarr;</a> &middot; '
+            '<a href="../paths/">Follow the 16-week Learning Path &rarr;</a></div>\n'
             "        </div>\n"
             "        <!-- /related-lessons -->")
 

@@ -77,7 +77,7 @@ def long_desc(desc, body):
 
 entries = [{"date_iso": e["date_iso"], "kind": 0, "title": e["title"],
             "url": BASE + "/" + e["url"].lstrip("/"),
-            "description": e["excerpt"]} for e in idx]
+            "description": e["excerpt"]} for e in idx if e.get("type", "Briefing") == "Briefing"]
 entries += lesson_items()
 entries.sort(key=lambda e: (e["date_iso"], -e["kind"]), reverse=True)
 
@@ -113,4 +113,4 @@ feed = """<?xml version="1.0" encoding="UTF-8"?>
 """ % (BASE, BASE, rfc822(newest), "\n".join(items))
 open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8").write(feed)
 print("feed.xml:", len(items), "items (%d posts, %d lessons)"
-      % (len(idx), len(items) - len(idx)))
+      % (len(entries), len(items) - len(entries)))

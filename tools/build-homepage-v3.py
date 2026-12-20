@@ -258,7 +258,7 @@ def masthead(data):
       </nav>
       <div class="sr-searchrow" id="sr-searchrow" hidden>
         <div class="sr-searchinner">
-          <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search stories — try “Anthropic” or “Apple”" autocomplete="off" aria-label="Search the briefing" />
+          <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search everything — try “packaging” or “Anthropic”" autocomplete="off" aria-label="Search the briefing" />
           <p id="hdr-search-meta" class="sr-searchmeta" aria-live="polite"></p>
           <div id="hdr-search-results" class="sr-search-results"></div>
         </div>
@@ -667,7 +667,7 @@ SEARCH_SCRIPT = """  <script>
         return q.toLowerCase().split(/\\s+/).filter(function (w) { return w.length > 0; });
       }
       function matches(item, ws) {
-        var hay = (item.title + ' ' + item.excerpt + ' ' + item.date).toLowerCase();
+        var hay = (item.title + ' ' + item.excerpt + ' ' + item.date + ' ' + (item.type||'')).toLowerCase();
         return ws.every(function (w) { return hay.indexOf(w) !== -1; });
       }
       function render() {
@@ -680,10 +680,10 @@ SEARCH_SCRIPT = """  <script>
         var out = '';
         list.forEach(function (item) {
           out += '<a class="pcard" href="' + escS(item.url) + '">' +
-            '<span class="pkicker">Top Story</span>' +
+            '<span class="pkicker">' + escS(item.type || 'Top Story') + '</span>' +
             '<h3>' + escS(item.title) + '</h3>' +
             '<p>' + escS(item.excerpt) + '</p>' +
-            '<span class="meta">' + escS(item.date) + ' &middot; Episode ' + escS(item.episode) + '</span></a>';
+            '<span class="meta">' + escS(item.date) + (item.episode ? ' &middot; Episode ' + escS(item.episode) : '') + '</span></a>';
         });
         resultsBox.innerHTML = out;
       }
