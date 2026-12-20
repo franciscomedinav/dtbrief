@@ -502,7 +502,7 @@
       </nav>
       <div class="sr-searchrow sitehdr-searchrow" id="sitehdr-searchrow" hidden>
         <div class="sr-searchinner">
-          <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search stories &mdash; try &ldquo;Anthropic&rdquo; or &ldquo;Apple&rdquo;" autocomplete="off" aria-label="Search the briefing" />
+          <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search everything &mdash; try &ldquo;packaging&rdquo; or &ldquo;Anthropic&rdquo;" autocomplete="off" aria-label="Search the briefing" />
           <p id="hdr-search-meta" class="sr-searchmeta" aria-live="polite"></p>
           <div id="hdr-search-results" class="sr-search-results"></div>
         </div>
@@ -528,7 +528,7 @@
         return q.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 0; });
       }
       function matches(item, ws) {
-        var hay = (item.title + ' ' + item.excerpt + ' ' + item.date).toLowerCase();
+        var hay = (item.title + ' ' + item.excerpt + ' ' + item.date + ' ' + (item.type||'')).toLowerCase();
         return ws.every(function (w) { return hay.indexOf(w) !== -1; });
       }
       function render() {
@@ -541,10 +541,10 @@
         var html = '';
         list.forEach(function (item) {
           html += '<a class="pcard" href="' + esc(PREFIX + item.url) + '">' +
-            '<span class="pkicker">Top Story</span>' +
+            '<span class="pkicker">' + esc(item.type || 'Top Story') + '</span>' +
             '<h3>' + esc(item.title) + '</h3>' +
             '<p>' + esc(item.excerpt) + '</p>' +
-            '<span class="meta">' + esc(item.date) + ' &middot; Episode ' + esc(item.episode) + '</span></a>';
+            '<span class="meta">' + esc(item.date) + (item.episode ? ' &middot; Episode ' + esc(item.episode) : '') + '</span></a>';
         });
         resultsBox.innerHTML = html;
       }
@@ -729,7 +729,7 @@
             <li><a href="2026-12-04-ai-inference-explained.html"><strong>AI Inference, Explained: How the Answer Gets Made</strong></a><span class="rel-date">December 4, 2026</span></li>
             <li><a href="2026-12-02-open-weight-models-explained.html"><strong>Open-Weight AI Models, Explained: What You Get When You Download the Model</strong></a><span class="rel-date">December 2, 2026</span></li>
           </ul>
-          <div class="rel-all"><a href="index.html">All lessons &rarr;</a></div>
+          <div class="rel-all"><a href="index.html">All lessons &rarr;</a> &middot; <a href="../paths/">Follow the 16-week Learning Path &rarr;</a></div>
         </div>
         <!-- /related-lessons -->
         <div class="newsletter-band nl-band"><div class="nl-h">Get the free CES 2027 guide + the daily briefing</div><p class="nl-p"><em>CES 2027: The 10 Announcements That Will Matter</em> (free PDF, arrives with your welcome email) plus the 8&ndash;10 tech stories that matter, weekday mornings by 7 AM ET, in plain English in about 4 minutes. Free, no spam, unsubscribe anytime.</p><form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p></form><div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a></div></div>
