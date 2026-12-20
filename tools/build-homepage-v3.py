@@ -50,9 +50,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 HOME = os.path.join(ROOT, "index.html")
 BEEHIIV = "/subscribe/"
-PROMO_URL = ("https://www.eventbrite.co.uk/e/build-ai-research-agents-"
-             "with-langgraph-react-planning-and-memory-tickets-2003503477835"
-             "?aff=dtbrief&discount=DTBRIEF20")
 SPOTIFY_SHOW = "https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls"
 APPLE_SHOW = ("https://podcasts.apple.com/us/podcast/"
               "daily-tech-briefing/id6822945922")
@@ -205,8 +202,8 @@ def head(data):
       rel="stylesheet"
     />
   <script>(function(){{try{{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261218-3" />
-    <script src="/assets/v3.js?v=20261218-3" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261219-1" />
+    <script src="/assets/v3.js?v=20261219-1" defer></script>
   </head>"""
 
 
@@ -469,29 +466,8 @@ def markets_section(data):
 
 
 def promo_strip(data):
-    """Packt LangGraph workshop promo strip (Dec 7, 2026 — Pepe's order):
-    a slim affiliate label on the homepage for the Dec 19 live workshop,
-    live Dec 8–19, 2026 only (moved up from Dec 14 on Dec 8 at Pepe's
-    order after Rohit's go-ahead). Date-gated on data["date"] (YYYY-MM-DD),
-    so it vanishes with the Dec 20 rebuild — no removal job needed. Built only from existing v3 classes
-    (the sr-statusbar bar pattern), so no CSS change and no asset-version
-    bump. The tracked affiliate URL is Rohit's, verbatim from his Dec 7
-    email — never shorten or alter it."""
     # Removed Dec 19, 2026 at Pepe's order: all Packt workshop ads off.
     return ""
-    d = data.get("date", "")
-    if not ("2026-12-08" <= d <= "2026-12-19"):
-        return ""
-    return f"""    <div class="sr-statusbar">
-      <div class="sr-wrap">
-        <span class="sr-live-dot" aria-hidden="true"></span>
-        <span>Dec 19 &middot; Live workshop</span>
-        <span class="sr-sep" aria-hidden="true">&middot;</span>
-        <a href="{esc(PROMO_URL)}" target="_blank" rel="noopener">Build AI research agents with LangGraph &mdash; 20% off with code DTBRIEF20</a>
-        <span class="sr-sep" aria-hidden="true">&middot;</span>
-        <span>Affiliate link</span>
-      </div>
-    </div>"""
 
 
 def ces_strip(data):
