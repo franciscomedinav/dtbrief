@@ -125,7 +125,9 @@
     "gadget411.com": "Gadget411",
     "huggingface.co": "Hugging Face",
     "washingtontechnology.com": "Washington Technology",
-    "metr.org": "METR"
+    "metr.org": "METR",
+    "devops.com": "DevOps.com",
+    "tradingview.com": "TradingView"
   },
   "url_replacements": {
     "2026-11-06": {

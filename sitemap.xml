@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dtbrief.com/</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://dtbrief.com/</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://dtbrief.com/posts/2026-12-21-senate-chip-export-controls.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dtbrief.com/posts/2026-12-18-weekly-discussion.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dtbrief.com/posts/2026-12-18-lutnick-brick-chips-china.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dtbrief.com/posts/2026-12-17-four-states-sue-ai.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -44,7 +45,8 @@
   <url><loc>https://dtbrief.com/posts/2026-10-27-anthropic-ipo-trillion-dollar-listing.html</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dtbrief.com/posts/2026-10-26-spacex-40b-gpu-debt.html</loc><lastmod>2026-10-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dtbrief.com/posts/2026-10-23-openai-trillion-dollar-round.html</loc><lastmod>2026-10-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://dtbrief.com/learn/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dtbrief.com/learn/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dtbrief.com/learn/2026-12-21-misalignment-explained.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dtbrief.com/learn/2026-12-18-advanced-packaging-explained.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dtbrief.com/learn/2026-12-17-zero-day-vulnerabilities-explained.html</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dtbrief.com/learn/2026-12-16-interpretability-explained.html</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -74,28 +76,28 @@
   <url><loc>https://dtbrief.com/learn/2026-11-12-alphagenome-dna.html</loc><lastmod>2026-11-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dtbrief.com/learn/2026-11-11-vla-robot-brains.html</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dtbrief.com/learn/2026-11-10-ai-agents-explained.html</loc><lastmod>2026-11-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://dtbrief.com/archive.html</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>
-  <url><loc>https://dtbrief.com/shows/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://dtbrief.com/glossary/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://dtbrief.com/paths/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-1/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-2/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-3/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-4/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-5/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-6/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-7/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-8/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-9/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-10/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-11/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-12/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-13/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-14/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-15/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/paths/week-16/</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/subscribe/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://dtbrief.com/breaking/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/archive.html</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>0.5</priority></url>
+  <url><loc>https://dtbrief.com/shows/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dtbrief.com/glossary/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dtbrief.com/paths/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-1/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-2/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-3/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-4/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-5/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-6/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-7/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-8/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-9/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-10/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-11/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-12/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-13/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-14/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-15/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/paths/week-16/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/subscribe/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dtbrief.com/breaking/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://dtbrief.com/breaking/2026-12-20-senate-unanimously-passes-sweeping-ai-chip-export.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dtbrief.com/breaking/2026-12-15-allstate-ai-driven-cyberattacks-caused-november-outage.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dtbrief.com/breaking/2026-12-14-ai-hacking-wave-hits-nasa-energy-department.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -111,28 +113,28 @@
   <url><loc>https://dtbrief.com/breaking/2026-11-13-microsoft-365-blackout-outlook-outage-drags-second.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dtbrief.com/breaking/2026-11-13-faa-grounds-all-us-flights-nationwide-air.html</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dtbrief.com/breaking/2026-11-12-jensen-huang-resigns-nvidia-ceo-effective-immediately.html</loc><lastmod>2026-11-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://dtbrief.com/events/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/events/aws-reinvent-2026.html</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/events/ces-2027.html</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/events/galaxy-unpacked-2027.html</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/events/mwc-barcelona-2027.html</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/events/the-game-awards-2026.html</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/takes/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/events/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/events/aws-reinvent-2026.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/events/ces-2027.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/events/galaxy-unpacked-2027.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/events/mwc-barcelona-2027.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/events/the-game-awards-2026.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/takes/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://dtbrief.com/takes/2026-12-05-gates-human-reserved.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://dtbrief.com/takes/2026-12-07-zarkesh-anthropic-letter.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://dtbrief.com/takes/2026-12-14-brad-smith-ai-safety.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/from-the-source/</loc><lastmod>2026-12-18</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/newsroom/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/from-the-source/</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/newsroom/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://dtbrief.com/es/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://dtbrief.com/es/aprende/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://dtbrief.com/es/aprende/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://dtbrief.com/plans/agentic-ai-cloud-consultant.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://dtbrief.com/press/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://dtbrief.com/sections/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/sections/ai.html</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/sections/chips.html</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/sections/big-tech.html</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/sections/business.html</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://dtbrief.com/sections/security.html</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/sections/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/sections/ai.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/sections/chips.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/sections/big-tech.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/sections/business.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://dtbrief.com/sections/security.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://dtbrief.com/privacy.html</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://dtbrief.com/terms.html</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://dtbrief.com/contact.html</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>

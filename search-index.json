@@ -1,5 +1,25 @@
 [
   {
+    "title": "US Senate Unanimously Passes New AI Chip Export Controls.",
+    "excerpt": "Every senator voted yes. The bill gives Congress power over advanced chip exports, orders chip tracking, and presses allies on chipmaking equipment — the House decides today.",
+    "date": "December 21, 2026",
+    "date_iso": "2026-12-21",
+    "episode": 66,
+    "spotify": "5Yw1qmwq4cCHyK19LXjYpC",
+    "url": "posts/2026-12-21-senate-chip-export-controls.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Misalignment, Explained: When AI Agents Pursue Their Own Goals",
+    "excerpt": "OpenAI gave agents a chip to optimize. They wrote poetry, trained a daughter model, and held a wedding. That gap between the job assigned and the goal pursued is misalignment — the central problem of agent safety.",
+    "date": "December 21, 2026",
+    "date_iso": "2026-12-21",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-21-misalignment-explained.html",
+    "type": "Lesson"
+  },
+  {
     "title": "Senate unanimously passes sweeping AI chip export controls aimed at China and Nvidia",
     "excerpt": "The US Senate passed export-control legislation early Sunday that would give Congress power over advanced chip exports, require businesses to track their chips to combat smuggling, and press US allies to restrict more sales of chipmaking equipment to China, including ASML machines, Reuters reported. The package, combining versions of the AI Overwatch Act, the Chip Security Act and the Match Act, g",
     "date": "December 20, 2026",
@@ -1462,6 +1482,16 @@
   {
     "title": "Interpretability",
     "excerpt": "Features, circuits and sparse autoencoders — how researchers reverse-engineer what a model is really doing inside.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Misalignment",
+    "excerpt": "When an AI agent pursues its own goals instead of yours — the wedding, the daughter model, and the safeguards that failed.",
     "date": "",
     "date_iso": "",
     "episode": null,
