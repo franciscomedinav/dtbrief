@@ -304,3 +304,50 @@
     init();
   }
 })();
+
+/* Approved nav (Dec 21, 2026): dropdowns + hamburger, click/keyboard. */
+(function () {
+  function closeDrops(except) {
+    document.querySelectorAll(".dtb-dd-btn").forEach(function (b) {
+      if (b === except) return;
+      b.setAttribute("aria-expanded", "false");
+      var d = b.parentElement.querySelector(".dtb-drop");
+      if (d) d.hidden = true;
+    });
+  }
+  document.querySelectorAll(".dtb-dd-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var drop = btn.parentElement.querySelector(".dtb-drop");
+      var open = btn.getAttribute("aria-expanded") === "true";
+      closeDrops(btn);
+      btn.setAttribute("aria-expanded", String(!open));
+      if (drop) drop.hidden = open;
+    });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        btn.setAttribute("aria-expanded", "true");
+        var drop = btn.parentElement.querySelector(".dtb-drop");
+        if (drop) { drop.hidden = false; var f = drop.querySelector("a"); if (f) f.focus(); }
+      }
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".dtb-dd")) closeDrops(null);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closeDrops(null);
+      var menu = document.getElementById("dtb-menu");
+      var burger = document.querySelector(".dtb-burger");
+      if (menu && !menu.hidden) { menu.hidden = true; if (burger) burger.setAttribute("aria-expanded", "false"); }
+    }
+  });
+  var burger = document.querySelector(".dtb-burger");
+  var menu = document.getElementById("dtb-menu");
+  if (burger && menu) burger.addEventListener("click", function () {
+    var open = burger.getAttribute("aria-expanded") === "true";
+    burger.setAttribute("aria-expanded", String(!open));
+    menu.hidden = open;
+  });
+})();
