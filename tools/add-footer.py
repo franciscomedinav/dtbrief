@@ -96,6 +96,7 @@ def footer_html(prefix):
             <a href="{p}glossary/">Glossary</a>
             <a href="{p}paths/">Learning Paths</a>
             <a href="{p}standards.html">How we pick stories</a>
+            <a href="{p}ethics.html">Editor&rsquo;s Code of Ethics</a>
           </div>
           <div>
             <h4>Listen</h4>

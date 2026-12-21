@@ -74,6 +74,8 @@ for slug in ["ai", "chips", "big-tech", "business", "security"]:
     entries.append(("/sections/%s.html" % slug, newest, "weekly", "0.6"))
 for page in ["privacy", "terms", "contact", "advertise", "standards"]:
     entries.append(("/%s.html" % page, "2026-11-14", "monthly", "0.4"))
+# Editor's Code of Ethics (Dec 21, 2026): published at Pepe's word.
+entries.append(("/ethics.html", "2026-12-21", "monthly", "0.5"))
 
 out = ['<?xml version="1.0" encoding="UTF-8"?>',
        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
