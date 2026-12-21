@@ -11,4 +11,15 @@
       <news:title>US Senate Unanimously Passes New AI Chip Export Controls</news:title>
     </news:news>
   </url>
+  <url>
+    <loc>https://dtbrief.com/takes/2026-12-21-chatgpt-question-costs.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Daily Tech Briefing</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21</news:publication_date>
+      <news:title>Your ChatGPT Question Costs 15 Seconds of TV. My Agents Are the Problem.</news:title>
+    </news:news>
+  </url>
 </urlset>

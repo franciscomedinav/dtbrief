@@ -2,6 +2,42 @@
  "note": "DTBrief 'The Editor's Take' registry (Pepe, Dec 5, 2026). One entry per take; build-takes.py generates dtbrief.com/takes/ from this file, and build-homepage-v3.py surfaces the newest take on the homepage. Format: a notable letter, essay or report — and the editor's answer to it, in the editor's own first-person voice (do NOT polish the body into generic commentary). Fields: slug (YYYY-MM-DD-name), date + date_label, headline, dek, document {author, title, kind, summary, url}, linkedin_url (the discussion thread, or null), body (paragraphs of plain text; bare URLs are linkified by the builder).",
  "takes": [
   {
+   "slug": "2026-12-21-chatgpt-question-costs",
+   "date": "2026-12-21",
+   "date_label": "December 21, 2026",
+   "headline": "Your ChatGPT Question Costs 15 Seconds of TV. My Agents Are the Problem.",
+   "dek": "OpenAI finally measured what one query costs the planet, and the typical question is nearly free. The average is not — because people like me stopped asking questions and started running machines.",
+   "document": {
+    "author": "OpenAI",
+    "title": "How much water and electricity does AI use?",
+    "kind": "A report from OpenAI (December 9, 2026), with technical report Inference Water and Energy Use",
+    "summary": "OpenAI's first detailed per-query accounting: the median ChatGPT or Codex query in July 2026 used 0.33 watt-hours of electricity and 0.002 milliliters of water at the data center. The averages were 2.9 watt-hours and 0.97 milliliters.",
+    "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+   },
+   "linkedin_url": null,
+   "body": [
+    "Every weekday at five in the morning, my agents go to work. They scan the overnight news, draft the briefing, build the lesson, publish the site. I check their work, I fix what they got wrong, and by seven there is a publication where the night before there was only a pile of links. I am not a normal ChatGPT user. I am the kind of user OpenAI's new report quietly points at, and I would rather say that up front than pretend otherwise.",
+    "The report is the most detailed accounting any lab has published of what one query costs. The typical query — the median — used 0.33 watt-hours of electricity in July, about fifteen seconds of television, and two thousandths of a milliliter of water at the data center. A sesame-seed drop, OpenAI calls it. If you ask ChatGPT for a recipe or help with an email, that is roughly your footprint, and you can stop feeling guilty about it. I mean that. The guilt was never aimed at the right target.",
+    "Because then there is the average. The average query used 2.9 watt-hours, almost nine times the median. Averages do not drift that far from medians on their own; something heavy is pulling them. Do the arithmetic on OpenAI's own table and the top ten percent of queries account for at least 55 percent of all the electricity, averaging sixteen watt-hours or more each — more than charging a phone, every time. Those are not recipe questions. Those are coding jobs, deep research, agents running for hours. Those are mine.",
+    "My own receipt. I asked my agent to run OpenAI's math on me. Since September 28 — 79 days of weekday briefings, lessons, clip runs and watchdogs — my account has consumed on the order of 450 to 650 million tokens. At frontier API prices, blended for cached, input-heavy agent work, that is roughly $1,100 to $1,600 of compute at retail. The electricity, using OpenAI's own top-decile figure of sixteen watt-hours per heavy job, comes to maybe 64 to 128 kilowatt-hours. Eight to fifteen dollars of power.",
+    "Read that again, because it is the whole story in one account. The power bill for a one-man newsroom running agents around the clock is about twelve dollars. The real cost is the machines, the buildings and the people — which is exactly why the per-query number, however honest, cannot answer the question a town next to a data center is asking.",
+    "Method note: estimate, not a ledger. My provider reports usage against allowances, not an exact lifetime token count; the token range is triangulated from those allowances, priced at a blended $1.50–$4.00 per million tokens, and the electricity figure applies OpenAI's top-decile average to an estimated 4,000–8,000 agent jobs. Training excluded, same as OpenAI excluded it.",
+    "Sam Altman told us in June 2025 that the average query used 0.34 watt-hours. A year and a half later, that number shows up again — as the median. Nobody announced the change. The label just moved, and the real average turned out to be eight and a half times bigger. Maybe usage genuinely got heavier as agents arrived. Probably it did. But a company asking to be trusted on measurement should notice when its own headline number changes meaning.",
+    "To be fair, and I want to be fair because the work is real: this study counts things other companies leave out. Idle equipment. Cooling. The water consumed generating the electricity, not just the water at the building — for U.S. sites, that generation water is where most of the water actually is. It is self-reported, reviewed for methodology but not audited, and it covers just over a quarter of OpenAI's inference capacity in one month. Still, it is more than Google published, and infinitely more than the labs that publish nothing.",
+    "What it does not count is where I slow down. Training is excluded; OpenAI puts pretraining one recent flagship at about 2.43 watt-hours per query served so far, shown separately, and asks us not to add it. Fine — I am showing it separately, the way they asked. But look at it: that one excluded line is seven times the sesame seed. API traffic is excluded too, and nobody outside OpenAI knows how big that is. And the totals are missing entirely. No terawatt-hours per year. No liters. No site-by-site water. OpenAI says it plainly, to its credit: \"It measures queries, not communities.\"",
+    "That sentence is the whole argument. A query is a unit nobody lives next to. Communities live next to data centers, and a data center's footprint depends on choices a per-query median dissolves — evaporative cooling that drinks millions of gallons a day in a dry county, or closed-loop cooling that sips water and burns more electricity instead. The Verge made this point and it is right: measuring impact in sesame seeds makes it easier to dismiss, even when the arithmetic is honest.",
+    "So here is where I land, as the problem in my own headline. The question was never whether your question costs too much. It doesn't. The question is who pays for the power plants and the water systems that agent-scale AI requires, and whether the companies building it will publish the totals that let a town check. Aggregate energy. API included. Water by site. Three numbers, and the argument ends.",
+    "Until then, OpenAI has measured the sesame seed beautifully. I am still waiting for somebody to measure the data center.",
+    "Sources",
+    "OpenAI, \"How much water and electricity does AI use?\" Dec 9, 2026 — https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+    "OpenAI technical report, Inference Water and Energy Use, Dec 9, 2026 — https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+    "The Verge, Justine Calma, \"OpenAI's new water and power numbers are missing the big picture,\" Dec 12, 2026",
+    "WIRED, \"OpenAI Power Users Are Driving a Massive Amount of Water and Energy Use,\" Dec 9, 2026 — https://www.wired.com/story/openai-power-users-water-and-energy-use",
+    "Sam Altman, \"The Gentle Singularity,\" Jun 10, 2025 (0.34 Wh \"average query\")",
+    "Google / Elsworth et al., arXiv:2508.15734, Aug 2025 (Gemini median 0.24 Wh, text prompts, market-based emissions)"
+   ]
+  },
+  {
    "slug": "2026-12-14-brad-smith-ai-safety",
    "date": "2026-12-14",
    "date_label": "December 14, 2026",
