@@ -113,8 +113,11 @@ def breaking_strip():
         return ""
     links = item.get("links") or []
     first = links[0] if links else {}
-    href = first.get("href", "breaking/")
-    if first.get("site") or not href.startswith(("http://", "https://")):
+    # Pepe Dec 20, 2026: strip links to the DTBrief breaking post; the
+    # post links out to sources. Fall back to first source link only
+    # when an item has no post yet.
+    href = item.get("post") or first.get("href", "breaking/")
+    if item.get("post") or first.get("site") or not href.startswith(("http://", "https://")):
         attrs = ""
     else:
         attrs = ' target="_blank" rel="noopener"'

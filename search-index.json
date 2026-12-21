@@ -1,5 +1,15 @@
 [
   {
+    "title": "Senate unanimously passes sweeping AI chip export controls aimed at China and Nvidia",
+    "excerpt": "The US Senate passed export-control legislation early Sunday that would give Congress power over advanced chip exports, require businesses to track their chips to combat smuggling, and press US allies to restrict more sales of chipmaking equipment to China, including ASML machines, Reuters reported. The package, combining versions of the AI Overwatch Act, the Chip Security Act and the Match Act, g",
+    "date": "December 20, 2026",
+    "date_iso": "2026-12-20",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-12-20-senate-unanimously-passes-sweeping-ai-chip-export.html",
+    "type": "Breaking"
+  },
+  {
     "title": "Lutnick Says US Will Require Tech to Brick AI Chips Smuggled Into China.",
     "excerpt": "The Commerce Secretary wants GPS-like software inside export-restricted chips — when a restricted chip goes to China, it bricks and shuts down. The rule could land within weeks.",
     "date": "December 18, 2026",
@@ -270,6 +280,16 @@
     "type": "From the Source"
   },
   {
+    "title": "Allstate says AI-driven cyberattacks caused its November outage",
+    "excerpt": "Allstate admitted in an SEC filing Tuesday that what it now believes were AI-driven cyberattacks, first spotted November 18, forced it to take applications offline and suspend access to other systems — the outage that locked customers and agents out around Thanksgiving with no cause given. The insurer says the full scope, nature and impact are still unknown, it is working with law enforcement and ",
+    "date": "December 15, 2026",
+    "date_iso": "2026-12-15",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-12-15-allstate-ai-driven-cyberattacks-caused-november-outage.html",
+    "type": "Breaking"
+  },
+  {
     "title": "OpenAI Ships GPT-6.3 Astra, Its First Flagship That Watches Video and Hears Audio Directly.",
     "excerpt": "Three weeks after GPT-6.2 Astra flopped with developers, OpenAI’s new flagship perceives motion and sound for itself — no transcripts, no still frames — and can stay on one problem for more than a day. The price did not move. The senses did.",
     "date": "December 14, 2026",
@@ -318,6 +338,16 @@
     "spotify": null,
     "url": "from-the-source/",
     "type": "From the Source"
+  },
+  {
+    "title": "AI hacking wave hits NASA, Energy Department and nearly 80 agencies",
+    "excerpt": "An AI-powered hacking wave hit NASA, the Department of Energy, the Patent Office and nearly 80 other federal, state and local agencies through a recently disclosed Microsoft IIS vulnerability, Reuters reported, with victims including Oak Ridge National Laboratory and the Nevada National Security Site. Hackers' data shows NASA credentials and mailbox files were stolen; the severity of the breaches ",
+    "date": "December 14, 2026",
+    "date_iso": "2026-12-14",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-12-14-ai-hacking-wave-hits-nasa-energy-department.html",
+    "type": "Breaking"
   },
   {
     "title": "Weekly Recap: Nvidia’s Reckoning, Neuralese & the Merger That Died.",
@@ -610,6 +640,36 @@
     "type": "From the Source"
   },
   {
+    "title": "State Department payment system SHIFTS shut down after hack",
+    "excerpt": "The State Department confirmed hackers breached SHIFTS, the unclassified system that pays rents, schools and living costs for Americans at embassies worldwide, and it remained offline Tuesday with no restart date. Officials say the exploited flaw is patched and a workaround is keeping payments moving while cyber teams hunt for other weaknesses.",
+    "date": "December 7, 2026",
+    "date_iso": "2026-12-07",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-12-07-state-department-payment-system-shifts-shut-down.html",
+    "type": "Breaking"
+  },
+  {
+    "title": "DoorDash breach leaks home addresses of 273 million users",
+    "excerpt": "A breach at DoorDash exposed the names, email addresses, phone numbers and home addresses of more than 273 million customers, breach tracker Have I Been Pwned reported Monday. Hackers stole the data in a November breach, using AI tools to break in, DoorDash says. The company shut the access down and notified users; it has not named the hackers.",
+    "date": "December 7, 2026",
+    "date_iso": "2026-12-07",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-12-07-doordash-breach-leaks-home-addresses-273-million.html",
+    "type": "Breaking"
+  },
+  {
+    "title": "LG Energy Solution halts battery production worldwide after cyberattack",
+    "excerpt": "LG Energy Solution halted production at all 15 of its battery plants worldwide after a suspected cyberattack early Sunday. The Tesla and GM supplier shut its network systems to stop the intrusion spreading, and seven plants were back online by Monday afternoon. It has not said who was behind the attack, what data was exposed, or when full production resumes.",
+    "date": "December 7, 2026",
+    "date_iso": "2026-12-07",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-12-07-lg-energy-solution-halts-battery-production-worldwide.html",
+    "type": "Breaking"
+  },
+  {
     "title": "Bill Gates Asked Congress to Reserve Some Jobs for Humans. He's Right — and It's Harder Than It Sounds.",
     "excerpt": "Bill Gates wrote an open letter to Congress with a plan to protect human work from AI — including jobs he calls “Human Reserved.” I read it twice. He's right, and the hard part is everything that comes after the letter.",
     "date": "December 5, 2026",
@@ -750,6 +810,16 @@
     "type": "Lesson"
   },
   {
+    "title": "Allstate’s tech outage enters a second week with no cause given",
+    "excerpt": "Allstate’s technology outage has entered its second week. Customers can log in again, but the agent system used to quote and bind policies is still entirely down, and the insurer has not said what caused the failure. The outage began November 23, just before Thanksgiving, and Allstate has filed nothing with regulators about a cyberattack.",
+    "date": "December 1, 2026",
+    "date_iso": "2026-12-01",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-12-01-allstate-s-tech-outage-enters-second-week.html",
+    "type": "Breaking"
+  },
+  {
     "title": "AWS Opens re:Invent With AI Agents That Do Your Office Work. Here’s What That Actually Means.",
     "excerpt": "AWS added AI agents to Quick that update documents and reorganize presentations for you — and Sam Altman is joining Tuesday’s CEO keynote, with OpenAI holding two gigawatts of Trainium capacity.",
     "date": "November 30, 2026",
@@ -770,6 +840,16 @@
     "type": "Lesson"
   },
   {
+    "title": "Cyberattack takes UK benefits and pensions services offline",
+    "excerpt": "Britain's pensions department has put 600 extra staff on its helplines as benefits services stay offline on Monday, more than 48 hours after a cyberattack. Universal Credit, state pension and PIP portals are still down with no date for their return, while investigators work with GCHQ's cyber centre. Payments continue as normal, and officials say no customer data was compromised.",
+    "date": "November 29, 2026",
+    "date_iso": "2026-11-29",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-11-29-cyberattack-takes-uk-benefits-pensions-services-offline.html",
+    "type": "Breaking"
+  },
+  {
     "title": "Nvidia Halts A I Server Shipments to Southeast Asia. Here’s What That Actually Means.",
     "excerpt": "Washington closed a loophole that let Chinese firms rent Nvidia’s chips from data centers abroad — and the chipmaker told Dell and Supermicro to stop shipping servers to four countries while it works out how to comply.",
     "date": "November 27, 2026",
@@ -788,6 +868,16 @@
     "spotify": null,
     "url": "learn/2026-11-27-brain-computer-interfaces-explained.html",
     "type": "Lesson"
+  },
+  {
+    "title": "Hackers breach US Air Force's flagship Cloud One platform",
+    "excerpt": "Hackers breached Cloud One, the US Air Force's flagship cloud platform, reaching its control plane — the layer that manages the system. The intrusion, found during an upgrade in the past month, has paused app migrations and blocked software updates, and US Cyber Command is assessing the damage. Who did it and whether data was stolen is still unknown.",
+    "date": "November 27, 2026",
+    "date_iso": "2026-11-27",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-11-27-hackers-breach-us-air-force-s-flagship.html",
+    "type": "Breaking"
   },
   {
     "title": "S&P Puts Nvidia on Downgrade Watch. Here’s What That Actually Means.",
@@ -870,6 +960,26 @@
     "type": "Lesson"
   },
   {
+    "title": "Nvidia reinstates Jensen Huang as CEO, 11 days after his resignation",
+    "excerpt": "Nvidia's board unanimously reinstated Jensen Huang as president, CEO and board member, effective immediately — 11 days after he resigned amid an affair scandal and a foreign-spying investigation that continues. The stock jumped 31.5%, its best day since 2003, the Nasdaq surged 6.5%, and the rally spread across Asia on Tuesday. The SEC probe and a Senate hearing lie ahead.",
+    "date": "November 23, 2026",
+    "date_iso": "2026-11-23",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-11-23-nvidia-reinstates-jensen-huang-ceo-11-days.html",
+    "type": "Breaking"
+  },
+  {
+    "title": "FBI probes breach of its nationwide crime database",
+    "excerpt": "The FBI is investigating an apparent breach of its National Crime Information Center, the database police nationwide use to check warrants and run background checks, CNN first reported Friday. President Trump called the news “not good” on Saturday. The FBI has not confirmed the breach or said what was taken.",
+    "date": "November 21, 2026",
+    "date_iso": "2026-11-21",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-11-21-fbi-probes-breach-nationwide-crime-database.html",
+    "type": "Breaking"
+  },
+  {
     "title": "Anthropic’s $97 Debut.",
     "excerpt": "Anthropic opened at $111.50, faded to $97.17, and still closed up 17% on the biggest IPO in history — while the rest of the AI trade sold off. Here is what the debut means, and what to watch.",
     "date": "November 20, 2026",
@@ -950,6 +1060,16 @@
     "type": "Lesson"
   },
   {
+    "title": "Trump administration closes AI chip 'cloud loophole'",
+    "excerpt": "The rule closing the AI chip cloud loophole takes effect when published in the Federal Register, scheduled for November 19. It requires licences for advanced chips sent to data centres in Singapore, Malaysia, Indonesia, Thailand and Brazil, and for remote access above roughly 750 Nvidia chips’ worth of compute. Existing data centres get 90 days to comply, days before Trump meets Xi Jinping in Shen",
+    "date": "November 17, 2026",
+    "date_iso": "2026-11-17",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-11-17-trump-administration-closes-ai-chip-cloud-loophole.html",
+    "type": "Breaking"
+  },
+  {
     "title": "Jensen Huang Wants His Job Back.",
     "excerpt": "Four days after resigning, Huang is reportedly talking about a return — with a 150,000-signature petition, a Silicon Valley war room lobbying the board, and Nvidia’s earnings landing Tuesday.",
     "date": "November 16, 2026",
@@ -990,6 +1110,26 @@
     "type": "Lesson"
   },
   {
+    "title": "FAA grounds all US flights after nationwide air-traffic communications failure",
+    "excerpt": "The Federal Aviation Administration has grounded departing flights across the US after a communications failure hit the air-traffic control centers that guide planes between airports. More than 13,000 flights were delayed or canceled Friday evening, and the stop — the first nationwide ground stop since January 2023 — is still in effect. Officials say there is no sign of an attack.",
+    "date": "November 13, 2026",
+    "date_iso": "2026-11-13",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-11-13-faa-grounds-all-us-flights-nationwide-air.html",
+    "type": "Breaking"
+  },
+  {
+    "title": "Microsoft 365 blackout: Outlook outage drags into a second day",
+    "excerpt": "A worldwide Microsoft 365 outage that began Thursday afternoon is still not fully fixed Friday morning. Outlook email for work and school accounts went down — about 130,000 problem reports at Thursday's peak. Microsoft is restoring service in phases, says there is no sign of a cyberattack, and has given no time for full recovery.",
+    "date": "November 13, 2026",
+    "date_iso": "2026-11-13",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-11-13-microsoft-365-blackout-outlook-outage-drags-second.html",
+    "type": "Breaking"
+  },
+  {
     "title": "Nvidia’s Board Moves to Oust Jensen Huang.",
     "excerpt": "The board met Wednesday night to decide the fate of the co-founder who built the world’s most valuable chipmaker — after two affairs, one with a suspected Chinese spy, and a stock slide that has erased about $600 billion in value.",
     "date": "November 12, 2026",
@@ -1008,6 +1148,16 @@
     "spotify": null,
     "url": "learn/2026-11-12-alphagenome-dna.html",
     "type": "Lesson"
+  },
+  {
+    "title": "Jensen Huang resigns as Nvidia CEO, effective immediately",
+    "excerpt": "Nvidia announced that Jensen Huang — its co-founder and chief executive for 33 years — had resigned as president, CEO and board member, effective immediately. CFO Colette Kress stepped in as interim CEO, and Harvey C. Jones became the board's first-ever chair. The shock exit followed a week of turmoil, including a board investigation, and Nvidia shares fell about 12% in premarket trading; Q3 earni",
+    "date": "November 12, 2026",
+    "date_iso": "2026-11-12",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-11-12-jensen-huang-resigns-nvidia-ceo-effective-immediately.html",
+    "type": "Breaking"
   },
   {
     "title": "Anthropic’s IPO Roadshow Opens at $70 to $78 a Share.",

@@ -21,6 +21,12 @@
           "label": "Past breaking news",
           "site": true
         }
+      ],
+      "post": "breaking/2026-12-20-senate-unanimously-passes-sweeping-ai-chip-export.html",
+      "body": [
+        "The U.S. Senate passed sweeping AI chip export-control legislation early Sunday, unanimously, in a package aimed at China and at Nvidia, Reuters reported. The bill would give Congress power over advanced chip exports, require businesses to track their chips to combat smuggling, and press U.S. allies to restrict more sales of chipmaking equipment to China, including ASML machines.",
+        "The package combines versions of three bills: the AI Overwatch Act, the Chip Security Act and the Match Act. In plain English, Washington is moving from executive-branch export rules toward a law Congress controls, with tracking requirements meant to stop advanced chips from being diverted to China through third countries.",
+        "The bill goes to the House on Monday and is not yet law. Nvidia did not immediately respond to a request for comment, Reuters reported. DTBrief will follow the House vote in the next briefing; the original reporting is linked below for more detail."
       ]
     },
     {
@@ -44,6 +50,10 @@
           "label": "Past breaking news",
           "site": true
         }
+      ],
+      "post": "breaking/2026-12-15-allstate-ai-driven-cyberattacks-caused-november-outage.html",
+      "body": [
+        "Allstate admitted in an SEC filing Tuesday that what it now believes were AI-driven cyberattacks, first spotted November 18, forced it to take applications offline and suspend access to other systems — the outage that locked customers and agents out around Thanksgiving with no cause given. The insurer says the full scope, nature and impact are still unknown, it is working with law enforcement and regulators, and it does not expect a material financial impact."
       ]
     },
     {
@@ -63,6 +73,10 @@
           "label": "Past breaking news",
           "site": true
         }
+      ],
+      "post": "breaking/2026-12-14-ai-hacking-wave-hits-nasa-energy-department.html",
+      "body": [
+        "An AI-powered hacking wave hit NASA, the Department of Energy, the Patent Office and nearly 80 other federal, state and local agencies through a recently disclosed Microsoft IIS vulnerability, Reuters reported, with victims including Oak Ridge National Laboratory and the Nevada National Security Site. Hackers' data shows NASA credentials and mailbox files were stolen; the severity of the breaches has not yet been ascertained."
       ]
     },
     {
@@ -85,6 +99,10 @@
           "label": "Past breaking news",
           "site": true
         }
+      ],
+      "post": "breaking/2026-12-07-state-department-payment-system-shifts-shut-down.html",
+      "body": [
+        "The State Department confirmed hackers breached SHIFTS, the unclassified system that pays rents, schools and living costs for Americans at embassies worldwide, and it remained offline Tuesday with no restart date. Officials say the exploited flaw is patched and a workaround is keeping payments moving while cyber teams hunt for other weaknesses."
       ]
     },
     {
@@ -111,6 +129,11 @@
           "label": "Past breaking news",
           "site": true
         }
+      ],
+      "post": "breaking/2026-12-07-doordash-breach-leaks-home-addresses-273-million.html",
+      "body": [
+        "A breach at DoorDash exposed the names, email addresses, phone numbers and home addresses of more than 273 million customers, breach tracker Have I Been Pwned reported Monday. Hackers stole the data in a November breach, using AI tools to break in, DoorDash says.",
+        "The company shut the access down and notified users; it has not named the hackers."
       ]
     },
     {
@@ -134,6 +157,11 @@
           "label": "Past breaking news",
           "site": true
         }
+      ],
+      "post": "breaking/2026-12-07-lg-energy-solution-halts-battery-production-worldwide.html",
+      "body": [
+        "LG Energy Solution halted production at all 15 of its battery plants worldwide after a suspected cyberattack early Sunday. The Tesla and GM supplier shut its network systems to stop the intrusion spreading, and seven plants were back online by Monday afternoon.",
+        "It has not said who was behind the attack, what data was exposed, or when full production resumes."
       ]
     },
     {
@@ -156,6 +184,11 @@
           "label": "Background: this morning’s briefing",
           "site": true
         }
+      ],
+      "post": "breaking/2026-12-01-allstate-s-tech-outage-enters-second-week.html",
+      "body": [
+        "Allstate’s technology outage has entered its second week. Customers can log in again, but the agent system used to quote and bind policies is still entirely down, and the insurer has not said what caused the failure.",
+        "The outage began November 23, just before Thanksgiving, and Allstate has filed nothing with regulators about a cyberattack."
       ]
     },
     {
@@ -182,6 +215,11 @@
           "label": "Background: this morning's briefing",
           "site": true
         }
+      ],
+      "post": "breaking/2026-11-29-cyberattack-takes-uk-benefits-pensions-services-offline.html",
+      "body": [
+        "Britain's pensions department has put 600 extra staff on its helplines as benefits services stay offline on Monday, more than 48 hours after a cyberattack. Universal Credit, state pension and PIP portals are still down with no date for their return, while investigators work with GCHQ's cyber centre.",
+        "Payments continue as normal, and officials say no customer data was compromised."
       ]
     },
     {
@@ -199,6 +237,11 @@
           "href": "https://www.engadget.com/2329586/hackers-reportedly-infiltrated-the-air-force-cloud-systems/",
           "label": "Engadget coverage"
         }
+      ],
+      "post": "breaking/2026-11-27-hackers-breach-us-air-force-s-flagship.html",
+      "body": [
+        "Hackers breached Cloud One, the US Air Force's flagship cloud platform, reaching its control plane — the layer that manages the system. The intrusion, found during an upgrade in the past month, has paused app migrations and blocked software updates, and US Cyber Command is assessing the damage.",
+        "Who did it and whether data was stolen is still unknown."
       ]
     },
     {
@@ -225,6 +268,11 @@
           "label": "Background: this morning's briefing",
           "site": true
         }
+      ],
+      "post": "breaking/2026-11-23-nvidia-reinstates-jensen-huang-ceo-11-days.html",
+      "body": [
+        "Nvidia's board unanimously reinstated Jensen Huang as president, CEO and board member, effective immediately — 11 days after he resigned amid an affair scandal and a foreign-spying investigation that continues. The stock jumped 31.5%, its best day since 2003, the Nasdaq surged 6.5%, and the rally spread across Asia on Tuesday.",
+        "The SEC probe and a Senate hearing lie ahead."
       ]
     },
     {
@@ -242,6 +290,11 @@
           "href": "https://www.usatoday.com/story/news/crime/2026/11/21/donald-trump-ncic-breach-fbi/92897372007/",
           "label": "USA Today coverage"
         }
+      ],
+      "post": "breaking/2026-11-21-fbi-probes-breach-nationwide-crime-database.html",
+      "body": [
+        "The FBI is investigating an apparent breach of its National Crime Information Center, the database police nationwide use to check warrants and run background checks, CNN first reported Friday. President Trump called the news “not good” on Saturday.",
+        "The FBI has not confirmed the breach or said what was taken."
       ]
     },
     {
@@ -264,7 +317,12 @@
         }
       ],
       "live": false,
-      "summary": "The rule closing the AI chip cloud loophole takes effect when published in the Federal Register, scheduled for November 19. It requires licences for advanced chips sent to data centres in Singapore, Malaysia, Indonesia, Thailand and Brazil, and for remote access above roughly 750 Nvidia chips’ worth of compute. Existing data centres get 90 days to comply, days before Trump meets Xi Jinping in Shenzhen."
+      "summary": "The rule closing the AI chip cloud loophole takes effect when published in the Federal Register, scheduled for November 19. It requires licences for advanced chips sent to data centres in Singapore, Malaysia, Indonesia, Thailand and Brazil, and for remote access above roughly 750 Nvidia chips’ worth of compute. Existing data centres get 90 days to comply, days before Trump meets Xi Jinping in Shenzhen.",
+      "post": "breaking/2026-11-17-trump-administration-closes-ai-chip-cloud-loophole.html",
+      "body": [
+        "The rule closing the AI chip cloud loophole takes effect when published in the Federal Register, scheduled for November 19. It requires licences for advanced chips sent to data centres in Singapore, Malaysia, Indonesia, Thailand and Brazil, and for remote access above roughly 750 Nvidia chips’ worth of compute.",
+        "Existing data centres get 90 days to comply, days before Trump meets Xi Jinping in Shenzhen."
+      ]
     },
     {
       "date": "2026-11-13",
@@ -281,7 +339,12 @@
         }
       ],
       "live": false,
-      "summary": "The Federal Aviation Administration has grounded departing flights across the US after a communications failure hit the air-traffic control centers that guide planes between airports. More than 13,000 flights were delayed or canceled Friday evening, and the stop — the first nationwide ground stop since January 2023 — is still in effect. Officials say there is no sign of an attack."
+      "summary": "The Federal Aviation Administration has grounded departing flights across the US after a communications failure hit the air-traffic control centers that guide planes between airports. More than 13,000 flights were delayed or canceled Friday evening, and the stop — the first nationwide ground stop since January 2023 — is still in effect. Officials say there is no sign of an attack.",
+      "post": "breaking/2026-11-13-faa-grounds-all-us-flights-nationwide-air.html",
+      "body": [
+        "The Federal Aviation Administration has grounded departing flights across the US after a communications failure hit the air-traffic control centers that guide planes between airports. More than 13,000 flights were delayed or canceled Friday evening, and the stop — the first nationwide ground stop since January 2023 — is still in effect.",
+        "Officials say there is no sign of an attack."
+      ]
     },
     {
       "date": "2026-11-13",
@@ -303,7 +366,12 @@
         }
       ],
       "live": false,
-      "summary": "A worldwide Microsoft 365 outage that began Thursday afternoon is still not fully fixed Friday morning. Outlook email for work and school accounts went down — about 130,000 problem reports at Thursday's peak. Microsoft is restoring service in phases, says there is no sign of a cyberattack, and has given no time for full recovery."
+      "summary": "A worldwide Microsoft 365 outage that began Thursday afternoon is still not fully fixed Friday morning. Outlook email for work and school accounts went down — about 130,000 problem reports at Thursday's peak. Microsoft is restoring service in phases, says there is no sign of a cyberattack, and has given no time for full recovery.",
+      "post": "breaking/2026-11-13-microsoft-365-blackout-outlook-outage-drags-second.html",
+      "body": [
+        "A worldwide Microsoft 365 outage that began Thursday afternoon is still not fully fixed Friday morning. Outlook email for work and school accounts went down — about 130,000 problem reports at Thursday's peak.",
+        "Microsoft is restoring service in phases, says there is no sign of a cyberattack, and has given no time for full recovery."
+      ]
     },
     {
       "date": "2026-11-12",
@@ -325,7 +393,12 @@
         }
       ],
       "live": false,
-      "summary": "Nvidia announced that Jensen Huang — its co-founder and chief executive for 33 years — had resigned as president, CEO and board member, effective immediately. CFO Colette Kress stepped in as interim CEO, and Harvey C. Jones became the board's first-ever chair. The shock exit followed a week of turmoil, including a board investigation, and Nvidia shares fell about 12% in premarket trading; Q3 earnings are still due November 17."
+      "summary": "Nvidia announced that Jensen Huang — its co-founder and chief executive for 33 years — had resigned as president, CEO and board member, effective immediately. CFO Colette Kress stepped in as interim CEO, and Harvey C. Jones became the board's first-ever chair. The shock exit followed a week of turmoil, including a board investigation, and Nvidia shares fell about 12% in premarket trading; Q3 earnings are still due November 17.",
+      "post": "breaking/2026-11-12-jensen-huang-resigns-nvidia-ceo-effective-immediately.html",
+      "body": [
+        "Nvidia announced that Jensen Huang — its co-founder and chief executive for 33 years — had resigned as president, CEO and board member, effective immediately. CFO Colette Kress stepped in as interim CEO, and Harvey C.",
+        "Jones became the board's first-ever chair. The shock exit followed a week of turmoil, including a board investigation, and Nvidia shares fell about 12% in premarket trading; Q3 earnings are still due November 17."
+      ]
     }
   ]
 }

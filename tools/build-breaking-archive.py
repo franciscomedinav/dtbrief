@@ -153,17 +153,21 @@ def main():
             else:
                 links.append('<a href="%s" target="_blank" rel="noopener">%s</a>'
                              % (html.escape(href, quote=True), html.escape(ln["label"])))
+        post_file = it.get("post", "").split("/")[-1]
+        head = ('<a href="%s" style="color:inherit;text-decoration:none;">%s</a>'
+                % (post_file, html.escape(it["headline"]))) if post_file else html.escape(it["headline"])
+        read = ('<a href="%s">Read the DTBrief post &rarr;</a>' % post_file) if post_file else ""
         parts.append(
             '        <section class="bn-item">\n'
             '          <div class="bn-meta"><span class="bn-kicker">Breaking News</span>'
             '<span class="bn-date">%s</span>%s</div>\n'
             '          <h2>%s</h2>\n'
             '          <p>%s</p>\n'
-            '          <div class="bn-links">%s</div>\n'
+            '          <div class="bn-links">%s%s</div>\n'
             '        </section>\n'
             % (html.escape(it["date_label"]), live,
-               html.escape(it["headline"]), html.escape(it["summary"]),
-               "".join(links)))
+               head, html.escape(it["summary"]),
+               read, "".join(links)))
     parts.append(BAND)
     parts.append('      </article>\n    </div>\n\n')
 

@@ -32,6 +32,9 @@ for _n in range(1, 17):
 # Subscribe page (Dec 12, 2026): the newsletter offer page.
 entries.append(("/subscribe/", newest, "weekly", "0.7"))
 entries.append(("/breaking/", newest, "weekly", "0.6"))
+for p in sorted(glob.glob(os.path.join(ROOT, "breaking", "*.html")), reverse=True):
+    if os.path.basename(p) != "index.html":
+        entries.append(("/breaking/" + os.path.basename(p), date_of(p), "monthly", "0.7"))
 # Events section (Nov 29, 2026): index + one page per event.
 entries.append(("/events/", newest, "weekly", "0.6"))
 for p in sorted(glob.glob(os.path.join(ROOT, "events", "*.html"))):

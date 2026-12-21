@@ -162,6 +162,16 @@ def main():
             url = f"{folder}/" if name == "index.html" else f"{folder}/{name}"
             entries.append(entry(title, excerpt, "", url, type_, date_str=""))
 
+    # Breaking News posts (Pepe Dec 20, 2026: strip links to a post)
+    bn_path = os.path.join(HERE, "breaking-news.json")
+    if os.path.exists(bn_path):
+        data = json.load(open(bn_path, encoding="utf-8"))
+        for it in data.get("items", []):
+            if it.get("post"):
+                entries.append(entry(it["headline"], it.get("summary", ""),
+                                     it.get("date", ""), it["post"],
+                                     "Breaking"))
+
     entries.sort(key=lambda e: e["date_iso"], reverse=True)
     out = os.path.join(ROOT, "search-index.json")
     with open(out, "w", encoding="utf-8") as f:
