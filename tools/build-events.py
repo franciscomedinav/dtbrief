@@ -444,6 +444,8 @@ def strip_html(events):
             cls = "sr-event"
             flag = ""
         city = esc(ev.get("city") or "")
+        if ev.get("card_note"):
+            city = city + " · " + esc(ev["card_note"])
         cards.append(
             '      <div class="%s">\n'
             '        <span class="sr-when">%s%s</span>\n'

@@ -457,7 +457,7 @@ def markets_section(data):
         <div class="sr-sec-head">
           <span class="sr-sec-kicker">Markets</span>
           <h2 class="sr-sec-title">{esc(mk['label'])}</h2>
-          <span class="sr-sec-note">PREVIOUS CLOSE · {esc(mk['as_of'].upper())} · SOURCE: {esc(mk.get('source', 'YAHOO FINANCE').upper())}</span>
+          <span class="sr-sec-note">CLOSE · {esc(mk['as_of'].upper())} · SOURCE: {esc(mk.get('source', 'YAHOO FINANCE').upper())}</span>
         </div>
         <div class="sr-glass-stats">
 {chr(10).join(stats)}
@@ -622,17 +622,17 @@ def newsroom(data):
           <div class="sr-stat">
             <div class="sr-big">{nr['episodes']}</div>
             <div class="sr-lbl2">Episodes published</div>
-            <p>Every weekday episode, on Spotify and Apple Podcasts.</p>
+            <p>Weekday episodes since October 8, 2026, on Spotify and Apple Podcasts.</p>
           </div>
           <div class="sr-stat">
             <div class="sr-big">{nr['runs']}</div>
             <div class="sr-lbl2">Runs archived</div>
-            <p>Each morning&rsquo;s pipeline run, kept on file.</p>
+            <p>Morning pipeline runs kept on file in the Newsroom.</p>
           </div>
           <div class="sr-stat">
             <div class="sr-big">{nr['lessons']}</div>
             <div class="sr-lbl2">Lessons published</div>
-            <p>One plain-English explainer with every briefing.</p>
+            <p>Weekday plain-English explainers since November 10, 2026.</p>
           </div>
         </div>
         <a class="sr-btn-ghost" href="newsroom/">See the Newsroom &rarr;</a>
