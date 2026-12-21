@@ -56,6 +56,16 @@
   ],
   "entries": [
     {
+      "date": "2026-12-21",
+      "company": "OpenAI",
+      "headline": "OpenAI launches Voyager, a partner-only program built around GPT-Ada, its chip-design and robotics model",
+      "summary": "OpenAI introduced Voyager, a program starting with a small group of companies and research organizations that will work with its most advanced models on specific problems, with GPT-Ada the first model made available through it in Codex, the OpenAI API and partner platforms. OpenAI says GPT-Ada designed a 64-bit RISC-V CPU core from a written specification whose passing designs averaged 5.0 times the reference core's estimated throughput, scored 37.1 on the chip-design portion of SemiAnalysis's GDPx benchmark, and wrote GPU kernels that could cut a $100 million hardware bill to as little as $28 million for the same traffic. The post also claims step changes in robotics control, editable 3D world generation, physical-product engineering and forecasting.",
+      "key_number": "5.0x the reference core's estimated throughput on GPT-Ada's passing RISC-V designs, versus 2.1x for GPT-6.3 Astra; GDPx chip-design score 37.1 versus Claude Fable 5.2's 15.6.",
+      "not_saying": "Access starts with a small, selected group of partners — the post gives no pricing or general-availability date — and OpenAI says GPT-Ada meets its Critical threshold for cybersecurity capability and High thresholds for biological, chemical and AI self-improvement capabilities.",
+      "source_url": "https://openai.com/index/voyager/",
+      "briefing_url": null
+    },
+    {
       "date": "2026-12-18",
       "company": "Google",
       "headline": "Google releases Gemini Helium, its fast high-volume model, at $1.50/$7.50 per million tokens",
