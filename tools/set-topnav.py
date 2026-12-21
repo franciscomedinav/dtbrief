@@ -212,6 +212,101 @@ SCRIPT = """<script>
     </script>"""
 
 
+# --- Approved nav (Pepe, Dec 21, 2026; preview dtbrief-nav-preview) ---
+# Desktop/tablet: six items + dropdowns; mobile: tab row + hamburger.
+NAV_ACTIVE = {"latest": "archive", "ai": "briefing", "chips": "briefing",
+              "big-tech": "briefing", "business": "briefing",
+              "security": "briefing", "breaking": "archive"}
+
+def _a(p, href, label, key, active, cls=""):
+    on = (key == active)
+    c = (cls + (" sr-active" if on else "")).strip()
+    return '<a href="%s%s"%s%s>%s</a>' % (
+        p, href, (' class="%s"' % c) if c else "",
+        ' aria-current="page"' if on else "", label)
+
+def nav_html(p, active, search_id):
+    """Approved Dec 21 nav: desktop row + secondary links + mobile tab
+    row + hamburger menu. active: normalized key or None."""
+    active = NAV_ACTIVE.get(active, active)
+    def dd(label, key, items):
+        on = any(k == active for k, _, _ in items) or key == active
+        links = "".join(_a(p, h, l, k, active, "dtb-drop-link")
+                        for k, l, h in items)
+        return ('<span class="dtb-dd"><button type="button" '
+                'class="dtb-navitem dtb-dd-btn%s" aria-expanded="false" '
+                'aria-haspopup="true">%s <span aria-hidden="true">&#9662;</span>'
+                '</button><span class="dtb-drop" hidden>%s</span></span>'
+                % (" sr-active" if on else "", label, links))
+    desktop = (
+        _a(p, "index.html", "Briefing", "briefing", active, "dtb-navitem")
+        + _a(p, "shows/", "Shows", "shows", active, "dtb-navitem")
+        + dd("Learn", "learn", [("learn", "Learning Center", "learn/"),
+                                ("paths", "Learning Paths", "paths/"),
+                                ("glossary", "Glossary", "glossary/")])
+        + dd("Editor&rsquo;s Take", "takes",
+             [("takes", "Editor&rsquo;s Take", "takes/"),
+              ("leaders", "The Leaders&rsquo; Desk", "leaders/")])
+        + dd("Events", "events", [("ces", "CES 2027", "ces-2027/"),
+                                  ("events", "All events", "events/")])
+        + _a(p, "newsroom/", "Newsroom", "newsroom", active, "dtb-navitem")
+        + '<button class="dtb-navitem sr-searchbtn sitehdr-searchbtn" '
+          'type="button" aria-expanded="false" aria-controls="%s" '
+          'aria-label="Search">%s</button>' % (search_id, SEARCH_SVG)
+        + '<a class="dtb-subscribe" href="%ssubscribe/">Subscribe</a>' % p)
+    secondary = (
+        _a(p, "archive.html", "Archive", "archive", active)
+        + _a(p, "from-the-source/", "From the Source", "source", active)
+        + _a(p, "breaking/", "Breaking", "breaking", active))
+    tabs = (
+        _a(p, "index.html", "Briefing", "briefing", active, "dtb-tab")
+        + _a(p, "shows/", "Shows", "shows", active, "dtb-tab")
+        + _a(p, "learn/", "Learn", "learn", active, "dtb-tab")
+        + _a(p, "takes/", "Takes", "takes", active, "dtb-tab"))
+    def group(title, items):
+        return ('<div class="dtb-menu-group"><h3>%s</h3>%s</div>'
+                % (title, "".join(_a(p, h, l, k, active, "dtb-menu-link")
+                                   for k, l, h in items)))
+    menu = (
+        group("Read", [("source", "From the Source", "from-the-source/"),
+                       ("archive", "Archive", "archive.html"),
+                       ("leaders", "The Leaders&rsquo; Desk", "leaders/"),
+                       ("breaking", "Breaking", "breaking/")])
+        + group("Explore", [("events", "Events", "events/"),
+                            ("ces", "CES 2027", "ces-2027/"),
+                            ("glossary", "Glossary", "glossary/"),
+                            ("paths", "Learning Paths", "paths/")])
+        + group("About", [("newsroom", "Newsroom", "newsroom/"),
+                          ("standards", "How we pick stories", "standards.html"),
+                          ("ethics", "Editor&rsquo;s Code of Ethics", "ethics.html")])
+        + '<div class="dtb-menu-group"><h3>Listen</h3>'
+          '<a class="dtb-menu-link" href="%s" target="_blank" rel="noopener">Spotify</a>'
+          '<a class="dtb-menu-link" href="%s" target="_blank" rel="noopener">Apple Podcasts</a></div>'
+          % (SPOTIFY, APPLE)
+        + '<div class="dtb-menu-group dtb-menu-theme"><h3>Theme</h3>'
+          '<div class="sr-theme-toggle" role="group" aria-label="Color theme">'
+          '<button type="button" data-theme-btn="dark" aria-pressed="true">%sDark</button>'
+          '<button type="button" data-theme-btn="light" aria-pressed="false">%sLight</button>'
+          '</div></div>' % (MOON_SVG, SUN_SVG)
+        + '<a class="dtb-subscribe dtb-menu-sub" href="%ssubscribe/">Subscribe</a>' % p)
+    return (
+        '<nav class="dtb-nav" aria-label="Site">%s</nav>'
+        '      <nav class="dtb-secondary" aria-label="More sections">%s</nav>'
+        '      <nav class="dtb-tabrow" aria-label="Main">%s</nav>'
+        '      <div class="dtb-menu" id="dtb-menu" hidden>%s</div>'
+        % (desktop, secondary, tabs, menu))
+
+def mobile_actions(search_id):
+    return ('<span class="dtb-mobile-actions">'
+            '<button class="dtb-iconbtn sr-searchbtn sitehdr-searchbtn" '
+            'type="button" aria-expanded="false" aria-controls="%s" '
+            'aria-label="Search">%s</button>'
+            '<button class="dtb-iconbtn dtb-burger" type="button" '
+            'aria-expanded="false" aria-controls="dtb-menu" '
+            'aria-label="Menu"><span aria-hidden="true">&#9776;</span></button>'
+            '</span>' % (search_id, SEARCH_SVG))
+
+
 MAINNAV = [
     ("main-briefing", "Briefing", "index.html"),
     ("main-shows", "Shows", "shows/"),
@@ -260,26 +355,7 @@ def header_block(prefix, active, meta=DEFAULT_META):
     (strong, sub) lines for the masthead's right-hand slot."""
     p = prefix
     strong, sub = meta
-    links = []
-    for key, label, href in NAV_ITEMS:
-        cls = ' class="active"' if key == active else ""
-        cur = ' aria-current="page"' if key == active else ""
-        dot = ('<span class="sitehdr-dot" aria-hidden="true"></span>'
-               if key == "breaking" else "")
-        links.append('        <a href="%s%s" data-nav="%s"%s%s>%s%s</a>'
-                     % (p, href, key, cls, cur, dot, label))
-    nav = "\n".join(links)
-    pact = PRIMARY_ACTIVE.get(active)
-    main_links = []
-    for key, label, href in MAINNAV:
-        if key == pact:
-            main_links.append(
-                '        <a href="%s%s" class="sr-active" '
-                'aria-current="page">%s</a>' % (p, href, label))
-        else:
-            main_links.append('        <a href="%s%s">%s</a>'
-                              % (p, href, label))
-    mainnav = "\n".join(main_links)
+    nav = nav_html(p, active, "sitehdr-searchrow")
     script = SCRIPT.replace("__PREFIX__", p)
     ces = _ces_strip_html(p)
     ces_block = (ces + "\n") if ces else ""
@@ -295,6 +371,7 @@ def header_block(prefix, active, meta=DEFAULT_META):
             <span class="sr-brand-tag">Your daily dose of tech news — signal, not noise.</span>
           </span>
         </a>
+        {mobile_actions("sitehdr-searchrow")}
         <div class="sr-mast-right">
           <div class="sr-mast-date"><strong>{strong}</strong><span>{sub}</span></div>
           <div class="sr-theme-toggle" role="group" aria-label="Color theme">
@@ -303,20 +380,7 @@ def header_block(prefix, active, meta=DEFAULT_META):
           </div>
         </div>
       </div>
-      <nav class="sr-mainnav" aria-label="Site">
-{mainnav}
-        <button class="sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow">{SEARCH_SVG}&nbsp;Search</button>
-      </nav>
-      <nav class="srm-secnav" aria-label="Sections">
-{nav}
-          <span class="sitehdr-listen">
-            <span class="sitehdr-listen-label" tabindex="0">Listen &#9662;</span>
-            <span class="sitehdr-drop">
-              <a href="{SPOTIFY}" target="_blank" rel="noopener">Spotify</a>
-              <a href="{APPLE}" target="_blank" rel="noopener">Apple Podcasts</a>
-            </span>
-          </span>
-      </nav>
+      {nav}
       <div class="sr-searchrow sitehdr-searchrow" id="sitehdr-searchrow" hidden>
         <div class="sr-searchinner">
           <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search everything &mdash; try &ldquo;packaging&rdquo; or &ldquo;Anthropic&rdquo;" autocomplete="off" aria-label="Search the briefing" />
@@ -379,10 +443,13 @@ def apply_to_html(html, prefix, active):
         assert n == 1, "old topnav CSS not found exactly once"
         new, n = OLD_NAV_HTML.subn("", new, count=1)
         assert n == 1, "old topnav markup not found exactly once"
-    assert new.count("    </header>\n") >= 1, "masthead </header> not found"
-    new = new.replace("    </header>\n",
-                      "    </header>\n" + block + "\n", 1)
-    return new
+    if "    </header>\n" in new:
+        return new.replace("    </header>\n",
+                           "    </header>\n" + block + "\n", 1)
+    # Standalone pages (es/): insert right after <body...>
+    new2, n = re.subn(r"(<body[^>]*>\n)", r"\1" + block.replace("\\", "\\\\") + "\n", new, count=1)
+    assert n == 1, "no </header> or <body> anchor"
+    return new2
 
 
 def homepage_cleanup(html):
@@ -468,7 +535,7 @@ def active_for(rel, topics):
 
 def targets():
     out = []
-    for pat in ["*.html", "breaking/index.html", "posts/*.html",
+    for pat in ["*.html", "breaking/*.html", "es/index.html", "posts/*.html",
                 "learn/*.html", "sections/*.html", "events/*.html",
                 "takes/*.html", "from-the-source/*.html", "leaders/*.html", "shows/*.html", "ces-2027/*.html",
                 "glossary/index.html",

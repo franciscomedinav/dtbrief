@@ -49,6 +49,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 HOME = os.path.join(ROOT, "index.html")
+_spec = importlib.util.spec_from_file_location("set_topnav", os.path.join(HERE, "set-topnav.py"))
+_topnav = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_topnav)
 BEEHIIV = "/subscribe/"
 SPOTIFY_SHOW = "https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls"
 APPLE_SHOW = ("https://podcasts.apple.com/us/podcast/"
@@ -205,8 +207,8 @@ def head(data):
       rel="stylesheet"
     />
   <script>(function(){{try{{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261219-1" />
-    <script src="/assets/v3.js?v=20261219-1" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261221-2" />
+    <script src="/assets/v3.js?v=20261221-2" defer></script>
   </head>"""
 
 
@@ -237,6 +239,7 @@ def masthead(data):
             <span class="sr-brand-tag">Your daily dose of tech news — signal, not noise.</span>
           </span>
         </a>
+        {_topnav.mobile_actions("sr-searchrow")}
         <div class="sr-mast-right">
           <div class="sr-mast-date"><strong>{esc(data['date_label'])}</strong><span>Weekday mornings · 5:00 AM ET</span></div>
           <div class="sr-theme-toggle" role="group" aria-label="Color theme">
@@ -245,20 +248,7 @@ def masthead(data):
           </div>
         </div>
       </div>
-      <nav class="sr-mainnav" aria-label="Site">
-        <a href="index.html" class="sr-active" aria-current="page">Briefing</a>
-        <a href="shows/">Shows</a>
-        <a href="learn/">Learning Center</a>
-        <a href="takes/">Editor&rsquo;s Take</a>
-        <a href="newsroom/">Newsroom</a>
-        <a href="from-the-source/">From the Source</a>
-        <a href="leaders/">The Leaders&rsquo; Desk</a>
-        <a href="ces-2027/">CES 2027</a>
-        <a href="events/">Events</a>
-        <a href="glossary/">Glossary</a>
-        <a href="archive.html">Archive</a>
-        <button class="sr-searchbtn" type="button" aria-expanded="false" aria-controls="sr-searchrow">{SEARCH_SVG}&nbsp;Search</button>
-      </nav>
+      {_topnav.nav_html("", "briefing", "sr-searchrow")}
       <div class="sr-searchrow" id="sr-searchrow" hidden>
         <div class="sr-searchinner">
           <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search everything — try “packaging” or “Anthropic”" autocomplete="off" aria-label="Search the briefing" />
