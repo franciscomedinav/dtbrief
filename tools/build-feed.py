@@ -56,7 +56,21 @@ def page_info(url):
     txt = open(path, encoding="utf-8").read()
     m = re.search(r'property="og:image" content="([^"]*)"', txt)
     img = m.group(1) if m else None
-    paras = re.findall(r"<p[^>]*>(.*?)</p>", txt, re.S)
+    # Scope body text to the article: masthead/nav paragraphs otherwise
+    # leak into every feed description (found Dec 21, 2026 — all 74 items
+    # carried "DT Brief ... Dark Light Briefing Shows ..." nav text).
+    art = re.search(r"<article\b[^>]*>(.*?)</article>", txt, re.S)
+    scope = art.group(1) if art else txt
+    # Drop scripts/styles inside the article before harvesting paragraphs.
+    scope = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", scope, flags=re.S)
+    # <p(?:\s...)?> not <p[^>]*>: the latter also matches SVG <path ...>
+    # tags and swallows everything up to the next </p> (listen-bar labels).
+    paras = []
+    for attrs, inner in re.findall(r"<p((?:\s[^>]*)?)>(.*?)</p>", scope, re.S):
+        if re.search(r'class="[^"]*(?:nl-p|nl-msg|author-box-bio|'
+                     r'lesson-video-noscript)', attrs):
+            continue
+        paras.append(inner)
     body = " ".join(re.sub(r"<[^>]+>", " ", p) for p in paras)
     body = html.unescape(re.sub(r"\s+", " ", body)).strip()
     return img, body
