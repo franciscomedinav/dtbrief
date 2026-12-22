@@ -1,5 +1,25 @@
 [
   {
+    "title": "House Passes AI Chip Export Controls 331 to 0, Sending the Bill to President Trump.",
+    "excerpt": "Not one member of either chamber voted against it. The bill gives Congress power over advanced chip exports, orders chip tracking, and presses allies on chipmaking equipment — now it needs the president’s signature.",
+    "date": "December 22, 2026",
+    "date_iso": "2026-12-22",
+    "episode": 67,
+    "spotify": "1VTPnpUraJWWFzDgBvJdfw",
+    "url": "posts/2026-12-22-house-chip-export-controls.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Agent Standards, Explained: The Shared Plugs That Let AI Agents Work Together",
+    "excerpt": "Every AI agent needs tools, instructions and other agents. Agent standards are the shared plugs — one way to connect, instead of a custom cable for every pair of products.",
+    "date": "December 22, 2026",
+    "date_iso": "2026-12-22",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-22-agent-standards-explained.html",
+    "type": "Lesson"
+  },
+  {
     "title": "US Senate Unanimously Passes New AI Chip Export Controls.",
     "excerpt": "Every senator voted yes. The bill gives Congress power over advanced chip exports, orders chip tracking, and presses allies on chipmaking equipment — the House decides today.",
     "date": "December 21, 2026",
@@ -1420,6 +1440,26 @@
     "type": "Glossary"
   },
   {
+    "title": "Agent Standards",
+    "excerpt": "A shared, open rule for how AI agents connect to tools, instructions or other agents, so products from different makers work together.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Agent2Agent (A2A)",
+    "excerpt": "A protocol that lets agents from different companies discover each other and hand off work.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "Agentic engineering",
     "excerpt": "Karpathy’s 2026 name for the careful version — agents write the code, humans keep the quality bar.",
     "date": "",
@@ -2050,6 +2090,16 @@
     "type": "Glossary"
   },
   {
+    "title": "Harness",
+    "excerpt": "The software that wraps a model and runs the agent — tools, memory, permissions and the loop. Harnesses compete; standards connect them.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "HBM",
     "excerpt": "High-bandwidth memory: fast memory stacked right next to the chip, so the processor spends less time waiting for data. Trainium3 carries 144 GB of it.",
     "date": "",
@@ -2322,6 +2372,16 @@
   {
     "title": "MCP",
     "excerpt": "Model Context Protocol — Anthropic’s open standard (2024) for connecting agents to external tools and data through one common interface.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "MCP server",
+    "excerpt": "A small program that exposes one system's capabilities — tools, resources and prompts — to any agent that speaks MCP.",
     "date": "",
     "date_iso": "",
     "episode": null,

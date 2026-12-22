@@ -1,5 +1,47 @@
 [
   {
+    "date": "2026-12-22",
+    "date_long": "December 22, 2026",
+    "slug": "2026-12-22-agent-standards-explained",
+    "title": "Agent Standards, Explained: The Shared Plugs That Let AI Agents Work Together",
+    "deck_short": "The shared plugs that let AI agents reach tools, follow instructions and talk to each other.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "Several small robot AI agents plugging identical cyan cables into one central glowing hub, connected to a calendar, a database, a chat bubble and a folder",
+      "caption": "Agent standards are a universal plug: build one connector, and every agent that speaks the standard can use it.",
+      "index_alt": "Robot agents plugging into one shared hub",
+      "index_caption": "Today&rsquo;s lesson: agent standards &mdash; the shared plugs for AI agents.",
+      "src": "assets/agent-standards-hero.webp?v=20261222-1"
+    },
+    "topic": "Agents",
+    "terms": [
+      {
+        "def": "A shared, open rule for how AI agents connect to tools, instructions or other agents, so products from different makers work together.",
+        "term": "Agent standard"
+      },
+      {
+        "def": "The open standard, created by Anthropic in 2024, for connecting AI applications to external tools and data through servers.",
+        "term": "MCP (Model Context Protocol)"
+      },
+      {
+        "def": "A small program that exposes one system's capabilities \u2014 tools, resources and prompts \u2014 to any agent that speaks MCP.",
+        "term": "MCP server"
+      },
+      {
+        "def": "A plain-text file of project instructions for coding agents, contributed by OpenAI so every agent reads the same guidance.",
+        "term": "AGENTS.md"
+      },
+      {
+        "def": "A protocol that lets agents from different companies discover each other and hand off work.",
+        "term": "Agent2Agent (A2A)"
+      },
+      {
+        "def": "The software that wraps a model and runs the agent \u2014 tools, memory, permissions and the loop. Harnesses compete; standards connect them.",
+        "term": "Harness"
+      }
+    ]
+  },
+  {
     "date": "2026-12-21",
     "date_long": "December 21, 2026",
     "slug": "2026-12-21-misalignment-explained",
