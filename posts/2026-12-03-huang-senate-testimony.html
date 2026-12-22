@@ -374,8 +374,8 @@
       }
     </style>
   <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261221-4" />
-    <script src="/assets/v3.js?v=20261221-4" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261221-5" />
+    <script src="/assets/v3.js?v=20261221-5" defer></script>
         <!-- podcast-schema -->
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"PodcastEpisode","name":"Jensen Huang Heads to the Senate After His Top Lawyer Contradicted Him","episodeNumber":51,"datePublished":"2026-12-03","url":"https://dtbrief.com/posts/2026-12-03-huang-senate-testimony.html","associatedMedia":{"@type":"AudioObject","contentUrl":"https://dtbrief.com/audio/2026-12-03-huang-senate-testimony.mp3","encodingFormat":"audio/mpeg"},"partOfSeries":{"@type":"PodcastSeries","name":"Daily Tech Briefing","url":"https://dtbrief.com/"}}
@@ -461,7 +461,7 @@
       if (!hdr) return;
       var PREFIX = "../";
       var row = hdr.querySelector('.sitehdr-searchrow');
-      var toggle = hdr.querySelector('.sitehdr-searchbtn');
+      var toggles = hdr.querySelectorAll('.sitehdr-searchbtn');
       var input = hdr.querySelector('#hdr-search');
       var meta = hdr.querySelector('#hdr-search-meta');
       var resultsBox = hdr.querySelector('#hdr-search-results');
@@ -502,18 +502,22 @@
           .then(function (data) { index = data; loaded = true; loading = false; render(); })
           .catch(function () { loading = false; meta.textContent = 'Search is unavailable right now.'; });
       }
-      toggle.addEventListener('click', function () {
-        var show = row.hidden;
+      function setOpen(show) {
         row.hidden = !show;
-        toggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+        toggles.forEach(function (t) {
+          t.setAttribute('aria-expanded', show ? 'true' : 'false');
+        });
         if (show) { loadIndex(); input.focus(); }
+      }
+      toggles.forEach(function (t) {
+        t.addEventListener('click', function () { setOpen(row.hidden); });
       });
       input.addEventListener('input', function () { loadIndex(); render(); });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !row.hidden) {
-          row.hidden = true;
-          toggle.setAttribute('aria-expanded', 'false');
-        }
+        if (e.key === 'Escape' && !row.hidden) setOpen(false);
+      });
+      document.addEventListener('click', function (e) {
+        if (!row.hidden && !hdr.contains(e.target)) setOpen(false);
       });
     })();
     </script>
