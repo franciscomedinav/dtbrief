@@ -38,8 +38,8 @@
       rel="stylesheet"
     />
   <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261221-4" />
-    <script src="/assets/v3.js?v=20261221-4" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261221-5" />
+    <script src="/assets/v3.js?v=20261221-5" defer></script>
   </head>
   <body class="sr-home">
   <div class="sr-statusbar">
@@ -623,12 +623,12 @@
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d3d9c0c884e4b5b827d30970f4bb08a"}'></script><!-- End Cloudflare Web Analytics -->
   <script>
     (function () {
-      var btn = document.querySelector('.sr-searchbtn');
+      var btns = document.querySelectorAll('.sr-searchbtn');
       var row = document.getElementById('sr-searchrow');
       var input = document.getElementById('hdr-search');
       var meta = document.getElementById('hdr-search-meta');
       var resultsBox = document.getElementById('hdr-search-results');
-      if (!btn || !row || !input || !meta || !resultsBox) return;
+      if (!btns.length || !row || !input || !meta || !resultsBox) return;
       var index = null, loaded = false, loading = false;
       function escS(s) {
         return String(s == null ? '' : s).replace(/&/g, '&amp;')
@@ -666,18 +666,22 @@
           .then(function (data) { index = data; loaded = true; loading = false; render(); })
           .catch(function () { loading = false; meta.textContent = 'Search is unavailable right now.'; });
       }
-      btn.addEventListener('click', function () {
-        var show = row.hidden;
+      function setOpen(show) {
         row.hidden = !show;
-        btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+        btns.forEach(function (b) {
+          b.setAttribute('aria-expanded', show ? 'true' : 'false');
+        });
         if (show) { loadIndex(); input.focus(); }
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () { setOpen(row.hidden); });
       });
       input.addEventListener('input', function () { loadIndex(); render(); });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !row.hidden) {
-          row.hidden = true;
-          btn.setAttribute('aria-expanded', 'false');
-        }
+        if (e.key === 'Escape' && !row.hidden) setOpen(false);
+      });
+      document.addEventListener('click', function (e) {
+        if (!row.hidden && !e.target.closest('.sr-masthead')) setOpen(false);
       });
     })();
   </script>
