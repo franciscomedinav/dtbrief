@@ -305,31 +305,51 @@
   }
 })();
 
-/* Approved nav (Dec 21, 2026): dropdowns + hamburger, click/keyboard. */
+/* Approved nav (Dec 21, 2026): dropdowns + hamburger.
+   Hover-open on fine pointers (Pepe, Dec 21 evening); click/keyboard kept. */
 (function () {
+  var hoverMQ = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 768px)");
+  function setDrop(btn, open) {
+    btn.setAttribute("aria-expanded", String(open));
+    var d = btn.parentElement.querySelector(".dtb-drop");
+    if (d) d.hidden = !open;
+  }
   function closeDrops(except) {
     document.querySelectorAll(".dtb-dd-btn").forEach(function (b) {
       if (b === except) return;
-      b.setAttribute("aria-expanded", "false");
-      var d = b.parentElement.querySelector(".dtb-drop");
-      if (d) d.hidden = true;
+      if (b._dtbCloseTimer) { clearTimeout(b._dtbCloseTimer); b._dtbCloseTimer = null; }
+      setDrop(b, false);
     });
   }
   document.querySelectorAll(".dtb-dd-btn").forEach(function (btn) {
+    var wrap = btn.parentElement;
     btn.addEventListener("click", function () {
-      var drop = btn.parentElement.querySelector(".dtb-drop");
       var open = btn.getAttribute("aria-expanded") === "true";
       closeDrops(btn);
-      btn.setAttribute("aria-expanded", String(!open));
-      if (drop) drop.hidden = open;
+      setDrop(btn, !open);
     });
     btn.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown") {
         e.preventDefault();
-        btn.setAttribute("aria-expanded", "true");
-        var drop = btn.parentElement.querySelector(".dtb-drop");
-        if (drop) { drop.hidden = false; var f = drop.querySelector("a"); if (f) f.focus(); }
+        closeDrops(btn);
+        setDrop(btn, true);
+        var drop = wrap.querySelector(".dtb-drop");
+        if (drop) { var f = drop.querySelector("a"); if (f) f.focus(); }
       }
+    });
+    wrap.addEventListener("mouseenter", function () {
+      if (!hoverMQ.matches) return;
+      if (btn._dtbCloseTimer) { clearTimeout(btn._dtbCloseTimer); btn._dtbCloseTimer = null; }
+      closeDrops(btn);
+      setDrop(btn, true);
+    });
+    wrap.addEventListener("mouseleave", function () {
+      if (!hoverMQ.matches) return;
+      if (btn._dtbCloseTimer) clearTimeout(btn._dtbCloseTimer);
+      btn._dtbCloseTimer = setTimeout(function () {
+        btn._dtbCloseTimer = null;
+        if (!wrap.contains(document.activeElement)) setDrop(btn, false);
+      }, 300);
     });
   });
   document.addEventListener("click", function (e) {
