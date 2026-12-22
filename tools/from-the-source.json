@@ -57,6 +57,36 @@
   "entries": [
     {
       "date": "2026-12-21",
+      "company": "Anthropic",
+      "headline": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 at unchanged prices, with Sonnet now the free-plan default",
+      "summary": "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on all platforms, including AWS, Google Cloud and Microsoft Foundry, at the same per-token prices as their predecessors. Opus 5.6 scores 65 on the AA Intelligence Index v5.1 and 57.6% on FrontierCode 2.0 Main, ahead of GPT-6.3 Astra's 61 and 44.1% in Anthropic's table, with particular gains in vision and spatial work; Sonnet 5.6 becomes the default model on the Free plan. Both ship with stronger safeguards covering biology, cybersecurity, cryptography and, for Opus, LLM pretraining research, which can redirect requests to earlier models.",
+      "key_number": "Opus 5.6 at $4/$20 per million input/output tokens and Sonnet 5.6 at $2/$10, unchanged; AA Intelligence Index 65 for Opus 5.6 versus 61 for GPT-6.3 Astra.",
+      "not_saying": "Anthropic says the safeguards are deliberately conservative at launch and will block some legitimate work — it held back Opus 5.6's general release to strengthen them, and says the model without safeguards meets its CB-2 threshold for chemical and biological weapon expertise.",
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "briefing_url": "posts/2026-12-22-house-chip-export-controls.html"
+    },
+    {
+      "date": "2026-12-21",
+      "company": "Meta",
+      "headline": "Meta launches Muse Network, letting people's Muse agents coordinate plans with each other",
+      "summary": "Meta introduced Muse Network, which connects a user's Muse with the Muses of trusted people — partner, family, friends, colleagues — so the agents can compare calendars, relay information and handle plan, reminder and follow-up back-and-forth in the background. Each person keeps their own Muse, preferences and context, connections start by invite from the Muse app's Network tab, and the agents communicate directly over an encrypted channel the user can follow in real time. Meta also made Muse spaces shareable for collaboration, and says both features will be available everywhere Muse is, with Muse Network also coming to WhatsApp.",
+      "key_number": "No numbers: Meta publishes no user counts, pricing or WhatsApp date — the launch is agent-to-agent coordination plus shared spaces, everywhere Muse is available.",
+      "not_saying": "The post gives no rollout schedule beyond 'will be available everywhere Muse is,' no date for WhatsApp, and no detail on how often the agents check with users before sharing — only that they do so by default beyond what each connection allows.",
+      "source_url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-21",
+      "company": "Stripe",
+      "headline": "Stripe's Bridge gets final OCC approval to operate as a federally chartered national trust bank",
+      "summary": "Stripe announced that Bridge National Trust Bank, a new entity and subsidiary of its Bridge unit, received final approval to operate as a federally chartered national trust bank under OCC supervision. The bank will offer U.S. dollar-backed stablecoin issuance and custodial wallets for stablecoins, and let eligible developers and their customers buy, sell and convert between fiat and supported stablecoins. Bridge will move new and existing stablecoin issuance activities to the bank in the coming weeks.",
+      "key_number": "Final OCC approval for a federal national trust bank charter; issuance activity moves to the bank in the coming weeks.",
+      "not_saying": "The announcement is three paragraphs: no capital figures, no list of supported stablecoins, no named customers and no exact date for the migration of issuance activity.",
+      "source_url": "https://stripe.com/newsroom/news/bridge-national-trust-bank-receives-final-occ-approval",
+      "briefing_url": null
+    },
+    {
+      "date": "2026-12-21",
       "company": "OpenAI",
       "headline": "OpenAI launches Voyager, a partner-only program built around GPT-Ada, its chip-design and robotics model",
       "summary": "OpenAI introduced Voyager, a program starting with a small group of companies and research organizations that will work with its most advanced models on specific problems, with GPT-Ada the first model made available through it in Codex, the OpenAI API and partner platforms. OpenAI says GPT-Ada designed a 64-bit RISC-V CPU core from a written specification whose passing designs averaged 5.0 times the reference core's estimated throughput, scored 37.1 on the chip-design portion of SemiAnalysis's GDPx benchmark, and wrote GPU kernels that could cut a $100 million hardware bill to as little as $28 million for the same traffic. The post also claims step changes in robotics control, editable 3D world generation, physical-product engineering and forecasting.",
