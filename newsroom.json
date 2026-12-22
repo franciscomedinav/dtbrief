@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T13:14:38+00:00",
+ "generated_at": "2026-12-22T13:31:19+00:00",
  "latest_run": "2026-12-22-daily",
  "today": {
   "date": "2026-12-22",
@@ -19,53 +19,196 @@
   {
    "agent": "Scout",
    "state": "done",
-   "last": "Overnight scan complete \u2014 10 stories picked, neuralese leads",
-   "ts": "2026-12-11T10:12:43+00:00"
+   "last": "Overnight scan complete \u2014 10 stories picked, House chip controls lead",
+   "ts": "2026-12-22T09:57:09+00:00"
   },
   {
    "agent": "Editor",
    "state": "done",
-   "last": "Briefing written \u2014 10 stories, neuralese Story 1 per Pepe's Dec 10 order",
-   "ts": "2026-12-11T10:12:44+00:00"
+   "last": "Briefing written \u2014 10 stories, chip controls Story 1",
+   "ts": "2026-12-22T09:57:09+00:00"
   },
   {
    "agent": "Writer",
    "state": "done",
-   "last": "Script written \u2014 1,675 words for Melody",
-   "ts": "2026-12-11T10:12:44+00:00"
+   "last": "Script written \u2014 1,694 words for Melody",
+   "ts": "2026-12-22T09:58:04+00:00"
   },
   {
    "agent": "Anchor",
    "state": "done",
-   "last": "Narration recorded \u2014 11:24, Melody",
-   "ts": "2026-12-11T10:12:44+00:00"
+   "last": "Narration recorded \u2014 11:44, Melody",
+   "ts": "2026-12-22T09:59:25+00:00"
   },
   {
    "agent": "QC",
    "state": "done",
-   "last": "Duration check passed \u2014 684s vs 679s expected (+0.7%), no loop",
-   "ts": "2026-12-11T10:12:44+00:00"
+   "last": "Duration check passed \u2014 704s vs 687s expected (+2.5%), clean run, no repairs",
+   "ts": "2026-12-22T09:59:54+00:00"
   },
   {
    "agent": "Mixer",
    "state": "done",
    "last": "Music bed ducked, mastered to -16 LUFS",
-   "ts": "2026-12-11T10:12:44+00:00"
+   "ts": "2026-12-22T09:59:54+00:00"
   },
   {
    "agent": "Publisher",
    "state": "done",
-   "last": "Ep. 58 live on Spotify at 5:14 AM",
-   "ts": "2026-12-11T10:15:35+00:00"
+   "last": "Ep. 67 live on Spotify at 5:04 AM",
+   "ts": "2026-12-22T10:00:18+00:00"
   },
   {
    "agent": "Teacher",
    "state": "done",
-   "last": "Lesson 24 Neuralese live; homepage + post live",
-   "ts": "2026-12-11T11:13:46+00:00"
+   "last": "Lesson 31 Agent Standards live; homepage + post live",
+   "ts": "2026-12-22T10:06:15+00:00"
   }
  ],
  "stream": [
+  {
+   "ts": "2026-12-22T10:06:15+00:00",
+   "run": "2026-12-22-daily",
+   "agent": "Teacher",
+   "event": "done",
+   "summary": "Lesson 31 Agent Standards live; homepage + post live",
+   "links": {
+    "post": "https://dtbrief.com/posts/2026-12-22-house-chip-export-controls.html",
+    "lesson": "https://dtbrief.com/learn/2026-12-22-agent-standards-explained.html"
+   }
+  },
+  {
+   "ts": "2026-12-22T10:00:18+00:00",
+   "run": "2026-12-22-daily",
+   "agent": "Publisher",
+   "event": "done",
+   "summary": "Ep. 67 live on Spotify at 5:04 AM",
+   "links": {
+    "spotify": "https://open.spotify.com/episode/1VTPnpUraJWWFzDgBvJdfw"
+   }
+  },
+  {
+   "ts": "2026-12-22T09:59:54+00:00",
+   "run": "2026-12-22-daily",
+   "agent": "Mixer",
+   "event": "done",
+   "summary": "Music bed ducked, mastered to -16 LUFS"
+  },
+  {
+   "ts": "2026-12-22T09:59:54+00:00",
+   "run": "2026-12-22-daily",
+   "agent": "QC",
+   "event": "done",
+   "summary": "Duration check passed \u2014 704s vs 687s expected (+2.5%), clean run, no repairs"
+  },
+  {
+   "ts": "2026-12-22T09:59:25+00:00",
+   "run": "2026-12-22-daily",
+   "agent": "Anchor",
+   "event": "done",
+   "summary": "Narration recorded \u2014 11:44, Melody"
+  },
+  {
+   "ts": "2026-12-22T09:58:04+00:00",
+   "run": "2026-12-22-daily",
+   "agent": "Writer",
+   "event": "done",
+   "summary": "Script written \u2014 1,694 words for Melody"
+  },
+  {
+   "ts": "2026-12-22T09:57:09+00:00",
+   "run": "2026-12-22-daily",
+   "agent": "Editor",
+   "event": "done",
+   "summary": "Briefing written \u2014 10 stories, chip controls Story 1"
+  },
+  {
+   "ts": "2026-12-22T09:57:09+00:00",
+   "run": "2026-12-22-daily",
+   "agent": "Scout",
+   "event": "done",
+   "summary": "Overnight scan complete \u2014 10 stories picked, House chip controls lead"
+  },
+  {
+   "ts": "2026-12-21T10:01:57+00:00",
+   "run": "2026-12-21-daily",
+   "agent": "Publisher",
+   "event": "done",
+   "summary": "Ep. 66 published \u2014 Senate locks down AI chips, OpenAI's wedding agents & Anthropic blocks Claude research",
+   "links": {
+    "spotify": "https://open.spotify.com/episode/5Yw1qmwq4cCHyK19LXjYpC"
+   }
+  },
+  {
+   "ts": "2026-12-18T17:00:03+00:00",
+   "run": "2026-12-18-special",
+   "agent": "Publisher",
+   "event": "done",
+   "summary": "Ep. 65 published \u2014 The Week in Tech, Discussed: Pause AI?, bricked chips & 20M books",
+   "links": {
+    "spotify": "https://open.spotify.com/episode/2v8HDA2hA3uuKP5CaCfGMq"
+   }
+  },
+  {
+   "ts": "2026-12-18T10:00:56+00:00",
+   "run": "2026-12-18-daily",
+   "agent": "Publisher",
+   "event": "done",
+   "summary": "Ep. 64 published \u2014 Chips that brick themselves in China, Nvidia's 12% snapback & Micron's record quarter",
+   "links": {
+    "spotify": "https://open.spotify.com/episode/2v8HDA2hA3uuKP5CaCfGMq"
+   }
+  },
+  {
+   "ts": "2026-12-17T09:59:31+00:00",
+   "run": "2026-12-17-daily",
+   "agent": "Publisher",
+   "event": "done",
+   "summary": "Ep. 63 published \u2014 Four states sue to pause AI, Google's locked-down cyber model & a $1B classroom settlement",
+   "links": {
+    "spotify": "https://open.spotify.com/episode/5MFkvDPJwYHrUis4lNE907"
+   }
+  },
+  {
+   "ts": "2026-12-16T09:59:17+00:00",
+   "run": "2026-12-16-daily",
+   "agent": "Publisher",
+   "event": "done",
+   "summary": "Ep. 62 published \u2014 Nvidia halts China chips, OpenAI pitches an AI agency & AI lures men to war",
+   "links": {
+    "spotify": "https://open.spotify.com/episode/7z6nCKepzMVBRmhmrxOBHL"
+   }
+  },
+  {
+   "ts": "2026-12-15T10:00:18+00:00",
+   "run": "2026-12-15-daily",
+   "agent": "Publisher",
+   "event": "done",
+   "summary": "Ep. 61 published \u2014 Skydive drives your Mac, Gemini goes free & Britain reopens WhatsApp",
+   "links": {
+    "spotify": "https://open.spotify.com/episode/6Hh0ekyOQTrgWtFevQGtOm"
+   }
+  },
+  {
+   "ts": "2026-12-14T10:01:23+00:00",
+   "run": "2026-12-14-daily",
+   "agent": "Publisher",
+   "event": "done",
+   "summary": "Ep. 60 published \u2014 Astra sees and hears, a Riemann proof claim & WhatsApp cuts rivals",
+   "links": {
+    "spotify": "https://open.spotify.com/episode/3x7BlCR50gypfH3qyo69hS"
+   }
+  },
+  {
+   "ts": "2026-12-12T11:00:54+00:00",
+   "run": "2026-12-12-daily",
+   "agent": "Publisher",
+   "event": "done",
+   "summary": "Ep. 59 published \u2014 Weekly Recap: Nvidia's reckoning, neuralese & the merger that died",
+   "links": {
+    "spotify": "https://open.spotify.com/episode/4KiHyGR7Q7Ve2JV8dwnChD"
+   }
+  },
   {
    "ts": "2026-12-11T11:13:46+00:00",
    "run": "2026-12-11-daily",
@@ -278,160 +421,6 @@
    "summary": "Ep. 44 published \u2014 Huawei's guilty verdict, Nvidia's fading rally & Dell's record quarter",
    "links": {
     "spotify": "https://open.spotify.com/episode/4PMwXRbNQ00s2A7UpLE56T"
-   }
-  },
-  {
-   "ts": "2026-11-24T07:00:00-05:00",
-   "run": "2026-11-24-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 43 published \u2014 Huang's back and Nvidia soars, Claude proves Riemann & CrowdStrike's $44B buy",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/6OUXMEKKlLoaodOZXDM5L9"
-   }
-  },
-  {
-   "ts": "2026-11-23T07:00:00-05:00",
-   "run": "2026-11-23-special",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 42 published \u2014 Special: Jensen Huang Is Back at Nvidia",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/3CK73d4HiWr7dtFVedURFC"
-   }
-  },
-  {
-   "ts": "2026-11-23T07:00:00-05:00",
-   "run": "2026-11-23-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 41 published \u2014 The AI sell-off deepens, Nvidia's SEC probe & Tesla's FSD v15",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/3CK73d4HiWr7dtFVedURFC"
-   }
-  },
-  {
-   "ts": "2026-11-21T07:00:00-05:00",
-   "run": "2026-11-21-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 40 published \u2014 Weekly Recap: Nvidia's founder falls, Anthropic's debut & GTA 6"
-  },
-  {
-   "ts": "2026-11-20T07:00:00-05:00",
-   "run": "2026-11-20-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 39 published \u2014 Anthropic's $107B debut, the AI sell-off & Nvidia's subpoena",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/58HUTPnyxpuxZnJgKtn5HD"
-   }
-  },
-  {
-   "ts": "2026-11-19T07:00:00-05:00",
-   "run": "2026-11-19-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 38 published \u2014 Anthropic's record IPO, Nvidia's slide & GTA 6's 99",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/3ME1fhM6G2j4GSHTaTokIL"
-   }
-  },
-  {
-   "ts": "2026-11-18T07:00:00-05:00",
-   "run": "2026-11-18-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 37 published \u2014 Nvidia's $115B blowout, Anthropic's record IPO & the Java flaw found by AI",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/5la1EGkr2WmGPraNeFk8IB"
-   }
-  },
-  {
-   "ts": "2026-11-17T07:00:00-05:00",
-   "run": "2026-11-17-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 36 published \u2014 California sues OpenAI, the chip cloud loophole closes & Nvidia's big test",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/0DgblB4Tee3TFD91RnrHMt"
-   }
-  },
-  {
-   "ts": "2026-11-16T07:00:00-05:00",
-   "run": "2026-11-16-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 35 published \u2014 Huang's comeback talk, Anthropic's $1.4T debut & the AI supply-chain pact",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/5ijc9uooXZ3Gv2qxmqY45A"
-   }
-  },
-  {
-   "ts": "2026-11-14T07:00:00-05:00",
-   "run": "2026-11-14-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 34 published \u2014 Weekly Recap: Huang resigns, Anthropic's $1.4T IPO & the AI bubble question"
-  },
-  {
-   "ts": "2026-11-13T07:00:00-05:00",
-   "run": "2026-11-13-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 33 published \u2014 Huang resigns, the AI-halt lawsuit & Outlook goes dark",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/20Fb3l8bo9OhHnDsgcpJD6"
-   }
-  },
-  {
-   "ts": "2026-11-12T07:00:00-05:00",
-   "run": "2026-11-12-special",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 32 published \u2014 Breaking News: Jensen Huang resigns as Nvidia CEO",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/3GdnGyNAP7PtGdrSezqMIK"
-   }
-  },
-  {
-   "ts": "2026-11-12T07:00:00-05:00",
-   "run": "2026-11-12-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 31 published \u2014 Nvidia board moves to oust Huang, Fed warns of AI correction & OpenAI's $10B quarter",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/3GdnGyNAP7PtGdrSezqMIK"
-   }
-  },
-  {
-   "ts": "2026-11-11T07:00:00-05:00",
-   "run": "2026-11-11-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 30 published \u2014 Anthropic's $1.4T IPO roadshow, Microsoft's China-parts fight & humanoids at Mercedes",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/4ddoYVcjdLGGotTeyP65qr"
-   }
-  },
-  {
-   "ts": "2026-11-10T07:00:00-05:00",
-   "run": "2026-11-10-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 29 published \u2014 Anthropic's Fable 5.2 debut, Congress moves on Nvidia & Siri turns agent",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/2MkFK08HSLvZfFcC9gtHFh"
-   }
-  },
-  {
-   "ts": "2026-11-09T07:00:00-05:00",
-   "run": "2026-11-09-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 28 published \u2014 Nvidia's board probes Huang, Anthropic's IPO discount & OpenAI's $11B raise",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/6RJJ1M4PQsJfdrhHGlWCYl"
    }
   }
  ],
