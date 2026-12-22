@@ -53,6 +53,7 @@ Note: the search-result card's kicker class is "pkicker", not "kicker" —
 build-lesson.py swaps the first <span class="kicker"> in the template,
 and the header script must never be that first match.
 """
+import datetime
 import glob
 import json
 import os
@@ -418,7 +419,25 @@ def _png_favicon(html):
                   html, count=1)
 
 
-def apply_to_html(html, prefix, active):
+def meta_for(html, rel=None):
+    """Masthead slot, with leak guards (Dec 22, 2026 Claude audit):
+    a dated post always stamps its own publish date (template copies
+    carried Dec 11 onto Dec 14-22 posts), and the Newsroom never
+    inherits the Learning Center slot from its template page."""
+    if rel:
+        parts = rel.split(os.sep)
+        if parts[0] == "newsroom":
+            return ("Newsroom", "How the briefing is made, run by run")
+        if parts[0] == "posts":
+            m = re.match(r"(\d{4})-(\d{2})-(\d{2})-", parts[-1])
+            if m:
+                d = datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+                strong = d.strftime("%A, %B ") + str(d.day) + d.strftime(", %Y")
+                return (strong, extract_meta(html)[1])
+    return extract_meta(html)
+
+
+def apply_to_html(html, prefix, active, rel=None):
     html = _png_favicon(html)
     """Return html carrying the new masthead block for (prefix, active).
 
@@ -429,7 +448,7 @@ def apply_to_html(html, prefix, active):
     masthead </header>), or none of them (insert fresh). The page's
     masthead strong/sub lines are carried into the new block's date
     slot (see extract_meta)."""
-    block = header_block(prefix, active, extract_meta(html))
+    block = header_block(prefix, active, meta_for(html, rel))
     if START in html:
         new, n = BLOCK_RE.subn(lambda _: block, html, count=1)
         assert n == 1, "topnav block replace failed"
@@ -566,7 +585,7 @@ def main():
         depth = len(rel.split(os.sep)) - 1
         prefix = "../" * depth
         html = open(path, encoding="utf-8").read()
-        new = apply_to_html(html, prefix, active_for(rel, topics))
+        new = apply_to_html(html, prefix, active_for(rel, topics), rel=rel)
         if new != html:
             open(path, "w", encoding="utf-8").write(new)
             changed.append(rel)

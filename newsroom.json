@@ -1,49 +1,49 @@
 {
- "generated_at": "2026-12-21T13:07:14+00:00",
- "latest_run": "2026-12-11-daily",
+ "generated_at": "2026-12-22T10:50:21+00:00",
+ "latest_run": "2026-12-22-daily",
  "today": {
-  "date": "2026-12-21",
-  "ep": 66,
+  "date": "2026-12-22",
+  "ep": 67,
   "kind": "daily",
-  "title": "Senate locks down AI chips, OpenAI's wedding agents & Anthropic blocks Claude research",
-  "duration": "11:47",
-  "qc_dev": 21.4,
-  "spotify": "https://open.spotify.com/episode/5Yw1qmwq4cCHyK19LXjYpC",
-  "post": "https://dtbrief.com/posts/2026-12-21-senate-chip-export-controls.html",
+  "title": "House passes chip controls 331-0, OpenAI's invite-only GPT-Ada & Claude 5.6 ships with locks",
+  "duration": "11:44",
+  "qc_dev": null,
+  "spotify": "https://open.spotify.com/episode/1VTPnpUraJWWFzDgBvJdfw",
+  "post": "https://dtbrief.com/posts/2026-12-22-house-chip-export-controls.html",
   "lesson": {
-   "title": "Misalignment, Explained: When AI Agents Pursue Their Own Goals",
-   "url": "https://dtbrief.com/learn/2026-12-21-misalignment-explained.html"
+   "title": "Agent Standards, Explained",
+   "url": "https://dtbrief.com/learn/2026-12-22-agent-standards-explained.html"
   }
  },
  "floor": [
   {
    "agent": "Scout",
    "state": "done",
-   "last": "Overnight scan complete \u2014 10 stories picked, neuralese leads",
+   "last": "Overnight scan complete — 10 stories picked, neuralese leads",
    "ts": "2026-12-11T10:12:43+00:00"
   },
   {
    "agent": "Editor",
    "state": "done",
-   "last": "Briefing written \u2014 10 stories, neuralese Story 1 per Pepe's Dec 10 order",
+   "last": "Briefing written — 10 stories, neuralese Story 1 per Pepe's Dec 10 order",
    "ts": "2026-12-11T10:12:44+00:00"
   },
   {
    "agent": "Writer",
    "state": "done",
-   "last": "Script written \u2014 1,675 words for Melody",
+   "last": "Script written — 1,675 words for Melody",
    "ts": "2026-12-11T10:12:44+00:00"
   },
   {
    "agent": "Anchor",
    "state": "done",
-   "last": "Narration recorded \u2014 11:24, Melody",
+   "last": "Narration recorded — 11:24, Melody",
    "ts": "2026-12-11T10:12:44+00:00"
   },
   {
    "agent": "QC",
    "state": "done",
-   "last": "Duration check passed \u2014 684s vs 679s expected (+0.7%), no loop",
+   "last": "Duration check passed — 684s vs 679s expected (+0.7%), no loop",
    "ts": "2026-12-11T10:12:44+00:00"
   },
   {
@@ -99,35 +99,35 @@
    "run": "2026-12-11-daily",
    "agent": "QC",
    "event": "done",
-   "summary": "Duration check passed \u2014 684s vs 679s expected (+0.7%), no loop"
+   "summary": "Duration check passed — 684s vs 679s expected (+0.7%), no loop"
   },
   {
    "ts": "2026-12-11T10:12:44+00:00",
    "run": "2026-12-11-daily",
    "agent": "Anchor",
    "event": "done",
-   "summary": "Narration recorded \u2014 11:24, Melody"
+   "summary": "Narration recorded — 11:24, Melody"
   },
   {
    "ts": "2026-12-11T10:12:44+00:00",
    "run": "2026-12-11-daily",
    "agent": "Writer",
    "event": "done",
-   "summary": "Script written \u2014 1,675 words for Melody"
+   "summary": "Script written — 1,675 words for Melody"
   },
   {
    "ts": "2026-12-11T10:12:44+00:00",
    "run": "2026-12-11-daily",
    "agent": "Editor",
    "event": "done",
-   "summary": "Briefing written \u2014 10 stories, neuralese Story 1 per Pepe's Dec 10 order"
+   "summary": "Briefing written — 10 stories, neuralese Story 1 per Pepe's Dec 10 order"
   },
   {
    "ts": "2026-12-11T10:12:43+00:00",
    "run": "2026-12-11-daily",
    "agent": "Scout",
    "event": "done",
-   "summary": "Overnight scan complete \u2014 10 stories picked, neuralese leads"
+   "summary": "Overnight scan complete — 10 stories picked, neuralese leads"
   },
   {
    "ts": "2026-12-08T06:20:00-05:00",
@@ -183,7 +183,7 @@
    "run": "2026-12-07-daily",
    "agent": "QC",
    "event": "done",
-   "summary": "Duration check +20.3% vs 175wpm estimate \u2014 full transcription aligned, no loop, max non-equal block 7w, take VERIFIED CLEAN (Melody 145wpm today; Dec 5 shipped at 150wpm)",
+   "summary": "Duration check +20.3% vs 175wpm estimate — full transcription aligned, no loop, max non-equal block 7w, take VERIFIED CLEAN (Melody 145wpm today; Dec 5 shipped at 150wpm)",
    "links": {
     "qc_dev": 20.3
    }
@@ -193,7 +193,7 @@
    "run": "2026-12-07-daily",
    "agent": "Anchor",
    "event": "done",
-   "summary": "Melody recorded the narration \u2014 12:01",
+   "summary": "Melody recorded the narration — 12:01",
    "links": {
     "duration_s": 720.9
    }
@@ -203,7 +203,7 @@
    "run": "2026-11-25-daily",
    "agent": "Teacher",
    "event": "done",
-   "summary": "Lesson 12 published \u2014 Quantum Computing, Explained",
+   "summary": "Lesson 12 published — Quantum Computing, Explained",
    "links": {
     "lesson": "https://dtbrief.com/learn/2026-11-25-quantum-computing-explained.html"
    }
@@ -213,7 +213,7 @@
    "run": "2026-11-25-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 44 live on Spotify at 5:08 AM \u2014 blog post published",
+   "summary": "Ep. 44 live on Spotify at 5:08 AM — blog post published",
    "links": {
     "spotify": "https://open.spotify.com/episode/4PMwXRbNQ00s2A7UpLE56T",
     "post": "https://dtbrief.com/posts/2026-11-25-huawei-guilty-verdict.html"
@@ -231,7 +231,7 @@
    "run": "2026-11-25-daily",
    "agent": "QC",
    "event": "done",
-   "summary": "Duration check +5.2% (limit \u00b115%) \u2014 transcript aligned, PASS",
+   "summary": "Duration check +5.2% (limit ±15%) — transcript aligned, PASS",
    "links": {
     "qc_dev": 5.2
    }
@@ -241,7 +241,7 @@
    "run": "2026-11-25-daily",
    "agent": "Anchor",
    "event": "done",
-   "summary": "Melody recorded the narration \u2014 10:39",
+   "summary": "Melody recorded the narration — 10:39",
    "links": {
     "duration_s": 639.2
    }
@@ -251,7 +251,7 @@
    "run": "2026-11-25-daily",
    "agent": "Writer",
    "event": "done",
-   "summary": "Script written \u2014 1,772 words, spoken form",
+   "summary": "Script written — 1,772 words, spoken form",
    "links": {
     "words": 1772
    }
@@ -261,21 +261,21 @@
    "run": "2026-11-25-daily",
    "agent": "Editor",
    "event": "done",
-   "summary": "Picked the top 10 \u2014 Huawei guilty verdict is the top story"
+   "summary": "Picked the top 10 — Huawei guilty verdict is the top story"
   },
   {
    "ts": "2026-11-25T05:01:00-05:00",
    "run": "2026-11-25-daily",
    "agent": "Scout",
    "event": "done",
-   "summary": "Scanned overnight major outlets \u2014 10 stories found"
+   "summary": "Scanned overnight major outlets — 10 stories found"
   },
   {
    "ts": "2026-11-25T07:00:00-05:00",
    "run": "2026-11-25-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 44 published \u2014 Huawei's guilty verdict, Nvidia's fading rally & Dell's record quarter",
+   "summary": "Ep. 44 published — Huawei's guilty verdict, Nvidia's fading rally & Dell's record quarter",
    "links": {
     "spotify": "https://open.spotify.com/episode/4PMwXRbNQ00s2A7UpLE56T"
    }
@@ -285,7 +285,7 @@
    "run": "2026-11-24-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 43 published \u2014 Huang's back and Nvidia soars, Claude proves Riemann & CrowdStrike's $44B buy",
+   "summary": "Ep. 43 published — Huang's back and Nvidia soars, Claude proves Riemann & CrowdStrike's $44B buy",
    "links": {
     "spotify": "https://open.spotify.com/episode/6OUXMEKKlLoaodOZXDM5L9"
    }
@@ -295,7 +295,7 @@
    "run": "2026-11-23-special",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 42 published \u2014 Special: Jensen Huang Is Back at Nvidia",
+   "summary": "Ep. 42 published — Special: Jensen Huang Is Back at Nvidia",
    "links": {
     "spotify": "https://open.spotify.com/episode/3CK73d4HiWr7dtFVedURFC"
    }
@@ -305,7 +305,7 @@
    "run": "2026-11-23-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 41 published \u2014 The AI sell-off deepens, Nvidia's SEC probe & Tesla's FSD v15",
+   "summary": "Ep. 41 published — The AI sell-off deepens, Nvidia's SEC probe & Tesla's FSD v15",
    "links": {
     "spotify": "https://open.spotify.com/episode/3CK73d4HiWr7dtFVedURFC"
    }
@@ -315,14 +315,14 @@
    "run": "2026-11-21-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 40 published \u2014 Weekly Recap: Nvidia's founder falls, Anthropic's debut & GTA 6"
+   "summary": "Ep. 40 published — Weekly Recap: Nvidia's founder falls, Anthropic's debut & GTA 6"
   },
   {
    "ts": "2026-11-20T07:00:00-05:00",
    "run": "2026-11-20-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 39 published \u2014 Anthropic's $107B debut, the AI sell-off & Nvidia's subpoena",
+   "summary": "Ep. 39 published — Anthropic's $107B debut, the AI sell-off & Nvidia's subpoena",
    "links": {
     "spotify": "https://open.spotify.com/episode/58HUTPnyxpuxZnJgKtn5HD"
    }
@@ -332,7 +332,7 @@
    "run": "2026-11-19-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 38 published \u2014 Anthropic's record IPO, Nvidia's slide & GTA 6's 99",
+   "summary": "Ep. 38 published — Anthropic's record IPO, Nvidia's slide & GTA 6's 99",
    "links": {
     "spotify": "https://open.spotify.com/episode/3ME1fhM6G2j4GSHTaTokIL"
    }
@@ -342,7 +342,7 @@
    "run": "2026-11-18-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 37 published \u2014 Nvidia's $115B blowout, Anthropic's record IPO & the Java flaw found by AI",
+   "summary": "Ep. 37 published — Nvidia's $115B blowout, Anthropic's record IPO & the Java flaw found by AI",
    "links": {
     "spotify": "https://open.spotify.com/episode/5la1EGkr2WmGPraNeFk8IB"
    }
@@ -352,7 +352,7 @@
    "run": "2026-11-17-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 36 published \u2014 California sues OpenAI, the chip cloud loophole closes & Nvidia's big test",
+   "summary": "Ep. 36 published — California sues OpenAI, the chip cloud loophole closes & Nvidia's big test",
    "links": {
     "spotify": "https://open.spotify.com/episode/0DgblB4Tee3TFD91RnrHMt"
    }
@@ -362,7 +362,7 @@
    "run": "2026-11-16-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 35 published \u2014 Huang's comeback talk, Anthropic's $1.4T debut & the AI supply-chain pact",
+   "summary": "Ep. 35 published — Huang's comeback talk, Anthropic's $1.4T debut & the AI supply-chain pact",
    "links": {
     "spotify": "https://open.spotify.com/episode/5ijc9uooXZ3Gv2qxmqY45A"
    }
@@ -372,14 +372,14 @@
    "run": "2026-11-14-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 34 published \u2014 Weekly Recap: Huang resigns, Anthropic's $1.4T IPO & the AI bubble question"
+   "summary": "Ep. 34 published — Weekly Recap: Huang resigns, Anthropic's $1.4T IPO & the AI bubble question"
   },
   {
    "ts": "2026-11-13T07:00:00-05:00",
    "run": "2026-11-13-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 33 published \u2014 Huang resigns, the AI-halt lawsuit & Outlook goes dark",
+   "summary": "Ep. 33 published — Huang resigns, the AI-halt lawsuit & Outlook goes dark",
    "links": {
     "spotify": "https://open.spotify.com/episode/20Fb3l8bo9OhHnDsgcpJD6"
    }
@@ -389,7 +389,7 @@
    "run": "2026-11-12-special",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 32 published \u2014 Breaking News: Jensen Huang resigns as Nvidia CEO",
+   "summary": "Ep. 32 published — Breaking News: Jensen Huang resigns as Nvidia CEO",
    "links": {
     "spotify": "https://open.spotify.com/episode/3GdnGyNAP7PtGdrSezqMIK"
    }
@@ -399,7 +399,7 @@
    "run": "2026-11-12-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 31 published \u2014 Nvidia board moves to oust Huang, Fed warns of AI correction & OpenAI's $10B quarter",
+   "summary": "Ep. 31 published — Nvidia board moves to oust Huang, Fed warns of AI correction & OpenAI's $10B quarter",
    "links": {
     "spotify": "https://open.spotify.com/episode/3GdnGyNAP7PtGdrSezqMIK"
    }
@@ -409,7 +409,7 @@
    "run": "2026-11-11-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 30 published \u2014 Anthropic's $1.4T IPO roadshow, Microsoft's China-parts fight & humanoids at Mercedes",
+   "summary": "Ep. 30 published — Anthropic's $1.4T IPO roadshow, Microsoft's China-parts fight & humanoids at Mercedes",
    "links": {
     "spotify": "https://open.spotify.com/episode/4ddoYVcjdLGGotTeyP65qr"
    }
@@ -419,7 +419,7 @@
    "run": "2026-11-10-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 29 published \u2014 Anthropic's Fable 5.2 debut, Congress moves on Nvidia & Siri turns agent",
+   "summary": "Ep. 29 published — Anthropic's Fable 5.2 debut, Congress moves on Nvidia & Siri turns agent",
    "links": {
     "spotify": "https://open.spotify.com/episode/2MkFK08HSLvZfFcC9gtHFh"
    }
@@ -429,13 +429,27 @@
    "run": "2026-11-09-daily",
    "agent": "Publisher",
    "event": "done",
-   "summary": "Ep. 28 published \u2014 Nvidia's board probes Huang, Anthropic's IPO discount & OpenAI's $11B raise",
+   "summary": "Ep. 28 published — Nvidia's board probes Huang, Anthropic's IPO discount & OpenAI's $11B raise",
    "links": {
     "spotify": "https://open.spotify.com/episode/6RJJ1M4PQsJfdrhHGlWCYl"
    }
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-22",
+   "ep": 67,
+   "kind": "daily",
+   "title": "House passes chip controls 331-0, OpenAI's invite-only GPT-Ada & Claude 5.6 ships with locks",
+   "duration": "11:44",
+   "qc_dev": null,
+   "spotify": "https://open.spotify.com/episode/1VTPnpUraJWWFzDgBvJdfw",
+   "post": "https://dtbrief.com/posts/2026-12-22-house-chip-export-controls.html",
+   "lesson": {
+    "title": "Agent Standards, Explained",
+    "url": "https://dtbrief.com/learn/2026-12-22-agent-standards-explained.html"
+   }
+  },
   {
    "date": "2026-12-21",
    "ep": 66,
@@ -1275,7 +1289,7 @@
    "date_label": "Tuesday, December 15, 2026",
    "time_label": "6:48 PM ET",
    "headline": "Allstate says AI-driven cyberattacks caused its November outage",
-   "summary": "Allstate admitted in an SEC filing Tuesday that what it now believes were AI-driven cyberattacks, first spotted November 18, forced it to take applications offline and suspend access to other systems \u2014 the outage that locked customers and agents out around Thanksgiving with no cause given. The insurer says the full scope, nature and impact are still unknown, it is working with law enforcement and regulators, and it does not expect a material financial impact.",
+   "summary": "Allstate admitted in an SEC filing Tuesday that what it now believes were AI-driven cyberattacks, first spotted November 18, forced it to take applications offline and suspend access to other systems — the outage that locked customers and agents out around Thanksgiving with no cause given. The insurer says the full scope, nature and impact are still unknown, it is working with law enforcement and regulators, and it does not expect a material financial impact.",
    "live": false,
    "links": [
     {
@@ -1294,7 +1308,7 @@
    ],
    "post": "breaking/2026-12-15-allstate-ai-driven-cyberattacks-caused-november-outage.html",
    "body": [
-    "Allstate admitted in an SEC filing Tuesday that what it now believes were AI-driven cyberattacks, first spotted November 18, forced it to take applications offline and suspend access to other systems \u2014 the outage that locked customers and agents out around Thanksgiving with no cause given. The insurer says the full scope, nature and impact are still unknown, it is working with law enforcement and regulators, and it does not expect a material financial impact."
+    "Allstate admitted in an SEC filing Tuesday that what it now believes were AI-driven cyberattacks, first spotted November 18, forced it to take applications offline and suspend access to other systems — the outage that locked customers and agents out around Thanksgiving with no cause given. The insurer says the full scope, nature and impact are still unknown, it is working with law enforcement and regulators, and it does not expect a material financial impact."
    ]
   },
   {
@@ -1390,7 +1404,7 @@
     },
     {
      "href": "posts/2026-12-07-nsa-ai-crypto-limits.html#story-4",
-     "label": "Background: this morning\u2019s briefing",
+     "label": "Background: this morning’s briefing",
      "site": true
     },
     {
@@ -1408,8 +1422,8 @@
   {
    "date": "2026-12-01",
    "date_label": "Tuesday, December 1, 2026",
-   "headline": "Allstate\u2019s tech outage enters a second week with no cause given",
-   "summary": "Allstate\u2019s technology outage has entered its second week. Customers can log in again, but the agent system used to quote and bind policies is still entirely down, and the insurer has not said what caused the failure. The outage began November 23, just before Thanksgiving, and Allstate has filed nothing with regulators about a cyberattack.",
+   "headline": "Allstate’s tech outage enters a second week with no cause given",
+   "summary": "Allstate’s technology outage has entered its second week. Customers can log in again, but the agent system used to quote and bind policies is still entirely down, and the insurer has not said what caused the failure. The outage began November 23, just before Thanksgiving, and Allstate has filed nothing with regulators about a cyberattack.",
    "live": false,
    "links": [
     {
@@ -1422,13 +1436,13 @@
     },
     {
      "href": "posts/2026-12-01-aws-reinvent-developer-keynote.html",
-     "label": "Background: this morning\u2019s briefing",
+     "label": "Background: this morning’s briefing",
      "site": true
     }
    ],
    "post": "breaking/2026-12-01-allstate-s-tech-outage-enters-second-week.html",
    "body": [
-    "Allstate\u2019s technology outage has entered its second week. Customers can log in again, but the agent system used to quote and bind policies is still entirely down, and the insurer has not said what caused the failure.",
+    "Allstate’s technology outage has entered its second week. Customers can log in again, but the agent system used to quote and bind policies is still entirely down, and the insurer has not said what caused the failure.",
     "The outage began November 23, just before Thanksgiving, and Allstate has filed nothing with regulators about a cyberattack."
    ]
   },
@@ -1467,7 +1481,7 @@
    "date": "2026-11-27",
    "date_label": "Friday, November 27, 2026",
    "headline": "Hackers breach US Air Force's flagship Cloud One platform",
-   "summary": "Hackers breached Cloud One, the US Air Force's flagship cloud platform, reaching its control plane \u2014 the layer that manages the system. The intrusion, found during an upgrade in the past month, has paused app migrations and blocked software updates, and US Cyber Command is assessing the damage. Who did it and whether data was stolen is still unknown.",
+   "summary": "Hackers breached Cloud One, the US Air Force's flagship cloud platform, reaching its control plane — the layer that manages the system. The intrusion, found during an upgrade in the past month, has paused app migrations and blocked software updates, and US Cyber Command is assessing the damage. Who did it and whether data was stolen is still unknown.",
    "live": false,
    "links": [
     {
@@ -1481,7 +1495,7 @@
    ],
    "post": "breaking/2026-11-27-hackers-breach-us-air-force-s-flagship.html",
    "body": [
-    "Hackers breached Cloud One, the US Air Force's flagship cloud platform, reaching its control plane \u2014 the layer that manages the system. The intrusion, found during an upgrade in the past month, has paused app migrations and blocked software updates, and US Cyber Command is assessing the damage.",
+    "Hackers breached Cloud One, the US Air Force's flagship cloud platform, reaching its control plane — the layer that manages the system. The intrusion, found during an upgrade in the past month, has paused app migrations and blocked software updates, and US Cyber Command is assessing the damage.",
     "Who did it and whether data was stolen is still unknown."
    ]
   },
@@ -1489,7 +1503,7 @@
    "date": "2026-11-23",
    "date_label": "Monday, November 23, 2026",
    "headline": "Nvidia reinstates Jensen Huang as CEO, 11 days after his resignation",
-   "summary": "Nvidia's board unanimously reinstated Jensen Huang as president, CEO and board member, effective immediately \u2014 11 days after he resigned amid an affair scandal and a foreign-spying investigation that continues. The stock jumped 31.5%, its best day since 2003, the Nasdaq surged 6.5%, and the rally spread across Asia on Tuesday. The SEC probe and a Senate hearing lie ahead.",
+   "summary": "Nvidia's board unanimously reinstated Jensen Huang as president, CEO and board member, effective immediately — 11 days after he resigned amid an affair scandal and a foreign-spying investigation that continues. The stock jumped 31.5%, its best day since 2003, the Nasdaq surged 6.5%, and the rally spread across Asia on Tuesday. The SEC probe and a Senate hearing lie ahead.",
    "live": false,
    "links": [
     {
@@ -1512,7 +1526,7 @@
    ],
    "post": "breaking/2026-11-23-nvidia-reinstates-jensen-huang-ceo-11-days.html",
    "body": [
-    "Nvidia's board unanimously reinstated Jensen Huang as president, CEO and board member, effective immediately \u2014 11 days after he resigned amid an affair scandal and a foreign-spying investigation that continues. The stock jumped 31.5%, its best day since 2003, the Nasdaq surged 6.5%, and the rally spread across Asia on Tuesday.",
+    "Nvidia's board unanimously reinstated Jensen Huang as president, CEO and board member, effective immediately — 11 days after he resigned amid an affair scandal and a foreign-spying investigation that continues. The stock jumped 31.5%, its best day since 2003, the Nasdaq surged 6.5%, and the rally spread across Asia on Tuesday.",
     "The SEC probe and a Senate hearing lie ahead."
    ]
   },
@@ -1520,7 +1534,7 @@
    "date": "2026-11-21",
    "date_label": "Saturday, November 21, 2026",
    "headline": "FBI probes breach of its nationwide crime database",
-   "summary": "The FBI is investigating an apparent breach of its National Crime Information Center, the database police nationwide use to check warrants and run background checks, CNN first reported Friday. President Trump called the news \u201cnot good\u201d on Saturday. The FBI has not confirmed the breach or said what was taken.",
+   "summary": "The FBI is investigating an apparent breach of its National Crime Information Center, the database police nationwide use to check warrants and run background checks, CNN first reported Friday. President Trump called the news “not good” on Saturday. The FBI has not confirmed the breach or said what was taken.",
    "live": false,
    "links": [
     {
@@ -1534,7 +1548,7 @@
    ],
    "post": "breaking/2026-11-21-fbi-probes-breach-nationwide-crime-database.html",
    "body": [
-    "The FBI is investigating an apparent breach of its National Crime Information Center, the database police nationwide use to check warrants and run background checks, CNN first reported Friday. President Trump called the news \u201cnot good\u201d on Saturday.",
+    "The FBI is investigating an apparent breach of its National Crime Information Center, the database police nationwide use to check warrants and run background checks, CNN first reported Friday. President Trump called the news “not good” on Saturday.",
     "The FBI has not confirmed the breach or said what was taken."
    ]
   },
@@ -1558,10 +1572,10 @@
     }
    ],
    "live": false,
-   "summary": "The rule closing the AI chip cloud loophole takes effect when published in the Federal Register, scheduled for November 19. It requires licences for advanced chips sent to data centres in Singapore, Malaysia, Indonesia, Thailand and Brazil, and for remote access above roughly 750 Nvidia chips\u2019 worth of compute. Existing data centres get 90 days to comply, days before Trump meets Xi Jinping in Shenzhen.",
+   "summary": "The rule closing the AI chip cloud loophole takes effect when published in the Federal Register, scheduled for November 19. It requires licences for advanced chips sent to data centres in Singapore, Malaysia, Indonesia, Thailand and Brazil, and for remote access above roughly 750 Nvidia chips’ worth of compute. Existing data centres get 90 days to comply, days before Trump meets Xi Jinping in Shenzhen.",
    "post": "breaking/2026-11-17-trump-administration-closes-ai-chip-cloud-loophole.html",
    "body": [
-    "The rule closing the AI chip cloud loophole takes effect when published in the Federal Register, scheduled for November 19. It requires licences for advanced chips sent to data centres in Singapore, Malaysia, Indonesia, Thailand and Brazil, and for remote access above roughly 750 Nvidia chips\u2019 worth of compute.",
+    "The rule closing the AI chip cloud loophole takes effect when published in the Federal Register, scheduled for November 19. It requires licences for advanced chips sent to data centres in Singapore, Malaysia, Indonesia, Thailand and Brazil, and for remote access above roughly 750 Nvidia chips’ worth of compute.",
     "Existing data centres get 90 days to comply, days before Trump meets Xi Jinping in Shenzhen."
    ]
   },
@@ -1580,10 +1594,10 @@
     }
    ],
    "live": false,
-   "summary": "The Federal Aviation Administration has grounded departing flights across the US after a communications failure hit the air-traffic control centers that guide planes between airports. More than 13,000 flights were delayed or canceled Friday evening, and the stop \u2014 the first nationwide ground stop since January 2023 \u2014 is still in effect. Officials say there is no sign of an attack.",
+   "summary": "The Federal Aviation Administration has grounded departing flights across the US after a communications failure hit the air-traffic control centers that guide planes between airports. More than 13,000 flights were delayed or canceled Friday evening, and the stop — the first nationwide ground stop since January 2023 — is still in effect. Officials say there is no sign of an attack.",
    "post": "breaking/2026-11-13-faa-grounds-all-us-flights-nationwide-air.html",
    "body": [
-    "The Federal Aviation Administration has grounded departing flights across the US after a communications failure hit the air-traffic control centers that guide planes between airports. More than 13,000 flights were delayed or canceled Friday evening, and the stop \u2014 the first nationwide ground stop since January 2023 \u2014 is still in effect.",
+    "The Federal Aviation Administration has grounded departing flights across the US after a communications failure hit the air-traffic control centers that guide planes between airports. More than 13,000 flights were delayed or canceled Friday evening, and the stop — the first nationwide ground stop since January 2023 — is still in effect.",
     "Officials say there is no sign of an attack."
    ]
   },
@@ -1607,10 +1621,10 @@
     }
    ],
    "live": false,
-   "summary": "A worldwide Microsoft 365 outage that began Thursday afternoon is still not fully fixed Friday morning. Outlook email for work and school accounts went down \u2014 about 130,000 problem reports at Thursday's peak. Microsoft is restoring service in phases, says there is no sign of a cyberattack, and has given no time for full recovery.",
+   "summary": "A worldwide Microsoft 365 outage that began Thursday afternoon is still not fully fixed Friday morning. Outlook email for work and school accounts went down — about 130,000 problem reports at Thursday's peak. Microsoft is restoring service in phases, says there is no sign of a cyberattack, and has given no time for full recovery.",
    "post": "breaking/2026-11-13-microsoft-365-blackout-outlook-outage-drags-second.html",
    "body": [
-    "A worldwide Microsoft 365 outage that began Thursday afternoon is still not fully fixed Friday morning. Outlook email for work and school accounts went down \u2014 about 130,000 problem reports at Thursday's peak.",
+    "A worldwide Microsoft 365 outage that began Thursday afternoon is still not fully fixed Friday morning. Outlook email for work and school accounts went down — about 130,000 problem reports at Thursday's peak.",
     "Microsoft is restoring service in phases, says there is no sign of a cyberattack, and has given no time for full recovery."
    ]
   },
@@ -1634,10 +1648,10 @@
     }
    ],
    "live": false,
-   "summary": "Nvidia announced that Jensen Huang \u2014 its co-founder and chief executive for 33 years \u2014 had resigned as president, CEO and board member, effective immediately. CFO Colette Kress stepped in as interim CEO, and Harvey C. Jones became the board's first-ever chair. The shock exit followed a week of turmoil, including a board investigation, and Nvidia shares fell about 12% in premarket trading; Q3 earnings are still due November 17.",
+   "summary": "Nvidia announced that Jensen Huang — its co-founder and chief executive for 33 years — had resigned as president, CEO and board member, effective immediately. CFO Colette Kress stepped in as interim CEO, and Harvey C. Jones became the board's first-ever chair. The shock exit followed a week of turmoil, including a board investigation, and Nvidia shares fell about 12% in premarket trading; Q3 earnings are still due November 17.",
    "post": "breaking/2026-11-12-jensen-huang-resigns-nvidia-ceo-effective-immediately.html",
    "body": [
-    "Nvidia announced that Jensen Huang \u2014 its co-founder and chief executive for 33 years \u2014 had resigned as president, CEO and board member, effective immediately. CFO Colette Kress stepped in as interim CEO, and Harvey C.",
+    "Nvidia announced that Jensen Huang — its co-founder and chief executive for 33 years — had resigned as president, CEO and board member, effective immediately. CFO Colette Kress stepped in as interim CEO, and Harvey C.",
     "Jones became the board's first-ever chair. The shock exit followed a week of turmoil, including a board investigation, and Nvidia shares fell about 12% in premarket trading; Q3 earnings are still due November 17."
    ]
   }
