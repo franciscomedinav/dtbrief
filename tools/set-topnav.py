@@ -154,7 +154,7 @@ SCRIPT = """<script>
       if (!hdr) return;
       var PREFIX = "__PREFIX__";
       var row = hdr.querySelector('.sitehdr-searchrow');
-      var toggle = hdr.querySelector('.sitehdr-searchbtn');
+      var toggles = hdr.querySelectorAll('.sitehdr-searchbtn');
       var input = hdr.querySelector('#hdr-search');
       var meta = hdr.querySelector('#hdr-search-meta');
       var resultsBox = hdr.querySelector('#hdr-search-results');
@@ -195,18 +195,22 @@ SCRIPT = """<script>
           .then(function (data) { index = data; loaded = true; loading = false; render(); })
           .catch(function () { loading = false; meta.textContent = 'Search is unavailable right now.'; });
       }
-      toggle.addEventListener('click', function () {
-        var show = row.hidden;
+      function setOpen(show) {
         row.hidden = !show;
-        toggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+        toggles.forEach(function (t) {
+          t.setAttribute('aria-expanded', show ? 'true' : 'false');
+        });
         if (show) { loadIndex(); input.focus(); }
+      }
+      toggles.forEach(function (t) {
+        t.addEventListener('click', function () { setOpen(row.hidden); });
       });
       input.addEventListener('input', function () { loadIndex(); render(); });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !row.hidden) {
-          row.hidden = true;
-          toggle.setAttribute('aria-expanded', 'false');
-        }
+        if (e.key === 'Escape' && !row.hidden) setOpen(false);
+      });
+      document.addEventListener('click', function (e) {
+        if (!row.hidden && !hdr.contains(e.target)) setOpen(false);
       });
     })();
     </script>"""
