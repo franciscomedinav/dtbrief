@@ -229,7 +229,10 @@ def fix_learn_nav(h):
     .topnav string swaps are gone): regenerate the block in place with the
     Learn active state so rebuilt lessons keep the current header."""
     h = TOPNAV.apply_to_html(h, "../", "learn")
-    assert 'data-nav="learn" class="active"' in h, "learn nav fix failed"
+    # Dec 21, 2026 nav: active state is sr-active + aria-current
+    # (the old data-nav="learn" class="active" markup is gone).
+    assert 'class="dtb-tab sr-active" aria-current="page">Learn</a>' in h, \
+        "learn nav fix failed"
     return h
 
 
@@ -650,7 +653,11 @@ def main():
              "slug": lesson["slug"], "title": lesson["title"],
              "deck_short": lesson["deck_short"],
              "read_time": lesson["read_time"], "hero": lesson.get("hero"),
-             "topic": lesson.get("topic")}
+             "topic": lesson.get("topic"),
+             # Key terms ride in the registry so build-glossary.py can
+             # merge every lesson's terms into the Glossary (Pepe,
+             # Dec 21, 2026). Store = tools/lessons.json "terms" field.
+             "terms": lesson.get("terms") or []}
     registry = [e for e in registry if e["slug"] != lesson["slug"]]
     registry.insert(0, entry)
     registry.sort(key=lambda e: e["date"], reverse=True)
