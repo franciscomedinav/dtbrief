@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-23T10:12:29+00:00",
+ "generated_at": "2026-12-23T12:46:03+00:00",
  "latest_run": "2026-12-23-daily",
  "today": {
-  "date": "2026-12-22",
-  "ep": 67,
+  "date": "2026-12-23",
+  "ep": 68,
   "kind": "daily",
-  "title": "House passes chip controls 331-0, OpenAI's invite-only GPT-Ada & Claude 5.6 ships with locks",
-  "duration": "11:44",
+  "title": "China's rare earth counterpunch, Trump won't commit on the chip bill & Nvidia downgraded",
+  "duration": "10:49",
   "qc_dev": null,
-  "spotify": "https://open.spotify.com/episode/1VTPnpUraJWWFzDgBvJdfw",
-  "post": "https://dtbrief.com/posts/2026-12-22-house-chip-export-controls.html",
+  "spotify": "https://open.spotify.com/episode/2lhC3GOManGz4iMAooxDk7",
+  "post": "https://dtbrief.com/posts/2026-12-23-china-rare-earth-chip-bill.html",
   "lesson": {
-   "title": "Agent Standards, Explained: The Shared Plugs That Let AI Agents Work Together",
-   "url": "https://dtbrief.com/learn/2026-12-22-agent-standards-explained.html"
+   "title": "Rare Earths, Explained: The Metals Inside the Magnets",
+   "url": "https://dtbrief.com/learn/2026-12-23-rare-earths-explained.html"
   }
  },
  "floor": [
@@ -416,6 +416,20 @@
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-23",
+   "ep": 68,
+   "kind": "daily",
+   "title": "China's rare earth counterpunch, Trump won't commit on the chip bill & Nvidia downgraded",
+   "duration": "10:49",
+   "qc_dev": null,
+   "spotify": "https://open.spotify.com/episode/2lhC3GOManGz4iMAooxDk7",
+   "post": "https://dtbrief.com/posts/2026-12-23-china-rare-earth-chip-bill.html",
+   "lesson": {
+    "title": "Rare Earths, Explained: The Metals Inside the Magnets",
+    "url": "https://dtbrief.com/learn/2026-12-23-rare-earths-explained.html"
+   }
+  },
   {
    "date": "2026-12-22",
    "ep": 67,
