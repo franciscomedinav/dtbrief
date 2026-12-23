@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Daily Tech Briefing" href="https://dtbrief.com/feed.xml" />
+    <meta name="theme-color" content="#0A0F1E" />
+    <meta name="description" content="The public map of the Daily Tech Briefing: one human editor running an AI-powered newsroom. Tap any node to see how the briefing, the site, the shows, distribution and the newsletter fit together." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Daily Tech Briefing" />
+    <meta property="og:title" content="DTBrief Neural System — Daily Tech Briefing" />
+    <meta property="og:description" content="The public map · How the Daily Tech Briefing works · One human editor, AI production, signal not noise. Tap any node." />
+    <meta property="og:url" content="https://dtbrief.com/system/" />
+    <link rel="canonical" href="https://dtbrief.com/system/" />
+    <meta property="og:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>DTBrief Neural System — Daily Tech Briefing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261222-2" />
+    <script src="/assets/v3.js?v=20261222-2" defer></script>
+    <style>
+      /* DTBrief Neural System — public map (V1). The map itself is dark-only
+         Signal Room in both site themes, like the original. */
+      .sys-stage-wrap{max-width:1440px;margin:0 auto;padding:18px 16px 8px}
+      .sys-stage{position:relative;height:min(86vh,920px);min-height:560px;border-radius:20px;overflow:hidden;
+        background:radial-gradient(60% 50% at 50% 38%,rgba(0,194,255,.10),transparent 70%),
+                   radial-gradient(45% 40% at 85% 90%,rgba(255,200,0,.05),transparent 70%),
+                   linear-gradient(160deg,#070B18,#0A0F1E);
+        border:1px solid rgba(120,160,255,.16);color:#EDF1F8;font-family:"IBM Plex Sans",system-ui,sans-serif}
+      .sys-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+      .sys-stage svg:active{cursor:grabbing}
+      .sys-head{position:absolute;top:0;left:0;right:0;padding:20px 22px 0;pointer-events:none;z-index:5}
+      .sys-head h1{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(1.35rem,3.4vw,2.1rem);margin:0;letter-spacing:-.01em}
+      .sys-head h1 .glow{color:#00C2FF;text-shadow:0 0 22px rgba(0,194,255,.55)}
+      .sys-sub{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#9AA7C7;margin-top:7px}
+      .sys-stats{position:absolute;top:20px;right:22px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;z-index:6}
+      .sys-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(16,24,48,.85);border:1px solid rgba(120,160,255,.16);
+        border-radius:999px;padding:6px 12px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:#C7D3E8;backdrop-filter:blur(8px);text-decoration:none}
+      a.sys-pill:hover{color:#00C2FF;border-color:rgba(0,194,255,.5)}
+      .sys-live-dot{width:8px;height:8px;border-radius:50%;background:#2EE6A8;animation:sysblink 2.2s infinite}
+      @keyframes sysblink{0%,100%{opacity:1}50%{opacity:.35}}
+      .sys-chips{position:absolute;top:118px;left:22px;right:22px;display:flex;gap:8px;flex-wrap:wrap;z-index:6}
+      .sys-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(16,24,48,.85);border:1px solid rgba(120,160,255,.16);
+        border-radius:999px;padding:7px 13px;font-family:"IBM Plex Sans",sans-serif;font-size:13px;font-weight:600;color:#C7D3E8;cursor:pointer;backdrop-filter:blur(8px);transition:border-color .18s,box-shadow .18s,color .18s}
+      .sys-chip:hover{color:#fff}
+      .sys-chip .dot{width:8px;height:8px;border-radius:50%}
+      .sys-chip.active{color:#fff}
+      .sys-controls{position:absolute;left:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:6}
+      .sys-controls button{width:40px;height:40px;border-radius:12px;background:rgba(16,24,48,.85);border:1px solid rgba(120,160,255,.16);
+        color:#EDF1F8;font-size:17px;cursor:pointer;backdrop-filter:blur(8px)}
+      .sys-controls button:active{transform:scale(.94)}
+      .sys-hint{position:absolute;right:18px;bottom:18px;max-width:340px;background:rgba(16,24,48,.85);border:1px solid rgba(120,160,255,.16);
+        border-radius:14px;padding:10px 14px;font-family:"IBM Plex Mono",monospace;font-size:11px;line-height:1.55;color:#9AA7C7;backdrop-filter:blur(8px);z-index:5}
+      .sys-panel{position:absolute;right:18px;top:50%;transform:translate(24px,-50%);width:348px;max-width:calc(100% - 36px);max-height:82%;
+        overflow:auto;background:#101830;border:1px solid rgba(120,160,255,.22);border-radius:18px;padding:22px;z-index:8;
+        box-shadow:0 18px 50px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1)}
+      .sys-panel.open{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
+      .sys-panel .close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(120,160,255,.22);
+        background:#141E3D;color:#EDF1F8;cursor:pointer;font-size:14px}
+      .sys-eyebrow{display:flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+      .sys-eyebrow .dot{width:8px;height:8px;border-radius:50%}
+      .sys-panel h2{font-family:"Sora",sans-serif;font-size:1.35rem;margin:0 34px 12px 0;line-height:1.2}
+      .sys-status{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(120,160,255,.22);border-radius:999px;padding:5px 11px;
+        font-family:"IBM Plex Mono",monospace;font-size:11px;color:#C7D3E8;margin-bottom:14px}
+      .sys-status .dot{width:7px;height:7px;border-radius:50%;background:#2EE6A8}
+      .sys-status.core .dot{background:#00C2FF}
+      .sys-panel p{color:#9AA7C7;line-height:1.65;font-size:14.5px;margin:0 0 14px}
+      .sys-panel p strong{color:#fff}
+      .sys-fact{background:#141E3D;border:1px solid rgba(120,160,255,.14);border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.55;color:#C7D3E8;margin-bottom:8px}
+      .sys-fact::before{content:"▸ ";color:#00C2FF;font-weight:700}
+      .sys-fact strong{color:#fff}
+      .sys-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+      .sys-btn{border:0;border-radius:999px;padding:10px 16px;font-family:"IBM Plex Sans",sans-serif;font-weight:700;font-size:13.5px;cursor:pointer;background:#00C2FF;color:#04121E}
+      .sys-btn.ghost{background:transparent;border:1px solid rgba(120,160,255,.3);color:#EDF1F8}
+      a.sys-btn{text-decoration:none;display:inline-block}
+      .sys-node{cursor:pointer;outline:none}
+      .sys-node:focus .core{stroke:#fff;stroke-width:2.5}
+      .sys-label{font-family:"IBM Plex Sans",sans-serif;font-weight:600;fill:#EDF1F8;paint-order:stroke;stroke:#0A0F1E;stroke-width:3.5px;text-anchor:middle;pointer-events:none;transition:opacity .25s}
+      .sys-sublabel{font-family:"IBM Plex Mono",monospace;fill:#9AA7C7;paint-order:stroke;stroke:#0A0F1E;stroke-width:3px;text-anchor:middle;pointer-events:none;transition:opacity .25s}
+      .sys-flow{stroke-dasharray:3 7;animation:sysflow 1.6s linear infinite}
+      @keyframes sysflow{to{stroke-dashoffset:-10}}
+      @media (max-width:760px){
+        .sys-stage{height:82vh;min-height:520px}
+        .sys-head{padding:16px 16px 0}.sys-head h1{font-size:1.02rem}.sys-sub{display:none}
+        .sys-stats{top:52px;left:16px;right:16px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+        .sys-stats .sys-pill{white-space:nowrap}.sys-stats a.sys-pill{display:none}
+        .sys-chips{top:98px;left:16px;right:16px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+        .sys-chip{white-space:nowrap}
+        .sys-controls{flex-direction:row;bottom:14px;left:14px}
+        .sys-panel{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;max-height:58%;border-radius:20px 20px 0 0;transform:translateY(24px)}
+        .sys-panel.open{transform:translateY(0)}
+        .sys-panel::before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:rgba(237,241,248,.3);margin:0 auto 14px}
+      }
+      @media (max-width:640px){.sys-hint{display:none}}
+      @media (prefers-reduced-motion:reduce){
+        .sys-flow,.sys-live-dot{animation:none}
+        .sys-panel{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+<!-- site-topnav -->
+<style>
+  /* Signal Room masthead, inner pages (v3 fix pass, Dec 4, 2026): the
+     homepage masthead — tile + wordmark, tagline, date slot, Dark/Light
+     pill, mono nav rows — reusing the .sr-* rules in /assets/v3.css.
+     Only the inner-page container, the secondary section nav and the
+     Listen dropdown are styled here. Colors come from the --sr-*
+     variables in /assets/v3.css (dark values as fallbacks). */
+  .srm-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  /* CES 2027 strip (Dec 18, 2026): same .sr-statusbar band as the
+     homepage strip, inner row at the homepage strip's 1180px geometry so the band stays one line on desktop. */
+  .ces-strip-inner { max-width: 1180px; margin: 0 auto; padding: 9px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  @media (max-width: 620px) {
+    .ces-strip-inner { flex-wrap: nowrap; overflow-x: auto; gap: 10px; padding: 7px 16px; scrollbar-width: none; }
+    .ces-strip-inner::-webkit-scrollbar { display: none; }
+    .ces-strip-inner span, .ces-strip-inner a { white-space: nowrap; }
+  }
+  .srm-secnav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); }
+  .srm-secnav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); text-decoration: none; padding: 10px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .srm-secnav > a:hover, .sitehdr-listen-label:hover { color: var(--sr-signal, #00C2FF); }
+  .srm-secnav > a.active { color: var(--sr-signal, #00C2FF); border-bottom-color: var(--sr-signal, #00C2FF); }
+  .sitehdr-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF5A3C; margin-right: 6px; vertical-align: 2px; animation: sitehdr-pulse 1.6s ease-in-out infinite; }
+  @keyframes sitehdr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .sitehdr-dot { animation: none; } }
+  .sitehdr-listen { position: relative; display: inline-block; }
+  .sitehdr-listen-label { cursor: pointer; display: inline-block; }
+  .sitehdr-drop { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 12px; box-shadow: 0 10px 30px rgba(10, 15, 30, .14); padding: 8px; z-index: 60; }
+  .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  .sitehdr-drop a { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: var(--sr-air, #EDF1F8); text-decoration: none; padding: 9px 11px; border-radius: 8px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+  .sitehdr-drop a:hover { background: var(--sr-step-on-bg, rgba(0, 194, 255, .1)); color: var(--sr-signal, #00C2FF); }
+  @media (max-width: 620px) {
+    .srm-inner { padding: 0 16px; }
+    .sitehdr-drop { position: static; border: none; box-shadow: none; background: none; padding: 0 0 4px 16px; min-width: 0; }
+    .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  }
+</style>
+    <header class="sr-masthead">
+      <div class="srm-inner">
+      <div class="sr-mast-top">
+        <a class="sr-brand" href="../index.html" aria-label="Daily Tech Briefing home">
+          <span class="sr-brand-tile" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+          <span>
+            <span class="sr-brand-name">DT<span>Brief</span></span>
+            <span class="sr-brand-tag">Your daily dose of tech news — signal, not noise.</span>
+          </span>
+        </a>
+        <span class="dtb-mobile-actions"><button class="dtb-iconbtn sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="dtb-iconbtn dtb-burger" type="button" aria-expanded="false" aria-controls="dtb-menu" aria-label="Menu"><span aria-hidden="true">&#9776;</span></button></span>
+        <div class="sr-mast-right">
+          <div class="sr-mast-date"><strong>Newsroom</strong><span>How the briefing is made, run by run</span></div>
+          <div class="sr-theme-toggle" role="group" aria-label="Color theme">
+            <button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button>
+            <button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button>
+          </div>
+        </div>
+      </div>
+      <nav class="dtb-nav" aria-label="Site"><a href="../index.html" class="dtb-navitem">Briefing</a><a href="../shows/" class="dtb-navitem">Shows</a><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Learn <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../learn/" class="dtb-drop-link">Learning Center</a><a href="../paths/" class="dtb-drop-link">Learning Paths</a><a href="../glossary/" class="dtb-drop-link">Glossary</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Editor&rsquo;s Take <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../takes/" class="dtb-drop-link">Editor&rsquo;s Take</a><a href="../leaders/" class="dtb-drop-link">The Leaders&rsquo; Desk</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Events <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../ces-2027/" class="dtb-drop-link">CES 2027</a><a href="../events/" class="dtb-drop-link">All events</a></span></span><a href="../newsroom/" class="dtb-navitem">Newsroom</a><button class="dtb-navitem sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><a class="dtb-subscribe" href="../subscribe/">Subscribe</a></nav>      <nav class="dtb-secondary" aria-label="More sections"><a href="../archive.html">Archive</a><a href="../from-the-source/">From the Source</a><a href="../breaking/">Breaking</a></nav>      <nav class="dtb-tabrow" aria-label="Main"><a href="../index.html" class="dtb-tab">Briefing</a><a href="../shows/" class="dtb-tab">Shows</a><a href="../learn/" class="dtb-tab">Learn</a><a href="../takes/" class="dtb-tab">Takes</a></nav>      <div class="dtb-menu" id="dtb-menu" hidden><div class="dtb-menu-group"><h3>Read</h3><a href="../from-the-source/" class="dtb-menu-link">From the Source</a><a href="../archive.html" class="dtb-menu-link">Archive</a><a href="../leaders/" class="dtb-menu-link">The Leaders&rsquo; Desk</a><a href="../breaking/" class="dtb-menu-link">Breaking</a></div><div class="dtb-menu-group"><h3>Explore</h3><a href="../events/" class="dtb-menu-link">Events</a><a href="../ces-2027/" class="dtb-menu-link">CES 2027</a><a href="../glossary/" class="dtb-menu-link">Glossary</a><a href="../paths/" class="dtb-menu-link">Learning Paths</a></div><div class="dtb-menu-group"><h3>About</h3><a href="../newsroom/" class="dtb-menu-link">Newsroom</a><a href="../standards.html" class="dtb-menu-link">How we pick stories</a><a href="../ethics.html" class="dtb-menu-link">Editor&rsquo;s Code of Ethics</a></div><div class="dtb-menu-group"><h3>Listen</h3><a class="dtb-menu-link" href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><a class="dtb-menu-link" href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a></div><div class="dtb-menu-group dtb-menu-theme"><h3>Theme</h3><div class="sr-theme-toggle" role="group" aria-label="Color theme"><button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button><button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button></div></div><a class="dtb-subscribe dtb-menu-sub" href="../subscribe/">Subscribe</a></div>
+      <div class="sr-searchrow sitehdr-searchrow" id="sitehdr-searchrow" hidden>
+        <div class="sr-searchinner">
+          <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search everything &mdash; try &ldquo;packaging&rdquo; or &ldquo;Anthropic&rdquo;" autocomplete="off" aria-label="Search the briefing" />
+          <p id="hdr-search-meta" class="sr-searchmeta" aria-live="polite"></p>
+          <div id="hdr-search-results" class="sr-search-results"></div>
+        </div>
+      </div>
+      </div>
+    </header>
+<script>
+    (function () {
+      var hdr = document.currentScript.previousElementSibling;
+      if (!hdr) return;
+      var PREFIX = "../";
+      var row = hdr.querySelector('.sitehdr-searchrow');
+      var toggles = hdr.querySelectorAll('.sitehdr-searchbtn');
+      var input = hdr.querySelector('#hdr-search');
+      var meta = hdr.querySelector('#hdr-search-meta');
+      var resultsBox = hdr.querySelector('#hdr-search-results');
+      var index = null, loaded = false, loading = false;
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function words(q) {
+        return q.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 0; });
+      }
+      function matches(item, ws) {
+        var hay = (item.title + ' ' + item.excerpt + ' ' + item.date + ' ' + (item.type||'')).toLowerCase();
+        return ws.every(function (w) { return hay.indexOf(w) !== -1; });
+      }
+      function render() {
+        var query = (input.value || '').trim();
+        if (!query) { resultsBox.innerHTML = ''; meta.textContent = ''; return; }
+        if (!loaded) { meta.textContent = 'Search is still loading\u2026'; return; }
+        var list = index.filter(function (item) { return matches(item, words(query)); });
+        meta.textContent = list.length + (list.length === 1 ? ' result' : ' results') +
+          ' for \u201c' + query + '\u201d';
+        var html = '';
+        list.forEach(function (item) {
+          html += '<a class="pcard" href="' + esc(PREFIX + item.url) + '">' +
+            '<span class="pkicker">' + esc(item.type || 'Top Story') + '</span>' +
+            '<h3>' + esc(item.title) + '</h3>' +
+            '<p>' + esc(item.excerpt) + '</p>' +
+            '<span class="meta">' + esc(item.date) + (item.episode ? ' &middot; Episode ' + esc(item.episode) : '') + '</span></a>';
+        });
+        resultsBox.innerHTML = html;
+      }
+      function loadIndex() {
+        if (loaded || loading) return;
+        loading = true;
+        fetch(PREFIX + 'search-index.json')
+          .then(function (r) { if (!r.ok) throw new Error('index HTTP ' + r.status); return r.json(); })
+          .then(function (data) { index = data; loaded = true; loading = false; render(); })
+          .catch(function () { loading = false; meta.textContent = 'Search is unavailable right now.'; });
+      }
+      function setOpen(show) {
+        row.hidden = !show;
+        toggles.forEach(function (t) {
+          t.setAttribute('aria-expanded', show ? 'true' : 'false');
+        });
+        if (show) { loadIndex(); input.focus(); }
+      }
+      toggles.forEach(function (t) {
+        t.addEventListener('click', function () { setOpen(row.hidden); });
+      });
+      input.addEventListener('input', function () { loadIndex(); render(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !row.hidden) setOpen(false);
+      });
+      document.addEventListener('click', function (e) {
+        if (!row.hidden && !hdr.contains(e.target)) setOpen(false);
+      });
+    })();
+    </script>
+<!-- ces-2027-strip -->
+<div class="sr-statusbar ces-2027-strip">
+  <div class="ces-strip-inner">
+    <span class="sr-live-dot" aria-hidden="true"></span>
+    <span>CES 2027 &middot; Jan 4&ndash;9</span>
+    <span class="sr-sep" aria-hidden="true">&middot;</span>
+    <a href="../ces-2027/"><span data-ces-label>Special coverage</span>: Media Days, the announcements that matter, plain English &mdash; credentialed media, covering online</a>
+  </div>
+</div>
+<script>(function(){var s=document.currentScript.previousElementSibling;if(!s)return;try{var d=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());if(d<'2026-12-17'||d>'2027-01-09'){s.remove();return;}if(d>='2027-01-04'){var l=s.querySelector('[data-ces-label]');if(l)l.textContent='Live coverage';}}catch(e){}})();</script>
+<!-- /ces-2027-strip -->
+<!-- /site-topnav -->
+    <main class="sys-stage-wrap">
+      <section class="sys-stage" id="sys-stage" aria-label="DTBrief Neural System — the public map">
+        <svg id="sys-svg" role="group" aria-label="Interactive map of how the Daily Tech Briefing works"></svg>
+        <div class="sys-head">
+          <h1>DTBrief <span class="glow">Neural System</span></h1>
+          <div class="sys-sub">The public map · How the Daily Tech Briefing works · Tap any node</div>
+        </div>
+        <div class="sys-stats">
+          <span class="sys-pill"><span class="sys-live-dot"></span>Weekdays live by 7 AM ET</span>
+          <span class="sys-pill" id="sys-count">40 nodes</span>
+          <span class="sys-pill">6 systems</span>
+          <a class="sys-pill" href="https://dtbrief.com" target="_blank" rel="noopener">dtbrief.com ↗</a>
+        </div>
+        <nav class="sys-chips" id="sys-chips" aria-label="Filter by system"></nav>
+        <div class="sys-controls">
+          <button type="button" id="sys-zoomin" aria-label="Zoom in">+</button>
+          <button type="button" id="sys-zoomout" aria-label="Zoom out">−</button>
+          <button type="button" id="sys-fit" aria-label="Fit whole map">⤢</button>
+        </div>
+        <div class="sys-hint">Drag to pan · Scroll or pinch to zoom · Tap a glowing hub to focus its system · Tap again in the panel to collapse it</div>
+        <aside class="sys-panel" id="sys-panel" aria-live="polite"></aside>
+      </section>
+    </main>
+<!-- site-footer -->
+<style>
+  /* Signal Room footer (v3 fidelity pass, Dec 4, 2026): theme-following,
+     tile + wordmark, mono micro-labels; colors from the --sr-* variables
+     in /assets/v3.css (dark values as fallbacks). */
+  footer.site-footer { border-top: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); background: transparent; color: var(--sr-air, #EDF1F8); margin-top: 56px; }
+  .site-footer-inner { max-width: 1080px; margin: 0 auto; padding: 34px 24px 30px; }
+  .site-footer-top { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start; }
+  .site-footer-brand { display: flex; gap: 13px; align-items: center; text-decoration: none; color: inherit; }
+  .site-footer-tile { width: 40px; height: 40px; border-radius: 9px; background: var(--sr-signal, #00C2FF); display: flex; align-items: center; justify-content: center; flex: none; }
+  .site-footer-tile svg { display: block; }
+  .site-footer-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 21px; line-height: 1; display: block; }
+  .site-footer-name span { color: var(--sr-signal, #00C2FF); }
+  .site-footer-tag { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--sr-air-faint, #6E7B99); display: block; margin-top: 5px; letter-spacing: .04em; }
+  .site-footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+  .site-footer-links a { color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14px; padding: 8px 2px; display: inline-flex; align-items: center; }
+  .site-footer-links a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 32px; }
+  @media (max-width: 860px) { .site-footer-cols { grid-template-columns: 1fr 1fr; } }
+  .site-footer h4 { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); margin: 0 0 13px; }
+  .site-footer-cols a { display: block; color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14.5px; line-height: 1.5; margin-bottom: 9px; }
+  .site-footer-cols a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-bottom { border-top: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); margin-top: 30px; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px 18px; flex-wrap: wrap; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sr-air-faint, #6E7B99); }
+  .site-footer-social a.social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 999px; color: var(--sr-air-dim, #A9B4CC); font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: none; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  .site-footer-social a.social-btn:hover { border-color: var(--sr-signal, #00C2FF); color: var(--sr-signal, #00C2FF); }
+  .site-footer-social a.social-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+</style>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="site-footer-top">
+          <a class="site-footer-brand" href="../index.html" aria-label="Daily Tech Briefing home">
+            <span class="site-footer-tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+            <span>
+              <span class="site-footer-name">DT<span>Brief</span></span>
+              <span class="site-footer-tag">Your daily dose of tech news &mdash; signal, not noise.</span>
+            </span>
+          </a>
+          <nav class="site-footer-links" aria-label="Footer">
+            <a href="../index.html">Briefing</a>
+            <a href="../shows/">Shows</a>
+            <a href="../learn/">Learning Center</a>
+            <a href="../newsroom/">Newsroom</a>
+            <a href="../from-the-source/">From the Source</a>
+            <a href="../leaders/">The Leaders&rsquo; Desk</a>
+            <a href="../ces-2027/">CES 2027</a>
+            <a href="../events/">Events</a>
+            <a href="../glossary/">Glossary</a>
+            <a href="../archive.html">Archive</a>
+            <a href="mailto:info@dtbrief.com">info@dtbrief.com</a>
+          </nav>
+        </div>
+        <div class="site-footer-cols">
+          <div>
+            <h4>Sections</h4>
+            <a href="../sections/ai.html">AI</a>
+            <a href="../sections/chips.html">Chips &amp; Hardware</a>
+            <a href="../sections/big-tech.html">Big Tech</a>
+            <a href="../sections/business.html">Business &amp; Markets</a>
+            <a href="../sections/security.html">Security &amp; Privacy</a>
+          </div>
+          <div>
+            <h4>Site</h4>
+            <a href="../archive.html">Archive</a>
+            <a href="../breaking/">Breaking News archive</a>
+            <a href="../learn/">Learning Center</a>
+            <a href="../glossary/">Glossary</a>
+            <a href="../paths/">Learning Paths</a>
+            <a href="../standards.html">How we pick stories</a>
+          </div>
+          <div>
+            <h4>Listen</h4>
+            <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
+            <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+          </div>
+          <div>
+            <h4>More</h4>
+            <a href="../advertise.html">Advertise</a>
+            <a href="../contact.html">Contact</a>
+            <a href="../contact.html#suggest">Suggest a story or lesson</a>
+            <a href="../privacy.html">Privacy Policy</a>
+            <a href="../terms.html">Terms of Use</a>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>&copy; 2026 DTBrief &middot; Daily Tech Briefing</span>
+          <span>AI-assisted and human-directed.</span>
+          <span class="site-footer-social">
+            <a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>@dtbrief</span></a>
+            <a class="social-btn" href="https://whatsapp.com/channel/0029VbEElQg59PwPjHt18P2r" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on WhatsApp"><span>WhatsApp</span></a>
+            <a class="social-btn" href="https://www.facebook.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047v-2.66c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z"/></svg><span>Facebook</span></a>
+            <a class="social-btn" href="https://www.instagram.com/dtbriefnews/" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Instagram (@dtbriefnews)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98C.014 8.333 0 8.741 0 12s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.668-.072-4.948-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg><span>@dtbriefnews</span></a>
+          </span>
+        </div>
+      </div>
+    </footer>
+<!-- /site-footer -->
+    <script>
+    (function(){
+      "use strict";
+      var CENTER={id:"center",label:"Francisco Medina",sub:"EDITOR",title:"DTBrief — Francisco Medina, Editor",
+        eyebrow:"The Center",status:"The editor is the system",core:true,color:"#00C2FF",
+        body:"<strong>One human editor running an AI-powered newsroom.</strong> Every signal in this map flows through one judgment call: the editor reads, approves, and answers for everything the Daily Tech Briefing publishes. The machines produce at speed — the editor decides what deserves a reader's morning.",
+        facts:["<strong>Weekday rhythm:</strong> the briefing is live by 7:00 AM ET, Monday to Friday",
+               "<strong>Thesis:</strong> “Signal, not noise” — the stories that matter, nothing padded",
+               "<strong>Home base:</strong> dtbrief.com — read it, hear it, or get it by email"],
+        link:"https://dtbrief.com",linkText:"Visit dtbrief.com ↗"};
+      var HUBS=[
+      {id:"pipeline",chip:"The Daily Briefing",label:"The Daily Briefing",sub:"How each morning is made",color:"#00C2FF",angle:-90,
+       status:"Live · every weekday",
+       body:"The daily arc, in the open: the night's tech news is gathered from major outlets, <strong>one human editor decides what matters</strong>, and the result ships as a podcast and a post — live by 7 AM ET, before the workday starts.",
+       facts:["Overnight stories → editor review → Melody podcast → blog post","One pipeline feeds the site, the podcast and the newsletter at once"],
+       children:[
+        {label:"Overnight Stories",sub:"from major outlets",status:"Live · step one",
+         body:"While readers sleep, the news doesn't. Each weekday starts with a scan of the <strong>overnight developments from major outlets</strong> — launches, deals, research, policy — everything a tech reader would want to know by breakfast.",
+         facts:["The briefing carries the top stories only — never padded to fill space"]},
+        {label:"Editor Review",sub:"one human judgment",status:"Live · step two",
+         body:"Every candidate story passes <strong>one human judgment</strong>: is it true, does it matter, and why? Stories that pass get a “why it matters” line. Stories that don't, don't run — no matter how loud they are.",
+         facts:["The editor reads and approves the briefing before anything publishes"]},
+        {label:"Melody Podcast",sub:"live by 7 AM ET",status:"Live · step three",
+         body:"The written briefing becomes the flagship audio: a <strong>solo-anchor podcast voiced by Melody</strong>, produced fresh every weekday and live by 7 AM ET — on the site, on Spotify and on Apple Podcasts.",
+         facts:["~11 minutes — sized for a commute or a coffee","The same feed carries Friday's Melody &amp; Ted discussion"]},
+        {label:"The Morning Post",sub:"read it on the site",status:"Live · step four",
+         body:"The full briefing as a post on dtbrief.com: the lead story up top, and <strong>“The rest of today's briefing”</strong> — the day's other stories in digest form — underneath, each with its why-it-matters line.",
+         facts:["Read it or hear it — the same briefing, either way"],
+         link:"https://dtbrief.com",linkText:"Read today's briefing ↗"},
+        {label:"Daily Lesson",sub:"Learning Center",status:"Live · every weekday",
+         body:"One idea from the day's news, explained plainly: the <strong>Learning Center</strong> lesson. A technology, a term or a shift — broken down so any reader can follow it, and added to the Glossary as the library grows.",
+         facts:["One lesson with every weekday briefing"]}]},
+      {id:"site",chip:"On dtbrief.com",label:"dtbrief.com",sub:"The Signal Room",color:"#4DD8FF",angle:-30,
+       status:"Live · the home base",
+       body:"The home base — a <strong>dark-first “Signal Room”</strong> design in Ink, Signal blue and Volt. The homepage leads with the day's episode, and a ring of standing sections gives the site its depth: lessons, arguments, leader statements, a glossary, events and the CES 2027 hub.",
+       facts:["<strong>Sections:</strong> Briefing · Learning Center · Editor's Take · Leaders' Desk · From the Source · Glossary · Events · CES 2027 · Shows",
+              "Listen or read — the same briefing, either way"],
+       link:"https://dtbrief.com",linkText:"Visit dtbrief.com ↗",
+       children:[
+        {label:"The Briefing",sub:"today's edition",status:"Live · weekdays",
+         body:"Today's edition, front and center: the episode player, the lead story, and the full digest — the page most readers land on every morning.",
+         facts:["New edition every weekday by 7 AM ET"],link:"https://dtbrief.com",linkText:"Open dtbrief.com ↗"},
+        {label:"Learning Center",sub:"daily lessons",status:"Live",
+         body:"The lesson library: every weekday's plain-English explainer, collected in one place — the concepts behind the headlines, taught one at a time.",
+         facts:["Each lesson grows out of a real story from the briefing"]},
+        {label:"Learning Paths",sub:"learn in public",status:"Live",
+         body:"The editor learning agentic AI <strong>in public</strong>: a structured study path published week by week — sessions, resources and self-checks anyone can follow along with.",
+         facts:["Published openly, as the learning happens"],link:"https://dtbrief.com/paths/",linkText:"See the Learning Paths ↗"},
+        {label:"Editor's Take",sub:"the argument slot",status:"Live · Mondays",
+         body:"The editor's named argument: a weekly essay where DTBrief takes a position — on AI detection, on who AI serves, on what the industry gets wrong — and defends it in the open.",
+         facts:["Written and signed by the editor — opinions live here, not in the news"]},
+        {label:"Leaders' Desk",sub:"what leaders said",status:"Live · Fridays",
+         body:"A weekly desk of <strong>verified statements from tech leaders</strong> — what they actually said, why it matters, and the editor's one-line read. Originals only, never padded.",
+         facts:["Every statement linked to its original source"],link:"https://dtbrief.com/leaders/",linkText:"Open the Leaders' Desk ↗"},
+        {label:"From the Source",sub:"company newsrooms",status:"Live",
+         body:"The announcements straight from company newsrooms — filtered for <strong>material news only</strong>: the announcement, the key number, and what's worth noticing, each linked to the original.",
+         facts:["Promos and filler don't pass the filter"]},
+        {label:"Glossary",sub:"terms, defined",status:"Live",
+         body:"Every term from the Learning Center, defined: a <strong>searchable A–Z glossary</strong> that grows with each new lesson, so the vocabulary of the briefing is always one tap away.",
+         facts:["New terms arrive with new lessons"],link:"https://dtbrief.com/glossary/",linkText:"Browse the Glossary ↗"},
+        {label:"Events",sub:"the tech calendar",status:"Live",
+         body:"A living calendar of the tech events worth watching — CES, MWC, product launches — with a page per event, so readers always know what's coming and when.",
+         facts:["Ended events flip to “Wrapped” with the coverage attached"],link:"https://dtbrief.com/events",linkText:"See upcoming events ↗"},
+        {label:"CES 2027 Hub",sub:"coverage central",status:"Live · show Jan 6–9, 2027",
+         body:"DTBrief's CES 2027 coverage hub: the announcements that will matter, the keynotes and exhibitors to watch, and live updates through the show — all in one place.",
+         facts:["DTBrief covers CES 2027 as credentialed media"],link:"https://dtbrief.com/ces-2027/",linkText:"Open the CES 2027 hub ↗"},
+        {label:"Archive",sub:"every edition",status:"Live",
+         body:"Every briefing, kept: the full archive of past editions, grouped by month, so any day's signal is easy to find again.",
+         facts:["The back catalog grows every weekday"]}]},
+      {id:"shows",chip:"Shows",label:"Shows",sub:"One feed, two voices",color:"#7EF0C9",angle:32,
+       status:"Live · on dtbrief.com/shows",
+       body:"<strong>One feed, two voices.</strong> Melody anchors the weekday briefing; on Fridays, Melody &amp; Ted sit down together for “The Week in Tech, Discussed.” Both shows live in the Shows section and in the same podcast feed.",
+       facts:["Weekday briefing with Melody · Friday discussion with Melody &amp; Ted"],
+       link:"https://dtbrief.com/shows/",linkText:"Open the Shows section ↗",
+       children:[
+        {label:"Melody — Daily Briefing",sub:"weekdays",status:"Live · Mon–Fri",
+         body:"The weekday show: Melody anchors the morning briefing — the overnight stories, why they matter, and the day's lesson — in about eleven minutes.",
+         facts:["On the site, Spotify and Apple Podcasts"],link:"https://dtbrief.com/shows/",linkText:"Open the Shows section ↗"},
+        {label:"Melody & Ted",sub:"Fridays · discussion",status:"Live · Fridays",
+         body:"“The Week in Tech, Discussed”: on Fridays, Melody &amp; Ted talk through the week's biggest stories together — what happened, what it means, and what to watch next. Each episode page opens with the web player, right at the top.",
+         facts:["The Friday conversation, in the same feed as the briefing"],link:"https://dtbrief.com/shows/",linkText:"Open the Shows section ↗"},
+        {label:"One Feed, Two Voices",sub:"the podcast feed",status:"Live",
+         body:"Both shows ride <strong>one podcast feed</strong>: subscribe once and the weekday briefing and the Friday discussion arrive together, in order.",
+         facts:["Available wherever the DTBrief podcast is carried"]}]},
+      {id:"dist",chip:"Distribution",label:"Distribution",sub:"Every feed, one voice",color:"#2EE6A8",angle:90,
+       status:"Live · everywhere readers are",
+       body:"One briefing, many doors. The same signal is re-cut for <strong>podcast apps, X, Facebook, Instagram, LinkedIn and a WhatsApp Channel</strong> — each channel in its own format, so readers meet the briefing wherever they already are.",
+       facts:["Audio on Spotify and Apple Podcasts","Social: X · Facebook · Instagram · LinkedIn · WhatsApp Channel"],
+       children:[
+        {label:"Spotify",sub:"the podcast",status:"Live",
+         body:"The DTBrief podcast on Spotify: the weekday Melody briefing and the Friday Melody &amp; Ted discussion, episode by episode.",
+         facts:["Follow the show to get each morning's episode automatically"]},
+        {label:"Apple Podcasts",sub:"the podcast",status:"Live",
+         body:"The same feed on Apple Podcasts — the briefing and the Friday discussion, delivered to the Podcasts app.",
+         facts:["One subscription covers both shows"]},
+        {label:"X — @dtbrief",sub:"threads",status:"Live",
+         body:"The briefing as a morning thread on X: the day's signal in short form, with the full story one tap away on the site.",
+         facts:["Follow @dtbrief for the daily thread"]},
+        {label:"Facebook Page",sub:"facebook.com/dtbrief",status:"Live",
+         body:"The Facebook Page carries the briefing, the lesson videos and the campaign posts — including the CES 2027 coverage as it builds.",
+         facts:["facebook.com/dtbrief"]},
+        {label:"Instagram",sub:"@dtbriefnews",status:"Live",
+         body:"Short-form DTBrief: the daily lesson as a Reel, the day's highlights, and the visual side of the briefing at <strong>@dtbriefnews</strong>.",
+         facts:["Lesson Reels, every weekday"]},
+        {label:"LinkedIn",sub:"the editor's channel",status:"Live",
+         body:"The editor's own channel: Editor's Take on Mondays, a midweek lesson post, and Friday notes on building an AI newsroom in public — written in first person, as the editor.",
+         facts:["Where the building-in-public story is told"]},
+        {label:"WhatsApp Channel",sub:"straight to the phone",status:"Live",
+         body:"The briefing on WhatsApp: a channel that brings the morning's signal straight to the phone, no feed algorithm in between.",
+         facts:["The shortest path from the newsroom to the reader"]}]},
+      {id:"news",chip:"Newsletter — Owned",label:"Newsletter",sub:"Owned, not rented",color:"#FFC800",angle:148,
+       status:"Live · DTBrief's own system",
+       body:"DTBrief's email list runs on <strong>a system the publication built and owns</strong> — not a rented platform. Subscribers confirm with a double opt-in, can leave with one click, and get the briefing in their inbox on weekday mornings.",
+       facts:["<strong>Double opt-in</strong> — confirmed subscribers only","<strong>One-click unsubscribe</strong> on every send",
+              "New subscribers receive the free CES 2027 guide in the welcome email"],
+       link:"https://dtbrief.com",linkText:"Subscribe at dtbrief.com ↗",
+       children:[
+        {label:"Owned, Not Rented",sub:"our own system",status:"Live",
+         body:"The newsletter runs on <strong>a system DTBrief built and owns</strong> — the list, the sending and the subscriber relationship belong to the publication, not to a platform that can change its terms.",
+         facts:["Why it matters: the audience relationship can't be rented away"]},
+        {label:"Double Opt-In",sub:"confirmed only",status:"Live",
+         body:"Nobody is subscribed by accident: every signup is <strong>confirmed by email</strong> before the first briefing arrives, and every send carries a one-click unsubscribe.",
+         facts:["Confirmed subscribers only — no bought or scraped lists, ever"]},
+        {label:"CES 2027 Guide",sub:"the welcome gift",status:"Live",
+         body:"New subscribers receive <strong>“CES 2027: The 10 Announcements That Will Matter”</strong> — DTBrief's guide to the show — in the welcome email, the moment they confirm.",
+         facts:["Free with a subscription, from the CES hub and the site"],link:"https://dtbrief.com/ces-2027/",linkText:"Get the guide via the CES hub ↗"},
+        {label:"In Your Inbox",sub:"weekday mornings",status:"Live · Mon–Fri",
+         body:"The briefing by email: the day's stories and why they matter, delivered on weekday mornings — for readers who'd rather start with the inbox than an app.",
+         facts:["The same signal as the site and the podcast"],link:"https://dtbrief.com",linkText:"Subscribe at dtbrief.com ↗"}]},
+      {id:"editor",chip:"The Editor",label:"The Editor",sub:"The name on the masthead",color:"#FF6EC7",angle:-148,
+       status:"Live · human in charge",
+       body:"The trust layer. DTBrief is edited by <strong>Francisco Medina</strong> — the byline on the site, the voice behind Editor's Take, and the name on the CES 2027 media credential. AI systems do the production work; the editor sets the standards and answers for the result.",
+       facts:["<strong>Headline:</strong> Editor, Daily Tech Briefing — “I build AI publishing systems with a human editor in charge”",
+              "<strong>CES 2027:</strong> credentialed media, covering the show online"],
+       children:[
+        {label:"Human Editor in Charge",sub:"the model",status:"Live · the core rule",
+         body:"The model, stated plainly: <strong>AI systems do the production work — a human editor is in charge.</strong> The editor sets the standards, makes the calls, reads and approves everything, and answers for the result. The byline is a person, not a pipeline.",
+         facts:["Nothing publishes that the editor hasn't read"]},
+        {label:"AI Production",sub:"how the work divides",status:"Live",
+         body:"How the newsroom divides the work: the system is given <strong>the whole job and the standards</strong> — research, drafting, audio, video, distribution — and decides how to split the tasks. The editor's time goes into the standards and the checks, not into managing machines.",
+         facts:["Skills and standards over standing instructions — the method improves, the bar doesn't move"]},
+        {label:"CES 2027 Media",sub:"credentialed · online",status:"Live · Jan 2027",
+         body:"DTBrief attends CES 2027 as <strong>credentialed media</strong>, covering the show online: Media Days briefings, keynotes and exhibitor announcements, reported from the editor's desk with full media access.",
+         facts:["Coverage hub live at dtbrief.com/ces-2027"],link:"https://dtbrief.com/ces-2027/",linkText:"Open the CES 2027 hub ↗"},
+        {label:"Signal, Not Noise",sub:"the standard",status:"Live · since day one",
+         body:"The editorial standard on the masthead: <strong>“Your daily dose of tech news — signal, not noise.”</strong> A short briefing that respects the reader's morning beats a long one that fills it. If a story doesn't matter, it doesn't run.",
+         facts:["The test every story has to pass: does it matter, and why?"]}]}
+      ];
+      var svg=document.getElementById("sys-svg"),stage=document.getElementById("sys-stage"),
+          panel=document.getElementById("sys-panel"),chipsEl=document.getElementById("sys-chips");
+      var NS="http://www.w3.org/2000/svg";
+      function el(n,attrs,parent){var e=document.createElementNS(NS,n);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+      var W=1900,H=1500,CX=950,CY=750;
+      var nodes=[],byId={};
+      var center=Object.assign({},CENTER,{x:CX,y:CY,r:62,kind:"center",branch:null});
+      nodes.push(center);byId.center=center;
+      HUBS.forEach(function(h){
+        var a=h.angle*Math.PI/180;
+        var hub=Object.assign({},h,{x:CX+Math.cos(a)*400,y:CY+Math.sin(a)*400*0.92,r:34,kind:"hub",branch:h.id,eyebrow:"System hub"});
+        nodes.push(hub);byId[h.id]=hub;h._node=hub;
+        var n=h.children.length,spread=n>10?2.55:(n>6?2.2:1.9);
+        h.children.forEach(function(c,i){
+          var t=n===1?0:(i/(n-1)-0.5)*spread;
+          var ang=a+t,ring=(i%2===0)?188:322;
+          var node=Object.assign({},c,{x:hub.x+Math.cos(ang)*ring,y:hub.y+Math.sin(ang)*ring*0.92,
+            r:15,kind:"child",branch:h.id,color:h.color,eyebrow:h.chip,parent:h.id});
+          nodes.push(node);
+        });
+      });
+      document.getElementById("sys-count").textContent=nodes.length+" nodes";
+      // label de-overlap (simple iterative push-apart on label anchors)
+      var labels=nodes.filter(function(n){return n.kind!=="center";}).map(function(n){
+        return {n:n,x:n.x,y:n.y+n.r+18};});
+      for(var iter=0;iter<60;iter++){
+        for(var i=0;i<labels.length;i++)for(var j=i+1;j<labels.length;j++){
+          var A=labels[i],B=labels[j],dx=B.x-A.x,dy=B.y-A.y;
+          if(Math.abs(dx)<120&&Math.abs(dy)<30){
+            var push=(30-Math.abs(dy))/2*(dy>=0?1:-1);
+            A.y-=push;B.y+=push;
+            var px=(120-Math.abs(dx))/8*(dx>=0?1:-1);A.x-=px;B.x+=px;
+          }
+        }
+      }
+      var view={k:0.4,x:0,y:0},userMoved=false,filter=null,collapsed={},selected=null;
+      var root=el("g",{},svg);
+      var defs=el("defs",{},svg);
+      var grad=el("radialGradient",{id:"sys-core-grad"},defs);
+      el("stop",{offset:"0%","stop-color":"#123a5e"},grad);
+      el("stop",{offset:"60%","stop-color":"#0d2242"},grad);
+      el("stop",{offset:"100%","stop-color":"#0A0F1E"},grad);
+      var blur=el("filter",{id:"sys-blur",x:"-80%",y:"-80%",width:"260%",height:"260%"},defs);
+      el("feGaussianBlur",{stdDeviation:"16"},blur);
+      var lineLayer=el("g",{},root),pulseLayer=el("g",{},root),nodeLayer=el("g",{},root);
+      function curve(x1,y1,x2,y2){
+        var mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;
+        return "M"+x1+","+y1+" Q"+(mx-dy*0.12)+","+(my+dx*0.12)+" "+x2+","+y2;
+      }
+      var lines=[];
+      HUBS.forEach(function(h,hi){
+        var hub=h._node;
+        var p=el("path",{d:curve(CX,CY,hub.x,hub.y),fill:"none",stroke:h.color,"stroke-width":2.6,opacity:.75,"class":"sys-flow"},lineLayer);
+        p.style.animationDuration=(1.2+((hi*37)%16)/10)+"s";
+        lines.push({el:p,branch:h.id,base:.75});
+        var pulse=el("circle",{r:3.4,fill:h.color,opacity:.95},pulseLayer);
+        var am=el("animateMotion",{dur:(3.4+hi*0.55)+"s",begin:(hi*0.7)+"s",repeatCount:"indefinite",
+          path:"M"+CX+","+CY+" L"+hub.x+","+hub.y},pulse);
+        lines.push({el:pulse,branch:h.id,base:.95});
+        nodes.filter(function(n){return n.kind==="child"&&n.branch===h.id;}).forEach(function(c,ci){
+          var cp=el("path",{d:curve(hub.x,hub.y,c.x,c.y),fill:"none",stroke:h.color,"stroke-width":1.3,opacity:.45,"class":"sys-flow"},lineLayer);
+          cp.style.animationDuration=(1.2+(((hi+1)*(ci+3)*29)%16)/10)+"s";
+          lines.push({el:cp,branch:h.id,base:.45,child:c});
+          c._line=cp;
+        });
+      });
+      function wrap(text,max){
+        var words=text.split(" "),linesOut=[],cur="";
+        words.forEach(function(w){
+          if((cur+" "+w).trim().length>max&&cur){linesOut.push(cur);cur=w;}
+          else cur=(cur+" "+w).trim();
+        });
+        if(cur)linesOut.push(cur);
+        return linesOut.slice(0,3);
+      }
+      nodes.forEach(function(n){
+        var g=el("g",{"class":"sys-node",tabindex:"0",role:"button","aria-label":n.label},nodeLayer);
+        n._g=g;
+        el("circle",{cx:n.x,cy:n.y,r:n.r*2.1,fill:n.color,opacity:.14,filter:"url(#sys-blur)"},g);
+        if(n.kind==="hub"){
+          var ring=el("circle",{cx:n.x,cy:n.y,r:n.r+7,fill:"none",stroke:n.color,"stroke-width":1.2,opacity:.55,"class":"sys-flow"},g);
+        }
+        var core=el("circle",{cx:n.x,cy:n.y,r:n.r,"class":"core",
+          fill:n.kind==="center"?"url(#sys-core-grad)":"#101830",
+          stroke:n.color,"stroke-width":n.kind==="center"?2.2:1.8},g);
+        n._core=core;
+        if(n.kind==="center"){
+          var t1=el("text",{x:n.x,y:n.y-2,"text-anchor":"middle",fill:"#00C2FF",
+            style:"font-family:Sora,sans-serif;font-weight:800;font-size:25px"},g);t1.textContent="DTBrief";
+          var t2=el("text",{x:n.x,y:n.y+18,"text-anchor":"middle",fill:"#9AA7C7",
+            style:"font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:2px"},g);t2.textContent="SIGNAL · NOT NOISE";
+        }else{
+          el("circle",{cx:n.x,cy:n.y,r:n.r*0.34,fill:n.color},g);
+        }
+        var lab=labels.filter(function(l){return l.n===n;})[0];
+        var lx=lab?lab.x:n.x,ly=lab?lab.y:n.y+n.r+20;
+        var fs=n.kind==="hub"?15.5:13.5;
+        var lt=el("text",{x:lx,y:ly,"class":"sys-label","font-size":fs},g);
+        wrap(n.label,16).forEach(function(line,li){
+          var ts=el("tspan",{x:lx,dy:li===0?0:fs+2},lt);ts.textContent=line;
+        });
+        var lineCount=wrap(n.label,16).length;
+        var st=el("text",{x:lx,y:ly+lineCount*(fs+2)+4,"class":"sys-sublabel","font-size":10.5},g);
+        st.textContent=n.sub;
+        n._label=lt;n._sub=st;
+        g.addEventListener("click",function(ev){if(dragMoved)return;ev.stopPropagation();tapNode(n);});
+        g.addEventListener("keydown",function(ev){
+          if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tapNode(n);}
+        });
+      });
+      function applyView(animate){
+        var target={k:view.k,x:view.x,y:view.y};
+        if(!animate){setView(target);return;}
+        var start={k:view.k,x:view.x,y:view.y},t0=performance.now();
+        (function step(t){
+          var p=Math.min(1,(t-t0)/380),e=1-Math.pow(1-p,3);
+          setView({k:start.k+(target.k-start.k)*e,x:start.x+(target.x-start.x)*e,y:start.y+(target.y-start.y)*e});
+          if(p<1)requestAnimationFrame(step);
+        })(t0);
+      }
+      function setView(v){
+        view=v;
+        root.setAttribute("transform","translate("+v.x+","+v.y+") scale("+v.k+")");
+        updateLOD();
+      }
+      function updateLOD(){
+        var k=view.k;
+        nodes.forEach(function(n){
+          if(n.kind==="child"){
+            n._label.style.opacity=k<0.28?0:1;
+            n._sub.style.opacity=k<0.38?0:1;
+            var s=Math.min(1.6,Math.max(1,0.55/k));
+            n._label.setAttribute("font-size",13.5*s);
+          }else if(n.kind==="hub"){
+            var s2=Math.min(2.2,Math.max(1,0.55/k));
+            n._label.setAttribute("font-size",15.5*s2);
+          }
+        });
+      }
+      function fitAll(animate){
+        var r=stage.getBoundingClientRect();
+        var topPad=r.width<=760?150:185;
+        var k=Math.min(r.width/(W+80),(r.height-topPad)/(H+40));
+        view={k:k,x:(r.width-W*k)/2,y:topPad+((r.height-topPad)-H*k)/2};
+        applyView(animate);
+      }
+      function centerOn(n,minK){
+        var r=stage.getBoundingClientRect();
+        var k=Math.max(view.k,minK||0.8);
+        view={k:k,x:r.width/2-n.x*k,y:r.height/2-n.y*k};
+        applyView(true);
+      }
+      function refreshDim(){
+        nodes.forEach(function(n){
+          var dim=filter&&n.kind!=="center"&&n.branch!==filter;
+          var hidden=n.kind==="child"&&collapsed[n.branch];
+          n._g.style.opacity=hidden?0:(dim?0.13:1);
+          n._g.style.pointerEvents=hidden?"none":"auto";
+          n._core.setAttribute("stroke",selected===n?"#ffffff":n.color);
+          n._core.setAttribute("stroke-width",selected===n?2.8:(n.kind==="center"?2.2:1.8));
+        });
+        lines.forEach(function(l){
+          var dim=filter&&l.branch!==filter;
+          var hidden=l.child&&collapsed[l.branch];
+          l.el.setAttribute("opacity",hidden?0:(dim?0.06:l.base));
+        });
+        Array.prototype.forEach.call(chipsEl.children,function(ch){
+          var active=(ch.dataset.branch||null)===(filter||null)||(!ch.dataset.branch&&!filter);
+          ch.classList.toggle("active",!!active);
+          if(active&&ch.dataset.color){ch.style.borderColor=ch.dataset.color;ch.style.boxShadow="0 0 14px "+ch.dataset.color+"55";}
+          else{ch.style.borderColor="";ch.style.boxShadow="";}
+        });
+      }
+      function setFilter(branch){
+        filter=branch;refreshDim();
+      }
+      function openPanel(n){
+        selected=n;refreshDim();
+        var color=n.color||"#00C2FF";
+        var html='<button type="button" class="close" aria-label="Close details">✕</button>';
+        html+='<div class="sys-eyebrow" style="color:'+color+'"><span class="dot" style="background:'+color+'"></span>'+n.eyebrow+'</div>';
+        html+="<h2>"+(n.title||n.label)+"</h2>";
+        html+='<span class="sys-status'+(n.core?" core":"")+'"><span class="dot"></span>'+n.status+"</span>";
+        html+="<p>"+n.body+"</p>";
+        (n.facts||[]).forEach(function(f){html+='<div class="sys-fact">'+f+"</div>";});
+        html+='<div class="sys-actions">';
+        if(n.kind==="center")html+='<button type="button" class="sys-btn" data-act="whole">See the whole system</button>';
+        if(n.kind==="hub"){
+          html+='<button type="button" class="sys-btn" data-act="collapse">'+(collapsed[n.id]?"Expand this system":"Collapse this system")+"</button>";
+          html+='<button type="button" class="sys-btn ghost" data-act="center">Center on map</button>';
+        }
+        if(n.kind==="child")html+='<button type="button" class="sys-btn" data-act="parent">View parent system</button>';
+        if(n.link)html+='<a class="sys-btn ghost" href="'+n.link+'" target="_blank" rel="noopener">'+n.linkText+"</a>";
+        html+="</div>";
+        panel.innerHTML=html;
+        panel.classList.add("open");
+        panel.querySelector(".close").addEventListener("click",closePanel);
+        Array.prototype.forEach.call(panel.querySelectorAll("[data-act]"),function(b){
+          b.addEventListener("click",function(){
+            var act=b.dataset.act;
+            if(act==="whole"){setFilter(null);fitAll(true);}
+            if(act==="collapse"){collapsed[n.id]=!collapsed[n.id];refreshDim();openPanel(n);}
+            if(act==="center"){centerOn(n,0.85);}
+            if(act==="parent"){var hub=byId[n.parent];setFilter(n.parent);centerOn(hub,0.8);openPanel(hub);}
+          });
+        });
+      }
+      function closePanel(){panel.classList.remove("open");selected=null;refreshDim();}
+      function tapNode(n){
+        if(n.kind==="hub"){setFilter(n.id);centerOn(n,0.8);}
+        openPanel(n);
+      }
+      // chips
+      var allChip=document.createElement("button");
+      allChip.type="button";allChip.className="sys-chip";allChip.textContent="All systems";
+      allChip.addEventListener("click",function(){setFilter(null);fitAll(true);});
+      chipsEl.appendChild(allChip);
+      HUBS.forEach(function(h){
+        var ch=document.createElement("button");
+        ch.type="button";ch.className="sys-chip";ch.dataset.branch=h.id;ch.dataset.color=h.color;
+        ch.innerHTML='<span class="dot" style="background:'+h.color+'"></span>'+h.chip;
+        ch.addEventListener("click",function(){
+          if(filter===h.id){setFilter(null);return;}
+          setFilter(h.id);centerOn(h._node,0.8);openPanel(h._node);
+        });
+        chipsEl.appendChild(ch);
+      });
+      // pan / zoom / pinch
+      var pointers={},dragMoved=false,lastPinch=0;
+      svg.addEventListener("pointerdown",function(e){
+        pointers[e.pointerId]={x:e.clientX,y:e.clientY};dragMoved=false;
+        svg.setPointerCapture(e.pointerId);
+      });
+      svg.addEventListener("pointermove",function(e){
+        if(!pointers[e.pointerId])return;
+        var prev=pointers[e.pointerId];
+        pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+        var ids=Object.keys(pointers);
+        if(ids.length===1){
+          var dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+          if(Math.abs(dx)+Math.abs(dy)>2)dragMoved=true;
+          if(dragMoved){userMoved=true;view.x+=dx;view.y+=dy;setView(view);}
+        }else if(ids.length===2){
+          dragMoved=true;userMoved=true;
+          var a=pointers[ids[0]],b=pointers[ids[1]];
+          var d=Math.hypot(a.x-b.x,a.y-b.y);
+          if(lastPinch>0){
+            var r=stage.getBoundingClientRect();
+            zoomAt((a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top,d/lastPinch);
+          }
+          lastPinch=d;
+        }
+      });
+      function endPointer(e){
+        var wasDrag=dragMoved;
+        delete pointers[e.pointerId];lastPinch=0;
+        if(e.type==="pointerup"&&!wasDrag&&e.target===svg)closePanel();
+        setTimeout(function(){dragMoved=false;},0);
+      }
+      svg.addEventListener("pointerup",endPointer);
+      svg.addEventListener("pointercancel",endPointer);
+      function zoomAt(px,py,factor){
+        var k=Math.min(3.2,Math.max(0.12,view.k*factor));
+        var s=k/view.k;
+        view={k:k,x:px-(px-view.x)*s,y:py-(py-view.y)*s};
+        setView(view);
+      }
+      svg.addEventListener("wheel",function(e){
+        e.preventDefault();userMoved=true;
+        var r=stage.getBoundingClientRect();
+        zoomAt(e.clientX-r.left,e.clientY-r.top,e.deltaY<0?1.09:0.92);
+      },{passive:false});
+      document.getElementById("sys-zoomin").addEventListener("click",function(){
+        var r=stage.getBoundingClientRect();zoomAt(r.width/2,r.height/2,1.3);});
+      document.getElementById("sys-zoomout").addEventListener("click",function(){
+        var r=stage.getBoundingClientRect();zoomAt(r.width/2,r.height/2,0.77);});
+      document.getElementById("sys-fit").addEventListener("click",function(){setFilter(null);fitAll(true);});
+      document.addEventListener("keydown",function(e){if(e.key==="Escape")closePanel();});
+      window.addEventListener("resize",function(){if(!userMoved)fitAll(false);});
+      fitAll(false);refreshDim();
+    })();
+    </script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d3d9c0c884e4b5b827d30970f4bb08a"}'></script><!-- End Cloudflare Web Analytics -->
+  </body>
+</html>
