@@ -67,6 +67,16 @@
     },
     {
       "date": "2026-12-21",
+      "company": "OpenAI",
+      "headline": "OpenAI says GPT-Ada built two playable games in two weeks, including an original Unreal Engine title from scratch",
+      "summary": "OpenAI used GPT-Ada, the first model available through its invite-only Voyager early-access program, to build two games in two weeks. With filmmakers at Native Foreign and Amersia, it turned footage and concept art from the upcoming animated film CRITTERZ into a playable game, recreating the island and main character Skye in Unreal Engine; after the team plotted a mission on a 3D map, the model turned it into a playable quest within an hour. A small OpenAI team also built Bite Size Town from scratch in Unreal Engine 5.9, drawing on guidance from Epic Games specialists, testing dozens of prototypes and creating roughly 600 destructible objects. Epic COO Daniel Vogel said: \"Game development will never be the same.\"",
+      "key_number": "Two playable games in two weeks; a mapped CRITTERZ mission became playable in one hour, and an asset OpenAI says might take an artist a week was created and animated in four hours.",
+      "not_saying": "Both games are research previews and OpenAI warns performance may vary; GPT-Ada is available only to selected Voyager partners, with studios asked to register interest and no public access, pricing or release date — and no independent studio has yet shipped a commercial game built with it.",
+      "source_url": "https://openai.com/index/next-generation-game-development/",
+      "briefing_url": "posts/2026-12-22-house-chip-export-controls.html"
+    },
+    {
+      "date": "2026-12-21",
       "company": "Anthropic",
       "headline": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 at unchanged prices, with Sonnet now the free-plan default",
       "summary": "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on all platforms, including AWS, Google Cloud and Microsoft Foundry, at the same per-token prices as their predecessors. Opus 5.6 scores 65 on the AA Intelligence Index v5.1 and 57.6% on FrontierCode 2.0 Main, ahead of GPT-6.3 Astra's 61 and 44.1% in Anthropic's table, with particular gains in vision and spatial work; Sonnet 5.6 becomes the default model on the Free plan. Both ship with stronger safeguards covering biology, cybersecurity, cryptography and, for Opus, LLM pretraining research, which can redirect requests to earlier models.",
