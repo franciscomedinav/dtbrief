@@ -56,6 +56,16 @@
   ],
   "entries": [
     {
+      "date": "2026-12-22",
+      "company": "Google",
+      "headline": "Google DeepMind's security oversight agent cuts successful prompt injections by nearly 3x in third-party testing",
+      "summary": "Google DeepMind shared an early assessment of its built-in security oversight agent, an active defense that inspects an autonomous agent's actions before they run, pairing rule-based code and Google security tools with selective AI reasoning. It already protects tens of millions of live internal developer actions at Google, and an initial rollout has begun for individuals in Google Antigravity's Auto mode and for code execution in the Gemini app. In Gray Swan AI evaluations on an agent using Gemini 3.8 Flash, adding it to existing safeguards cut successful prompt injection attacks by nearly 3x, while nearly 99% of actions across Google's live internal workflows passed without interruption.",
+      "key_number": "Nearly 3x fewer successful prompt injections in Gray Swan testing; nearly 99% of live internal actions pass uninterrupted.",
+      "not_saying": "Google calls this an early assessment of one layer in a broader defense stack — no single safeguard stops every attack, it says — and the external rollout is only initial, starting with key actions like running commands and accessing web links.",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+      "briefing_url": null
+    },
+    {
       "date": "2026-12-21",
       "company": "Anthropic",
       "headline": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 at unchanged prices, with Sonnet now the free-plan default",
