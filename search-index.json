@@ -1,5 +1,25 @@
 [
   {
+    "title": "China Weighs Broad Rare Earth Export Curbs, Including a Possible Ban, in Retaliation for the US Chip Bill.",
+    "excerpt": "Washington tightened the screws on China’s chips. Beijing is now deciding whether to tighten the screws on everyone else’s magnets — the rare earth metals inside much advanced machinery. It has not decided yet.",
+    "date": "December 23, 2026",
+    "date_iso": "2026-12-23",
+    "episode": 68,
+    "spotify": null,
+    "url": "posts/2026-12-23-china-rare-earth-chip-bill.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Rare Earths, Explained: The Metals Inside the Magnets",
+    "excerpt": "They are not really rare, and they are not really earth. Rare earths are 17 metals whose magnets sit inside motors, chipmaking machines and defense gear — and one country refines almost all of them.",
+    "date": "December 23, 2026",
+    "date_iso": "2026-12-23",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-23-rare-earths-explained.html",
+    "type": "Lesson"
+  },
+  {
     "title": "House Passes AI Chip Export Controls 331 to 0, Sending the Bill to President Trump.",
     "excerpt": "Not one member of either chamber voted against it. The bill gives Congress power over advanced chip exports, orders chip tracking, and presses allies on chipmaking equipment — now it needs the president’s signature.",
     "date": "December 22, 2026",
@@ -48,6 +68,36 @@
     "spotify": null,
     "url": "takes/2026-12-21-chatgpt-question-costs.html",
     "type": "Editor's Take"
+  },
+  {
+    "title": "Anthropic: Anthropic launches Claude Opus 5.6 and Sonnet 5.6 at unchanged prices, with Sonnet now the free-plan default",
+    "excerpt": "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on all platforms, including AWS, Google Cloud and Microsoft Foundry, at the same per-token prices as their predecessors. Opus 5.6 scores 65 on the AA Intelligence Index v5.1 and 57.6% on FrontierCode 2.0 Main, ahead of GPT-6.3 Astra's 61 and 44.1% in Anthropic's table, with particular gains in vision and spatial work; Sonnet 5.6 becomes the ",
+    "date": "December 21, 2026",
+    "date_iso": "2026-12-21",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Meta: Meta launches Muse Network, letting people's Muse agents coordinate plans with each other",
+    "excerpt": "Meta introduced Muse Network, which connects a user's Muse with the Muses of trusted people — partner, family, friends, colleagues — so the agents can compare calendars, relay information and handle plan, reminder and follow-up back-and-forth in the background. Each person keeps their own Muse, preferences and context, connections start by invite from the Muse app's Network tab, and the agents com",
+    "date": "December 21, 2026",
+    "date_iso": "2026-12-21",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Stripe: Stripe's Bridge gets final OCC approval to operate as a federally chartered national trust bank",
+    "excerpt": "Stripe announced that Bridge National Trust Bank, a new entity and subsidiary of its Bridge unit, received final approval to operate as a federally chartered national trust bank under OCC supervision. The bank will offer U.S. dollar-backed stablecoin issuance and custodial wallets for stablecoins, and let eligible developers and their customers buy, sell and convert between fiat and supported stab",
+    "date": "December 21, 2026",
+    "date_iso": "2026-12-21",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
   },
   {
     "title": "OpenAI: OpenAI launches Voyager, a partner-only program built around GPT-Ada, its chip-design and robotics model",
@@ -1970,6 +2020,16 @@
     "type": "Glossary"
   },
   {
+    "title": "Export licence",
+    "excerpt": "Government permission required before a controlled material can be shipped abroad; delay or denial is itself a form of control.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "Export license",
     "excerpt": "Government permission to ship a controlled item to a particular buyer or destination. No license, no legal shipment.",
     "date": "",
@@ -2102,6 +2162,16 @@
   {
     "title": "HBM",
     "excerpt": "High-bandwidth memory: fast memory stacked right next to the chip, so the processor spends less time waiting for data. Trainium3 carries 144 GB of it.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Heavy rare earths",
+    "excerpt": "The scarcer half of the group, including dysprosium and terbium, added to magnets so they keep working at high temperatures.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -2590,6 +2660,16 @@
     "type": "Glossary"
   },
   {
+    "title": "Permanent magnet",
+    "excerpt": "A magnet that keeps its magnetism without power. The strongest kind uses neodymium and iron, with boron and small rare earth additives.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "Persistent mode",
     "excerpt": "Astra's new setting that lets one request run for hours, often more than a day, testing its own assumptions.",
     "date": "",
@@ -2760,6 +2840,16 @@
     "type": "Glossary"
   },
   {
+    "title": "Rare Earths",
+    "excerpt": "A group of 17 chemically similar metallic elements, plentiful in the crust but rarely concentrated enough to mine economically and hard to separate.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "ReAct loop",
     "excerpt": "Reason, act, observe, repeat — the pattern underneath almost every agent.",
     "date": "",
@@ -2772,6 +2862,16 @@
   {
     "title": "Recursive self-improvement",
     "excerpt": "An AI system improving itself automatically, without human guidance — one of the trends Smith's warning sits alongside.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Refining",
+    "excerpt": "Turning separated rare earth oxides into metals and alloys factories can use. China held 91 percent of this for magnet rare earths in 2024.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -2812,6 +2912,16 @@
   {
     "title": "Sandbox",
     "excerpt": "An isolated virtual desktop where an agent can act without touching your real files or credentials.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Separation",
+    "excerpt": "The chemical step that splits mixed rare earth ore into individual elements — the technical core of processing.",
     "date": "",
     "date_iso": "",
     "episode": null,

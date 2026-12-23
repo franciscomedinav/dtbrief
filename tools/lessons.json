@@ -1,5 +1,47 @@
 [
   {
+    "date": "2026-12-23",
+    "date_long": "December 23, 2026",
+    "slug": "2026-12-23-rare-earths-explained",
+    "title": "Rare Earths, Explained: The Metals Inside the Magnets",
+    "deck_short": "Seventeen metals, the magnets inside advanced machinery, and the refining bottleneck one country controls.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "A glowing cyan and yellow horseshoe magnet pulling metallic mineral crystals and gears toward it, between a chipmaking machine and an electric motor",
+      "caption": "Rare earths earn their power in magnets: tiny amounts of these metals make the strongest permanent magnets, and those magnets sit inside advanced machinery.",
+      "index_alt": "A glowing magnet pulling mineral crystals toward it",
+      "index_caption": "Today&rsquo;s lesson: rare earths &mdash; the metals inside the magnets.",
+      "src": "assets/rare-earths-hero.webp?v=20261223-1"
+    },
+    "topic": "Chips & Hardware",
+    "terms": [
+      {
+        "term": "Rare earths",
+        "def": "A group of 17 chemically similar metallic elements, plentiful in the crust but rarely concentrated enough to mine economically and hard to separate."
+      },
+      {
+        "term": "Permanent magnet",
+        "def": "A magnet that keeps its magnetism without power. The strongest kind uses neodymium and iron, with boron and small rare earth additives."
+      },
+      {
+        "term": "Separation",
+        "def": "The chemical step that splits mixed rare earth ore into individual elements \u2014 the technical core of processing."
+      },
+      {
+        "term": "Refining",
+        "def": "Turning separated rare earth oxides into metals and alloys factories can use. China held 91 percent of this for magnet rare earths in 2024."
+      },
+      {
+        "term": "Export licence",
+        "def": "Government permission required before a controlled material can be shipped abroad; delay or denial is itself a form of control."
+      },
+      {
+        "term": "Heavy rare earths",
+        "def": "The scarcer half of the group, including dysprosium and terbium, added to magnets so they keep working at high temperatures."
+      }
+    ]
+  },
+  {
     "date": "2026-12-22",
     "date_long": "December 22, 2026",
     "slug": "2026-12-22-agent-standards-explained",

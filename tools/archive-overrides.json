@@ -129,7 +129,8 @@
   "devops.com": "DevOps.com",
   "tradingview.com": "TradingView",
   "businesswire.com": "Business Wire",
-  "arcticwolf.com": "Arctic Wolf"
+  "arcticwolf.com": "Arctic Wolf",
+  "news.sap.com": "SAP News Center"
  },
  "url_replacements": {
   "2026-11-06": {

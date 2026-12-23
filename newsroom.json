@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-22T13:31:19+00:00",
- "latest_run": "2026-12-22-daily",
+ "generated_at": "2026-12-23T10:12:29+00:00",
+ "latest_run": "2026-12-23-daily",
  "today": {
   "date": "2026-12-22",
   "ep": 67,
@@ -19,53 +19,116 @@
   {
    "agent": "Scout",
    "state": "done",
-   "last": "Overnight scan complete \u2014 10 stories picked, House chip controls lead",
-   "ts": "2026-12-22T09:57:09+00:00"
+   "last": "Overnight scan complete \u2014 10 stories picked, China rare earth curbs lead",
+   "ts": "2026-12-23T10:12:29+00:00"
   },
   {
    "agent": "Editor",
    "state": "done",
-   "last": "Briefing written \u2014 10 stories, chip controls Story 1",
-   "ts": "2026-12-22T09:57:09+00:00"
+   "last": "Briefing written \u2014 10 stories, rare earth counterpunch Story 1",
+   "ts": "2026-12-23T10:12:29+00:00"
   },
   {
    "agent": "Writer",
    "state": "done",
-   "last": "Script written \u2014 1,694 words for Melody",
-   "ts": "2026-12-22T09:58:04+00:00"
+   "last": "Script written \u2014 1,627 words for Melody",
+   "ts": "2026-12-23T10:12:29+00:00"
   },
   {
    "agent": "Anchor",
    "state": "done",
-   "last": "Narration recorded \u2014 11:44, Melody",
-   "ts": "2026-12-22T09:59:25+00:00"
+   "last": "Narration recorded by Melody",
+   "ts": "2026-12-23T10:12:29+00:00"
   },
   {
    "agent": "QC",
    "state": "done",
-   "last": "Duration check passed \u2014 704s vs 687s expected (+2.5%), clean run, no repairs",
-   "ts": "2026-12-22T09:59:54+00:00"
+   "last": "Duration check passed \u2014 10:49 against 11:00 expected",
+   "ts": "2026-12-23T10:12:29+00:00"
   },
   {
    "agent": "Mixer",
    "state": "done",
    "last": "Music bed ducked, mastered to -16 LUFS",
-   "ts": "2026-12-22T09:59:54+00:00"
+   "ts": "2026-12-23T10:12:29+00:00"
   },
   {
    "agent": "Publisher",
    "state": "done",
-   "last": "Ep. 67 live on Spotify at 5:04 AM",
-   "ts": "2026-12-22T10:00:18+00:00"
+   "last": "Ep. 68 live on Spotify at 5:03 AM",
+   "ts": "2026-12-23T10:12:29+00:00"
   },
   {
    "agent": "Teacher",
    "state": "done",
-   "last": "Lesson 31 Agent Standards live; homepage + post live",
-   "ts": "2026-12-22T10:06:15+00:00"
+   "last": "Lesson 32 Rare Earths built; post and homepage ready",
+   "ts": "2026-12-23T10:12:29+00:00"
   }
  ],
  "stream": [
+  {
+   "ts": "2026-12-23T10:12:29+00:00",
+   "run": "2026-12-23-daily",
+   "agent": "Teacher",
+   "event": "done",
+   "summary": "Lesson 32 Rare Earths built; post and homepage ready",
+   "links": {
+    "post": "https://dtbrief.com/posts/2026-12-23-china-rare-earth-chip-bill.html",
+    "lesson": "https://dtbrief.com/learn/2026-12-23-rare-earths-explained.html"
+   }
+  },
+  {
+   "ts": "2026-12-23T10:12:29+00:00",
+   "run": "2026-12-23-daily",
+   "agent": "Publisher",
+   "event": "done",
+   "summary": "Ep. 68 live on Spotify at 5:03 AM",
+   "links": {
+    "spotify": "https://open.spotify.com/episode/2lhC3GOManGz4iMAooxDk7"
+   }
+  },
+  {
+   "ts": "2026-12-23T10:12:29+00:00",
+   "run": "2026-12-23-daily",
+   "agent": "Mixer",
+   "event": "done",
+   "summary": "Music bed ducked, mastered to -16 LUFS"
+  },
+  {
+   "ts": "2026-12-23T10:12:29+00:00",
+   "run": "2026-12-23-daily",
+   "agent": "QC",
+   "event": "done",
+   "summary": "Duration check passed \u2014 10:49 against 11:00 expected"
+  },
+  {
+   "ts": "2026-12-23T10:12:29+00:00",
+   "run": "2026-12-23-daily",
+   "agent": "Anchor",
+   "event": "done",
+   "summary": "Narration recorded by Melody"
+  },
+  {
+   "ts": "2026-12-23T10:12:29+00:00",
+   "run": "2026-12-23-daily",
+   "agent": "Writer",
+   "event": "done",
+   "summary": "Script written \u2014 1,627 words for Melody"
+  },
+  {
+   "ts": "2026-12-23T10:12:29+00:00",
+   "run": "2026-12-23-daily",
+   "agent": "Editor",
+   "event": "done",
+   "summary": "Briefing written \u2014 10 stories, rare earth counterpunch Story 1"
+  },
+  {
+   "ts": "2026-12-23T10:12:29+00:00",
+   "run": "2026-12-23-daily",
+   "agent": "Scout",
+   "event": "done",
+   "summary": "Overnight scan complete \u2014 10 stories picked, China rare earth curbs lead"
+  },
   {
    "ts": "2026-12-22T10:06:15+00:00",
    "run": "2026-12-22-daily",
@@ -349,78 +412,6 @@
    "summary": "Lesson 12 published \u2014 Quantum Computing, Explained",
    "links": {
     "lesson": "https://dtbrief.com/learn/2026-11-25-quantum-computing-explained.html"
-   }
-  },
-  {
-   "ts": "2026-11-25T05:08:00-05:00",
-   "run": "2026-11-25-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 44 live on Spotify at 5:08 AM \u2014 blog post published",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/4PMwXRbNQ00s2A7UpLE56T",
-    "post": "https://dtbrief.com/posts/2026-11-25-huawei-guilty-verdict.html"
-   }
-  },
-  {
-   "ts": "2026-11-25T05:07:30-05:00",
-   "run": "2026-11-25-daily",
-   "agent": "Mixer",
-   "event": "done",
-   "summary": "Music bed ducked, mastered to -16 LUFS"
-  },
-  {
-   "ts": "2026-11-25T05:07:00-05:00",
-   "run": "2026-11-25-daily",
-   "agent": "QC",
-   "event": "done",
-   "summary": "Duration check +5.2% (limit \u00b115%) \u2014 transcript aligned, PASS",
-   "links": {
-    "qc_dev": 5.2
-   }
-  },
-  {
-   "ts": "2026-11-25T05:06:00-05:00",
-   "run": "2026-11-25-daily",
-   "agent": "Anchor",
-   "event": "done",
-   "summary": "Melody recorded the narration \u2014 10:39",
-   "links": {
-    "duration_s": 639.2
-   }
-  },
-  {
-   "ts": "2026-11-25T05:05:00-05:00",
-   "run": "2026-11-25-daily",
-   "agent": "Writer",
-   "event": "done",
-   "summary": "Script written \u2014 1,772 words, spoken form",
-   "links": {
-    "words": 1772
-   }
-  },
-  {
-   "ts": "2026-11-25T05:03:00-05:00",
-   "run": "2026-11-25-daily",
-   "agent": "Editor",
-   "event": "done",
-   "summary": "Picked the top 10 \u2014 Huawei guilty verdict is the top story"
-  },
-  {
-   "ts": "2026-11-25T05:01:00-05:00",
-   "run": "2026-11-25-daily",
-   "agent": "Scout",
-   "event": "done",
-   "summary": "Scanned overnight major outlets \u2014 10 stories found"
-  },
-  {
-   "ts": "2026-11-25T07:00:00-05:00",
-   "run": "2026-11-25-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 44 published \u2014 Huawei's guilty verdict, Nvidia's fading rally & Dell's record quarter",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/4PMwXRbNQ00s2A7UpLE56T"
    }
   }
  ],
