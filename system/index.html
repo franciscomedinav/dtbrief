@@ -84,6 +84,7 @@
       .sys-btn.ghost{background:transparent;border:1px solid rgba(120,160,255,.3);color:#EDF1F8}
       a.sys-btn{text-decoration:none;display:inline-block}
       .sys-node{cursor:pointer;outline:none}
+      .sys-hit{fill:#ffffff;fill-opacity:0;pointer-events:all}
       .sys-node:focus .core{stroke:#fff;stroke-width:2.5}
       .sys-label{font-family:"IBM Plex Sans",sans-serif;font-weight:600;fill:#EDF1F8;paint-order:stroke;stroke:#0A0F1E;stroke-width:3.5px;text-anchor:middle;pointer-events:none;transition:opacity .25s}
       .sys-sublabel{font-family:"IBM Plex Mono",monospace;fill:#9AA7C7;paint-order:stroke;stroke:#0A0F1E;stroke-width:3px;text-anchor:middle;pointer-events:none;transition:opacity .25s}
@@ -540,6 +541,7 @@
           nodes.push(node);
         });
       });
+      nodes.forEach(function(n){n.bx=n.x;n.by=n.y;});
       document.getElementById("sys-count").textContent=nodes.length+" nodes";
       // label de-overlap (simple iterative push-apart on label anchors)
       var labels=nodes.filter(function(n){return n.kind!=="center";}).map(function(n){
@@ -573,15 +575,15 @@
         var hub=h._node;
         var p=el("path",{d:curve(CX,CY,hub.x,hub.y),fill:"none",stroke:h.color,"stroke-width":2.6,opacity:.75,"class":"sys-flow"},lineLayer);
         p.style.animationDuration=(1.2+((hi*37)%16)/10)+"s";
-        lines.push({el:p,branch:h.id,base:.75});
+        lines.push({el:p,branch:h.id,base:.75,from:center,to:hub});
         var pulse=el("circle",{r:3.4,fill:h.color,opacity:.95},pulseLayer);
         var am=el("animateMotion",{dur:(3.4+hi*0.55)+"s",begin:(hi*0.7)+"s",repeatCount:"indefinite",
           path:"M"+CX+","+CY+" L"+hub.x+","+hub.y},pulse);
-        lines.push({el:pulse,branch:h.id,base:.95});
+        lines.push({el:pulse,branch:h.id,base:.95,from:center,to:hub,pulse:am});
         nodes.filter(function(n){return n.kind==="child"&&n.branch===h.id;}).forEach(function(c,ci){
           var cp=el("path",{d:curve(hub.x,hub.y,c.x,c.y),fill:"none",stroke:h.color,"stroke-width":1.3,opacity:.45,"class":"sys-flow"},lineLayer);
           cp.style.animationDuration=(1.2+(((hi+1)*(ci+3)*29)%16)/10)+"s";
-          lines.push({el:cp,branch:h.id,base:.45,child:c});
+          lines.push({el:cp,branch:h.id,base:.45,child:c,from:hub,to:c});
           c._line=cp;
         });
       });
@@ -597,6 +599,12 @@
       nodes.forEach(function(n){
         var g=el("g",{"class":"sys-node",tabindex:"0",role:"button","aria-label":n.label},nodeLayer);
         n._g=g;
+        /* Generous invisible hit area covering core + label. pointer-events:all
+           makes it hit-testable in real browsers regardless of paint, and the
+           tap handlers below sit directly on this group, so any painted child
+           (core, glow, ring) bubbles its pointer events here. No
+           elementFromPoint guessing. */
+        el("ellipse",{cx:n.x,cy:n.y+16,rx:Math.max(58,n.r+26),ry:n.r+36,"class":"sys-hit"},g);
         el("circle",{cx:n.x,cy:n.y,r:n.r*2.1,fill:n.color,opacity:.14,filter:"url(#sys-blur)"},g);
         if(n.kind==="hub"){
           var ring=el("circle",{cx:n.x,cy:n.y,r:n.r+7,fill:"none",stroke:n.color,"stroke-width":1.2,opacity:.55,"class":"sys-flow"},g);
@@ -626,6 +634,25 @@
         st.textContent=n.sub;
         n._label=lt;n._sub=st;n._ly=ly;n._fs=fs;
         g.dataset.label=n.label;
+        var downInfo=null;
+        g.addEventListener("pointerdown",function(ev){
+          downInfo={id:ev.pointerId,x:ev.clientX,y:ev.clientY,t:Date.now()};
+        });
+        g.addEventListener("pointerup",function(ev){
+          if(!downInfo||downInfo.id!==ev.pointerId)return;
+          var moved=Math.hypot(ev.clientX-downInfo.x,ev.clientY-downInfo.y);
+          var dt=Date.now()-downInfo.t;downInfo=null;
+          if(moved>10||dt>700)return;               /* drag or long press */
+          if(Object.keys(pointers).length>1)return; /* pinch, not a tap */
+          ev.stopPropagation();
+          /* svg endPointer will not run now, so clean up its tracking here;
+             otherwise the stale pointer makes the next tap look like a pinch. */
+          delete pointers[ev.pointerId];downAt=null;lastPinch=0;
+          setTimeout(function(){dragMoved=false;},0);
+          lastTapNode=n;lastTapAt=Date.now();
+          tapNode(n);
+        });
+        g.addEventListener("pointercancel",function(){downInfo=null;});
         g.addEventListener("click",function(ev){if(dragMoved)return;ev.stopPropagation();if(lastTapNode===n&&Date.now()-lastTapAt<600)return;tapNode(n);});
         g.addEventListener("keydown",function(ev){
           if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tapNode(n);}
@@ -676,21 +703,47 @@
           }
         });
       }
-      var bounds=(function(){
+      function computeBounds(){
         var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
         nodes.forEach(function(n){
           x0=Math.min(x0,n.x-n.r-95);x1=Math.max(x1,n.x+n.r+95);
           y0=Math.min(y0,n.y-n.r-30);y1=Math.max(y1,n.y+n.r+78);
         });
         return {x0:x0,y0:y0,w:x1-x0,h:y1-y0};
-      })();
+      }
+      var bounds=computeBounds();
+      var baseBounds={w:bounds.w,h:bounds.h};
+      var baseAspect=bounds.w/bounds.h;
+      /* The base layout is near-square (aspect ~1.08) but the card is wide
+         and short on desktop, so a plain fit height-binds and leaves half
+         the card empty. Instead, spread node CENTERS horizontally (or
+         vertically on tall/narrow screens) to match the card aspect.
+         Circles stay circles; only positions move, via a translate on each
+         node group and recomputed connector paths. */
+      function relayout(sx,sy){
+        nodes.forEach(function(n){
+          n.x=CX+(n.bx-CX)*sx;n.y=CY+(n.by-CY)*sy;
+          n._g.setAttribute("transform","translate("+(n.x-n.bx)+","+(n.y-n.by)+")");
+        });
+        lines.forEach(function(l){
+          if(l.pulse)l.pulse.setAttribute("path","M"+l.from.x+","+l.from.y+" L"+l.to.x+","+l.to.y);
+          else l.el.setAttribute("d",curve(l.from.x,l.from.y,l.to.x,l.to.y));
+        });
+        bounds=computeBounds();
+      }
       function fitAll(animate){
         var r=stage.getBoundingClientRect();
         var chipsBottom=chipsEl.getBoundingClientRect().bottom-r.top;
-        var topPad=Math.max(120,Math.min(chipsBottom+14,r.height*0.42));
-        var k=Math.min(r.width/bounds.w,(r.height-topPad-16)/bounds.h);
+        var topPad=Math.max(120,Math.min(chipsBottom+12,r.height*0.42));
+        var availW=r.width-24,availH=r.height-topPad-14;
+        var target=availW/availH,ratio=target/baseAspect;
+        /* Solve spread exactly: bounds padding (190 wide, 108 tall) does
+           not scale with node centers, so plain ratio undershoots. */
+        if(ratio>1)relayout(Math.min((target*baseBounds.h-190)/(baseBounds.w-190),2.3),1);
+        else relayout(1,Math.max(1,Math.min(((baseBounds.w/target)-108)/(baseBounds.h-108),1.8)));
+        var k=Math.min(availW/bounds.w,availH/bounds.h);
         view={k:k,x:(r.width-bounds.w*k)/2-bounds.x0*k,
-              y:topPad+((r.height-topPad-16)-bounds.h*k)/2-bounds.y0*k};
+              y:topPad+(availH-bounds.h*k)/2-bounds.y0*k};
         applyView(animate);
       }
       function centerOn(n,minK){
@@ -810,12 +863,13 @@
       function endPointer(e){
         var wasDrag=dragMoved;
         delete pointers[e.pointerId];lastPinch=0;downAt=null;
+        /* Node taps are handled on the node groups themselves and stop
+           propagation, so reaching here on pointerup means empty map
+           (or a connector line): close the panel. */
         if(e.type==="pointerup"&&!wasDrag){
-          var hit=document.elementFromPoint(e.clientX,e.clientY);
-          var g=hit&&hit.closest?hit.closest(".sys-node"):null;
-          var n=g?nodes.filter(function(m){return m._g===g;})[0]:null;
-          if(n){lastTapNode=n;lastTapAt=Date.now();tapNode(n);}
-          else if(hit===svg||(hit&&svg.contains(hit)))closePanel();
+          var t=e.target;
+          var onNode=t&&t.closest?t.closest(".sys-node"):null;
+          if(!onNode)closePanel();
         }
         setTimeout(function(){dragMoved=false;},0);
       }
