@@ -207,8 +207,8 @@ def head(data):
       rel="stylesheet"
     />
   <script>(function(){{try{{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261221-5" />
-    <script src="/assets/v3.js?v=20261221-5" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261222-2" />
+    <script src="/assets/v3.js?v=20261222-2" defer></script>
   </head>"""
 
 
