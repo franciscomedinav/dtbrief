@@ -1,6 +1,35 @@
 {
   "items": [
     {
+      "date": "2026-12-24",
+      "date_label": "Thursday, December 24, 2026",
+      "time_label": "10:20 AM ET",
+      "headline": "Dutch court orders Meta to halt smart glasses sales in the Netherlands",
+      "summary": "An Amsterdam court ordered Meta on Thursday to immediately halt sales of its smart glasses in the Netherlands, ruling the camera-equipped devices pose an unacceptable threat to privacy by enabling widespread covert filming, Reuters reported. The court also barred Meta from processing recordings of people in the Netherlands or using them to train AI models, with penalties of 100,000 euros a day from January 18; Meta told TechCrunch it will appeal.",
+      "live": true,
+      "links": [
+        {
+          "href": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
+          "label": "Reuters report"
+        },
+        {
+          "href": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
+          "label": "TechCrunch coverage"
+        },
+        {
+          "href": "breaking/",
+          "label": "Past breaking news",
+          "site": true
+        }
+      ],
+      "post": "breaking/2026-12-24-dutch-court-orders-meta-halt-smart-glasses.html",
+      "body": [
+        "An Amsterdam court ordered Meta on Thursday to immediately halt sales of its smart glasses in the Netherlands, ruling that the devices pose an unacceptable threat to privacy by enabling widespread covert filming, Reuters reported. The interim ruling is limited to the Netherlands, but Reuters describes it as one of the world's most far-reaching restrictions yet on camera-equipped smart glasses.",
+        "The Amsterdam District Court also barred Meta from processing recordings of people living in the Netherlands or using them to train artificial intelligence models. Meta faces penalties of 100,000 euros per day, capped at 10 million euros, for non-compliance starting January 18. The court said the glasses' discreet design and an insufficiently reliable recording light make it easier to film people without their knowledge, and it rejected Meta's argument that users alone should bear responsibility for misuse.",
+        "The case was brought by Dutch consumer association Consumentenbond and rights groups Offlimits and The Firewall. A Meta spokesperson told TechCrunch the ruling is based on an incorrect assessment and that the company will appeal. In plain English: a court has now said the product itself, not just the people misusing it, is the privacy problem — and that reasoning could encourage tougher enforcement of European privacy rules against Meta and its rivals."
+      ]
+    },
+    {
       "date": "2026-12-20",
       "date_label": "Sunday, December 20, 2026",
       "time_label": "3:35 PM ET",
