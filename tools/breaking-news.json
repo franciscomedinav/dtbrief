@@ -3,10 +3,39 @@
     {
       "date": "2026-12-24",
       "date_label": "Thursday, December 24, 2026",
+      "time_label": "1:15 PM ET",
+      "headline": "Trump says he will sign sweeping AI chip export controls, ruling out a veto",
+      "summary": "President Donald Trump told NBC News on Thursday that he will sign the sweeping AI chip export-control bill Congress passed unanimously, saying, \"I think it's a bill that can cause lots of problems but I'm going to sign it,\" and ruling out a veto, Reuters and CNN reported. He has not yet signed it, and China has threatened to retaliate, including with broad new rare earth export restrictions.",
+      "live": true,
+      "links": [
+        {
+          "href": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/",
+          "label": "Reuters report"
+        },
+        {
+          "href": "https://www.cnn.com/2026/12/24/politics/trump-chip-bill?cid=external-feeds_iluminar_meta",
+          "label": "CNN coverage"
+        },
+        {
+          "href": "breaking/",
+          "label": "Past breaking news",
+          "site": true
+        }
+      ],
+      "post": "breaking/2026-12-24-trump-says-will-sign-sweeping-ai-chip-export.html",
+      "body": [
+        "President Donald Trump told NBC News on Thursday that he will sign the sweeping AI chip export-control bill Congress passed unanimously, Reuters and CNN reported. \"I think it's a bill that can cause lots of problems but I'm going to sign it,\" Trump said by phone. \"I'm not going to do a veto.\" He has not yet signed the bill, and the White House did not immediately say when he would.",
+        "Once signed, the law will give Congress more power over advanced chip exports, require companies to track their chips to prevent smuggling, and press U.S. allies, including the Netherlands and Japan, to tighten restrictions on chipmaking equipment sold to China, Reuters reported. In plain English, Washington is writing the toughest AI chip controls into law, not leaving them as rules a president can quietly loosen.",
+        "The decision comes a day after the United States and China agreed to extend their trade truce by six months; a senior Trump administration official told Reuters that extension is narrowly focused and does not cover export controls. Beijing has threatened to retaliate, and Reuters reported Wednesday that China is considering broad new restrictions on rare earth exports, including a possible outright ban, if the legislation becomes law. What happens next is the signing itself, then Beijing's answer."
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "date_label": "Thursday, December 24, 2026",
       "time_label": "10:20 AM ET",
       "headline": "Dutch court orders Meta to halt smart glasses sales in the Netherlands",
       "summary": "An Amsterdam court ordered Meta on Thursday to immediately halt sales of its smart glasses in the Netherlands, ruling the camera-equipped devices pose an unacceptable threat to privacy by enabling widespread covert filming, Reuters reported. The court also barred Meta from processing recordings of people in the Netherlands or using them to train AI models, with penalties of 100,000 euros a day from January 18; Meta told TechCrunch it will appeal.",
-      "live": true,
+      "live": false,
       "links": [
         {
           "href": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
