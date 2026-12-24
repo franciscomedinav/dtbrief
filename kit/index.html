@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Daily Tech Briefing" href="https://dtbrief.com/feed.xml" />
+    <meta name="theme-color" content="#0A0F1E" />
+    <meta name="description" content="The DTBrief Agent Development Kit: five layers — Memory, Skills, Guardrails, Subagents, Distribution — behind one human editor running an AI newsroom, live every weekday by 7 AM ET." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Daily Tech Briefing" />
+    <meta property="og:title" content="The DTBrief Agent Development Kit — Daily Tech Briefing" />
+    <meta property="og:description" content="Memory + Skills + Guardrails + Subagents + Distribution. How one human editor runs an AI newsroom. Signal, not noise." />
+    <meta property="og:url" content="https://dtbrief.com/kit/" />
+    <link rel="canonical" href="https://dtbrief.com/kit/" />
+    <meta property="og:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>The DTBrief Agent Development Kit — Daily Tech Briefing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261222-2" />
+    <script src="/assets/v3.js?v=20261222-2" defer></script>
+    <style>
+      /* DTBrief Agent Development Kit — dark Signal Room, theme-following */
+      .kit{--k-bg:#070B18;--k-panel:#101830;--k-panel2:#141E3D;--k-line:rgba(120,160,255,.18);
+        --k-text:#EDF1F8;--k-dim:#C7D3E8;--k-faint:#9AA7C7;--k-signal:#00C2FF;
+        max-width:1280px;margin:0 auto;padding:26px 16px 8px;font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--k-text)}
+      html[data-theme="light"] .kit{--k-bg:#F5F5F7;--k-panel:#FFFFFF;--k-panel2:#F5F5F7;--k-line:#D2D2D7;
+        --k-text:#1D1D1F;--k-dim:#3A3A3C;--k-faint:#6E6E73;--k-signal:#0066CC}
+      .kit-hero{text-align:center;padding:26px 10px 8px;
+        background:radial-gradient(55% 90% at 50% 0%,rgba(0,194,255,.12),transparent 70%)}
+      html[data-theme="light"] .kit-hero{background:radial-gradient(55% 90% at 50% 0%,rgba(0,113,227,.08),transparent 70%)}
+      .kit-mark{display:inline-flex;gap:6px;align-items:center;margin-bottom:14px}
+      .kit-mark i{width:9px;height:9px;border-radius:50%;background:var(--k-signal);box-shadow:0 0 14px rgba(0,194,255,.8)}
+      .kit-mark i:nth-child(2){width:13px;height:13px}
+      .kit h1{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(1.7rem,4.6vw,2.9rem);line-height:1.12;margin:0;letter-spacing:-.01em}
+      .kit h1 .glow{color:var(--k-signal)}
+      .kit-sub{font-family:"IBM Plex Mono",monospace;font-size:clamp(11px,2.6vw,13.5px);letter-spacing:.1em;text-transform:uppercase;color:var(--k-faint);margin-top:14px}
+      .kit-credit{color:var(--k-dim);font-size:15.5px;margin-top:10px}
+      .kit-grid{display:grid;grid-template-columns:230px 1fr 230px;gap:16px;align-items:start;margin-top:30px}
+      .kit-side{background:var(--k-panel);border:1px solid var(--k-line);border-radius:18px;padding:20px 18px;position:sticky;top:16px}
+      .kit-side h2{font-family:"Sora",sans-serif;font-size:1.02rem;margin:0 0 6px}
+      .kit-side p{color:var(--k-faint);font-size:13.5px;line-height:1.6;margin:0 0 12px}
+      .kit-side ul{list-style:none;margin:0;padding:0}
+      .kit-side li{color:var(--k-dim);font-size:14px;padding:7px 0;border-top:1px solid var(--k-line)}
+      .kit-side li::before{content:"▸ ";color:var(--k-signal);font-weight:700}
+      .kit-layers{display:flex;flex-direction:column;gap:16px;min-width:0}
+      .kit-layer{background:linear-gradient(160deg,var(--k-panel2),var(--k-panel));border:1px solid var(--k-line);
+        border-left:4px solid var(--accent);border-radius:18px;padding:22px 22px 18px}
+      .kit-lhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+      .kit-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
+        background:var(--accent);color:#0A0F1E;font-family:"Sora",sans-serif;font-weight:800;font-size:15px;flex:none;align-self:center;
+        box-shadow:0 0 16px color-mix(in srgb,var(--accent) 55%,transparent)}
+      .kit-layer h2{font-family:"Sora",sans-serif;font-size:clamp(1.15rem,3vw,1.45rem);margin:0;letter-spacing:.01em}
+      .kit-role{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+      .kit-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
+      .kit-chip{border:1px solid var(--k-line);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;color:var(--k-dim);background:rgba(127,150,200,.07)}
+      .kit-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--k-dim)}
+      .kit-flow b{color:var(--k-text);font-weight:600}
+      .kit-flow .arr{color:var(--accent);font-weight:700}
+      .kit-callout{margin-top:16px;border:1.5px dashed color-mix(in srgb,var(--accent) 60%,transparent);border-radius:12px;
+        padding:11px 15px;font-size:14.5px;color:var(--k-text)}
+      .kit-callout::before{content:"✦ ";color:var(--accent)}
+      .kit details{margin-top:14px}
+      .kit summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--k-signal);padding:6px 0}
+      .kit details p{color:var(--k-faint);font-size:14.5px;line-height:1.65;margin:6px 0 2px}
+      .kit-flowbar{margin-top:26px;background:var(--k-panel);border:1px solid var(--k-line);border-radius:18px;
+        padding:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+      .kit-step{text-align:center;flex:1 1 120px}
+      .kit-step .ic{font-size:20px;display:block;margin-bottom:6px}
+      .kit-step b{font-family:"Sora",sans-serif;font-size:14px;display:block}
+      .kit-step span{color:var(--k-faint);font-size:12.5px}
+      .kit-flowbar .arr{color:var(--k-signal);font-weight:700;font-size:18px}
+      .kit-cta{margin-top:26px;text-align:center;padding:28px 18px;background:var(--k-panel);border:1px solid var(--k-line);border-radius:18px}
+      .kit-cta h2{font-family:"Sora",sans-serif;margin:0 0 8px;font-size:1.3rem}
+      .kit-cta p{color:var(--k-faint);margin:0 auto 18px;max-width:560px;line-height:1.65;font-size:15px}
+      .kit-btn{display:inline-block;border-radius:999px;padding:12px 22px;font-weight:700;font-size:14.5px;text-decoration:none;margin:4px}
+      .kit-btn.solid{background:var(--k-signal);color:#04121E}
+      html[data-theme="light"] .kit-btn.solid{color:#fff}
+      .kit-btn.ghost{border:1px solid var(--k-line);color:var(--k-text)}
+      @media (max-width:900px){
+        .kit-grid{grid-template-columns:1fr}
+        .kit-side{position:static;order:2}
+        .kit-layers{order:1}
+        .kit-flowbar .arr{display:none}
+        .kit-step{flex:1 1 40%}
+      }
+      @media (prefers-reduced-motion:reduce){.kit *{transition:none!important;animation:none!important}}
+    </style>
+  </head>
+  <body>
+<!-- site-topnav -->
+<style>
+  /* Signal Room masthead, inner pages (v3 fix pass, Dec 4, 2026): the
+     homepage masthead — tile + wordmark, tagline, date slot, Dark/Light
+     pill, mono nav rows — reusing the .sr-* rules in /assets/v3.css.
+     Only the inner-page container, the secondary section nav and the
+     Listen dropdown are styled here. Colors come from the --sr-*
+     variables in /assets/v3.css (dark values as fallbacks). */
+  .srm-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  /* CES 2027 strip (Dec 18, 2026): same .sr-statusbar band as the
+     homepage strip, inner row at the homepage strip's 1180px geometry so the band stays one line on desktop. */
+  .ces-strip-inner { max-width: 1180px; margin: 0 auto; padding: 9px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  @media (max-width: 620px) {
+    .ces-strip-inner { flex-wrap: nowrap; overflow-x: auto; gap: 10px; padding: 7px 16px; scrollbar-width: none; }
+    .ces-strip-inner::-webkit-scrollbar { display: none; }
+    .ces-strip-inner span, .ces-strip-inner a { white-space: nowrap; }
+  }
+  .srm-secnav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); }
+  .srm-secnav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); text-decoration: none; padding: 10px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .srm-secnav > a:hover, .sitehdr-listen-label:hover { color: var(--sr-signal, #00C2FF); }
+  .srm-secnav > a.active { color: var(--sr-signal, #00C2FF); border-bottom-color: var(--sr-signal, #00C2FF); }
+  .sitehdr-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF5A3C; margin-right: 6px; vertical-align: 2px; animation: sitehdr-pulse 1.6s ease-in-out infinite; }
+  @keyframes sitehdr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .sitehdr-dot { animation: none; } }
+  .sitehdr-listen { position: relative; display: inline-block; }
+  .sitehdr-listen-label { cursor: pointer; display: inline-block; }
+  .sitehdr-drop { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 12px; box-shadow: 0 10px 30px rgba(10, 15, 30, .14); padding: 8px; z-index: 60; }
+  .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  .sitehdr-drop a { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: var(--sr-air, #EDF1F8); text-decoration: none; padding: 9px 11px; border-radius: 8px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+  .sitehdr-drop a:hover { background: var(--sr-step-on-bg, rgba(0, 194, 255, .1)); color: var(--sr-signal, #00C2FF); }
+  @media (max-width: 620px) {
+    .srm-inner { padding: 0 16px; }
+    .sitehdr-drop { position: static; border: none; box-shadow: none; background: none; padding: 0 0 4px 16px; min-width: 0; }
+    .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  }
+</style>
+    <header class="sr-masthead">
+      <div class="srm-inner">
+      <div class="sr-mast-top">
+        <a class="sr-brand" href="../index.html" aria-label="Daily Tech Briefing home">
+          <span class="sr-brand-tile" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+          <span>
+            <span class="sr-brand-name">DT<span>Brief</span></span>
+            <span class="sr-brand-tag">Your daily dose of tech news — signal, not noise.</span>
+          </span>
+        </a>
+        <span class="dtb-mobile-actions"><button class="dtb-iconbtn sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="dtb-iconbtn dtb-burger" type="button" aria-expanded="false" aria-controls="dtb-menu" aria-label="Menu"><span aria-hidden="true">&#9776;</span></button></span>
+        <div class="sr-mast-right">
+          <div class="sr-mast-date"><strong>The Kit</strong><span>Five layers, one human editor</span></div>
+          <div class="sr-theme-toggle" role="group" aria-label="Color theme">
+            <button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button>
+            <button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button>
+          </div>
+        </div>
+      </div>
+      <nav class="dtb-nav" aria-label="Site"><a href="../index.html" class="dtb-navitem">Briefing</a><a href="../shows/" class="dtb-navitem">Shows</a><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Learn <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../learn/" class="dtb-drop-link">Learning Center</a><a href="../paths/" class="dtb-drop-link">Learning Paths</a><a href="../glossary/" class="dtb-drop-link">Glossary</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Editor&rsquo;s Take <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../takes/" class="dtb-drop-link">Editor&rsquo;s Take</a><a href="../leaders/" class="dtb-drop-link">The Leaders&rsquo; Desk</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Events <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../ces-2027/" class="dtb-drop-link">CES 2027</a><a href="../events/" class="dtb-drop-link">All events</a></span></span><a href="../newsroom/" class="dtb-navitem">Newsroom</a><button class="dtb-navitem sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><a class="dtb-subscribe" href="../subscribe/">Subscribe</a></nav>      <nav class="dtb-secondary" aria-label="More sections"><a href="../archive.html">Archive</a><a href="../from-the-source/">From the Source</a><a href="../breaking/">Breaking</a></nav>      <nav class="dtb-tabrow" aria-label="Main"><a href="../index.html" class="dtb-tab">Briefing</a><a href="../shows/" class="dtb-tab">Shows</a><a href="../learn/" class="dtb-tab">Learn</a><a href="../takes/" class="dtb-tab">Takes</a></nav>      <div class="dtb-menu" id="dtb-menu" hidden><div class="dtb-menu-group"><h3>Read</h3><a href="../from-the-source/" class="dtb-menu-link">From the Source</a><a href="../archive.html" class="dtb-menu-link">Archive</a><a href="../leaders/" class="dtb-menu-link">The Leaders&rsquo; Desk</a><a href="../breaking/" class="dtb-menu-link">Breaking</a></div><div class="dtb-menu-group"><h3>Explore</h3><a href="../events/" class="dtb-menu-link">Events</a><a href="../ces-2027/" class="dtb-menu-link">CES 2027</a><a href="../glossary/" class="dtb-menu-link">Glossary</a><a href="../paths/" class="dtb-menu-link">Learning Paths</a></div><div class="dtb-menu-group"><h3>About</h3><a href="../newsroom/" class="dtb-menu-link">Newsroom</a><a href="../standards.html" class="dtb-menu-link">How we pick stories</a><a href="../ethics.html" class="dtb-menu-link">Editor&rsquo;s Code of Ethics</a></div><div class="dtb-menu-group"><h3>Listen</h3><a class="dtb-menu-link" href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><a class="dtb-menu-link" href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a></div><div class="dtb-menu-group dtb-menu-theme"><h3>Theme</h3><div class="sr-theme-toggle" role="group" aria-label="Color theme"><button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button><button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button></div></div><a class="dtb-subscribe dtb-menu-sub" href="../subscribe/">Subscribe</a></div>
+      <div class="sr-searchrow sitehdr-searchrow" id="sitehdr-searchrow" hidden>
+        <div class="sr-searchinner">
+          <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search everything &mdash; try &ldquo;packaging&rdquo; or &ldquo;Anthropic&rdquo;" autocomplete="off" aria-label="Search the briefing" />
+          <p id="hdr-search-meta" class="sr-searchmeta" aria-live="polite"></p>
+          <div id="hdr-search-results" class="sr-search-results"></div>
+        </div>
+      </div>
+      </div>
+    </header>
+<script>
+    (function () {
+      var hdr = document.currentScript.previousElementSibling;
+      if (!hdr) return;
+      var PREFIX = "../";
+      var row = hdr.querySelector('.sitehdr-searchrow');
+      var toggles = hdr.querySelectorAll('.sitehdr-searchbtn');
+      var input = hdr.querySelector('#hdr-search');
+      var meta = hdr.querySelector('#hdr-search-meta');
+      var resultsBox = hdr.querySelector('#hdr-search-results');
+      var index = null, loaded = false, loading = false;
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function words(q) {
+        return q.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 0; });
+      }
+      function matches(item, ws) {
+        var hay = (item.title + ' ' + item.excerpt + ' ' + item.date + ' ' + (item.type||'')).toLowerCase();
+        return ws.every(function (w) { return hay.indexOf(w) !== -1; });
+      }
+      function render() {
+        var query = (input.value || '').trim();
+        if (!query) { resultsBox.innerHTML = ''; meta.textContent = ''; return; }
+        if (!loaded) { meta.textContent = 'Search is still loading\u2026'; return; }
+        var list = index.filter(function (item) { return matches(item, words(query)); });
+        meta.textContent = list.length + (list.length === 1 ? ' result' : ' results') +
+          ' for \u201c' + query + '\u201d';
+        var html = '';
+        list.forEach(function (item) {
+          html += '<a class="pcard" href="' + esc(PREFIX + item.url) + '">' +
+            '<span class="pkicker">' + esc(item.type || 'Top Story') + '</span>' +
+            '<h3>' + esc(item.title) + '</h3>' +
+            '<p>' + esc(item.excerpt) + '</p>' +
+            '<span class="meta">' + esc(item.date) + (item.episode ? ' &middot; Episode ' + esc(item.episode) : '') + '</span></a>';
+        });
+        resultsBox.innerHTML = html;
+      }
+      function loadIndex() {
+        if (loaded || loading) return;
+        loading = true;
+        fetch(PREFIX + 'search-index.json')
+          .then(function (r) { if (!r.ok) throw new Error('index HTTP ' + r.status); return r.json(); })
+          .then(function (data) { index = data; loaded = true; loading = false; render(); })
+          .catch(function () { loading = false; meta.textContent = 'Search is unavailable right now.'; });
+      }
+      function setOpen(show) {
+        row.hidden = !show;
+        toggles.forEach(function (t) {
+          t.setAttribute('aria-expanded', show ? 'true' : 'false');
+        });
+        if (show) { loadIndex(); input.focus(); }
+      }
+      toggles.forEach(function (t) {
+        t.addEventListener('click', function () { setOpen(row.hidden); });
+      });
+      input.addEventListener('input', function () { loadIndex(); render(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !row.hidden) setOpen(false);
+      });
+      document.addEventListener('click', function (e) {
+        if (!row.hidden && !hdr.contains(e.target)) setOpen(false);
+      });
+    })();
+    </script>
+<!-- ces-2027-strip -->
+<div class="sr-statusbar ces-2027-strip">
+  <div class="ces-strip-inner">
+    <span class="sr-live-dot" aria-hidden="true"></span>
+    <span>CES 2027 &middot; Jan 4&ndash;9</span>
+    <span class="sr-sep" aria-hidden="true">&middot;</span>
+    <a href="../ces-2027/"><span data-ces-label>Special coverage</span>: Media Days, the announcements that matter, plain English &mdash; credentialed media, covering online</a>
+  </div>
+</div>
+<script>(function(){var s=document.currentScript.previousElementSibling;if(!s)return;try{var d=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());if(d<'2026-12-17'||d>'2027-01-09'){s.remove();return;}if(d>='2027-01-04'){var l=s.querySelector('[data-ces-label]');if(l)l.textContent='Live coverage';}}catch(e){}})();</script>
+<!-- /ces-2027-strip -->
+<!-- /site-topnav -->
+    <main class="kit">
+      <div class="kit-hero">
+        <span class="kit-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h1>The DTBrief <span class="glow">Agent Development Kit</span></h1>
+        <div class="kit-sub">Memory + Skills + Guardrails + Subagents + Distribution</div>
+        <p class="kit-credit">Daily Tech Briefing · dtbrief.com · one human editor, an AI newsroom</p>
+      </div>
+      <div class="kit-grid">
+        <aside class="kit-side">
+          <h2>Connected Tools</h2>
+          <p>The kit doesn't work alone — it plugs into the platforms readers already use.</p>
+          <ul><li>GitHub Pages</li><li>Spotify</li><li>Buffer</li><li>Zoho Mail</li><li>Cloudflare</li><li>YouTube</li></ul>
+        </aside>
+        <div class="kit-layers">
+        <section class="kit-layer" style="--accent:#A8C256">
+          <div class="kit-lhead"><span class="kit-num">1</span><h2>MEMORY</h2><span class="kit-role">The Constitution Layer</span></div>
+          <div class="kit-chips"><span class="kit-chip">Code of ethics</span><span class="kit-chip">Plain-English rule</span><span class="kit-chip">Melody's locked tone</span><span class="kit-chip">Embargo discipline</span></div>
+          <div class="kit-flow"><b>Editor's rules</b> <span class="arr">→</span> always active <span class="arr">→</span> every story checked against them</div>
+          <div class="kit-callout">Always loaded. The editor's constitution.</div>
+          <details><summary>What this looks like</summary><p>The 5:00 AM run starts already knowing the rules: sources before claims, embargoes are trust, no invented facts, plain English or it doesn't ship. Nobody re-teaches the newsroom every morning — the constitution is simply always in the room.</p></details>
+        </section>
+        <section class="kit-layer" style="--accent:#2EC4B6">
+          <div class="kit-lhead"><span class="kit-num">2</span><h2>SKILLS</h2><span class="kit-role">The Knowledge Layer</span></div>
+          <div class="kit-chips"><span class="kit-chip">Daily briefing run</span><span class="kit-chip">Lesson builder</span><span class="kit-chip">CES coverage</span><span class="kit-chip">Video build</span></div>
+          <div class="kit-flow"><b>Task matches</b> <span class="arr">→</span> playbook opens <span class="arr">→</span> specialized work</div>
+          <div class="kit-callout">On demand, not always-on.</div>
+          <details><summary>What this looks like</summary><p>A weekday briefing, a lesson video and CES week are different crafts. Each has its own playbook that opens only when the task calls for it — so the system stays sharp at each job instead of carrying everything at once.</p></details>
+        </section>
+        <section class="kit-layer" style="--accent:#FF8C42">
+          <div class="kit-lhead"><span class="kit-num">3</span><h2>GUARDRAILS</h2><span class="kit-role">The Safety Layer</span></div>
+          <div class="kit-chips"><span class="kit-chip">Fact-check pass</span><span class="kit-chip">Stale-data guard</span><span class="kit-chip">Caption word-count check</span><span class="kit-chip">Embargo clock</span><span class="kit-chip">Approval gates</span></div>
+          <div class="kit-flow"><b>Check fires</b> <span class="arr">→</span> rule matches <span class="arr">→</span> publish — or hold</div>
+          <div class="kit-callout">Deterministic. Like a spell-checker for truth.</div>
+          <details><summary>What this looks like</summary><p>If market data arrives stale, the section is held rather than printed wrong. If a lesson's figures don't match their sources, they get fixed before anything is built. These aren't judgment calls in the moment — they're checks that fire the same way every time.</p></details>
+        </section>
+        <section class="kit-layer" style="--accent:#B388FF">
+          <div class="kit-lhead"><span class="kit-num">4</span><h2>SUBAGENTS</h2><span class="kit-role">The Delegation Layer</span></div>
+          <div class="kit-chips"><span class="kit-chip">Researcher</span><span class="kit-chip">Video builder</span><span class="kit-chip">Inbox reader</span><span class="kit-chip">Auditor</span></div>
+          <div class="kit-flow"><b>Delegate</b> <span class="arr">→</span> specialists work in parallel <span class="arr">→</span> results only return</div>
+          <div class="kit-callout">Main context stays clean. Editor decides.</div>
+          <details><summary>What this looks like</summary><p>While one specialist verifies sources, another builds the lesson video and a third reads the press inbox. Each returns a result, not a pile of process — and the editor approves what actually goes out under his name.</p></details>
+        </section>
+        <section class="kit-layer" style="--accent:#2EE6A8">
+          <div class="kit-lhead"><span class="kit-num">5</span><h2>DISTRIBUTION</h2><span class="kit-role">The Publishing Layer</span></div>
+          <div class="kit-chips"><span class="kit-chip">Site</span><span class="kit-chip">Podcast</span><span class="kit-chip">Newsletter</span><span class="kit-chip">X</span><span class="kit-chip">Facebook</span><span class="kit-chip">Instagram</span><span class="kit-chip">YouTube lessons</span><span class="kit-chip">WhatsApp</span></div>
+          <div class="kit-flow"><b>Publish once</b> <span class="arr">→</span> wired paths carry it <span class="arr">→</span> readers everywhere</div>
+          <div class="kit-callout">25 of 81 paths wired — and growing.</div>
+          <details><summary>What this looks like</summary><p>One briefing, many doors: the site and podcast by 7 AM, the newsletter in inboxes, lesson videos on YouTube, clips on social. Every path is wired deliberately — what goes where, and when, is a design decision, not an accident.</p></details>
+        </section>
+        </div>
+        <aside class="kit-side">
+          <h2>The Human Editor</h2>
+          <p>Francisco Medina approves design, spending and editorial policy — and every LinkedIn post and sponsor pitch, one by one.</p>
+          <ul><li>Decides what runs</li><li>Checks the sensitive calls</li><li>Owns the mistakes</li><li>&ldquo;The editor decides&rdquo; — ethics rule 8</li></ul>
+        </aside>
+      </div>
+      <div class="kit-flowbar" aria-label="How the five layers work together">
+        <div class="kit-step"><span class="ic">📜</span><b>Memory</b><span>sets rules</span></div><span class="arr">→</span>
+        <div class="kit-step"><span class="ic">📖</span><b>Skills</b><span>do the work</span></div><span class="arr">→</span>
+        <div class="kit-step"><span class="ic">🛡️</span><b>Guardrails</b><span>enforce quality</span></div><span class="arr">→</span>
+        <div class="kit-step"><span class="ic">👥</span><b>Subagents</b><span>delegate</span></div><span class="arr">→</span>
+        <div class="kit-step"><span class="ic">📦</span><b>Distribution</b><span>reaches readers</span></div>
+      </div>
+      <div class="kit-cta">
+        <h2>See the living map</h2>
+        <p>This is the architecture. The neural system map shows it running — every part of the publication, around one human editor. Then get the briefing itself, every weekday by 7 AM ET.</p>
+        <a class="kit-btn solid" href="../system/">Explore the DTBrief Neural System</a>
+        <a class="kit-btn ghost" href="../subscribe/">Subscribe free</a>
+        <a class="kit-btn ghost" href="../index.html">Today's briefing</a>
+      </div>
+    </main>
+<!-- site-footer -->
+<style>
+  /* Signal Room footer (v3 fidelity pass, Dec 4, 2026): theme-following,
+     tile + wordmark, mono micro-labels; colors from the --sr-* variables
+     in /assets/v3.css (dark values as fallbacks). */
+  footer.site-footer { border-top: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); background: transparent; color: var(--sr-air, #EDF1F8); margin-top: 56px; }
+  .site-footer-inner { max-width: 1080px; margin: 0 auto; padding: 34px 24px 30px; }
+  .site-footer-top { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start; }
+  .site-footer-brand { display: flex; gap: 13px; align-items: center; text-decoration: none; color: inherit; }
+  .site-footer-tile { width: 40px; height: 40px; border-radius: 9px; background: var(--sr-signal, #00C2FF); display: flex; align-items: center; justify-content: center; flex: none; }
+  .site-footer-tile svg { display: block; }
+  .site-footer-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 21px; line-height: 1; display: block; }
+  .site-footer-name span { color: var(--sr-signal, #00C2FF); }
+  .site-footer-tag { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--sr-air-faint, #6E7B99); display: block; margin-top: 5px; letter-spacing: .04em; }
+  .site-footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+  .site-footer-links a { color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14px; padding: 8px 2px; display: inline-flex; align-items: center; }
+  .site-footer-links a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 32px; }
+  @media (max-width: 860px) { .site-footer-cols { grid-template-columns: 1fr 1fr; } }
+  .site-footer h4 { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); margin: 0 0 13px; }
+  .site-footer-cols a { display: block; color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14.5px; line-height: 1.5; margin-bottom: 9px; }
+  .site-footer-cols a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-bottom { border-top: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); margin-top: 30px; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px 18px; flex-wrap: wrap; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sr-air-faint, #6E7B99); }
+  .site-footer-social a.social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 999px; color: var(--sr-air-dim, #A9B4CC); font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: none; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  .site-footer-social a.social-btn:hover { border-color: var(--sr-signal, #00C2FF); color: var(--sr-signal, #00C2FF); }
+  .site-footer-social a.social-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+</style>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="site-footer-top">
+          <a class="site-footer-brand" href="../index.html" aria-label="Daily Tech Briefing home">
+            <span class="site-footer-tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+            <span>
+              <span class="site-footer-name">DT<span>Brief</span></span>
+              <span class="site-footer-tag">Your daily dose of tech news &mdash; signal, not noise.</span>
+            </span>
+          </a>
+          <nav class="site-footer-links" aria-label="Footer">
+            <a href="../index.html">Briefing</a>
+            <a href="../shows/">Shows</a>
+            <a href="../learn/">Learning Center</a>
+            <a href="../newsroom/">Newsroom</a>
+            <a href="../from-the-source/">From the Source</a>
+            <a href="../leaders/">The Leaders&rsquo; Desk</a>
+            <a href="../ces-2027/">CES 2027</a>
+            <a href="../events/">Events</a>
+            <a href="../glossary/">Glossary</a>
+            <a href="../archive.html">Archive</a>
+            <a href="mailto:info@dtbrief.com">info@dtbrief.com</a>
+          </nav>
+        </div>
+        <div class="site-footer-cols">
+          <div>
+            <h4>Sections</h4>
+            <a href="../sections/ai.html">AI</a>
+            <a href="../sections/chips.html">Chips &amp; Hardware</a>
+            <a href="../sections/big-tech.html">Big Tech</a>
+            <a href="../sections/business.html">Business &amp; Markets</a>
+            <a href="../sections/security.html">Security &amp; Privacy</a>
+          </div>
+          <div>
+            <h4>Site</h4>
+            <a href="../archive.html">Archive</a>
+            <a href="../breaking/">Breaking News archive</a>
+            <a href="../learn/">Learning Center</a>
+            <a href="../glossary/">Glossary</a>
+            <a href="../paths/">Learning Paths</a>
+            <a href="../standards.html">How we pick stories</a>
+          </div>
+          <div>
+            <h4>Listen</h4>
+            <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
+            <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+          </div>
+          <div>
+            <h4>More</h4>
+            <a href="../advertise.html">Advertise</a>
+            <a href="../contact.html">Contact</a>
+            <a href="../contact.html#suggest">Suggest a story or lesson</a>
+            <a href="../privacy.html">Privacy Policy</a>
+            <a href="../terms.html">Terms of Use</a>
+          </div>
+        </div>
+        <div class="site-footer-bottom">
+          <span>&copy; 2026 DTBrief &middot; Daily Tech Briefing</span>
+          <span>AI-assisted and human-directed.</span>
+          <span class="site-footer-social">
+            <a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>@dtbrief</span></a>
+            <a class="social-btn" href="https://whatsapp.com/channel/0029VbEElQg59PwPjHt18P2r" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on WhatsApp"><span>WhatsApp</span></a>
+            <a class="social-btn" href="https://www.facebook.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047v-2.66c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z"/></svg><span>Facebook</span></a>
+            <a class="social-btn" href="https://www.instagram.com/dtbriefnews/" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Instagram (@dtbriefnews)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98C.014 8.333 0 8.741 0 12s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.668-.072-4.948-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg><span>@dtbriefnews</span></a>
+          </span>
+        </div>
+      </div>
+    </footer>
+<!-- /site-footer -->
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d3d9c0c884e4b5b827d30970f4bb08a"}'></script><!-- End Cloudflare Web Analytics -->
+  </body>
+</html>
