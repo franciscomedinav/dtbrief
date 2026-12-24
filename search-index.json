@@ -1,11 +1,31 @@
 [
   {
+    "title": "US and China Extend Their Trade Truce Six Months, to July 10 — but the Chip Fight Is Not Settled.",
+    "excerpt": "Washington and Beijing paused the tariff clock for six more months. The fight underneath it — over AI chips and the rare earth metals inside advanced machinery — is still open.",
+    "date": "December 24, 2026",
+    "date_iso": "2026-12-24",
+    "episode": 69,
+    "spotify": "02mLHLEmFXkyYknEbxCGmn",
+    "url": "posts/2026-12-24-us-china-trade-truce-extended.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Formal Verification, Explained: Proving Code Correct Instead of Testing and Hoping",
+    "excerpt": "Testing tries some inputs and hopes. Formal verification proves a program meets its written contract for every input the contract allows — and a machine checks the proof, so nobody has to trust whoever wrote the code.",
+    "date": "December 24, 2026",
+    "date_iso": "2026-12-24",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-24-formal-verification-explained.html",
+    "type": "Lesson"
+  },
+  {
     "title": "China Weighs Broad Rare Earth Export Curbs, Including a Possible Ban, in Retaliation for the US Chip Bill.",
     "excerpt": "Washington tightened the screws on China’s chips. Beijing is now deciding whether to tighten the screws on everyone else’s magnets — the rare earth metals inside much advanced machinery. It has not decided yet.",
     "date": "December 23, 2026",
     "date_iso": "2026-12-23",
     "episode": 68,
-    "spotify": null,
+    "spotify": "2lhC3GOManGz4iMAooxDk7",
     "url": "posts/2026-12-23-china-rare-earth-chip-bill.html",
     "type": "Briefing"
   },
@@ -40,6 +60,16 @@
     "type": "Lesson"
   },
   {
+    "title": "Google: Google DeepMind's security oversight agent cuts successful prompt injections by nearly 3x in third-party testing",
+    "excerpt": "Google DeepMind shared an early assessment of its built-in security oversight agent, an active defense that inspects an autonomous agent's actions before they run, pairing rule-based code and Google security tools with selective AI reasoning. It already protects tens of millions of live internal developer actions at Google, and an initial rollout has begun for individuals in Google Antigravity's A",
+    "date": "December 22, 2026",
+    "date_iso": "2026-12-22",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
     "title": "US Senate Unanimously Passes New AI Chip Export Controls.",
     "excerpt": "Every senator voted yes. The bill gives Congress power over advanced chip exports, orders chip tracking, and presses allies on chipmaking equipment — the House decides today.",
     "date": "December 21, 2026",
@@ -68,6 +98,16 @@
     "spotify": null,
     "url": "takes/2026-12-21-chatgpt-question-costs.html",
     "type": "Editor's Take"
+  },
+  {
+    "title": "OpenAI: OpenAI says GPT-Ada built two playable games in two weeks, including an original Unreal Engine title from scratch",
+    "excerpt": "OpenAI used GPT-Ada, the first model available through its invite-only Voyager early-access program, to build two games in two weeks. With filmmakers at Native Foreign and Amersia, it turned footage and concept art from the upcoming animated film CRITTERZ into a playable game, recreating the island and main character Skye in Unreal Engine; after the team plotted a mission on a 3D map, the model tu",
+    "date": "December 21, 2026",
+    "date_iso": "2026-12-21",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
   },
   {
     "title": "Anthropic: Anthropic launches Claude Opus 5.6 and Sonnet 5.6 at unchanged prices, with Sonnet now the free-plan default",
@@ -1760,8 +1800,28 @@
     "type": "Glossary"
   },
   {
+    "title": "Contract",
+    "excerpt": "A specification attached to a function: what callers must guarantee (requires) and what the function guarantees back (ensures).",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "Coordinated disclosure",
     "excerpt": "Reporting a flaw privately and giving the vendor time to patch before details go public.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Counterexample",
+    "excerpt": "A concrete input that breaks the claim. When verification fails, a good tool shows you one.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -2800,6 +2860,16 @@
     "type": "Glossary"
   },
   {
+    "title": "Proof checker",
+    "excerpt": "The small trusted program that verifies every step of a proof, so the proof’s author does not need to be trusted.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "Quantization",
     "excerpt": "Lowering the precision of a model’s weights so it takes less memory — the main trick that shrinks models onto devices.",
     "date": "",
@@ -3162,6 +3232,16 @@
   {
     "title": "Transfer set",
     "excerpt": "The examples the teacher answers so the student has something to learn from.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Trusted base",
+    "excerpt": "The parts a proof assumes rather than proves: the checker, the compiler, the hardware model. Residual risk lives here.",
     "date": "",
     "date_iso": "",
     "episode": null,

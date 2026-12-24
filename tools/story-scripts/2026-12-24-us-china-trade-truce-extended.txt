@@ -1,0 +1,29 @@
+Anchor: You're listening to the Daily Tech Briefing. Today's top story: U S and China Extend Their Trade Truce Six Months, to July ten, but the Chip Fight Is Not Settled.
+
+Anchor: What happened.
+
+Anchor: The United States and China have agreed to extend their Busan trade agreement by six months, to July ten, Treasury Secretary Scott Bessent said Wednesday in a joint statement with U S Trade Representative Jamieson Greer, Reuters reported.
+
+Anchor: The pact was agreed in Busan, South Korea, in October twenty twenty-five. It caps tariffs and was designed to lift restrictions imposed during the twenty twenty-five tariff escalation between the world's two largest economies. Bessent said the extension avoids unnecessary disruption to the economy, while we intensify our efforts to restore critical industries, and that Washington will keep working with Beijing on a trading relationship that brings more production back to the U S while safeguarding national security.
+
+Anchor: The stage matters: the tariff truce is extended; the technology fight is not settled. Part of the original agreement included Beijing waiving export controls on critical minerals used in high-tech manufacturing. Reuters reports it is unclear whether that waiver stays, because China is weighing broad new rare earth restrictions, rare earths are the metals used in the strong permanent magnets inside much advanced machinery, in retaliation for U S legislation curbing its access to top A I chips and chipmaking equipment. Bessent, Greer and other U S officials have also complained that American companies still struggle to receive enough rare earths and critical minerals from China under the deal.
+
+Anchor: Why it matters.
+
+Anchor: First, markets got breathing room. Nvidia shares rose four point four percent Wednesday, the S&P five hundred rose zero point eight percent and the Nasdaq climbed one point one percent, Reuters reported. A six-month extension removes a January cliff edge for tariffs that would have raised costs across supply chains, including the hardware the A I buildout runs on.
+
+Anchor: The tariff clock is paused. The chip and rare earth fight underneath it is not.
+
+Anchor: Second, the leverage underneath has not moved. China dominates rare earth mining, refining and magnet production, and Beijing is reported to be weighing restrictions precisely because Washington is tightening chip controls. If mineral restrictions return while chip restrictions tighten, each side is squeezing something the other side's factories need, and the extension does not decide that contest.
+
+Anchor: Third, companies still cannot plan on supply. U S officials say American firms are not receiving sufficient quantities of rare earths and critical minerals even under the current agreement. An extension that keeps tariffs capped but leaves mineral flows uncertain helps prices more than it helps production schedules.
+
+Anchor: What to watch next.
+
+Anchor: The mineral waiver: Whether Beijing keeps waiving export controls on critical minerals inside the extended truce, or lets new rare earth restrictions proceed.
+
+Anchor: The chip bill: President Trump has not said whether he will sign the chip export legislation; his decision sets what Beijing is answering.
+
+Anchor: Actual mineral flows: Whether U S companies report receiving enough rare earths under the extension, the complaint officials keep raising.
+
+Anchor: July ten: The new expiry. Six months is a pause with a date on it, not a settlement.

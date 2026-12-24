@@ -1,5 +1,47 @@
 [
   {
+    "date": "2026-12-24",
+    "date_long": "December 24, 2026",
+    "slug": "2026-12-24-formal-verification-explained",
+    "title": "Formal Verification, Explained: Proving Code Correct Instead of Testing and Hoping",
+    "deck_short": "Proving code correct for every input, instead of testing a few and hoping.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "A glowing shield of interlocking proof steps and a checkmark seal protecting abstract code blocks while a robot arm writes code",
+      "caption": "Formal verification turns &lsquo;we tested it&rsquo; into &lsquo;here is a proof, checked by machine, that it meets its contract.&rsquo;",
+      "index_alt": "A shield and checkmark seal protecting code blocks",
+      "index_caption": "Today&rsquo;s lesson: formal verification &mdash; proof instead of hope.",
+      "src": "assets/formal-verification-hero.webp?v=20261224-1"
+    },
+    "topic": "Building with AI",
+    "terms": [
+      {
+        "term": "Specification",
+        "def": "The precise written statement of what a program must do: allowed inputs, required outputs, and what must never happen."
+      },
+      {
+        "term": "Contract",
+        "def": "A specification attached to a function: what callers must guarantee (requires) and what the function guarantees back (ensures)."
+      },
+      {
+        "term": "Proof assistant",
+        "def": "Software in which proofs are written and mechanically checked, such as Anthropic&rsquo;s AnTT."
+      },
+      {
+        "term": "Proof checker",
+        "def": "The small trusted program that verifies every step of a proof, so the proof&rsquo;s author does not need to be trusted."
+      },
+      {
+        "term": "Trusted base",
+        "def": "The parts a proof assumes rather than proves: the checker, the compiler, the hardware model. Residual risk lives here."
+      },
+      {
+        "term": "Counterexample",
+        "def": "A concrete input that breaks the claim. When verification fails, a good tool shows you one."
+      }
+    ]
+  },
+  {
     "date": "2026-12-23",
     "date_long": "December 23, 2026",
     "slug": "2026-12-23-rare-earths-explained",
