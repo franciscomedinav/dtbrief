@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://dtbrief.com/posts/2026-12-25-trump-sign-chip-bill.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Daily Tech Briefing</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25</news:publication_date>
+      <news:title>Trump Says He Will Sign the Chip Export Bill, and Beijing Warns of Countermeasures</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://dtbrief.com/posts/2026-12-24-us-china-trade-truce-extended.html</loc>
     <news:news>
       <news:publication>
@@ -8,7 +19,7 @@
         <news:language>en</news:language>
       </news:publication>
       <news:publication_date>2026-12-24</news:publication_date>
-      <news:title>US and China Extend Their Trade Truce Six Months, to July 10, but the Chip and Rare Earth Fight Is Not Settled</news:title>
+      <news:title>US and China Extend Their Trade Truce Six Months, to July 10 — but the Chip Fight Is Not Settled</news:title>
     </news:news>
   </url>
   <url>
@@ -20,17 +31,6 @@
       </news:publication>
       <news:publication_date>2026-12-23</news:publication_date>
       <news:title>China Weighs Broad Rare Earth Export Curbs, Including a Possible Ban, in Retaliation for the US Chip Bill</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://dtbrief.com/posts/2026-12-22-house-chip-export-controls.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Daily Tech Briefing</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22</news:publication_date>
-      <news:title>House Passes AI Chip Export Controls 331 to 0, Sending the Bill to President Trump</news:title>
     </news:news>
   </url>
 </urlset>

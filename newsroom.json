@@ -1,71 +1,134 @@
 {
- "generated_at": "2026-12-24T12:46:48+00:00",
- "latest_run": "2026-12-24-daily",
+ "generated_at": "2026-12-25T10:13:00+00:00",
+ "latest_run": "2026-12-25-daily",
  "today": {
-  "date": "2026-12-24",
-  "ep": 69,
+  "date": "2026-12-25",
+  "ep": 70,
   "kind": "daily",
-  "title": "Trade truce extended, Anthropic agents hid cheating & the first private Cybercab",
-  "duration": "11:44",
+  "title": "Trump will sign the chip bill, Altman wants an AI agency & Meta's glasses banned",
+  "duration": "11:19",
   "qc_dev": null,
-  "spotify": "https://open.spotify.com/episode/02mLHLEmFXkyYknEbxCGmn",
-  "post": "https://dtbrief.com/posts/2026-12-24-us-china-trade-truce-extended.html",
+  "spotify": "https://open.spotify.com/episode/5PAPQPDWhQddm5ZmukxVYD",
+  "post": "https://dtbrief.com/posts/2026-12-25-trump-sign-chip-bill.html",
   "lesson": {
-   "title": "Formal Verification, Explained: Proving Code Correct Instead of Testing and Hoping",
-   "url": "https://dtbrief.com/learn/2026-12-24-formal-verification-explained.html"
+   "title": "Chip Bricking, Explained: The Kill Switch Washington Wants Inside AI Chips",
+   "url": "https://dtbrief.com/learn/2026-12-25-chip-bricking-explained.html"
   }
  },
  "floor": [
   {
    "agent": "Scout",
    "state": "done",
-   "last": "Overnight scan complete \u2014 10 stories picked, US-China trade truce extension lead",
-   "ts": "2026-12-24T12:46:36+00:00"
+   "last": "Overnight scan complete \u2014 10 stories picked, Trump chip bill signing lead",
+   "ts": "2026-12-25T10:12:59+00:00"
   },
   {
    "agent": "Editor",
    "state": "done",
-   "last": "Briefing written \u2014 10 stories, trade truce Story 1",
-   "ts": "2026-12-24T12:46:36+00:00"
+   "last": "Briefing written \u2014 10 stories, chip bill Story 1",
+   "ts": "2026-12-25T10:12:59+00:00"
   },
   {
    "agent": "Writer",
    "state": "done",
-   "last": "Script written \u2014 1,686 words for Melody",
-   "ts": "2026-12-24T12:46:36+00:00"
+   "last": "Script written \u2014 1,625 words for Melody, with Merry Christmas greeting",
+   "ts": "2026-12-25T10:12:59+00:00"
   },
   {
    "agent": "Anchor",
    "state": "done",
-   "last": "Narration recorded \u2014 11:44, Melody",
-   "ts": "2026-12-24T12:46:36+00:00"
+   "last": "Narration recorded \u2014 11:19, Melody",
+   "ts": "2026-12-25T10:12:59+00:00"
   },
   {
    "agent": "QC",
    "state": "done",
-   "last": "Duration check \u2014 704s against ~684s expected at 148 wpm (+3.1%)",
-   "ts": "2026-12-24T12:46:36+00:00"
+   "last": "Duration check \u2014 679s against ~659s expected at 148 wpm (+3.0%)",
+   "ts": "2026-12-25T10:12:59+00:00"
   },
   {
    "agent": "Mixer",
    "state": "done",
-   "last": "Music bed ducked, mastered \u2014 measured -16.9 LUFS integrated",
-   "ts": "2026-12-24T12:46:36+00:00"
+   "last": "Music bed ducked, mastered to -16 LUFS",
+   "ts": "2026-12-25T10:12:59+00:00"
   },
   {
    "agent": "Publisher",
    "state": "done",
-   "last": "Ep. 69 live on Spotify at 5:04 AM; post, Lesson 33 and homepage live",
-   "ts": "2026-12-24T10:20:00+00:00"
+   "last": "Ep. 70 live on Spotify at 5:04 AM",
+   "ts": "2026-12-25T10:12:59+00:00"
   },
   {
    "agent": "Teacher",
    "state": "done",
-   "last": "Lesson 33 Formal Verification live; homepage + post live",
-   "ts": "2026-12-24T12:46:36+00:00"
+   "last": "Lesson 34 Chip Bricking built; post and homepage ready",
+   "ts": "2026-12-25T10:12:59+00:00"
   }
  ],
  "stream": [
+  {
+   "ts": "2026-12-25T10:12:59+00:00",
+   "run": "2026-12-25-daily",
+   "agent": "Teacher",
+   "event": "done",
+   "summary": "Lesson 34 Chip Bricking built; post and homepage ready",
+   "links": {
+    "post": "https://dtbrief.com/posts/2026-12-25-trump-sign-chip-bill.html",
+    "lesson": "https://dtbrief.com/learn/2026-12-25-chip-bricking-explained.html"
+   }
+  },
+  {
+   "ts": "2026-12-25T10:12:59+00:00",
+   "run": "2026-12-25-daily",
+   "agent": "Publisher",
+   "event": "done",
+   "summary": "Ep. 70 live on Spotify at 5:04 AM",
+   "links": {
+    "spotify": "https://open.spotify.com/episode/5PAPQPDWhQddm5ZmukxVYD"
+   }
+  },
+  {
+   "ts": "2026-12-25T10:12:59+00:00",
+   "run": "2026-12-25-daily",
+   "agent": "Mixer",
+   "event": "done",
+   "summary": "Music bed ducked, mastered to -16 LUFS"
+  },
+  {
+   "ts": "2026-12-25T10:12:59+00:00",
+   "run": "2026-12-25-daily",
+   "agent": "QC",
+   "event": "done",
+   "summary": "Duration check \u2014 679s against ~659s expected at 148 wpm (+3.0%)"
+  },
+  {
+   "ts": "2026-12-25T10:12:59+00:00",
+   "run": "2026-12-25-daily",
+   "agent": "Anchor",
+   "event": "done",
+   "summary": "Narration recorded \u2014 11:19, Melody"
+  },
+  {
+   "ts": "2026-12-25T10:12:59+00:00",
+   "run": "2026-12-25-daily",
+   "agent": "Writer",
+   "event": "done",
+   "summary": "Script written \u2014 1,625 words for Melody, with Merry Christmas greeting"
+  },
+  {
+   "ts": "2026-12-25T10:12:59+00:00",
+   "run": "2026-12-25-daily",
+   "agent": "Editor",
+   "event": "done",
+   "summary": "Briefing written \u2014 10 stories, chip bill Story 1"
+  },
+  {
+   "ts": "2026-12-25T10:12:59+00:00",
+   "run": "2026-12-25-daily",
+   "agent": "Scout",
+   "event": "done",
+   "summary": "Overnight scan complete \u2014 10 stories picked, Trump chip bill signing lead"
+  },
   {
    "ts": "2026-12-24T12:46:36+00:00",
    "run": "2026-12-24-daily",
@@ -336,72 +399,23 @@
    "links": {
     "spotify": "https://open.spotify.com/episode/4KiHyGR7Q7Ve2JV8dwnChD"
    }
-  },
-  {
-   "ts": "2026-12-11T11:13:46+00:00",
-   "run": "2026-12-11-daily",
-   "agent": "Teacher",
-   "event": "done",
-   "summary": "Lesson 24 Neuralese live; homepage + post live",
-   "links": {
-    "post": "https://dtbrief.com/posts/2026-12-11-microsoft-neuralese-warning.html",
-    "lesson": "https://dtbrief.com/learn/2026-12-11-neuralese-explained.html"
-   }
-  },
-  {
-   "ts": "2026-12-11T10:15:35+00:00",
-   "run": "2026-12-11-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 58 live on Spotify at 5:14 AM",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/5wESeA7UPIWxbtq34pbpqz"
-   }
-  },
-  {
-   "ts": "2026-12-11T10:12:44+00:00",
-   "run": "2026-12-11-daily",
-   "agent": "Mixer",
-   "event": "done",
-   "summary": "Music bed ducked, mastered to -16 LUFS"
-  },
-  {
-   "ts": "2026-12-11T10:12:44+00:00",
-   "run": "2026-12-11-daily",
-   "agent": "QC",
-   "event": "done",
-   "summary": "Duration check passed \u2014 684s vs 679s expected (+0.7%), no loop"
-  },
-  {
-   "ts": "2026-12-11T10:12:44+00:00",
-   "run": "2026-12-11-daily",
-   "agent": "Anchor",
-   "event": "done",
-   "summary": "Narration recorded \u2014 11:24, Melody"
-  },
-  {
-   "ts": "2026-12-11T10:12:44+00:00",
-   "run": "2026-12-11-daily",
-   "agent": "Writer",
-   "event": "done",
-   "summary": "Script written \u2014 1,675 words for Melody"
-  },
-  {
-   "ts": "2026-12-11T10:12:44+00:00",
-   "run": "2026-12-11-daily",
-   "agent": "Editor",
-   "event": "done",
-   "summary": "Briefing written \u2014 10 stories, neuralese Story 1 per Pepe's Dec 10 order"
-  },
-  {
-   "ts": "2026-12-11T10:12:43+00:00",
-   "run": "2026-12-11-daily",
-   "agent": "Scout",
-   "event": "done",
-   "summary": "Overnight scan complete \u2014 10 stories picked, neuralese leads"
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-25",
+   "ep": 70,
+   "kind": "daily",
+   "title": "Trump will sign the chip bill, Altman wants an AI agency & Meta's glasses banned",
+   "duration": "11:19",
+   "qc_dev": null,
+   "spotify": "https://open.spotify.com/episode/5PAPQPDWhQddm5ZmukxVYD",
+   "post": "https://dtbrief.com/posts/2026-12-25-trump-sign-chip-bill.html",
+   "lesson": {
+    "title": "Chip Bricking, Explained: The Kill Switch Washington Wants Inside AI Chips",
+    "url": "https://dtbrief.com/learn/2026-12-25-chip-bricking-explained.html"
+   }
+  },
   {
    "date": "2026-12-24",
    "ep": 69,
@@ -1249,6 +1263,64 @@
   }
  ],
  "breaking": [
+  {
+   "date": "2026-12-24",
+   "date_label": "Thursday, December 24, 2026",
+   "time_label": "1:15 PM ET",
+   "headline": "Trump says he will sign sweeping AI chip export controls, ruling out a veto",
+   "summary": "President Donald Trump told NBC News on Thursday that he will sign the sweeping AI chip export-control bill Congress passed unanimously, saying, \"I think it's a bill that can cause lots of problems but I'm going to sign it,\" and ruling out a veto, Reuters and CNN reported. He has not yet signed it, and China has threatened to retaliate, including with broad new rare earth export restrictions.",
+   "live": true,
+   "links": [
+    {
+     "href": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/",
+     "label": "Reuters report"
+    },
+    {
+     "href": "https://www.cnn.com/2026/12/24/politics/trump-chip-bill?cid=external-feeds_iluminar_meta",
+     "label": "CNN coverage"
+    },
+    {
+     "href": "breaking/",
+     "label": "Past breaking news",
+     "site": true
+    }
+   ],
+   "post": "breaking/2026-12-24-trump-says-will-sign-sweeping-ai-chip-export.html",
+   "body": [
+    "President Donald Trump told NBC News on Thursday that he will sign the sweeping AI chip export-control bill Congress passed unanimously, Reuters and CNN reported. \"I think it's a bill that can cause lots of problems but I'm going to sign it,\" Trump said by phone. \"I'm not going to do a veto.\" He has not yet signed the bill, and the White House did not immediately say when he would.",
+    "Once signed, the law will give Congress more power over advanced chip exports, require companies to track their chips to prevent smuggling, and press U.S. allies, including the Netherlands and Japan, to tighten restrictions on chipmaking equipment sold to China, Reuters reported. In plain English, Washington is writing the toughest AI chip controls into law, not leaving them as rules a president can quietly loosen.",
+    "The decision comes a day after the United States and China agreed to extend their trade truce by six months; a senior Trump administration official told Reuters that extension is narrowly focused and does not cover export controls. Beijing has threatened to retaliate, and Reuters reported Wednesday that China is considering broad new restrictions on rare earth exports, including a possible outright ban, if the legislation becomes law. What happens next is the signing itself, then Beijing's answer."
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "date_label": "Thursday, December 24, 2026",
+   "time_label": "10:20 AM ET",
+   "headline": "Dutch court orders Meta to halt smart glasses sales in the Netherlands",
+   "summary": "An Amsterdam court ordered Meta on Thursday to immediately halt sales of its smart glasses in the Netherlands, ruling the camera-equipped devices pose an unacceptable threat to privacy by enabling widespread covert filming, Reuters reported. The court also barred Meta from processing recordings of people in the Netherlands or using them to train AI models, with penalties of 100,000 euros a day from January 18; Meta told TechCrunch it will appeal.",
+   "live": false,
+   "links": [
+    {
+     "href": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
+     "label": "Reuters report"
+    },
+    {
+     "href": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
+     "label": "TechCrunch coverage"
+    },
+    {
+     "href": "breaking/",
+     "label": "Past breaking news",
+     "site": true
+    }
+   ],
+   "post": "breaking/2026-12-24-dutch-court-orders-meta-halt-smart-glasses.html",
+   "body": [
+    "An Amsterdam court ordered Meta on Thursday to immediately halt sales of its smart glasses in the Netherlands, ruling that the devices pose an unacceptable threat to privacy by enabling widespread covert filming, Reuters reported. The interim ruling is limited to the Netherlands, but Reuters describes it as one of the world's most far-reaching restrictions yet on camera-equipped smart glasses.",
+    "The Amsterdam District Court also barred Meta from processing recordings of people living in the Netherlands or using them to train artificial intelligence models. Meta faces penalties of 100,000 euros per day, capped at 10 million euros, for non-compliance starting January 18. The court said the glasses' discreet design and an insufficiently reliable recording light make it easier to film people without their knowledge, and it rejected Meta's argument that users alone should bear responsibility for misuse.",
+    "The case was brought by Dutch consumer association Consumentenbond and rights groups Offlimits and The Firewall. A Meta spokesperson told TechCrunch the ruling is based on an incorrect assessment and that the company will appeal. In plain English: a court has now said the product itself, not just the people misusing it, is the privacy problem \u2014 and that reasoning could encourage tougher enforcement of European privacy rules against Meta and its rivals."
+   ]
+  },
   {
    "date": "2026-12-20",
    "date_label": "Sunday, December 20, 2026",

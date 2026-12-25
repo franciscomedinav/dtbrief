@@ -133,7 +133,10 @@
     "news.sap.com": "SAP News Center",
     "thehindubusinessline.com": "The Hindu BusinessLine",
     "cnn.com": "CNN",
-    "anthropic.com": "Anthropic"
+    "anthropic.com": "Anthropic",
+    "androidheadlines.com": "Android Headlines",
+    "factory.com": "Factory",
+    "dronelaw.com": "DroneLaw.com"
   },
   "url_replacements": {
     "2026-11-06": {

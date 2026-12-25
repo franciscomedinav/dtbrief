@@ -1,0 +1,133 @@
+{
+  "briefing": {
+    "episode": 70,
+    "label": "Trump will sign the chip bill \u2014 Daily Tech Briefing",
+    "summary": "Trump says he will sign the chip export bill, Altman asks for a federal AI agency, and a Dutch court bans Meta's smart glasses sales.",
+    "url": "../posts/2026-12-25-trump-sign-chip-bill.html"
+  },
+  "date": "2026-12-25",
+  "date_long": "December 25, 2026",
+  "deck": "Export controls try to stop a chip at the border. Chip bricking moves the enforcement inside the chip itself: software checks where the chip is running, and if it is somewhere prohibited, the chip shuts itself down.",
+  "deck_short": "The kill switch Washington wants inside AI chips, so a smuggled chip stops working.",
+  "hero": {
+    "alt": "A glowing AI chip in a server with a location signal radiating from it and a large power switch turned off beside it",
+    "caption": "Chip bricking turns the chip into its own border guard: check the location, and shut down if the answer is wrong.",
+    "index_alt": "A glowing AI chip with a location signal and a power switch turned off",
+    "index_caption": "Today&rsquo;s lesson: chip bricking &mdash; the kill switch inside the chip.",
+    "src": "assets/chip-bricking-hero.webp?v=20261225-1"
+  },
+  "key_ideas": [
+    {
+      "fig": "Dec 17",
+      "lbl": "Commerce Secretary Howard Lutnick told senators a bricking rule was being written"
+    },
+    {
+      "fig": "GPS-like",
+      "lbl": "How Lutnick described the location software chipmakers would have to build in"
+    },
+    {
+      "fig": "Not yet",
+      "lbl": "No rule text published and no chipmaker has said it can remotely disable a chip by country"
+    }
+  ],
+  "lesson_no": 34,
+  "meta_description": "Chip bricking explained in plain English \u2014 location checks, remote shutdown, Fleet Intelligence, and what could go wrong.",
+  "og_description": "The kill switch inside the chip, explained in plain English.",
+  "og_title": "Chip Bricking, Explained \u2014 Daily Tech Briefing",
+  "read_time": "4 min read",
+  "sections": [
+    {
+      "num": 1,
+      "title": "What it is",
+      "paras": [
+        "Chip bricking means <strong>building software into an advanced chip, or the system around it, that checks where the chip is operating and disables it if that place is prohibited</strong>. A bricked chip is not physically broken. It simply refuses to work, like a brick, until &mdash; in some designs &mdash; it is returned or reauthorized.",
+        "Commerce Secretary Howard Lutnick described the idea to the Senate Banking Committee on December 17: chip companies would put in their software, in his words, <strong>&lsquo;the equivalent of a GPS in their software that says when it goes to China, it bricks and shuts down.&rsquo;</strong> He said the Commerce Department was working on a rule and expected it over the following month. No rule text has been published."
+      ]
+    },
+    {
+      "num": 2,
+      "title": "How it would work",
+      "loop": {
+        "steps": [
+          {
+            "t": "Identify",
+            "d": "Each covered chip carries a unique identity the maker can recognize."
+          },
+          {
+            "t": "Locate",
+            "d": "Software reports or verifies where the chip is running."
+          },
+          {
+            "t": "Decide",
+            "d": "The location is checked against the places that chip is allowed to be."
+          },
+          {
+            "t": "Brick",
+            "d": "If the chip is somewhere prohibited, it stops working."
+          }
+        ]
+      },
+      "loop_after": 1,
+      "paras": [
+        "Part of this already exists. Nvidia&rsquo;s <strong>Fleet Intelligence</strong> service lets data-center operators monitor the health and integrity of their graphics-processor fleets, and Nvidia&rsquo;s documentation describes signed inventory reports suited to regulatory compliance, audits and supply-chain verification. TechCrunch reported Nvidia began requiring non-US neocloud providers &mdash; cloud companies built around renting graphics processors &mdash; to run it. That is <strong>reporting</strong>: a human or an auditor reads the result.",
+        "Bricking adds the last step automatically. The location check stops being evidence for an audit and becomes a <strong>trigger</strong>: wrong country, no compute. Lutnick said the requirement would apply to chip companies generally, not only Nvidia; Intel and AMD also sell restricted hardware, and neither has publicly described comparable tracking software, TechCrunch reported."
+      ]
+    },
+    {
+      "num": 3,
+      "title": "How it differs from the nearest familiar thing",
+      "pull": "An export license stops a sale. Bricking follows the chip after the sale.",
+      "paras": [
+        "The nearest familiar thing is an <strong>export license</strong>: permission, checked before a sale, for a named buyer in a named place. Licenses work at the border and on paper. They struggle with what happens next &mdash; resale, shell companies, and servers installed legally in one country and moved to another.",
+        "Bricking is enforcement <strong>after</strong> the sale, inside the product. That is why it is attractive when smuggling is the problem, and why it is controversial: the same switch that stops a smuggled chip sits inside every covered chip, including ones running legally."
+      ]
+    },
+    {
+      "num": 4,
+      "title": "Why everyone's talking about it now",
+      "paras": [
+        "Today&rsquo;s briefing is the reason. President Trump said Thursday he <strong>will sign the chip export bill</strong> Congress passed unanimously, which among other things requires companies to track their chips to prevent smuggling. And The Information reported, citing five smugglers whose claims it could not verify, that working Nvidia servers reach China certified as scrap after being reported damaged abroad.",
+        "Lutnick&rsquo;s argument was capacity: <strong>smuggling is happening and the Commerce Department has limited resources to stop it</strong>, so responsibility should shift to the companies that make the chips. Bricking is what that shift looks like as a product feature."
+      ]
+    },
+    {
+      "num": 5,
+      "title": "The honest part",
+      "paras": [
+        "Nobody has shown this working at the scale proposed. <strong>No rule text is published, and no chipmaker has said it can remotely disable a chip based on its country.</strong> Location signals can be spoofed, hardware can be kept off networks, and a false positive &mdash; a legal chip wrongly judged to be in a prohibited place &mdash; would disable very expensive hardware its owner paid for.",
+        "There is also the customer problem. A kill switch controlled under one government&rsquo;s rules ships inside chips sold worldwide, and buyers who fear it may look for suppliers without one. Chip bricking may close a smuggling loophole. Whether it can do so reliably, and who holds the switch, are questions the unpublished rule has to answer."
+      ]
+    }
+  ],
+  "slug": "2026-12-25-chip-bricking-explained",
+  "sources": "TechCrunch, &lsquo;Lutnick says he will require tech to brick chips and GPUs smuggled into China&rsquo; (December 17, 2026; Senate Banking Committee testimony, GPS-like software quote, rule expected over the next month, Fleet Intelligence requirement for non-US neoclouds, Intel and AMD position); NVIDIA Fleet Intelligence documentation (fleet health and integrity monitoring, signed inventory reports for compliance and audits); Reuters, Trump to sign chip export controls (December 24, 2026); The Information reporting on scrap-certified servers via Tom&rsquo;s Hardware (December 24, 2026; five smugglers, claims not independently verified).",
+  "terms": [
+    {
+      "term": "Bricking",
+      "def": "Disabling a device through software so it stops working, without physically breaking it."
+    },
+    {
+      "term": "Export control",
+      "def": "A government rule restricting the sale or transfer of specified technology to specified places or buyers."
+    },
+    {
+      "term": "Location verification",
+      "def": "Software that checks or reports where a chip or server is operating."
+    },
+    {
+      "term": "Fleet Intelligence",
+      "def": "Nvidia's service for monitoring the health and integrity of data-center graphics-processor fleets, with signed inventory reports for audits."
+    },
+    {
+      "term": "Neocloud",
+      "def": "A cloud provider built specifically to rent out graphics-processor capacity for AI work."
+    },
+    {
+      "term": "Kill switch",
+      "def": "A built-in mechanism that can shut a system down remotely or automatically when a condition is met."
+    }
+  ],
+  "title": "Chip Bricking, Explained: The Kill Switch Washington Wants Inside AI Chips",
+  "title_short": "Chip Bricking, Explained",
+  "topic": "Chips & Hardware"
+}

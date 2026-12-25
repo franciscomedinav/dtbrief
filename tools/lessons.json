@@ -1,5 +1,47 @@
 [
   {
+    "date": "2026-12-25",
+    "date_long": "December 25, 2026",
+    "slug": "2026-12-25-chip-bricking-explained",
+    "title": "Chip Bricking, Explained: The Kill Switch Washington Wants Inside AI Chips",
+    "deck_short": "The kill switch Washington wants inside AI chips, so a smuggled chip stops working.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "A glowing AI chip in a server with a location signal radiating from it and a large power switch turned off beside it",
+      "caption": "Chip bricking turns the chip into its own border guard: check the location, and shut down if the answer is wrong.",
+      "index_alt": "A glowing AI chip with a location signal and a power switch turned off",
+      "index_caption": "Today&rsquo;s lesson: chip bricking &mdash; the kill switch inside the chip.",
+      "src": "assets/chip-bricking-hero.webp?v=20261225-1"
+    },
+    "topic": "Chips & Hardware",
+    "terms": [
+      {
+        "term": "Bricking",
+        "def": "Disabling a device through software so it stops working, without physically breaking it."
+      },
+      {
+        "term": "Export control",
+        "def": "A government rule restricting the sale or transfer of specified technology to specified places or buyers."
+      },
+      {
+        "term": "Location verification",
+        "def": "Software that checks or reports where a chip or server is operating."
+      },
+      {
+        "term": "Fleet Intelligence",
+        "def": "Nvidia's service for monitoring the health and integrity of data-center graphics-processor fleets, with signed inventory reports for audits."
+      },
+      {
+        "term": "Neocloud",
+        "def": "A cloud provider built specifically to rent out graphics-processor capacity for AI work."
+      },
+      {
+        "term": "Kill switch",
+        "def": "A built-in mechanism that can shut a system down remotely or automatically when a condition is met."
+      }
+    ]
+  },
+  {
     "date": "2026-12-24",
     "date_long": "December 24, 2026",
     "slug": "2026-12-24-formal-verification-explained",

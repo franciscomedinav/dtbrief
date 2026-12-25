@@ -1,5 +1,25 @@
 [
   {
+    "title": "Trump Says He Will Sign the Chip Export Bill, and Beijing Warns of Countermeasures.",
+    "excerpt": "Merry Christmas to our readers, and thank you for spending part of your holiday with us. The veto question that hung over the chip bill all week is answered: the president says he will sign it. He has not signed it yet, and China says it will respond.",
+    "date": "December 25, 2026",
+    "date_iso": "2026-12-25",
+    "episode": 70,
+    "spotify": "5PAPQPDWhQddm5ZmukxVYD",
+    "url": "posts/2026-12-25-trump-sign-chip-bill.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Chip Bricking, Explained: The Kill Switch Washington Wants Inside AI Chips",
+    "excerpt": "Export controls try to stop a chip at the border. Chip bricking moves the enforcement inside the chip itself: software checks where the chip is running, and if it is somewhere prohibited, the chip shuts itself down.",
+    "date": "December 25, 2026",
+    "date_iso": "2026-12-25",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-25-chip-bricking-explained.html",
+    "type": "Lesson"
+  },
+  {
     "title": "US and China Extend Their Trade Truce Six Months, to July 10 — but the Chip Fight Is Not Settled.",
     "excerpt": "Washington and Beijing paused the tariff clock for six more months. The fight underneath it — over AI chips and the rare earth metals inside advanced machinery — is still open.",
     "date": "December 24, 2026",
@@ -1730,6 +1750,16 @@
     "type": "Glossary"
   },
   {
+    "title": "Bricking",
+    "excerpt": "Disabling a device through software so it stops working, without physically breaking it.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "Cell atlas",
     "excerpt": "A map of which genes are switched on in millions of individual cells, cell type by cell type.",
     "date": "",
@@ -1742,6 +1772,16 @@
   {
     "title": "Chain of thought",
     "excerpt": "The step-by-step reasoning a model writes out in words before answering — the readable record neuralese skips.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Chip Bricking",
+    "excerpt": "The kill switch Washington wants inside AI chips, so a smuggled chip stops working.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -2091,7 +2131,7 @@
   },
   {
     "title": "Export Controls",
-    "excerpt": "Government rules that require a license to sell advanced AI chips and related technology to certain countries and buyers.",
+    "excerpt": "A government rule restricting the sale or transfer of specified technology to specified places or buyers.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -2132,6 +2172,16 @@
   {
     "title": "Fine-tuning",
     "excerpt": "Training a downloaded model further on your own data, so it learns your domain — your documents, your terminology, your customers.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Fleet Intelligence",
+    "excerpt": "Nvidia's service for monitoring the health and integrity of data-center graphics-processor fleets, with signed inventory reports for audits.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -2462,6 +2512,16 @@
   {
     "title": "Load balancing",
     "excerpt": "The training problem of keeping the router from sending every token to the same few experts, fixed with extra loss terms, token caps, or dynamic routing bias.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Location verification",
+    "excerpt": "Software that checks or reports where a chip or server is operating.",
     "date": "",
     "date_iso": "",
     "episode": null,
