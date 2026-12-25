@@ -10,6 +10,16 @@
     "type": "Briefing"
   },
   {
+    "title": "The Week in Tech, Discussed: 331-0 Chip Bill, Agent Wedding & Altman’s Regulator.",
+    "excerpt": "Merry Christmas to our readers and listeners. Melody knows the facts. Ted asks the questions you were thinking. This week every story was somebody drawing a line — Congress, a lab, a court — and somebody else testing it.",
+    "date": "December 25, 2026",
+    "date_iso": "2026-12-25",
+    "episode": 71,
+    "spotify": null,
+    "url": "posts/2026-12-25-weekly-discussion.html",
+    "type": "Briefing"
+  },
+  {
     "title": "Chip Bricking, Explained: The Kill Switch Washington Wants Inside AI Chips",
     "excerpt": "Export controls try to stop a chip at the border. Chip bricking moves the enforcement inside the chip itself: software checks where the chip is running, and if it is somewhere prohibited, the chip shuts itself down.",
     "date": "December 25, 2026",
