@@ -25,7 +25,9 @@ for i, p in enumerate(d['phases']):
 panels = []
 for p in d['phases']:
     res = ''.join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>{(" — "+e(s)) if s else ""}</li>' for t,u,s in p['resources'])
-    les = ''.join(f'<h4>{e(l["title"])}</h4>{embed(l.get("youtube_id"), l["title"])}' for l in p['lessons'])
+    def cmds(l):
+        return ('<h5>Commands from the video</h5><pre class="cmds">' + '\n'.join(e(c) for c in l['commands']) + '</pre>') if l.get('commands') else ''
+    les = ''.join(f'<h4>{e(l["title"])}</h4>{embed(l.get("youtube_id"), l["title"])}{cmds(l)}' for l in p['lessons'])
     if not p['lessons']:
         les = '<p class="coming">Lessons coming as I learn this phase — in public, one step at a time.</p>'
     panels.append(f'''<section class="panel" id="phase-{p['n']}">
@@ -75,6 +77,7 @@ svg.map{{width:100%;height:auto;display:block}}
 .vid iframe{{position:absolute;inset:0;width:100%;height:100%;border:0}}
 .vid.soon{{display:flex;align-items:center;justify-content:center;color:var(--faint);background:var(--paper);border:1px dashed var(--rule)}}
 a{{color:var(--accent)}}.coming{{color:var(--faint)}}.build{{border-left:3px solid var(--accent);padding-left:12px}}
+.cmds{{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:14px;line-height:1.7;white-space:pre}}
 .cap{{border-color:var(--gold)}}footer{{color:var(--faint);font-size:14px;margin-top:36px}}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">← Daily Tech Briefing</a><a href="../">Learning Center</a><button class="theme" id="themeBtn" type="button">Light</button></div>

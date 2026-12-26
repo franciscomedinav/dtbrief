@@ -16,6 +16,14 @@
       "build": "Repackage one DTBrief helper script as a uv project with a Pydantic config model + 3 pytest tests.",
       "lessons": [
         {
+          "commands": [
+            "curl -LsSf https://astral.sh/uv/install.sh | sh",
+            "uv init hello-world",
+            "cd hello-world",
+            "uv add requests",
+            "uv run check.py",
+            "uv sync"
+          ],
           "title": "Phase 1 · Lesson 1: Your Python Toolkit — uv, Step by Step",
           "youtube_id": "0AJBokBA5G8"
         }

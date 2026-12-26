@@ -39,6 +39,7 @@ svg.map{width:100%;height:auto;display:block}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid.soon{display:flex;align-items:center;justify-content:center;color:var(--faint);background:var(--paper);border:1px dashed var(--rule)}
 a{color:var(--accent)}.coming{color:var(--faint)}.build{border-left:3px solid var(--accent);padding-left:12px}
+.cmds{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:14px;line-height:1.7;white-space:pre}
 .cap{border-color:var(--gold)}footer{color:var(--faint);font-size:14px;margin-top:36px}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">← Daily Tech Briefing</a><a href="../">Learning Center</a><button class="theme" id="themeBtn" type="button">Light</button></div>
@@ -68,7 +69,12 @@ a{color:var(--accent)}.coming{color:var(--faint)}.build{border-left:3px solid va
 <text x="332" y="192" class="nl">Evaluation</text></g></svg>
 <section class="panel" id="phase-1">
 <h3>Phase 1 — Python toolkit <span class="time">~4 days</span></h3>
-<p class="tools">uv · Pydantic · asyncio · Jupyter · pytest · Ruff</p><h4>Phase 1 · Lesson 1: Your Python Toolkit — uv, Step by Step</h4><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/0AJBokBA5G8" title="Phase 1 · Lesson 1: Your Python Toolkit — uv, Step by Step" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="tools">uv · Pydantic · asyncio · Jupyter · pytest · Ruff</p><h4>Phase 1 · Lesson 1: Your Python Toolkit — uv, Step by Step</h4><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/0AJBokBA5G8" title="Phase 1 · Lesson 1: Your Python Toolkit — uv, Step by Step" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><h5>Commands from the video</h5><pre class="cmds">curl -LsSf https://astral.sh/uv/install.sh | sh
+uv init hello-world
+cd hello-world
+uv add requests
+uv run check.py
+uv sync</pre>
 <h4>Free resources</h4><ul><li><a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv docs</a> — ~1h skim</li><li><a href="https://docs.pydantic.dev/latest/" target="_blank" rel="noopener">Pydantic docs</a> — ~2h</li></ul>
 <p class="build"><strong>Build:</strong> Repackage one DTBrief helper script as a uv project with a Pydantic config model + 3 pytest tests.</p></section><section class="panel" id="phase-2">
 <h3>Phase 2 — Data &amp; ML vocabulary <span class="time">~1 week, skim</span></h3>
