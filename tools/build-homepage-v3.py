@@ -207,8 +207,8 @@ def head(data):
       rel="stylesheet"
     />
   <script>(function(){{try{{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261222-2" />
-    <script src="/assets/v3.js?v=20261222-2" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261226-1" />
+    <script src="/assets/v3.js?v=20261226-1" defer></script>
   </head>"""
 
 
@@ -272,15 +272,17 @@ def hero(data):
     noscript_links = "\n".join(
         f'            <li><a href="{esc(c["href"])}">{esc(c["title"])}</a></li>'
         for c in chapters)
+    # Player-first hero (Pepe approved Dec 26, 2026 after preview):
+    # player first, episode title below it inside the same card,
+    # chapters below the title. All other homepage elements unchanged.
     return f"""      <section class="sr-hero" aria-label="Today's episode">
+       <div class="sr-hero-card">
         <div class="sr-hero-meta">
           <span class="sr-chip">Episode {ep['no']}</span>
           <span class="sr-chip sr-volt">{len(chapters)} stories</span>
           <span>{esc(data['date_mono'])}</span>
           <span>{esc(ep['duration_label'])}</span>
         </div>
-        <h1>{title}</h1>
-        <p class="sr-hero-sub">{esc(ep['deck'])} <a href="{esc(ep['post_url'])}">Read the full briefing &rarr;</a></p>
         <div class="sr-player">
           <div class="sr-player-top">
             <button class="sr-play-btn" id="hp-play" type="button" data-ep="{ep['no']}" aria-label="Play episode {ep['no']}">
@@ -308,6 +310,8 @@ def hero(data):
             <source src="{esc(ep['audio_fallback'])}" type="audio/mpeg" />
           </audio>
         </div>
+        <h1>{title}</h1>
+        <p class="sr-hero-sub">{esc(ep['deck'])} <a href="{esc(ep['post_url'])}">Read the full briefing &rarr;</a></p>
         <div class="sr-chapters">
           <div class="sr-chapters-head">Chapters · tap to jump — or <a href="{esc(ep['post_url'])}">read them in the post</a></div>
           <div id="chapterList"></div>
@@ -318,6 +322,7 @@ def hero(data):
           </noscript>
         </div>
         <script type="application/json" id="hp-chapters">{chapters_json}</script>
+       </div>
       </section>"""
 
 

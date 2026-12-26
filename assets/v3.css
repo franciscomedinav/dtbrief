@@ -270,6 +270,12 @@ body.sr-home section { padding: 44px 0 6px; }
 .sr-hero h1 .sr-hl { color: var(--sr-signal); }
 .sr-hero-sub { color: var(--sr-air-dim); font-size: 17px; max-width: 62ch; margin: 0 0 26px; }
 .sr-player { background: linear-gradient(160deg, var(--sr-ink3), var(--sr-panel2)); border: 1px solid var(--sr-line); border-radius: var(--sr-radius); padding: 22px 22px 18px; }
+/* player-first hero card (Pepe, Dec 26, 2026): player, then title, then chapters, one card */
+.sr-hero-card { background: linear-gradient(160deg, var(--sr-ink3), var(--sr-panel2)); border: 1px solid var(--sr-line); border-radius: var(--sr-radius); padding: 22px 22px 18px; }
+.sr-hero-card .sr-player { background: none; border: none; border-radius: 0; padding: 0; }
+.sr-hero-card h1 { margin-top: 24px; }
+.sr-hero-card .sr-hero-sub { margin-bottom: 8px; }
+.sr-hero-card .sr-chapters { margin-top: 14px; }
 .sr-player-top { display: flex; align-items: center; gap: 18px; }
 .sr-play-btn { width: 64px; height: 64px; border-radius: 50%; flex: none; background: var(--sr-volt); border: none; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 28px rgba(255, 200, 0, .35); transition: transform .15s ease; }
 .sr-play-btn:hover { transform: scale(1.05); }
@@ -488,7 +494,7 @@ body.sr-home, .sr-statusbar, .sr-card, .sr-player, .sr-pipeline-box, .sr-lesson-
 :root[data-theme="light"] .sr-lesson-tile,
 :root[data-theme="light"] .sr-event,
 :root[data-theme="light"] .sr-stat,
-:root[data-theme="light"] .sr-player { box-shadow: var(--sr-card-shadow); }
+:root[data-theme="light"] .sr-player, :root[data-theme="light"] .sr-hero-card { box-shadow: var(--sr-card-shadow); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
