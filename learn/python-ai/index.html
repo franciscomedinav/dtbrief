@@ -1,0 +1,105 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg"/>
+<meta name="description" content="Python for AI — Pepe's 7-phase learning map, in public. Free resources only, one build per phase, no tutorial collecting."/>
+<meta property="og:title" content="Python for AI — Learning in Public | Daily Tech Briefing"/>
+<meta property="og:description" content="I run a daily publication with AI agents. Now I'm learning the Python underneath — 7 phases, free resources, learn by building."/>
+<meta property="og:url" content="https://dtbrief.com/learn/python-ai/"/>
+<link rel="canonical" href="https://dtbrief.com/learn/python-ai/"/>
+<title>Python for AI — Learning in Public | Daily Tech Briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root,:root[data-theme="dark"]{--paper:#0A0F1E;--ink:#EDF1F8;--soft:#C7D3E8;--faint:#93A0B8;--rule:#263350;--accent:#00C2FF;--card:#101A30;--gold:#FFC24B}
+:root[data-theme="light"]{--paper:#F5F5F7;--ink:#1D1D1F;--soft:#424245;--faint:#6E6E73;--rule:#D2D2D7;--accent:#0066CC;--card:#fff;--gold:#B7791F}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:20px 18px 64px}
+.top{display:flex;justify-content:space-between;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:13px}
+.top a{color:var(--accent);text-decoration:none}
+button.theme{background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}
+.kicker{font-family:"IBM Plex Mono",monospace;color:var(--accent);letter-spacing:.14em;font-size:12px;text-transform:uppercase;margin-top:36px}
+h1{font-family:Sora,sans-serif;font-size:clamp(30px,6vw,48px);line-height:1.1;margin:8px 0}
+.deck{color:var(--soft);font-size:18px;max-width:680px}
+.rules{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.rules span{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px}
+svg.map{width:100%;height:auto;display:block}
+.spoke{stroke:var(--rule);stroke-width:2}.spoke.lit{stroke:var(--accent);opacity:.7}
+.node circle{fill:var(--card);stroke:var(--rule);stroke-width:2;cursor:pointer}
+.node.lit circle{stroke:var(--accent);filter:drop-shadow(0 0 10px rgba(0,194,255,.45))}
+.node:hover circle,.node:focus circle{stroke:var(--accent)}
+.nn{fill:var(--ink);font-family:Sora,sans-serif;font-weight:800;font-size:22px;text-anchor:middle}
+.nl{fill:var(--faint);font-size:13px;text-anchor:middle}
+.star{fill:var(--gold);font-size:20px}
+.center circle{fill:var(--accent)}.center text{fill:#04121F;font-family:Sora,sans-serif;font-weight:800;text-anchor:middle}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px;margin:18px 0;scroll-margin-top:16px}
+.panel h3{font-family:Sora,sans-serif;margin:0 0 6px}.time{color:var(--faint);font-size:14px;font-weight:400}
+.tools{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:14px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin:12px 0}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid.soon{display:flex;align-items:center;justify-content:center;color:var(--faint);background:var(--paper);border:1px dashed var(--rule)}
+a{color:var(--accent)}.coming{color:var(--faint)}.build{border-left:3px solid var(--accent);padding-left:12px}
+.cap{border-color:var(--gold)}footer{color:var(--faint);font-size:14px;margin-top:36px}
+</style></head><body><div class="wrap">
+<div class="top"><a href="../../">← Daily Tech Briefing</a><a href="../">Learning Center</a><button class="theme" id="themeBtn" type="button">Light</button></div>
+<p class="kicker">Learning in public · January 2027</p>
+<h1>Python for AI: my 7-phase learning map</h1>
+<p class="deck">I run a daily tech publication with AI agents. Now I'm learning the Python underneath — in public, phase by phase. Tap a node on the map.</p>
+<div class="rules"><span>Free resources only</span><span>One build per phase</span><span>No tutorial collecting</span></div>
+<h2>The map</h2>
+<div class="vid soon"><span>Video publishing — check back shortly</span></div>
+<svg class="map" viewBox="0 0 1000 620" role="img" aria-label="Neural map of 7 learning phases">
+<line x1="500" y1="310" x2="500" y2="95" class="spoke lit"/><line x1="500" y1="310" x2="668" y2="176" class="spoke"/><line x1="500" y1="310" x2="710" y2="358" class="spoke"/><line x1="500" y1="310" x2="593" y2="504" class="spoke"/><line x1="500" y1="310" x2="407" y2="504" class="spoke"/><line x1="500" y1="310" x2="290" y2="358" class="spoke"/><line x1="500" y1="310" x2="332" y2="176" class="spoke"/>
+<g class="center"><circle cx="500" cy="310" r="72"/><text x="500" y="304" font-size="21">Python</text><text x="500" y="330" font-size="21">for AI</text></g>
+<g class="node lit" data-phase="1" tabindex="0" role="button" aria-label="Phase 1: Python toolkit">
+<circle cx="500" cy="95" r="46"/><text x="500" y="91" class="nn">1</text>
+<text x="500" y="111" class="nl">Python</text></g><g class="node" data-phase="2" tabindex="0" role="button" aria-label="Phase 2: Data &amp; ML vocabulary">
+<circle cx="668" cy="176" r="46"/><text x="668" y="172" class="nn">2</text>
+<text x="668" y="192" class="nl">Data</text></g><g class="node" data-phase="3" tabindex="0" role="button" aria-label="Phase 3: LLM APIs hands-on">
+<circle cx="710" cy="358" r="46"/><text x="710" y="354" class="nn">3</text>
+<text x="710" y="374" class="nl">LLM</text></g><g class="node" data-phase="4" tabindex="0" role="button" aria-label="Phase 4: RAG over your own archive">
+<circle cx="593" cy="504" r="46"/><text x="593" y="500" class="nn">4</text>
+<text x="593" y="520" class="nl">RAG</text><text x="627" y="470" class="star">★</text></g><g class="node" data-phase="5" tabindex="0" role="button" aria-label="Phase 5: Agents with state">
+<circle cx="407" cy="504" r="46"/><text x="407" y="500" class="nn">5</text>
+<text x="407" y="520" class="nl">Agents</text></g><g class="node" data-phase="6" tabindex="0" role="button" aria-label="Phase 6: Protocols: MCP">
+<circle cx="290" cy="358" r="46"/><text x="290" y="354" class="nn">6</text>
+<text x="290" y="374" class="nl">Protocols:</text></g><g class="node" data-phase="7" tabindex="0" role="button" aria-label="Phase 7: Evaluation &amp; deployment">
+<circle cx="332" cy="176" r="46"/><text x="332" y="172" class="nn">7</text>
+<text x="332" y="192" class="nl">Evaluation</text></g></svg>
+<section class="panel" id="phase-1">
+<h3>Phase 1 — Python toolkit <span class="time">~4 days</span></h3>
+<p class="tools">uv · Pydantic · asyncio · Jupyter · pytest · Ruff</p><h4>Phase 1 · Lesson 1: Your Python Toolkit — uv, Step by Step</h4><div class="vid soon"><span>Video publishing — check back shortly</span></div>
+<h4>Free resources</h4><ul><li><a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv docs</a> — ~1h skim</li><li><a href="https://docs.pydantic.dev/latest/" target="_blank" rel="noopener">Pydantic docs</a> — ~2h</li></ul>
+<p class="build"><strong>Build:</strong> Repackage one DTBrief helper script as a uv project with a Pydantic config model + 3 pytest tests.</p></section><section class="panel" id="phase-2">
+<h3>Phase 2 — Data &amp; ML vocabulary <span class="time">~1 week, skim</span></h3>
+<p class="tools">NumPy · Pandas · scikit-learn · PyTorch</p><p class="coming">Lessons coming as I learn this phase — in public, one step at a time.</p>
+<h4>Free resources</h4><ul><li><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">Google ML Crash Course (embeddings + LLM modules)</a> — ~3h</li><li><a href="https://www.freecodecamp.org/learn/data-analysis-with-python" target="_blank" rel="noopener">freeCodeCamp Data Analysis with Python</a> — ~4h</li></ul>
+<p class="build"><strong>Build:</strong> Pandas notebook over DTBrief traffic/newsletter data; one chart anyone can read.</p></section><section class="panel" id="phase-3">
+<h3>Phase 3 — LLM APIs hands-on <span class="time">~1 week</span></h3>
+<p class="tools">Anthropic SDK · OpenAI SDK · Google Gen AI SDK · Hugging Face</p><p class="coming">Lessons coming as I learn this phase — in public, one step at a time.</p>
+<h4>Free resources</h4><ul><li><a href="https://anthropic.skilljar.com/claude-with-the-anthropic-api" target="_blank" rel="noopener">Anthropic: Building with the Claude API (free)</a> — tool-use parts</li><li><a href="https://github.com/anthropics/anthropic-cookbook" target="_blank" rel="noopener">Anthropic Cookbook</a> — recipes</li><li><a href="https://huggingface.co/learn/llm-course" target="_blank" rel="noopener">Hugging Face LLM Course</a> — ~4h skim</li></ul>
+<p class="build"><strong>Build:</strong> Script calling the Claude API with tool use + Pydantic-validated JSON output — a story classifier for the briefing.</p></section><section class="panel" id="phase-4">
+<h3>Phase 4 — RAG over your own archive ★ highest value <span class="time">~1 week</span></h3>
+<p class="tools">LlamaIndex · Chroma · FAISS · Qdrant</p><p class="coming">Lessons coming as I learn this phase — in public, one step at a time.</p>
+<h4>Free resources</h4><ul><li><a href="https://www.deeplearning.ai/courses/langchain-chat-with-your-data" target="_blank" rel="noopener">DeepLearning.AI: LangChain — Chat with Your Data</a> — 1h18m, free</li><li><a href="https://docs.llamaindex.ai" target="_blank" rel="noopener">LlamaIndex docs</a></li><li><a href="https://docs.trychroma.com" target="_blank" rel="noopener">Chroma docs</a></li></ul>
+<p class="build"><strong>Build:</strong> RAG over the DTBrief archive (posts + lessons) — an “ask the archive” prototype.</p></section><section class="panel" id="phase-5">
+<h3>Phase 5 — Agents with state <span class="time">~1–2 weeks</span></h3>
+<p class="tools">LangGraph · CrewAI · Pydantic AI · smolagents · Agent SDKs</p><p class="coming">Lessons coming as I learn this phase — in public, one step at a time.</p>
+<h4>Free resources</h4><ul><li><a href="https://academy.langchain.com/courses/intro-to-langgraph" target="_blank" rel="noopener">LangChain Academy: Introduction to LangGraph</a> — free, ~6h</li><li><a href="https://microsoft.github.io/ai-agents-for-beginners/" target="_blank" rel="noopener">Microsoft AI Agents for Beginners</a> — free, read</li><li><a href="https://openai.github.io/openai-agents-python/quickstart/" target="_blank" rel="noopener">OpenAI Agents SDK quickstart</a> — ~1h</li></ul>
+<p class="build"><strong>Build:</strong> Rebuild one DTBrief step (lesson fact-check) as a LangGraph graph with a human-approval node.</p></section><section class="panel" id="phase-6">
+<h3>Phase 6 — Protocols: MCP <span class="time">~4 days</span></h3>
+<p class="tools">MCP · FastMCP · A2A · E2B · Tavily</p><p class="coming">Lessons coming as I learn this phase — in public, one step at a time.</p>
+<h4>Free resources</h4><ul><li><a href="https://anthropic.skilljar.com/introduction-to-model-context-protocol" target="_blank" rel="noopener">Anthropic: Introduction to MCP (free)</a> — ~1h</li><li><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Official MCP docs</a></li></ul>
+<p class="build"><strong>Build:</strong> MCP server for the newsroom — archive search + episode counter as tools.</p></section><section class="panel" id="phase-7">
+<h3>Phase 7 — Evaluation &amp; deployment <span class="time">~1 week</span></h3>
+<p class="tools">Ragas · Langfuse · LangSmith · FastAPI · Ollama</p><p class="coming">Lessons coming as I learn this phase — in public, one step at a time.</p>
+<h4>Free resources</h4><ul><li><a href="https://docs.ragas.io" target="_blank" rel="noopener">Ragas docs</a></li><li><a href="https://langfuse.com/docs" target="_blank" rel="noopener">Langfuse docs</a></li><li><a href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener">FastAPI tutorial</a> — ~4h core</li><li><a href="https://ollama.com" target="_blank" rel="noopener">Ollama (local models, $0)</a></li></ul>
+<p class="build"><strong>Build:</strong> Evaluation harness scoring lesson fact-checks + serve the archive RAG behind a tiny FastAPI endpoint.</p></section>
+<section class="panel cap"><h3>Capstone — Ask DTBrief</h3><p>One demo: RAG + agent + MCP + evaluation scores, visible. Role + data + memory + feedback.</p></section>
+<footer><p>Inspired by <a href="https://www.linkedin.com/posts/kumuddeepali_want-to-master-ai-in-2027-start-with-python-share-7542144924599799808-COcv/" target="_blank" rel="noopener">Kumud Deepali Rudraraju</a>'s Python-for-AI roadmap. Videos use AI narration, disclosed on YouTube. Part of the <a href="../">DTBrief Learning Center</a>.</p></footer>
+</div><script>
+document.querySelectorAll('.node').forEach(function(n){function go(){document.getElementById('phase-'+n.dataset.phase).scrollIntoView({behavior:'smooth'})}
+n.addEventListener('click',go);n.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}})});
+var b=document.getElementById('themeBtn');b.addEventListener('click',function(){var h=document.documentElement;
+var t=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=t;b.textContent=t==='dark'?'Light':'Dark'});
+</script></body></html>
