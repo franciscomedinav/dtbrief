@@ -1,5 +1,15 @@
 [
   {
+    "title": "Blackboard takes its learning platform offline worldwide over a security incident",
+    "excerpt": "Blackboard took its learning management system offline worldwide on Saturday as a precaution while it investigates a security incident, the company said in a status notice posted at 4:47 AM ET. As of its 1:54 PM ET update the investigation was still ongoing, with no return time given and no word on whether student or staff data was accessed.",
+    "date": "December 26, 2026",
+    "date_iso": "2026-12-26",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-12-26-blackboard-takes-learning-platform-offline-worldwide.html",
+    "type": "Breaking"
+  },
+  {
     "title": "Trump Says He Will Sign the Chip Export Bill, and Beijing Warns of Countermeasures.",
     "excerpt": "Merry Christmas to our readers, and thank you for spending part of your holiday with us. The veto question that hung over the chip bill all week is answered: the president says he will sign it. He has not signed it yet, and China says it will respond.",
     "date": "December 25, 2026",
@@ -15,7 +25,7 @@
     "date": "December 25, 2026",
     "date_iso": "2026-12-25",
     "episode": 71,
-    "spotify": null,
+    "spotify": "5pxHAVF48idp1F6blEGD79",
     "url": "posts/2026-12-25-weekly-discussion.html",
     "type": "Briefing"
   },
@@ -88,6 +98,16 @@
     "spotify": null,
     "url": "learn/2026-12-23-rare-earths-explained.html",
     "type": "Lesson"
+  },
+  {
+    "title": "SpaceX: SpaceX confirms it capped Starlink speeds in Ukraine at 80 mph over drone use, then lifted the cap in government-controlled areas",
+    "excerpt": "SpaceX said that in mid-October 2026, after learning Ukraine might be using U.S. Air Force-contracted Starlink lines for drone warfare — a use it says was never procured or agreed, since the roughly 3,500 Ukraine Group Service Plan lines are limited to land and sea use — it set an 80 mph speed limit on those lines in Ukraine, while civilian lines were already limited to 35 mph. It then found exten",
+    "date": "December 23, 2026",
+    "date_iso": "2026-12-23",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
   },
   {
     "title": "House Passes AI Chip Export Controls 331 to 0, Sending the Bill to President Trump.",
