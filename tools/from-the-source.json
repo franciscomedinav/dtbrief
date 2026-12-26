@@ -56,6 +56,16 @@
   ],
   "entries": [
     {
+      "date": "2026-12-23",
+      "company": "SpaceX",
+      "headline": "SpaceX confirms it capped Starlink speeds in Ukraine at 80 mph over drone use, then lifted the cap in government-controlled areas",
+      "summary": "SpaceX said that in mid-October 2026, after learning Ukraine might be using U.S. Air Force-contracted Starlink lines for drone warfare — a use it says was never procured or agreed, since the roughly 3,500 Ukraine Group Service Plan lines are limited to land and sea use — it set an 80 mph speed limit on those lines in Ukraine, while civilian lines were already limited to 35 mph. It then found extensive unauthorized drone use, much of it through retail-bought Starlink Minis, but voluntarily lifted the 80 mph limit in Ukrainian-government-controlled areas to protect civilians; the limit remains in Russian-controlled parts of Ukraine. SpaceX also said Ukraine had whitelisted more than 350,000 commercial terminals through November 2026, and that the separate U.S. government-owned Space Data Network should be fully capable in Ukraine in the coming weeks.",
+      "key_number": "80 mph cap on about 3,500 Air Force-contracted lines, lifted in government-controlled Ukraine but kept in Russian-controlled areas; more than 350,000 whitelisted terminals.",
+      "not_saying": "SpaceX does not say when exactly it lifted the cap, and its statement frames the drone use purely as a contract violation — it gives no account of any operational impact on Ukrainian forces while the limit was in place.",
+      "source_url": "https://www.spacex.com/updates",
+      "briefing_url": "posts/2026-12-24-us-china-trade-truce-extended.html"
+    },
+    {
       "date": "2026-12-22",
       "company": "Google",
       "headline": "Google DeepMind's security oversight agent cuts successful prompt injections by nearly 3x in third-party testing",
