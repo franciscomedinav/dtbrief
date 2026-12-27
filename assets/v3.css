@@ -285,8 +285,8 @@ body.sr-home section { padding: 44px 0 6px; }
 .sr-hero-card .sr-player-time .sr-cur { font-size: 16px; }
 .sr-hero-card .sr-wave { margin-top: 12px; height: 36px; }
 .sr-hero-card .sr-player-foot { margin-top: 10px; padding-top: 9px; font-size: 10.5px; gap: 8px 12px; }
-.sr-hero-card h1 { margin: 14px 0 6px; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.22; max-width: none; }
-.sr-hero-card .sr-hero-sub { font-size: 14px; line-height: 1.45; margin: 0 0 4px; max-width: 72ch; }
+.sr-hero-card h1 { margin: 2px 0 6px; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.22; max-width: none; }
+.sr-hero-card .sr-hero-sub { font-size: 14px; line-height: 1.45; margin: 0 0 12px; max-width: 72ch; }
 .sr-hero-card .sr-chapters { margin-top: 12px; }
 .sr-hero-card .sr-chapter { padding: 9px 10px; min-height: 44px; font-size: 14px; }
 .sr-player-top { display: flex; align-items: center; gap: 18px; }

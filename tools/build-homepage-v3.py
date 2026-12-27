@@ -207,8 +207,8 @@ def head(data):
       rel="stylesheet"
     />
   <script>(function(){{try{{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261227-1" />
-    <script src="/assets/v3.js?v=20261227-1" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261227-2" />
+    <script src="/assets/v3.js?v=20261227-2" defer></script>
   </head>"""
 
 
@@ -272,12 +272,11 @@ def hero(data):
     noscript_links = "\n".join(
         f'            <li><a href="{esc(c["href"])}">{esc(c["title"])}</a></li>'
         for c in chapters)
-    # Player-first hero (Pepe approved Dec 26, 2026 after preview):
-    # player first, episode title below it inside the same card,
-    # chapters below the title. All other homepage elements unchanged.
-    # Balanced integrated sizing (Pepe, Dec 27, 2026): compressed player
-    # + reduced title/excerpt in-card (CSS .sr-hero-card in v3.css) so
-    # player + title + excerpt show on phone open. Structure unchanged.
+    # Title-first hero (Pepe, Dec 27, 2026 afternoon: "Just put the
+    # title on top", after title-first mockup): episode title + excerpt
+    # above the player inside the same card, compact chapters below
+    # the player. Balanced integrated sizing kept (compressed player,
+    # reduced title/excerpt, CSS .sr-hero-card). All else unchanged.
     return f"""      <section class="sr-hero" aria-label="Today's episode">
        <div class="sr-hero-card">
         <div class="sr-hero-meta">
@@ -286,6 +285,8 @@ def hero(data):
           <span>{esc(data['date_mono'])}</span>
           <span>{esc(ep['duration_label'])}</span>
         </div>
+        <h1>{title}</h1>
+        <p class="sr-hero-sub">{esc(ep['deck'])} <a href="{esc(ep['post_url'])}">Read the full briefing &rarr;</a></p>
         <div class="sr-player">
           <div class="sr-player-top">
             <button class="sr-play-btn" id="hp-play" type="button" data-ep="{ep['no']}" aria-label="Play episode {ep['no']}">
@@ -313,8 +314,6 @@ def hero(data):
             <source src="{esc(ep['audio_fallback'])}" type="audio/mpeg" />
           </audio>
         </div>
-        <h1>{title}</h1>
-        <p class="sr-hero-sub">{esc(ep['deck'])} <a href="{esc(ep['post_url'])}">Read the full briefing &rarr;</a></p>
         <div class="sr-chapters">
           <div class="sr-chapters-head">Chapters · tap to jump — or <a href="{esc(ep['post_url'])}">read them in the post</a></div>
           <div id="chapterList"></div>
