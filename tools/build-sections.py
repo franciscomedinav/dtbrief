@@ -152,6 +152,58 @@ def write_page(fname, page_shell, article_html, active=None):
     print("wrote sections/" + fname, len(p))
 
 
+def ai_hub_cards(infos):
+    """SEO pilot AI hub (Pepe, Dec 27, 2026): pinned evergreen lessons,
+    latest Editor's Take, recent AI briefings, glossary row. Data-driven
+    from lessons.json/takes.json/topics so daily rebuild stays fresh."""
+    lessons = json.load(open(os.path.join(HERE, "lessons.json"),
+                             encoding="utf-8"))
+    pinned_slugs = ["2026-11-10-ai-agents-explained",
+                    "2026-11-16-mixture-of-experts-explained",
+                    "2026-12-02-open-weight-models-explained"]
+    by_slug = {l["slug"]: l for l in lessons}
+    out = ['        <h2>Start here: the evergreen AI lessons</h2>']
+    for slug in pinned_slugs:
+        l = by_slug.get(slug)
+        if l:
+            out.append(card("../learn/%s.html" % slug, "Lesson",
+                            html.unescape(l["title"]),
+                            html.escape(html.unescape(l["deck_short"])),
+                            l["date_long"] + " &middot; " + l["read_time"]))
+    takes = json.load(open(os.path.join(HERE, "takes.json"),
+                           encoding="utf-8"))["takes"]
+    if takes:
+        t = max(takes, key=lambda x: x["date"])
+        out.append('        <h2>Latest Editor&rsquo;s Take</h2>')
+        out.append(card("../takes/%s.html" % t["slug"], "Editor's Take",
+                        t["headline"], html.escape(t["dek"]),
+                        t["date_label"]))
+    out.append('        <h2>Recent AI briefings</h2>')
+    for i in infos[:8]:
+        out.append(card("../posts/%s" % i["file"], "AI",
+                        html.escape(i["headline"]), i["deck"],
+                        i["date"] + (f" &middot; {i['mins']} min read"
+                                     if i["mins"] else "")))
+    terms = []
+    for l in lessons:
+        if l.get("topic") in ("AI Models", "Agents"):
+            for t in l.get("terms") or []:
+                terms.append(t["term"])
+    gloss = open(os.path.join(ROOT, "glossary", "index.html"),
+                 encoding="utf-8").read()
+    terms = [t for t in dict.fromkeys(terms)
+             if 'id="term-%s"' % re.sub(r"[^a-z0-9]+", "-",
+                                        t.lower()).strip("-") in gloss][:10]
+    if terms:
+        links = " &middot; ".join(
+            '<a href="../glossary/#term-%s">%s</a>'
+            % (re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-"),
+               html.escape(t)) for t in terms)
+        out.append('        <h2>AI terms, defined plainly</h2>')
+        out.append('        <p>%s</p>' % links)
+    return "\n".join(out)
+
+
 by_topic = {key: [] for key, _, _ in SECTIONS}
 for fname, key in topics.items():
     assert key in by_topic, f"unknown topic {key} for {fname}"
@@ -171,6 +223,13 @@ for key, name, desc in SECTIONS:
              i["deck"],
              i["date"] + (f" &middot; {i['mins']} min read" if i["mins"] else ""))
         for i in infos)
+    if key == "ai":
+        desc = ("AI is the beat this briefing was built for: the models, "
+                "the agents, and the labs racing to ship them, explained "
+                "in plain English every weekday. Start with the evergreen "
+                "lessons, read the latest Editor's Take, then catch up "
+                "on the recent briefings.")
+        cards = ai_hub_cards(infos)
     write_page(f"{key}.html",
                shell_for(f"{name} — Daily Tech Briefing", desc,
                          f"https://dtbrief.com/sections/{key}.html", name, "Section"),

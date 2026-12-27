@@ -122,6 +122,25 @@ def index_page(reg):
             "Melody, and The Week in Tech, Discussed with Melody & Ted "
             "every Friday at noon ET.")
     top, tail = shell(title, desc, "https://dtbrief.com/shows/")
+    def _ep(show):
+        latest = show["latest"]
+        return {"@type": "PodcastEpisode", "name": latest["title"],
+                "episodeNumber": latest["episode"],
+                "description": latest["note"],
+                "url": "https://dtbrief.com/" +
+                       latest["post_url"].lstrip("/").replace("../", ""),
+                "partOfSeries": {"@type": "PodcastSeries",
+                                 "name": show["name"],
+                                 "url": "https://dtbrief.com/shows/"}}
+    schema = {"@context": "https://schema.org",
+              "@type": "PodcastSeries", "name": "Daily Tech Briefing",
+              "url": "https://dtbrief.com/shows/",
+              "author": {"@type": "Person", "name": "Francisco Medina"},
+              "hasPart": [_ep(reg["daily"]), _ep(reg["friday"])]}
+    top = top.replace("</head>",
+                      '    <script type="application/ld+json">'
+                      + json.dumps(schema, ensure_ascii=False)
+                      + "</script>\n  </head>", 1)
     parts = [top]
     parts.append("""      <article>
         <div class="dateline-row">

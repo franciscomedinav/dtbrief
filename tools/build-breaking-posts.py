@@ -79,6 +79,18 @@ def build_post(shell, it):
         assert old in top, "shell anchor missing: %r" % old
         top = top.replace(old, new)
     top = TOPNAV.apply_to_html(top, "../", "breaking")
+    schema = {"@context": "https://schema.org", "@type": "NewsArticle",
+              "headline": headline, "description": it["summary"],
+              "datePublished": it["date"], "dateModified": it["date"],
+              "author": {"@type": "Person", "name": "Francisco Medina"},
+              "publisher": {"@type": "Organization",
+                            "name": "Daily Tech Briefing",
+                            "url": "https://dtbrief.com/"},
+              "mainEntityOfPage": url, "url": url}
+    top = top.replace("</head>",
+                      '    <script type="application/ld+json">'
+                      + json.dumps(schema, ensure_ascii=False)
+                      + "</script>\n  </head>", 1)
     assert "</style>" in top
     top = top.replace("</style>", EXTRA_CSS + "    </style>", 1)
 

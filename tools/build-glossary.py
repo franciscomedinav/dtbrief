@@ -283,6 +283,26 @@ SUBSCRIBE_BAND = (
     '<div class="nl-more"><a href="/subscribe/">See what you get '
     '&rarr;</a></div></div>')
 
+def _recent_briefing(term):
+    """Latest briefing post whose article mentions term (real match)."""
+    if len(term) < 6:
+        return None
+    pat = re.compile(r"\b" + re.escape(term) + r"\b", re.I)
+    for p in sorted(glob.glob(os.path.join(BASE, "posts", "*.html")),
+                    reverse=True):
+        if "weekly-discussion" in p:
+            continue
+        text = open(p, encoding="utf-8").read()
+        m = re.search(r"<article>.*?</article>", text, re.S)
+        body = re.sub(r"<[^>]+>", " ", m.group(0)) if m else ""
+        if pat.search(html_mod.unescape(body)):
+            h1 = re.search(r"<h1>(.*?)</h1>", text, re.S).group(1)
+            h1 = re.sub(r"\s+", " ", html_mod.unescape(
+                re.sub(r"<[^>]+>", "", h1))).strip()
+            return os.path.basename(p), h1
+    return None
+
+
 def build_glossary(registry):
     posts = sorted(glob.glob(os.path.join(BASE, "posts",
                                           "????-??-??-*.html")))
@@ -293,6 +313,10 @@ def build_glossary(registry):
     h = re.sub(r"[ ]*<!-- podcast-schema -->.*?<!-- /podcast-schema -->\n?",
                "", h, flags=re.S)
     h = re.sub(r"[ ]*<!-- breadcrumbs -->.*?<!-- /breadcrumbs -->\n?",
+               "", h, flags=re.S)
+    h = re.sub(r"[ ]*<!-- seo-go-deeper -->.*?<!-- /seo-go-deeper -->\n?",
+               "", h, flags=re.S)
+    h = re.sub(r"[ ]*<!-- today-lesson -->.*?<!-- /today-lesson -->\n?",
                "", h, flags=re.S)
     h = sub_once(h, r"    </style>", GLOSSARY_CSS + "    </style>",
                  "glossary css")
@@ -388,8 +412,10 @@ def build_glossary(registry):
                                         t["definition"],
                                         " ".join(t["aliases"]))).lower()
         article += [
-            '        <section class="gloss-term" data-letter="%s" '
-            'data-search="%s">' % (t["letter"], esc(search_text)),
+            '        <section class="gloss-term" id="term-%s" '
+            'data-letter="%s" data-search="%s">'
+            % (re.sub(r"[^a-z0-9]+", "-", t["name"].lower()).strip("-"),
+               t["letter"], esc(search_text)),
             '          <span class="w-label">%s &middot; %s</span>'
             % (esc(t["topic"]), esc(t["date_long"])),
             '          <h2><a href="%s">%s</a></h2>'
@@ -397,6 +423,14 @@ def build_glossary(registry):
             '          <p>%s</p>' % esc(t["definition"]),
             '          <a class="read-lesson" href="%s">Read the '
             'lesson &rarr;</a>' % t["url"],
+        ]
+        recent = _recent_briefing(t["name"])
+        if recent:
+            article.append(
+                '          <p class="read-lesson">In the news: '
+                '<a href="../posts/%s">%s</a></p>'
+                % (recent[0], esc(recent[1])))
+        article += [
             '        </section>',
             '']
     article += ['        ' + SUBSCRIBE_BAND, '']

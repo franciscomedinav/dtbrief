@@ -294,6 +294,10 @@ def build_lesson(lesson):
                "", h, flags=re.S)
     h = re.sub(r"[ ]*<!-- breadcrumbs -->.*?<!-- /breadcrumbs -->\n?",
                "", h, flags=re.S)
+    h = re.sub(r"[ ]*<!-- seo-go-deeper -->.*?<!-- /seo-go-deeper -->\n?",
+               "", h, flags=re.S)
+    h = re.sub(r"[ ]*<!-- today-lesson -->.*?<!-- /today-lesson -->\n?",
+               "", h, flags=re.S)
     h = fix_learn_nav(h)
     h = sub_once(h, r'    </style>', EXTRA_CSS + '    </style>', "extra css")
     h = sub_once(h, r'<meta name="description" content="[^"]*" />',
@@ -410,6 +414,10 @@ def build_index(registry):
     h = re.sub(r"[ ]*<!-- podcast-schema -->.*?<!-- /podcast-schema -->\n?",
                "", h, flags=re.S)
     h = re.sub(r"[ ]*<!-- breadcrumbs -->.*?<!-- /breadcrumbs -->\n?",
+               "", h, flags=re.S)
+    h = re.sub(r"[ ]*<!-- seo-go-deeper -->.*?<!-- /seo-go-deeper -->\n?",
+               "", h, flags=re.S)
+    h = re.sub(r"[ ]*<!-- today-lesson -->.*?<!-- /today-lesson -->\n?",
                "", h, flags=re.S)
     latest = registry[0]
     h = sub_once(h, r'    </style>', EXTRA_CSS + '    </style>', "idx extra css")
@@ -608,6 +616,19 @@ def _add_related(path):
     print("related: %s" % mod.process(path))
 
 
+def _add_seo_links(path):
+    """SEO pilot (Dec 27, 2026): 'Where this appears in the news'
+    module via tools/seo-internal-links.py lesson mode."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "seo_internal_links",
+        os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "seo-internal-links.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    print("seo-links: %s" % mod.lesson_mode(path))
+
+
 def _add_breadcrumbs(path):
     """BreadcrumbList JSON-LD (Pepe approved Dec 12, 2026).
 
@@ -662,6 +683,7 @@ def main():
     registry.insert(0, entry)
     registry.sort(key=lambda e: e["date"], reverse=True)
     save_registry(registry)
+    _add_seo_links(out)
     idx = build_index(registry)
     with open(os.path.join(LEARN_DIR, "index.html"), "w",
               encoding="utf-8") as f:
