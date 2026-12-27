@@ -3,9 +3,9 @@
     {
       "date": "2026-12-26",
       "date_label": "Saturday, December 26, 2026",
-      "time_label": "3:35 PM ET",
+      "time_label": "8:30 PM ET",
       "headline": "Blackboard takes its learning platform offline worldwide over a security incident",
-      "summary": "Blackboard took its learning management system offline worldwide on Saturday as a precaution while it investigates a security incident, the company said in a status notice posted at 4:47 AM ET. As of its 1:54 PM ET update the investigation was still ongoing, with no return time given and no word on whether student or staff data was accessed.",
+      "summary": "Blackboard took its learning management system offline worldwide on Saturday as a precaution while it investigates a security incident, the company said in a status notice posted at 4:47 AM ET. In a 4:24 PM ET update it said impacted customers appear to be an isolated subset, but the platform will stay offline for at least another 24 hours, with no word on whether student or staff data was accessed.",
       "live": true,
       "links": [
         {
@@ -26,7 +26,7 @@
       "body": [
         "Blackboard took its learning management system offline worldwide on Saturday as a precaution while it investigates a security incident, the company said in a status notice posted at 4:47 AM ET. \"We understand this disrupts teaching and learning, and our teams are working on this around the clock to bring systems back only when we are confident to do so,\" Blackboard said. The incident is listed against its global cloud service, Blackboard - SaaS - Global.",
         "In plain English, the system many universities use to post course materials, assignments and grades is down everywhere at once, not just at one school. Boston University told its users Blackboard is offline while the vendor investigates a security issue, and Belgian universities including KU Leuven reported courses unavailable during the study period before January exams, according to VRT and other local reporting. Blackboard says more than 980 institutions in over 70 countries use the platform.",
-        "Updates at 11:59 AM and 1:54 PM ET said Blackboard had made progress investigating and remediating the security issue, but the investigation remains ongoing. The company has not said what the incident involved, whether any student or staff data was accessed, or when service will return. What happens next is Blackboard's next status update and, eventually, a statement on whether data was reached."
+        "Updates at 11:59 AM and 1:54 PM ET said Blackboard had made progress investigating and remediating the security issue. At 4:24 PM ET the company said it is identifying impacted customers, which it believes to be an isolated subset of its LMS customers, but that out of an abundance of caution the LMS remains unavailable and bringing it back will take a minimum of an additional 24 hours. A 4:48 PM ET note said the regional components listed as affected had been affected since the start, a correction to the status page rather than a new or expanded outage. The company has not said what the incident involved or whether any student or staff data was accessed. What happens next is Blackboard's next substantive status update and, eventually, a statement on whether data was reached."
       ]
     },
     {
