@@ -381,6 +381,42 @@ def pipeline(data):
       </section>"""
 
 
+# Source-label guard (Dec 26, 2026 — Pepe approved label-only fix, no
+# layout change): if a known outlet label points at a different domain,
+# render the actual domain and warn; never crash the daily run.
+_OUTLET_DOMAINS = {
+    "reuters": "reuters.com", "ap": "apnews.com",
+    "associated press": "apnews.com", "bloomberg": "bloomberg.com",
+    "wsj": "wsj.com", "wall street journal": "wsj.com",
+    "nyt": "nytimes.com", "new york times": "nytimes.com",
+    "the verge": "theverge.com", "verge": "theverge.com",
+    "techcrunch": "techcrunch.com", "ars technica": "arstechnica.com",
+    "cnn": "cnn.com", "fcc": "fcc.gov", "openai": "openai.com",
+    "the information": "theinformation.com",
+    "android headlines": "androidheadlines.com",
+    "factory": "factory.com",
+}
+
+
+def checked_source_label(label, url):
+    try:
+        from urllib.parse import urlparse
+        host = (urlparse(url).hostname or "").lower()
+        if host.startswith("www."):
+            host = host[4:]
+        key = (label or "").strip().lower()
+        if " via " in key:  # e.g. "The Information via Android Headlines"
+            key = key.rsplit(" via ", 1)[1].strip()
+        expected = _OUTLET_DOMAINS.get(key)
+        if expected and host and not (host == expected or host.endswith("." + expected)):
+            print(f"WARNING: source label {label!r} links to {host}; "
+                  f"rendering actual domain", file=sys.stderr)
+            return host
+    except Exception:
+        pass
+    return label
+
+
 def story_grid(data):
     ep = data["episode"]
     cards = []
@@ -394,7 +430,7 @@ def story_grid(data):
                        f'&rarr;</a>')
         cards.append(f"""        <article class="{cls}">
           <div class="sr-prov">
-            <span class="sr-src">Source · <a href="{esc(s['source_url'])}" target="_blank" rel="noopener">{esc(s['source'])}</a></span>
+            <span class="sr-src">Source · <a href="{esc(s['source_url'])}" target="_blank" rel="noopener">{esc(checked_source_label(s['source'], s['source_url']))}</a></span>
             <span class="sr-spot">{esc(s['spot'])}</span>
           </div>
           <h3><a href="{esc(ep['post_url'])}#story-{s['n']}">{esc(s['headline'])}</a></h3>
