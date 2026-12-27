@@ -207,8 +207,8 @@ def head(data):
       rel="stylesheet"
     />
   <script>(function(){{try{{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261226-3" />
-    <script src="/assets/v3.js?v=20261226-3" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261227-1" />
+    <script src="/assets/v3.js?v=20261227-1" defer></script>
   </head>"""
 
 
@@ -275,6 +275,9 @@ def hero(data):
     # Player-first hero (Pepe approved Dec 26, 2026 after preview):
     # player first, episode title below it inside the same card,
     # chapters below the title. All other homepage elements unchanged.
+    # Balanced integrated sizing (Pepe, Dec 27, 2026): compressed player
+    # + reduced title/excerpt in-card (CSS .sr-hero-card in v3.css) so
+    # player + title + excerpt show on phone open. Structure unchanged.
     return f"""      <section class="sr-hero" aria-label="Today's episode">
        <div class="sr-hero-card">
         <div class="sr-hero-meta">

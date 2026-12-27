@@ -270,12 +270,25 @@ body.sr-home section { padding: 44px 0 6px; }
 .sr-hero h1 .sr-hl { color: var(--sr-signal); }
 .sr-hero-sub { color: var(--sr-air-dim); font-size: 17px; max-width: 62ch; margin: 0 0 26px; }
 .sr-player { background: linear-gradient(160deg, var(--sr-ink3), var(--sr-panel2)); border: 1px solid var(--sr-line); border-radius: var(--sr-radius); padding: 22px 22px 18px; }
-/* player-first hero card (Pepe, Dec 26, 2026): player, then title, then chapters, one card */
-.sr-hero-card { background: linear-gradient(160deg, var(--sr-ink3), var(--sr-panel2)); border: 1px solid var(--sr-line); border-radius: var(--sr-radius); padding: 22px 22px 18px; }
+/* player-first hero card (Pepe, Dec 26, 2026): player, then title, then chapters, one card.
+   Balanced integrated sizing (Pepe, Dec 27, 2026, from dtbrief-player-title-mockup):
+   compressed player + reduced title (~20px) / excerpt (~14px) inside the card so
+   player + title + excerpt show when the page opens on a phone. */
+.sr-hero-card { background: linear-gradient(160deg, var(--sr-ink3), var(--sr-panel2)); border: 1px solid var(--sr-line); border-radius: var(--sr-radius); padding: 16px 18px 14px; }
+.sr-hero-card .sr-hero-meta { margin-bottom: 10px; }
 .sr-hero-card .sr-player { background: none; border: none; border-radius: 0; padding: 0; }
-.sr-hero-card h1 { margin-top: 24px; }
-.sr-hero-card .sr-hero-sub { margin-bottom: 8px; }
-.sr-hero-card .sr-chapters { margin-top: 14px; }
+.sr-hero-card .sr-player-top { flex-wrap: nowrap; gap: 12px; }
+.sr-hero-card .sr-play-btn { width: 52px; height: 52px; }
+.sr-hero-card .sr-player-info { flex: 1; }
+.sr-hero-card .sr-player-title { font-size: 16px; }
+.sr-hero-card .sr-player-anchor { font-size: 12.5px; margin-top: 2px; }
+.sr-hero-card .sr-player-time .sr-cur { font-size: 16px; }
+.sr-hero-card .sr-wave { margin-top: 12px; height: 36px; }
+.sr-hero-card .sr-player-foot { margin-top: 10px; padding-top: 9px; font-size: 10.5px; gap: 8px 12px; }
+.sr-hero-card h1 { margin: 14px 0 6px; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.22; max-width: none; }
+.sr-hero-card .sr-hero-sub { font-size: 14px; line-height: 1.45; margin: 0 0 4px; max-width: 72ch; }
+.sr-hero-card .sr-chapters { margin-top: 12px; }
+.sr-hero-card .sr-chapter { padding: 9px 10px; min-height: 44px; font-size: 14px; }
 .sr-player-top { display: flex; align-items: center; gap: 18px; }
 .sr-play-btn { width: 64px; height: 64px; border-radius: 50%; flex: none; background: var(--sr-volt); border: none; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 28px rgba(255, 200, 0, .35); transition: transform .15s ease; }
 .sr-play-btn:hover { transform: scale(1.05); }
@@ -546,6 +559,17 @@ body.sr-home, .sr-statusbar, .sr-card, .sr-player, .sr-pipeline-box, .sr-lesson-
   .breaking-time { white-space: normal; text-align: left; margin-left: 0; font-size: 11px; }
   .breaking h2 { font-size: 17px; }
   .breaking p { font-size: 14px; }
+  /* balanced integrated hero card on phones (Dec 27, 2026) */
+  .sr-hero { padding-top: 12px !important; }
+  .sr-hero-card { padding: 14px 14px 12px; }
+  .sr-hero-card .sr-player-top { flex-wrap: nowrap; gap: 10px; }
+  .sr-hero-card .sr-play-btn { width: 48px; height: 48px; }
+  .sr-hero-card .sr-player-title { font-size: 15px; white-space: nowrap; }
+  .sr-hero-card .sr-player-time { margin-left: auto; text-align: right; }
+  .sr-hero-card .sr-player-time .sr-cur { font-size: 15px; }
+  .sr-hero-card .sr-wave { height: 32px; margin-top: 10px; }
+  .sr-hero-card h1 { font-size: 20px; margin-top: 12px; }
+  .sr-hero-card .sr-hero-sub { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sr-live-dot, .sr-eq i, .breaking-dot { animation: none; }
