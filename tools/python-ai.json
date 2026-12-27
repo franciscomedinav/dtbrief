@@ -55,7 +55,18 @@
     },
     {
       "build": "Pandas notebook over DTBrief traffic/newsletter data; one chart anyone can read.",
-      "lessons": [],
+      "lessons": [
+        {
+          "commands": [
+            "uv init dtbrief-traffic",
+            "cd dtbrief-traffic",
+            "uv add pandas matplotlib",
+            "uv run analyze.py"
+          ],
+          "title": "Phase 2 · Lesson 1: Data & ML Vocabulary — Pandas on Real DTBrief Traffic",
+          "youtube_id": "YwE_8WLTMPo"
+        }
+      ],
       "n": 2,
       "name": "Data & ML vocabulary",
       "resources": [
@@ -70,7 +81,7 @@
           "~4h"
         ]
       ],
-      "status": "coming",
+      "status": "in-progress",
       "time": "~1 week, skim",
       "tools": [
         "NumPy",

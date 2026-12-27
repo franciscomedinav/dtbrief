@@ -50,11 +50,11 @@ a{color:var(--accent)}.coming{color:var(--faint)}.build{border-left:3px solid va
 <h2>The map</h2>
 <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/2giDz1oX8N4" title="Python for AI: My 7-Phase Learning Map (Learning in Public)" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <svg class="map" viewBox="0 0 1000 620" role="img" aria-label="Neural map of 7 learning phases">
-<line x1="500" y1="310" x2="500" y2="95" class="spoke lit"/><line x1="500" y1="310" x2="668" y2="176" class="spoke"/><line x1="500" y1="310" x2="710" y2="358" class="spoke"/><line x1="500" y1="310" x2="593" y2="504" class="spoke"/><line x1="500" y1="310" x2="407" y2="504" class="spoke"/><line x1="500" y1="310" x2="290" y2="358" class="spoke"/><line x1="500" y1="310" x2="332" y2="176" class="spoke"/>
+<line x1="500" y1="310" x2="500" y2="95" class="spoke lit"/><line x1="500" y1="310" x2="668" y2="176" class="spoke lit"/><line x1="500" y1="310" x2="710" y2="358" class="spoke"/><line x1="500" y1="310" x2="593" y2="504" class="spoke"/><line x1="500" y1="310" x2="407" y2="504" class="spoke"/><line x1="500" y1="310" x2="290" y2="358" class="spoke"/><line x1="500" y1="310" x2="332" y2="176" class="spoke"/>
 <g class="center"><circle cx="500" cy="310" r="72"/><text x="500" y="304" font-size="21">Python</text><text x="500" y="330" font-size="21">for AI</text></g>
 <g class="node lit" data-phase="1" tabindex="0" role="button" aria-label="Phase 1: Python toolkit">
 <circle cx="500" cy="95" r="46"/><text x="500" y="91" class="nn">1</text>
-<text x="500" y="111" class="nl">Python</text></g><g class="node" data-phase="2" tabindex="0" role="button" aria-label="Phase 2: Data &amp; ML vocabulary">
+<text x="500" y="111" class="nl">Python</text></g><g class="node lit" data-phase="2" tabindex="0" role="button" aria-label="Phase 2: Data &amp; ML vocabulary">
 <circle cx="668" cy="176" r="46"/><text x="668" y="172" class="nn">2</text>
 <text x="668" y="192" class="nl">Data</text></g><g class="node" data-phase="3" tabindex="0" role="button" aria-label="Phase 3: LLM APIs hands-on">
 <circle cx="710" cy="358" r="46"/><text x="710" y="354" class="nn">3</text>
@@ -78,7 +78,10 @@ uv sync</pre>
 <h4>Free resources</h4><ul><li><a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv docs</a> — ~1h skim</li><li><a href="https://docs.pydantic.dev/latest/" target="_blank" rel="noopener">Pydantic docs</a> — ~2h</li></ul>
 <p class="build"><strong>Build:</strong> Repackage one DTBrief helper script as a uv project with a Pydantic config model + 3 pytest tests.</p></section><section class="panel" id="phase-2">
 <h3>Phase 2 — Data &amp; ML vocabulary <span class="time">~1 week, skim</span></h3>
-<p class="tools">NumPy · Pandas · scikit-learn · PyTorch</p><p class="coming">Lessons coming as I learn this phase — in public, one step at a time.</p>
+<p class="tools">NumPy · Pandas · scikit-learn · PyTorch</p><h4>Phase 2 · Lesson 1: Data &amp; ML Vocabulary — Pandas on Real DTBrief Traffic</h4><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/YwE_8WLTMPo" title="Phase 2 · Lesson 1: Data &amp; ML Vocabulary — Pandas on Real DTBrief Traffic" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><h5>Commands from the video</h5><pre class="cmds">uv init dtbrief-traffic
+cd dtbrief-traffic
+uv add pandas matplotlib
+uv run analyze.py</pre>
 <h4>Free resources</h4><ul><li><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">Google ML Crash Course (embeddings + LLM modules)</a> — ~3h</li><li><a href="https://www.freecodecamp.org/learn/data-analysis-with-python" target="_blank" rel="noopener">freeCodeCamp Data Analysis with Python</a> — ~4h</li></ul>
 <p class="build"><strong>Build:</strong> Pandas notebook over DTBrief traffic/newsletter data; one chart anyone can read.</p></section><section class="panel" id="phase-3">
 <h3>Phase 3 — LLM APIs hands-on <span class="time">~1 week</span></h3>
