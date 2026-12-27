@@ -67,6 +67,7 @@
    "what": "The Game Awards is the video game industry's year-end celebration: awards for the year's best games, decided 90% by a jury and 10% by fan vote, mixed with first-look trailers and announcements for games still to come. For a lot of viewers the trailers are the real show - this is where next year's biggest games get revealed."
   },
   {
+   "card_note": "Media Days Jan 4–5",
    "city": "Las Vegas, NV",
    "coverage": [
     {
@@ -84,7 +85,7 @@
    "expect_reported": [
     "The big keynote names and product reveals are announced through December - this page is updated as the CTA confirms them."
    ],
-   "last_verified": "2026-12-20",
+   "last_verified": "2026-12-27",
    "name": "CES 2027",
    "official_url": "https://www.ces.tech/",
    "organizer": "Consumer Technology Association (CTA)",
@@ -96,8 +97,7 @@
    "venue": "Las Vegas Convention Center, Venetian Expo, ARIA and 10+ more venues",
    "watch_note": "CES itself is trade-only - there are no public tickets. For everyone else, the big keynotes and press conferences stream on the official site and YouTube during Media Days (Jan 4-5), and DTBrief's briefing covers the announcements every morning of the show.",
    "watch_url": "https://www.ces.tech/",
-   "what": "CES is the consumer tech industry's annual trade show, run by the CTA: four days where nearly every major tech company shows what it will sell in the year ahead - TVs, laptops, cars, robots, health tech and a lot of AI. It is industry-only, spread across more than a dozen Las Vegas venues, and it sets the tech agenda for the year. CES turns 60 at this edition.",
-   "card_note": "Media Days Jan 4–5"
+   "what": "CES is the consumer tech industry's annual trade show, run by the CTA: four days where nearly every major tech company shows what it will sell in the year ahead - TVs, laptops, cars, robots, health tech and a lot of AI. It is industry-only, spread across more than a dozen Las Vegas venues, and it sets the tech agenda for the year. CES turns 60 at this edition."
   },
   {
    "city": "To be announced + online",
@@ -107,7 +107,7 @@
    "expect_reported": [
     "Timing: Samsung usually holds this Unpacked in late January. That is the pattern, not an announcement - no date is published here until Samsung confirms one."
    ],
-   "last_verified": "2026-12-20",
+   "last_verified": "2026-12-27",
    "name": "Samsung Galaxy Unpacked",
    "official_url": null,
    "organizer": "Samsung",
@@ -131,7 +131,7 @@
     "Showcases focus on frontier AI, robotics and satellite (non-terrestrial network) connectivity."
    ],
    "expect_reported": [],
-   "last_verified": "2026-12-20",
+   "last_verified": "2026-12-27",
    "name": "MWC Barcelona 2027",
    "official_url": "https://www.mwcbarcelona.com/about",
    "organizer": "GSMA",
