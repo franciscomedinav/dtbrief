@@ -1,12 +1,1 @@
-{
-  "title": "The chip bill, day by day",
-  "updated_label": "Dec 26, 2026",
-  "expires_after": "2027-01-10",
-  "entries": [
-    {"date_label": "Dec 21", "kind": "done", "text": "House passes chip export controls 331-0, after a unanimous Senate. The bill goes to the president."},
-    {"date_label": "Dec 23", "kind": "done", "text": "China weighs broader rare earth export curbs in answer, Reuters reports. Nothing decided yet."},
-    {"date_label": "Dec 24", "kind": "done", "text": "Trump says he will sign the bill and rule out a veto. He has not signed yet; Beijing warns of resolute countermeasures."},
-    {"date_label": "Jan 1", "kind": "watch", "text": "Watch: the signing deadline. A signature starts licensing, chip tracking and allied equipment controls."},
-    {"date_label": "Jan 10", "kind": "watch", "text": "Watch: suspension of China's broader October 2025 rare earth controls expires — extension, expiry or expansion is the first hard signal."}
-  ]
-}
+{"disabled": true, "note": "Timeline pilot rolled back Dec 26, 2026 at Pepe's order (Version 15 restore). Builder does not read this file."}
