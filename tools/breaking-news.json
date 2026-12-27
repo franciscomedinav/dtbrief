@@ -6,7 +6,7 @@
       "time_label": "8:30 PM ET",
       "headline": "Blackboard takes its learning platform offline worldwide over a security incident",
       "summary": "Blackboard took its learning management system offline worldwide on Saturday as a precaution while it investigates a security incident, the company said in a status notice posted at 4:47 AM ET. In a 4:24 PM ET update it said impacted customers appear to be an isolated subset, but the platform will stay offline for at least another 24 hours, with no word on whether student or staff data was accessed.",
-      "live": true,
+      "live": false,
       "links": [
         {
           "href": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
