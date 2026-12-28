@@ -193,39 +193,46 @@
     render();
   }
 
-  /* ---------------- pipeline animation ---------------- */
+  /* ---------------- pipeline animation (slow loop, Pepe Dec 28) ---------------- */
   function initPipeline() {
     var track = document.getElementById("pipeTrack");
     if (!track) return;
     var fill = document.getElementById("pipeFill");
     var steps = track.querySelectorAll(".sr-step");
-    var timers = [];
-    function run() {
-      timers.forEach(clearTimeout);
-      timers = [];
-      for (var i = 0; i < steps.length; i++) steps[i].classList.remove("sr-on");
-      if (fill) fill.style.width = "0%";
-      steps.forEach(function (el, i) {
-        timers.push(setTimeout(function () {
+    var timers = [], visible = false, running = false;
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function clearTimers(){ timers.forEach(clearTimeout); timers=[]; }
+    function showAll(){ steps.forEach(function(el){el.classList.add("sr-on")}); if(fill) fill.style.width="88%"; }
+    function run(){
+      if(reduced){ showAll(); return; }
+      if(!visible || document.hidden){ running=false; return; }
+      running=true; clearTimers();
+      steps.forEach(function(el){el.classList.remove("sr-on")});
+      if(fill) fill.style.width="0%";
+      steps.forEach(function(el,i){
+        timers.push(setTimeout(function(){
           el.classList.add("sr-on");
-          if (fill && steps.length > 1) fill.style.width = (i / (steps.length - 1)) * 88 + "%";
-        }, 400 + i * 450));
+          if(fill && steps.length>1) fill.style.width=(i/(steps.length-1))*88+"%";
+        }, 500 + i*900));
       });
+      timers.push(setTimeout(run, 500 + steps.length*900 + 3500));
     }
-    var started = false;
-    function maybeStart() {
-      if (started) return;
-      var r = track.getBoundingClientRect();
-      if (r.top < window.innerHeight && r.bottom > 0) {
-        started = true;
-        run();
-        window.removeEventListener("scroll", maybeStart);
-      }
-    }
-    window.addEventListener("scroll", maybeStart, { passive: true });
-    maybeStart();
-    var replay = document.getElementById("pipeReplay");
-    if (replay) replay.addEventListener("click", function () { started = true; run(); });
+    function pause(){ visible=false; running=false; clearTimers(); }
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(e.isIntersecting){ visible=true; if(!running) run(); }
+          else pause();
+        });
+      },{threshold:0.15}).observe(track);
+    } else { visible=true; run(); }
+    document.addEventListener("visibilitychange",function(){
+      if(document.hidden){ clearTimers(); running=false; }
+      else if(visible && !running) run();
+    });
+    var replay=document.getElementById("pipeReplay");
+    if(replay) replay.addEventListener("click",function(){ visible=true; run(); });
+    if(reduced) showAll();
   }
 
   function initLessonVideos() {
