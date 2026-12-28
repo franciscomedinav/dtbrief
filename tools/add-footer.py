@@ -119,7 +119,7 @@ def footer_html(prefix):
             <a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)">{X_SVG}<span>@dtbrief</span></a>
             <a class="social-btn" href="https://whatsapp.com/channel/0029VbEElQg59PwPjHt18P2r" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on WhatsApp"><span>WhatsApp</span></a>
             <a class="social-btn" href="https://www.facebook.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Facebook">{FB_SVG}<span>Facebook</span></a>
-            <a class="social-btn" href="https://www.instagram.com/dtbriefnews/" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Instagram (@dtbriefnews)">{IG_SVG}<span>@dtbriefnews</span></a>
+            <a class="social-btn" href="https://www.instagram.com/dtbrief/" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Instagram (@dtbrief)">{IG_SVG}<span>@dtbrief</span></a>
           </span>
         </div>
       </div>
