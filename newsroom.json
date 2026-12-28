@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-28T10:24:36+00:00",
+ "generated_at": "2026-12-28T12:48:26+00:00",
  "latest_run": "2026-12-28-daily",
  "today": {
-  "date": "2026-12-25",
-  "ep": 70,
+  "date": "2026-12-28",
+  "ep": 72,
   "kind": "daily",
-  "title": "Trump reverses on the chip bill, Altman wants an AI agency & Dutch court bans Meta glasses sales",
-  "duration": "11:19",
+  "title": "Trump won't sign the chip bill, Gemini fenced off from encryption & China's draft AI law",
+  "duration": "12:03",
   "qc_dev": null,
-  "spotify": "https://open.spotify.com/episode/5PAPQPDWhQddm5ZmukxVYD",
-  "post": "https://dtbrief.com/posts/2026-12-25-trump-sign-chip-bill.html",
+  "spotify": "https://open.spotify.com/episode/7LVX18vH2u35ib0ezoQO9d",
+  "post": "https://dtbrief.com/posts/2026-12-28-trump-wont-sign-chip-bill.html",
   "lesson": {
-   "title": "Chip Bricking, Explained: The Kill Switch Washington Wants Inside AI Chips",
-   "url": "https://dtbrief.com/learn/2026-12-25-chip-bricking-explained.html"
+   "title": "Social Engineering, Explained: The Attack That Hacks the Person, Not the Computer",
+   "url": "https://dtbrief.com/learn/2026-12-28-social-engineering-explained.html"
   }
  },
  "floor": [
@@ -385,6 +385,34 @@
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-28",
+   "ep": 72,
+   "kind": "daily",
+   "title": "Trump won't sign the chip bill, Gemini fenced off from encryption & China's draft AI law",
+   "duration": "12:03",
+   "qc_dev": null,
+   "spotify": "https://open.spotify.com/episode/7LVX18vH2u35ib0ezoQO9d",
+   "post": "https://dtbrief.com/posts/2026-12-28-trump-wont-sign-chip-bill.html",
+   "lesson": {
+    "title": "Social Engineering, Explained: The Attack That Hacks the Person, Not the Computer",
+    "url": "https://dtbrief.com/learn/2026-12-28-social-engineering-explained.html"
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "ep": 71,
+   "kind": "special",
+   "title": "The Week in Tech, Discussed: 331-0 chip bill, agent wedding & Altman's regulator",
+   "duration": "17:16",
+   "qc_dev": null,
+   "spotify": "https://open.spotify.com/episode/5pxHAVF48idp1F6blEGD79",
+   "post": "https://dtbrief.com/posts/2026-12-25-weekly-discussion.html",
+   "lesson": {
+    "title": "Chip Bricking, Explained: The Kill Switch Washington Wants Inside AI Chips",
+    "url": "https://dtbrief.com/learn/2026-12-25-chip-bricking-explained.html"
+   }
+  },
   {
    "date": "2026-12-25",
    "ep": 70,
