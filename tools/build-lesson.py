@@ -204,11 +204,30 @@ def lesson_body(lesson):
                  % (b["episode"], lesson["date_long"], b["summary"],
                     b["url"], b["label"]))
     parts.append("")
-    parts.append('        <div class="source-card">\n'
-                 '          <div class="sc-label">Sources</div>\n'
-                 '          <p>%s</p>\n'
-                 '        </div>' % lesson["sources"])
+    parts.append(render_sources(lesson["sources"]))
     return "\n".join(parts)
+
+def render_sources(sources):
+    """Sources card. Preferred form (Dec 28, 2026 audit #9): a list of
+    {"label", "url", "note"} dicts, rendered as linked sources — the
+    Standards rule is that a fact we cannot link does not run. A plain
+    string still renders as-is for older lessons."""
+    if isinstance(sources, list):
+        items = []
+        for src in sources:
+            note = (" &mdash; %s" % src["note"]) if src.get("note") else ""
+            items.append('            <li><a href="%s" target="_blank" '
+                         'rel="noopener">%s</a>%s</li>'
+                         % (src["url"], src["label"], note))
+        return ('        <div class="source-card">\n'
+                '          <div class="sc-label">Sources</div>\n'
+                '          <ul>\n' + "\n".join(items) + '\n'
+                '          </ul>\n'
+                '        </div>')
+    return ('        <div class="source-card">\n'
+            '          <div class="sc-label">Sources</div>\n'
+            '          <p>%s</p>\n'
+            '        </div>' % sources)
 
 
 def _load_topnav():

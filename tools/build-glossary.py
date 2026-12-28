@@ -55,6 +55,10 @@ HOMONYMS = {
         "Superposition (quantum computing)",
     ("superposition", "2026-12-16-interpretability-explained"):
         "Superposition (interpretability)",
+    ("kill switch", "2026-12-21-misalignment-explained"):
+        "Kill switch (agents)",
+    ("kill switch", "2026-12-25-chip-bricking-explained"):
+        "Kill switch (AI chips)",
 }
 
 # Title-only terms (no key-term twin): clean definitions replacing the
@@ -424,12 +428,11 @@ def build_glossary(registry):
             '          <a class="read-lesson" href="%s">Read the '
             'lesson &rarr;</a>' % t["url"],
         ]
-        recent = _recent_briefing(t["name"])
-        if recent:
-            article.append(
-                '          <p class="read-lesson">In the news: '
-                '<a href="../posts/%s">%s</a></p>'
-                % (recent[0], esc(recent[1])))
+        # "In the news" links removed Dec 28, 2026 (Claude audit #1):
+        # _recent_briefing matched a term mentioned in any of a post's
+        # 10 stories but labelled the link with the lead headline, so
+        # most links promised relevance they did not have. Do not
+        # re-add until matching is by topic/story headline.
         article += [
             '        </section>',
             '']

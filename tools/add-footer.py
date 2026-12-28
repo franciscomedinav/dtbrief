@@ -135,7 +135,7 @@ for pat in ["*.html", "breaking/index.html", "posts/*.html", "learn/*.html", "se
             "glossary/index.html", "paths/index.html", "paths/*/index.html", "press/index.html",
             "takes/*.html", "events/*.html",
             "from-the-source/index.html", "leaders/index.html", "shows/index.html", "ces-2027/index.html", "newsroom/index.html", "subscribe/index.html",
-            "plans/*.html"]:
+            "plans/*.html", "breaking/*.html", "system/index.html", "kit/index.html", "about/index.html", "learn/python-ai/index.html"]:
     targets.extend(glob.glob(os.path.join(ROOT, pat)))
 targets = sorted(set(t for t in targets if os.path.basename(t) != "404.html"))
 

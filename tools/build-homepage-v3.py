@@ -419,8 +419,32 @@ def checked_source_label(label, url):
     return label
 
 
+# Shorthand that must be glossed or named before it reaches the homepage
+# (Dec 28, 2026 Claude audit #14: "82.7 percent on its cited test" with
+# the test unnamed; "extend its Droid agents" with Droid unexplained).
+_SHORTHAND_GUARD = [
+    (r"\bcited test\b", "name the test (e.g. ExploitBench Plus)"),
+    (r"\bDroid\b(?!\s*\()", "gloss Droid (Factory's coding agent)"),
+    (r"\bErgo\b(?!\s*\()", "gloss Ergo (Amazon's open-weight model)"),
+]
+
+
+def spot_label(spot):
+    # "OVERNIGHT SCAN" alone explains nothing to a first-time reader.
+    if (spot or "").strip().upper() == "OVERNIGHT SCAN":
+        return "From the overnight news scan"
+    return spot
+
+
 def story_grid(data):
     ep = data["episode"]
+    for s in data["stories"]:
+        copy = " ".join(str(s.get(k, "")) for k in
+                        ("headline", "summary", "why"))
+        for pat, fix in _SHORTHAND_GUARD:
+            if re.search(pat, copy):
+                print("WARNING shorthand guard: story %s matches %r — %s"
+                      % (s.get("n"), pat, fix), file=sys.stderr)
     cards = []
     for s in data["stories"]:
         cls = "sr-card sr-lead" if s.get("lead") else "sr-card"
@@ -433,7 +457,7 @@ def story_grid(data):
         cards.append(f"""        <article class="{cls}">
           <div class="sr-prov">
             <span class="sr-src">Source · <a href="{esc(s['source_url'])}" target="_blank" rel="noopener">{esc(checked_source_label(s['source'], s['source_url']))}</a></span>
-            <span class="sr-spot">{esc(s['spot'])}</span>
+            <span class="sr-spot">{esc(spot_label(s['spot']))}</span>
           </div>
           <h3><a href="{esc(ep['post_url'])}#story-{s['n']}">{esc(s['headline'])}</a></h3>
           <p>{esc(s['summary'])}</p>
@@ -655,7 +679,7 @@ def newsroom(data):
           <div class="sr-stat">
             <div class="sr-big">{nr['episodes']}</div>
             <div class="sr-lbl2">Episodes published</div>
-            <p>Weekday episodes since October 8, 2026, on Spotify and Apple Podcasts.</p>
+            <p>Episodes since October 8, 2026, including Friday discussions, on Spotify and Apple Podcasts.</p>
           </div>
           <div class="sr-stat">
             <div class="sr-big">{nr['runs']}</div>
