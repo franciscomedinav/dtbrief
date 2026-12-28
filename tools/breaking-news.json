@@ -1,6 +1,35 @@
 {
   "items": [
     {
+      "date": "2026-12-27",
+      "date_label": "Sunday, December 27, 2026",
+      "time_label": "8:30 PM ET",
+      "headline": "Trump says he will not sign the AI chip export bill, but will let it become law",
+      "summary": "President Donald Trump said Sunday he will not sign the Export Controls Modernization Act of 2026, calling it unnecessary and harmful to relations with China, but will allow it to become law without his signature, Reuters and the Associated Press reported. The bill, passed unanimously by Congress, will become law on January 1, AP reported, reversing Trump's statement three days earlier that he would sign it.",
+      "live": true,
+      "links": [
+        {
+          "href": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/",
+          "label": "Reuters report"
+        },
+        {
+          "href": "https://www.wvlt.tv/2026/12/27/trump-says-he-wont-sign-chips-export-control-bill-it-can-become-law-without-him/",
+          "label": "Associated Press report"
+        },
+        {
+          "href": "breaking/",
+          "label": "Past breaking news",
+          "site": true
+        }
+      ],
+      "post": "breaking/2026-12-27-trump-will-not-sign-ai-chip-export.html",
+      "body": [
+        "President Donald Trump said Sunday he will not sign the Export Controls Modernization Act of 2026, the sweeping bill tightening exports of advanced AI chips to China, but will allow it to become law without his signature, Reuters and the Associated Press reported. \"I am not going to sign the Export Controls Modernization Act of 2026 because it is not necessary, and does serious damage to our relationship with China,\" Trump wrote on Truth Social, adding: \"I will allow this misguided Legislation to move forward, but will not sign it, because it is so bad and dangerous for our Country, and its National Security.\"",
+        "In plain English, the law still happens — only the signature is gone. A bill the president neither signs nor vetoes within 10 days, excluding Sundays, becomes law while Congress remains able to receive a veto, and AP reported the new export controls will become law on January 1. The measure passed Congress unanimously, requires exported chips to include location verification technology or other safeguards against diversion, increases penalties for export-control violations, and presses U.S. allies to keep chipmaking equipment from countries of concern, AP reported.",
+        "The announcement reverses what Trump said three days earlier, when he told NBC News he would sign the bill and would not veto it — the position DTBrief's December 25 briefing reported. Beijing had warned of retaliation over the bill, AP reported. What happens next is January 1, when the controls become law without the president's signature, and then Beijing's answer."
+      ]
+    },
+    {
       "date": "2026-12-26",
       "date_label": "Saturday, December 26, 2026",
       "time_label": "8:30 PM ET",
