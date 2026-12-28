@@ -1,5 +1,25 @@
 [
   {
+    "title": "Trump Reverses Course and Says He Will Not Sign the Chip Export Bill, but Will Let It Become Law.",
+    "excerpt": "Three days after saying he would sign the chip bill, the president says he will not — and will not veto it either. The restrictions on China’s access to advanced American AI chips are still set to become law, now over his stated opposition.",
+    "date": "December 28, 2026",
+    "date_iso": "2026-12-28",
+    "episode": 72,
+    "spotify": "7LVX18vH2u35ib0ezoQO9d",
+    "url": "posts/2026-12-28-trump-wont-sign-chip-bill.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Social Engineering, Explained: The Attack That Hacks the Person, Not the Computer",
+    "excerpt": "The strongest lock in the world does not help if someone talks you into opening the door. Social engineering is the attack that skips the software and goes for the person — and AI chatbots just made it faster, cheaper and far more convincing.",
+    "date": "December 28, 2026",
+    "date_iso": "2026-12-28",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-28-social-engineering-explained.html",
+    "type": "Lesson"
+  },
+  {
     "title": "Trump says he will not sign the AI chip export bill, but will let it become law",
     "excerpt": "President Donald Trump said Sunday he will not sign the Export Controls Modernization Act of 2026, calling it unnecessary and harmful to relations with China, but will allow it to become law without his signature, Reuters and the Associated Press reported. The bill, passed unanimously by Congress, will become law on January 1, AP reported, reversing Trump's statement three days earlier that he wou",
     "date": "December 27, 2026",
@@ -2200,6 +2220,16 @@
     "type": "Glossary"
   },
   {
+    "title": "FaceStealer",
+    "excerpt": "The FBI's name for a North Korean scheme using hijacked accounts and replayed webcam video in fake meetings; more than $400 million stolen in 18 months.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "Feature",
     "excerpt": "A direction in a model's activation space representing one concept — the fundamental unit interpretability looks for.",
     "date": "",
@@ -2870,6 +2900,16 @@
     "type": "Glossary"
   },
   {
+    "title": "Phishing",
+    "excerpt": "Fake emails or websites posing as a trustworthy organization to collect passwords, payments or malware clicks. One form of social engineering.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "Pivotal trial",
     "excerpt": "The late-stage clinical trial that proves a medical device is safe and effective enough for the FDA to authorize selling it.",
     "date": "",
@@ -2912,6 +2952,16 @@
   {
     "title": "Prepayment",
     "excerpt": "Money a customer pays before the capacity is delivered — the cash neoclouds use to fund construction.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Pretexting",
+    "excerpt": "The invented story and role — new employee, repair technician, fraud team — that makes a fraudulent request look normal.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -3110,6 +3160,16 @@
     "type": "Glossary"
   },
   {
+    "title": "Second-channel verification",
+    "excerpt": "Confirming an unexpected request through a different route than the one it arrived on — a known phone number, the official app — so the attacker cannot fake both.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "Separation",
     "excerpt": "The chemical step that splits mixed rare earth ore into individual elements — the technical core of processing.",
     "date": "",
@@ -3142,6 +3202,16 @@
   {
     "title": "Small language model (SLM)",
     "excerpt": "A small language model, typically 1 to 4 billion parameters, trained to do everyday tasks well enough to run on a phone.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Social Engineering",
+    "excerpt": "Deceiving a person into revealing information, granting access or taking an action that helps the attacker, by gaining their confidence and trust.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -3422,6 +3492,16 @@
   {
     "title": "Vibe Coding",
     "excerpt": "Building software by describing it in plain language and accepting the AI’s code without reading it.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Vishing / smishing",
+    "excerpt": "Social engineering by voice call (vishing) or text message (smishing), instead of email.",
     "date": "",
     "date_iso": "",
     "episode": null,

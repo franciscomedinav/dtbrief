@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-25T13:07:05+00:00",
- "latest_run": "2026-12-25-daily",
+ "generated_at": "2026-12-28T10:24:36+00:00",
+ "latest_run": "2026-12-28-daily",
  "today": {
   "date": "2026-12-25",
   "ep": 70,
@@ -19,53 +19,116 @@
   {
    "agent": "Scout",
    "state": "done",
-   "last": "Overnight scan complete \u2014 10 stories picked, Trump chip bill signing lead",
-   "ts": "2026-12-25T10:12:59+00:00"
+   "last": "Overnight scan complete \u2014 10 stories picked, Trump chip bill reversal lead",
+   "ts": "2026-12-28T10:24:35+00:00"
   },
   {
    "agent": "Editor",
    "state": "done",
-   "last": "Briefing written \u2014 10 stories, chip bill Story 1",
-   "ts": "2026-12-25T10:12:59+00:00"
+   "last": "Briefing written \u2014 10 stories, chip bill reversal Story 1",
+   "ts": "2026-12-28T10:24:35+00:00"
   },
   {
    "agent": "Writer",
    "state": "done",
-   "last": "Script written \u2014 1,625 words for Melody, with Merry Christmas greeting",
-   "ts": "2026-12-25T10:12:59+00:00"
+   "last": "Script written \u2014 1,730 words for Melody",
+   "ts": "2026-12-28T10:24:35+00:00"
   },
   {
    "agent": "Anchor",
    "state": "done",
-   "last": "Narration recorded \u2014 11:19, Melody",
-   "ts": "2026-12-25T10:12:59+00:00"
+   "last": "Narration recorded \u2014 12:03, Melody",
+   "ts": "2026-12-28T10:24:35+00:00"
   },
   {
    "agent": "QC",
    "state": "done",
-   "last": "Duration check \u2014 679s against ~659s expected at 148 wpm (+3.0%)",
-   "ts": "2026-12-25T10:12:59+00:00"
+   "last": "Duration check \u2014 723s against ~701s expected at 148 wpm (+3.1%)",
+   "ts": "2026-12-28T10:24:36+00:00"
   },
   {
    "agent": "Mixer",
    "state": "done",
    "last": "Music bed ducked, mastered to -16 LUFS",
-   "ts": "2026-12-25T10:12:59+00:00"
+   "ts": "2026-12-28T10:24:36+00:00"
   },
   {
    "agent": "Publisher",
    "state": "done",
-   "last": "Ep. 70 live on Spotify at 5:04 AM",
-   "ts": "2026-12-25T10:12:59+00:00"
+   "last": "Ep. 72 live on Spotify at 5:19 AM",
+   "ts": "2026-12-28T10:24:36+00:00"
   },
   {
    "agent": "Teacher",
    "state": "done",
-   "last": "Lesson 34 Chip Bricking built; post and homepage ready",
-   "ts": "2026-12-25T10:12:59+00:00"
+   "last": "Lesson 35 Social Engineering built; post and homepage ready",
+   "ts": "2026-12-28T10:24:36+00:00"
   }
  ],
  "stream": [
+  {
+   "ts": "2026-12-28T10:24:36+00:00",
+   "run": "2026-12-28-daily",
+   "agent": "Teacher",
+   "event": "done",
+   "summary": "Lesson 35 Social Engineering built; post and homepage ready",
+   "links": {
+    "post": "https://dtbrief.com/posts/2026-12-28-trump-wont-sign-chip-bill.html",
+    "lesson": "https://dtbrief.com/learn/2026-12-28-social-engineering-explained.html"
+   }
+  },
+  {
+   "ts": "2026-12-28T10:24:36+00:00",
+   "run": "2026-12-28-daily",
+   "agent": "Publisher",
+   "event": "done",
+   "summary": "Ep. 72 live on Spotify at 5:19 AM",
+   "links": {
+    "spotify": "https://open.spotify.com/episode/7LVX18vH2u35ib0ezoQO9d"
+   }
+  },
+  {
+   "ts": "2026-12-28T10:24:36+00:00",
+   "run": "2026-12-28-daily",
+   "agent": "Mixer",
+   "event": "done",
+   "summary": "Music bed ducked, mastered to -16 LUFS"
+  },
+  {
+   "ts": "2026-12-28T10:24:36+00:00",
+   "run": "2026-12-28-daily",
+   "agent": "QC",
+   "event": "done",
+   "summary": "Duration check \u2014 723s against ~701s expected at 148 wpm (+3.1%)"
+  },
+  {
+   "ts": "2026-12-28T10:24:35+00:00",
+   "run": "2026-12-28-daily",
+   "agent": "Anchor",
+   "event": "done",
+   "summary": "Narration recorded \u2014 12:03, Melody"
+  },
+  {
+   "ts": "2026-12-28T10:24:35+00:00",
+   "run": "2026-12-28-daily",
+   "agent": "Writer",
+   "event": "done",
+   "summary": "Script written \u2014 1,730 words for Melody"
+  },
+  {
+   "ts": "2026-12-28T10:24:35+00:00",
+   "run": "2026-12-28-daily",
+   "agent": "Editor",
+   "event": "done",
+   "summary": "Briefing written \u2014 10 stories, chip bill reversal Story 1"
+  },
+  {
+   "ts": "2026-12-28T10:24:35+00:00",
+   "run": "2026-12-28-daily",
+   "agent": "Scout",
+   "event": "done",
+   "summary": "Overnight scan complete \u2014 10 stories picked, Trump chip bill reversal lead"
+  },
   {
    "ts": "2026-12-25T10:12:59+00:00",
    "run": "2026-12-25-daily",
@@ -319,86 +382,6 @@
    "agent": "Scout",
    "event": "done",
    "summary": "Overnight scan complete \u2014 10 stories picked, House chip controls lead"
-  },
-  {
-   "ts": "2026-12-21T10:01:57+00:00",
-   "run": "2026-12-21-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 66 published \u2014 Senate locks down AI chips, OpenAI's wedding agents & Anthropic blocks Claude research",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/5Yw1qmwq4cCHyK19LXjYpC"
-   }
-  },
-  {
-   "ts": "2026-12-18T17:00:03+00:00",
-   "run": "2026-12-18-special",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 65 published \u2014 The Week in Tech, Discussed: Pause AI?, bricked chips & 20M books",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/2v8HDA2hA3uuKP5CaCfGMq"
-   }
-  },
-  {
-   "ts": "2026-12-18T10:00:56+00:00",
-   "run": "2026-12-18-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 64 published \u2014 Chips that brick themselves in China, Nvidia's 12% snapback & Micron's record quarter",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/2v8HDA2hA3uuKP5CaCfGMq"
-   }
-  },
-  {
-   "ts": "2026-12-17T09:59:31+00:00",
-   "run": "2026-12-17-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 63 published \u2014 Four states sue to pause AI, Google's locked-down cyber model & a $1B classroom settlement",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/5MFkvDPJwYHrUis4lNE907"
-   }
-  },
-  {
-   "ts": "2026-12-16T09:59:17+00:00",
-   "run": "2026-12-16-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 62 published \u2014 Nvidia halts China chips, OpenAI pitches an AI agency & AI lures men to war",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/7z6nCKepzMVBRmhmrxOBHL"
-   }
-  },
-  {
-   "ts": "2026-12-15T10:00:18+00:00",
-   "run": "2026-12-15-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 61 published \u2014 Skydive drives your Mac, Gemini goes free & Britain reopens WhatsApp",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/6Hh0ekyOQTrgWtFevQGtOm"
-   }
-  },
-  {
-   "ts": "2026-12-14T10:01:23+00:00",
-   "run": "2026-12-14-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 60 published \u2014 Astra sees and hears, a Riemann proof claim & WhatsApp cuts rivals",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/3x7BlCR50gypfH3qyo69hS"
-   }
-  },
-  {
-   "ts": "2026-12-12T11:00:54+00:00",
-   "run": "2026-12-12-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 59 published \u2014 Weekly Recap: Nvidia's reckoning, neuralese & the merger that died",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/4KiHyGR7Q7Ve2JV8dwnChD"
-   }
   }
  ],
  "runs": [
@@ -1264,12 +1247,70 @@
  ],
  "breaking": [
   {
+   "date": "2026-12-27",
+   "date_label": "Sunday, December 27, 2026",
+   "time_label": "8:30 PM ET",
+   "headline": "Trump says he will not sign the AI chip export bill, but will let it become law",
+   "summary": "President Donald Trump said Sunday he will not sign the Export Controls Modernization Act of 2026, calling it unnecessary and harmful to relations with China, but will allow it to become law without his signature, Reuters and the Associated Press reported. The bill, passed unanimously by Congress, will become law on January 1, AP reported, reversing Trump's statement three days earlier that he would sign it.",
+   "live": true,
+   "links": [
+    {
+     "href": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/",
+     "label": "Reuters report"
+    },
+    {
+     "href": "https://www.wvlt.tv/2026/12/27/trump-says-he-wont-sign-chips-export-control-bill-it-can-become-law-without-him/",
+     "label": "Associated Press report"
+    },
+    {
+     "href": "breaking/",
+     "label": "Past breaking news",
+     "site": true
+    }
+   ],
+   "post": "breaking/2026-12-27-trump-will-not-sign-ai-chip-export.html",
+   "body": [
+    "President Donald Trump said Sunday he will not sign the Export Controls Modernization Act of 2026, the sweeping bill tightening exports of advanced AI chips to China, but will allow it to become law without his signature, Reuters and the Associated Press reported. \"I am not going to sign the Export Controls Modernization Act of 2026 because it is not necessary, and does serious damage to our relationship with China,\" Trump wrote on Truth Social, adding: \"I will allow this misguided Legislation to move forward, but will not sign it, because it is so bad and dangerous for our Country, and its National Security.\"",
+    "In plain English, the law still happens \u2014 only the signature is gone. A bill the president neither signs nor vetoes within 10 days, excluding Sundays, becomes law while Congress remains able to receive a veto, and AP reported the new export controls will become law on January 1. The measure passed Congress unanimously, requires exported chips to include location verification technology or other safeguards against diversion, increases penalties for export-control violations, and presses U.S. allies to keep chipmaking equipment from countries of concern, AP reported.",
+    "The announcement reverses what Trump said three days earlier, when he told NBC News he would sign the bill and would not veto it \u2014 the position DTBrief's December 25 briefing reported. Beijing had warned of retaliation over the bill, AP reported. What happens next is January 1, when the controls become law without the president's signature, and then Beijing's answer."
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "date_label": "Saturday, December 26, 2026",
+   "time_label": "8:30 PM ET",
+   "headline": "Blackboard takes its learning platform offline worldwide over a security incident",
+   "summary": "Blackboard took its learning management system offline worldwide on Saturday as a precaution while it investigates a security incident, the company said in a status notice posted at 4:47 AM ET. In a 4:24 PM ET update it said impacted customers appear to be an isolated subset, but the platform will stay offline for at least another 24 hours, with no word on whether student or staff data was accessed.",
+   "live": false,
+   "links": [
+    {
+     "href": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
+     "label": "Blackboard status notice"
+    },
+    {
+     "href": "https://www.bu.edu/tech/2026/12/26/blackboard-is-down/",
+     "label": "Boston University notice"
+    },
+    {
+     "href": "breaking/",
+     "label": "Past breaking news",
+     "site": true
+    }
+   ],
+   "post": "breaking/2026-12-26-blackboard-takes-learning-platform-offline-worldwide.html",
+   "body": [
+    "Blackboard took its learning management system offline worldwide on Saturday as a precaution while it investigates a security incident, the company said in a status notice posted at 4:47 AM ET. \"We understand this disrupts teaching and learning, and our teams are working on this around the clock to bring systems back only when we are confident to do so,\" Blackboard said. The incident is listed against its global cloud service, Blackboard - SaaS - Global.",
+    "In plain English, the system many universities use to post course materials, assignments and grades is down everywhere at once, not just at one school. Boston University told its users Blackboard is offline while the vendor investigates a security issue, and Belgian universities including KU Leuven reported courses unavailable during the study period before January exams, according to VRT and other local reporting. Blackboard says more than 980 institutions in over 70 countries use the platform.",
+    "Updates at 11:59 AM and 1:54 PM ET said Blackboard had made progress investigating and remediating the security issue. At 4:24 PM ET the company said it is identifying impacted customers, which it believes to be an isolated subset of its LMS customers, but that out of an abundance of caution the LMS remains unavailable and bringing it back will take a minimum of an additional 24 hours. A 4:48 PM ET note said the regional components listed as affected had been affected since the start, a correction to the status page rather than a new or expanded outage. The company has not said what the incident involved or whether any student or staff data was accessed. What happens next is Blackboard's next substantive status update and, eventually, a statement on whether data was reached."
+   ]
+  },
+  {
    "date": "2026-12-24",
    "date_label": "Thursday, December 24, 2026",
    "time_label": "1:15 PM ET",
    "headline": "Trump says he will sign sweeping AI chip export controls, ruling out a veto",
    "summary": "President Donald Trump told NBC News on Thursday that he will sign the sweeping AI chip export-control bill Congress passed unanimously, saying, \"I think it's a bill that can cause lots of problems but I'm going to sign it,\" and ruling out a veto, Reuters and CNN reported. He has not yet signed it, and China has threatened to retaliate, including with broad new rare earth export restrictions.",
-   "live": true,
+   "live": false,
    "links": [
     {
      "href": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/",

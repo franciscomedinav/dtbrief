@@ -1,1 +1,36 @@
-{"apple_url": "https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922", "daily": {"badge": "Weekdays · ~11 min", "cover": "/assets/logo-512.png", "cover_alt": "Daily Tech Briefing cover", "description": "The top 8–10 tech stories overnight, explained in plain English by 7 AM ET. One story, one lesson, no noise — the briefing that started DTBrief.", "hosts": "Melody", "latest": {"date_label": "Dec 25, 2026", "episode": 70, "note": "Plus Lesson 34: Chip Bricking, Explained.", "post_url": "/posts/2026-12-25-trump-sign-chip-bill.html", "spotify_url": "https://open.spotify.com/episode/5PAPQPDWhQddm5ZmukxVYD", "title": "Trump reverses on the chip bill, Altman wants an AI agency & Dutch court bans Meta glasses sales"}, "name": "Daily Tech Briefing"}, "friday": {"badge": "Fridays · ~17 min", "cover": "/assets/shows/melody-ted-cover-b.png?v=20261218-2", "cover_alt": "The Week in Tech, Discussed cover — two speech bubbles, Melody and Ted", "description": "Melody brings the week's stories. Ted pushes back. A Friday argument over what actually mattered — and at least two honest disagreements, every week.", "hosts": "Melody & Ted", "latest": {"date_label": "Dec 25, 2026", "episode": 71, "note": "Melody and Ted argue the week: the 331-0 chip bill, an agent wedding, and Altman's regulator.", "post_url": "/posts/2026-12-25-weekly-discussion.html", "spotify_url": "https://open.spotify.com/episode/5pxHAVF48idp1F6blEGD79", "title": "The Week in Tech, Discussed: 331-0 chip bill, agent wedding & Altman's regulator"}, "name": "The Week in Tech, Discussed"}, "spotify_show_url": "https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls"}
+{
+ "apple_url": "https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922",
+ "daily": {
+  "badge": "Weekdays · ~11 min",
+  "cover": "/assets/logo-512.png",
+  "cover_alt": "Daily Tech Briefing cover",
+  "description": "The top 8–10 tech stories overnight, explained in plain English by 7 AM ET. One story, one lesson, no noise — the briefing that started DTBrief.",
+  "hosts": "Melody",
+  "latest": {
+   "date_label": "Dec 28, 2026",
+   "episode": 72,
+   "note": "Plus Lesson 35: Social Engineering, Explained.",
+   "post_url": "/posts/2026-12-28-trump-wont-sign-chip-bill.html",
+   "spotify_url": "https://open.spotify.com/episode/7LVX18vH2u35ib0ezoQO9d",
+   "title": "Trump won't sign the chip bill, Gemini fenced off from encryption & China's draft AI law"
+  },
+  "name": "Daily Tech Briefing"
+ },
+ "friday": {
+  "badge": "Fridays · ~17 min",
+  "cover": "/assets/shows/melody-ted-cover-b.png?v=20261218-2",
+  "cover_alt": "The Week in Tech, Discussed cover — two speech bubbles, Melody and Ted",
+  "description": "Melody brings the week's stories. Ted pushes back. A Friday argument over what actually mattered — and at least two honest disagreements, every week.",
+  "hosts": "Melody & Ted",
+  "latest": {
+   "date_label": "Dec 25, 2026",
+   "episode": 71,
+   "note": "Melody and Ted argue the week: the 331-0 chip bill, an agent wedding, and Altman's regulator.",
+   "post_url": "/posts/2026-12-25-weekly-discussion.html",
+   "spotify_url": "https://open.spotify.com/episode/5pxHAVF48idp1F6blEGD79",
+   "title": "The Week in Tech, Discussed: 331-0 chip bill, agent wedding & Altman's regulator"
+  },
+  "name": "The Week in Tech, Discussed"
+ },
+ "spotify_show_url": "https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls"
+}

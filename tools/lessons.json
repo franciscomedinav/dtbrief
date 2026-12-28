@@ -1,5 +1,47 @@
 [
   {
+    "date": "2026-12-28",
+    "date_long": "December 28, 2026",
+    "slug": "2026-12-28-social-engineering-explained",
+    "title": "Social Engineering, Explained: The Attack That Hacks the Person, Not the Computer",
+    "deck_short": "The attack that hacks the person, not the computer \u2014 and how AI chatbots supercharged it.",
+    "read_time": "4 min read",
+    "hero": {
+      "alt": "A glowing friendly face on a video call, revealed as a puppet whose strings are pulled by a shadowy hand that also holds chat bubbles and a key",
+      "caption": "Social engineering wears a trusted face. The person you see is real; the hand operating them is not.",
+      "index_alt": "A friendly video-call face operated like a puppet by a hidden hand",
+      "index_caption": "Today&rsquo;s lesson: social engineering &mdash; the attack that hacks the person, not the computer.",
+      "src": "assets/social-engineering-hero.webp?v=20261228-1"
+    },
+    "topic": "Security & Quantum",
+    "terms": [
+      {
+        "def": "Deceiving a person into revealing information, granting access or taking an action that helps the attacker, by gaining their confidence and trust.",
+        "term": "Social engineering"
+      },
+      {
+        "def": "Fake emails or websites posing as a trustworthy organization to collect passwords, payments or malware clicks. One form of social engineering.",
+        "term": "Phishing"
+      },
+      {
+        "def": "The invented story and role \u2014 new employee, repair technician, fraud team \u2014 that makes a fraudulent request look normal.",
+        "term": "Pretexting"
+      },
+      {
+        "def": "Social engineering by voice call (vishing) or text message (smishing), instead of email.",
+        "term": "Vishing / smishing"
+      },
+      {
+        "def": "The FBI's name for a North Korean scheme using hijacked accounts and replayed webcam video in fake meetings; more than $400 million stolen in 18 months.",
+        "term": "FaceStealer"
+      },
+      {
+        "def": "Confirming an unexpected request through a different route than the one it arrived on \u2014 a known phone number, the official app \u2014 so the attacker cannot fake both.",
+        "term": "Second-channel verification"
+      }
+    ]
+  },
+  {
     "date": "2026-12-25",
     "date_long": "December 25, 2026",
     "slug": "2026-12-25-chip-bricking-explained",
