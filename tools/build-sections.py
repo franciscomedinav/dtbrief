@@ -191,14 +191,20 @@ def ai_hub_cards(infos):
                 terms.append(t["term"])
     gloss = open(os.path.join(ROOT, "glossary", "index.html"),
                  encoding="utf-8").read()
+    # Homonym terms carry a sense suffix in the glossary (Dec 28, 2026
+    # audit #5); map the bare term to the sense this section means.
+    anchor_overrides = {"Kill switch": "kill-switch-agents"}
+
+    def anchor(t):
+        return anchor_overrides.get(
+            t, re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-"))
+
     terms = [t for t in dict.fromkeys(terms)
-             if 'id="term-%s"' % re.sub(r"[^a-z0-9]+", "-",
-                                        t.lower()).strip("-") in gloss][:10]
+             if 'id="term-%s"' % anchor(t) in gloss][:10]
     if terms:
         links = " &middot; ".join(
             '<a href="../glossary/#term-%s">%s</a>'
-            % (re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-"),
-               html.escape(t)) for t in terms)
+            % (anchor(t), html.escape(t)) for t in terms)
         out.append('        <h2>AI terms, defined plainly</h2>')
         out.append('        <p>%s</p>' % links)
     return "\n".join(out)
