@@ -181,7 +181,7 @@
   },
   {
     "title": "US Senate Unanimously Passes New AI Chip Export Controls.",
-    "excerpt": "Every senator voted yes. The bill gives Congress power over advanced chip exports, orders chip tracking, and presses allies on chipmaking equipment — the House decides today.",
+    "excerpt": "Every senator voted yes. The bill gives Congress power over advanced chip exports, orders chip tracking, and presses allies on chipmaking equipment — the House passed it the same day, December 21.",
     "date": "December 21, 2026",
     "date_iso": "2026-12-21",
     "episode": 66,
@@ -1921,7 +1921,7 @@
   },
   {
     "title": "Context window",
-    "excerpt": "The most tokens a model can read at once. Ergo’s is one million tokens — roughly 750,000 words, or several whole books.",
+    "excerpt": "The most tokens a model can read at once. Ergo's (Amazon's open-weight model) is one million tokens — roughly 750,000 words, or several whole books.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -2520,8 +2520,18 @@
     "type": "Glossary"
   },
   {
-    "title": "Kill switch",
+    "title": "Kill switch (agents)",
     "excerpt": "A central control that halts all instances of a model or agent at once.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Kill switch (AI chips)",
+    "excerpt": "A built-in mechanism that can shut a system down remotely or automatically when a condition is met.",
     "date": "",
     "date_iso": "",
     "episode": null,
