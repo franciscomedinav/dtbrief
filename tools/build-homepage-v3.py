@@ -269,7 +269,7 @@ def head(data):
       rel="stylesheet"
     />
   <script>(function(){{try{{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261227-2" />
+    <link rel="stylesheet" href="/assets/v3.css?v=20261229-1" />
     <script src="/assets/v3.js?v=20261228-1" defer></script>
   </head>"""
 
@@ -593,16 +593,16 @@ def promo_strip(data):
 
 
 def ces_strip(data):
-    """CES 2027 hub strip (Pepe approved Dec 17, 2026; extended to ALL
-    pages Dec 18, 2026): thin band under the masthead linking
-    /ces-2027/, live Dec 17, 2026 through the show wrap Jan 9, 2027,
-    label switching to "Live coverage" Jan 4. Shared markup/gating in
-    tools/ces_strip.py (inner pages get the identical strip via
-    tools/set-topnav.py); here gated on data["date"]. Existing v3
-    classes only; no CSS/token change."""
+    """CES 2027 hub strip: homepage blue breaking-style band (Pepe,
+    Dec 29, 2026) inside the layout width under the masthead,
+    linking /ces-2027/, through the show wrap Jan 9, 2027; label
+    "CES 2027" switching to "Live coverage" Jan 4-9, removed after
+    Jan 9. Shared markup/gating in tools/ces_strip.py
+    (variant="blue"; inner pages keep the thin strip via
+    tools/set-topnav.py); here gated on data["date"]."""
     mod = _load("ces_strip", "ces_strip.py")
-    return mod.strip_html("", inner_class="sr-wrap",
-                          date=data.get("date") or None)
+    return mod.strip_html("", date=data.get("date") or None,
+                          variant="blue")
 
 
 def learning(data):

@@ -206,6 +206,70 @@ body.sr-home .sr-breaking-strip a.sr-breaking-headline:hover,
   .sr-breaking-strip a.sr-breaking-headline { animation: none; }
 }
 
+/* CES 2027 blue strip (Pepe, Dec 29, 2026): homepage-only,
+   breaking-style band in blue, inside the layout width — it sits
+   inside .sr-wrap like the hero, never full-viewport. Deep blue
+   #0066D6 with a cyan edge, darker label segment with a pulsing
+   white dot, rotating verified headlines. Label reads "CES 2027"
+   and switches to "Live coverage" Jan 4–9, 2027; the strip
+   removes itself after Jan 9 (tools/ces_strip.py variant="blue"). */
+.ces-blue-strip {
+  display: flex; align-items: stretch; gap: 0;
+  max-width: 100%; box-sizing: border-box;
+  margin: 14px 0 4px;
+  background: #0066D6; color: #FFFFFF;
+  border: 1px solid #00C2FF; border-radius: 10px;
+  overflow: hidden; position: relative; z-index: 1;
+  font-family: "IBM Plex Mono", monospace;
+}
+.ces-blue-label {
+  display: flex; align-items: center; gap: 8px; flex: none;
+  background: #004A99; color: #FFFFFF;
+  font-size: 12px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; padding: 10px 14px; white-space: nowrap;
+}
+.ces-blue-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex: none;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, .55);
+  animation: ces-blue-pulse 1.6s infinite;
+}
+@keyframes ces-blue-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .5); }
+  70% { box-shadow: 0 0 0 9px rgba(255, 255, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+.ces-blue-headlines {
+  display: flex; align-items: center; flex: 1 1 auto; min-width: 0;
+  padding: 10px 14px;
+}
+body.sr-home .ces-blue-headlines a, .ces-blue-headlines a {
+  color: #FFFFFF; text-decoration: none;
+  font-size: 13.5px; letter-spacing: .02em; line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+body.sr-home .ces-blue-headlines a:hover, .ces-blue-headlines a:hover {
+  color: #FFFFFF; text-decoration: underline;
+}
+.ces-blue-headlines a[hidden] { display: none; }
+.ces-blue-nav { display: flex; align-items: center; flex: none; padding-right: 6px; }
+.ces-blue-nav button {
+  background: transparent; border: none; color: #FFFFFF;
+  font-size: 22px; line-height: 1; padding: 8px 9px;
+  min-width: 38px; min-height: 38px; cursor: pointer; border-radius: 8px;
+}
+.ces-blue-nav button:hover { background: rgba(255, 255, 255, .16); }
+.ces-blue-nav button:focus-visible { outline: 2px solid #FFFFFF; outline-offset: -2px; }
+@media (max-width: 560px) {
+  .ces-blue-label { padding: 9px 10px; font-size: 11px; }
+  .ces-blue-headlines { padding: 9px 10px; }
+  body.sr-home .ces-blue-headlines a, .ces-blue-headlines a { font-size: 12.5px; }
+  .ces-blue-nav button { min-width: 34px; padding: 8px 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ces-blue-dot { animation: none; }
+}
+
 /* ---------- 2. masthead ---------- */
 .sr-masthead { padding: 26px 0 0; position: relative; z-index: 60; }
 .sr-mast-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
