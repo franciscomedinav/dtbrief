@@ -20,10 +20,10 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
-    <meta property="article:published_time" content="2026-12-14" />
+    <meta property="article:published_time" content="2026-12-29" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
-    {"@context": "https://schema.org", "@type": "Article", "headline": "Week 4: Deploy Something — Learning Paths", "url": "https://dtbrief.com/paths/week-4/", "description": "Phase 1 ends with proof: a small thing, deployed by you, live at a link you can send someone — with logs on and a billing alert watching it.", "author": {"@type": "Person", "name": "Francisco Medina", "jobTitle": "Editor, Daily Tech Briefing", "url": "https://dtbrief.com/newsroom/"}, "isPartOf": {"@type": "CollectionPage", "name": "Learning Paths — Learning Agentic AI, in Public", "url": "https://dtbrief.com/paths/"}}
+    {"@context": "https://schema.org", "@type": "Article", "headline": "Week 4: Deploy Something — Learning Paths", "url": "https://dtbrief.com/paths/week-4/", "description": "Phase 1 ends with proof: a small thing, deployed by you, live at a link you can send someone — with logs on and a billing alert watching it.", "author": {"@type": "Person", "name": "Francisco Medina", "jobTitle": "Editor, Daily Tech Briefing", "url": "https://dtbrief.com/newsroom/"}, "isPartOf": {"@type": "CollectionPage", "name": "Learning Paths — Learning Agentic AI, in Public", "url": "https://dtbrief.com/paths/agentic-ai/"}}
     </script>
     <title>Week 4: Deploy Something &middot; Learning Paths &middot; Daily Tech Briefing</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -373,24 +373,131 @@
         article { padding-top: 32px; }
       }
 
-      /* Learning Paths (Dec 14, 2026): progress + episode cards */
-      .path-progress { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; margin: 22px 0; background: var(--card); }
-      .path-progress .row { display: flex; justify-content: space-between; gap: 12px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 9px; }
-      .path-bar { height: 8px; background: var(--rule); border-radius: 99px; overflow: hidden; }
-      .path-bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
-      .path-ep { border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; margin: 0 0 14px; background: var(--card); }
-      .path-ep .w-label { display: block; margin-bottom: 5px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-      .path-ep h2 { font-family: "Sora", sans-serif; font-size: 20px; line-height: 1.3; margin: 0 0 6px; }
-      .path-ep p { font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 12px; }
-      .path-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-      .path-btn { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600; text-decoration: none; border-radius: 999px; padding: 7px 14px; border: 1px solid var(--accent); color: var(--accent); }
-      .path-btn.solid { background: var(--accent); color: var(--chip-ink); }
-      .path-phase { border-top: 1px solid var(--rule); padding: 13px 0; display: flex; gap: 14px; align-items: flex-start; }
-      .path-phase .num { font-family: "IBM Plex Mono", monospace; font-weight: 700; color: var(--accent); font-size: 16px; }
-      .path-phase b { display: block; font-size: 15.5px; margin-bottom: 2px; }
-      .path-phase .weeks { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
-      .path-phase p.path-weeklinks { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; line-height: 1.9; }
-      .path-phase p { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); margin: 4px 0 0; }
+      /* Learning Paths — paths-organized preview exactly (Dec 29, 2026).
+         Content 1080px; preview tokens mapped to site theme toggle. */
+      .wrap:has(> article.paths2-page) { max-width: 1120px; padding: 0 20px; }
+      article.paths2-page { max-width: 1080px; padding: 28px 0 64px;
+        --p-panel:#101830; --p-panel2:#0d1428; --p-ink:#edf1f8;
+        --p-muted:#a7b2c8; --p-line:#263256; --p-signal:#00c2ff;
+        --p-signal-soft:#0b2a3d; --p-volt:#ffc800; --p-volt-soft:#332a05;
+        --p-coral:#ff7a5c; --p-coral-soft:#3a1a12;
+        --p-shadow:0 18px 44px rgba(0,0,0,.38); --p-on-signal:#04121d;
+        font-family:"IBM Plex Sans",sans-serif; font-size:16.5px;
+        line-height:1.55; color:var(--p-ink); }
+      :root[data-theme="light"] article.paths2-page {
+        --p-panel:#ffffff; --p-panel2:#eef2f7; --p-ink:#1d1d1f;
+        --p-muted:#5f6672; --p-line:#d9dee7; --p-signal:#0077b6;
+        --p-signal-soft:#e3f2fb; --p-volt:#9a7400; --p-volt-soft:#fdf3d3;
+        --p-coral:#d63c1e; --p-coral-soft:#fdeae5;
+        --p-shadow:0 14px 38px rgba(20,30,55,.09); --p-on-signal:#ffffff; }
+      .paths2-page *, .paths2-page *::before, .paths2-page *::after { box-sizing:border-box; }
+      .paths2-page h1,.paths2-page h2,.paths2-page h3,.paths2-page h4 { font-family:"Sora",sans-serif; color:var(--p-ink); text-transform:none; letter-spacing:normal; }
+      .paths2-page p { color:var(--p-muted); }
+      .paths2-page a { color:var(--p-signal); }
+      .p2-hero { display:grid; grid-template-columns:1.55fr 1fr; gap:22px; align-items:stretch; }
+      .paths2-page .p2-kicker { font-family:"IBM Plex Mono",monospace; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--p-signal); margin:0 0 10px; }
+      .p2-hero h1 { font-size:clamp(34px,5.4vw,54px); font-weight:800; line-height:1.05; letter-spacing:-.02em; margin:0 0 14px; }
+      .p2-hero h1 .accent { color:var(--p-signal); }
+      .p2-intro { font-size:18.5px; max-width:36em; margin:0 0 22px; }
+      .p2-intro strong,.p2-progress-note strong,.p2-note strong { color:var(--p-ink); font-weight:600; }
+      .p2-ctas { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:24px; }
+      .p2-btn { display:inline-flex; align-items:center; min-height:48px; padding:12px 22px; border-radius:999px; font-family:"Sora",sans-serif; font-weight:700; font-size:15.5px; text-decoration:none; transition:transform .15s ease; }
+      .p2-btn:hover { transform:translateY(-1px); }
+      .p2-btn.primary { background:var(--p-signal); color:var(--p-on-signal); }
+      .p2-btn.ghost { border:1.5px solid var(--p-line); color:var(--p-ink); background:var(--p-panel); }
+      .p2-glance { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+      .p2-glance div { background:var(--p-panel); border:1px solid var(--p-line); border-radius:14px; padding:13px 15px; }
+      .p2-glance b { display:block; font-family:"Sora",sans-serif; font-size:19px; color:var(--p-ink); }
+      .p2-glance span { display:block; font-size:13px; line-height:1.35; color:var(--p-muted); margin-top:2px; }
+      .p2-progress { background:var(--p-panel); border:1px solid var(--p-line); border-radius:18px; padding:22px; box-shadow:var(--p-shadow); display:flex; flex-direction:column; }
+      .p2-progress h2 { font-size:18px; margin:0 0 4px; }
+      .p2-progress-sub { font-size:14.5px; margin:0 0 18px; }
+      .paths2-page .p2-here { font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--p-volt); margin:0 0 6px; }
+      .p2-segs { display:flex; gap:4px; margin-bottom:8px; }
+      .p2-seg { height:12px; border-radius:6px; background:var(--p-panel2); border:1px solid var(--p-line); overflow:hidden; }
+      .p2-seg i { display:block; height:100%; width:0; background:var(--p-signal); }
+      .p2-seg.current i { width:26%; }
+      .p2-seg-labels { display:flex; gap:4px; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--p-muted); text-align:center; }
+      .p2-seg-labels span b { display:block; color:var(--p-ink); font-weight:600; font-size:11.5px; }
+      .p2-progress-note { font-size:14.5px; margin:16px 0 0; }
+      .p2-following { margin-top:auto; padding-top:16px; }
+      .p2-following div { background:var(--p-signal-soft); border-radius:12px; padding:13px 15px; font-size:14.5px; color:var(--p-muted); }
+      .p2-following b { color:var(--p-ink); }
+      .p2-downloads { margin-top:22px; background:var(--p-panel); border:1px solid var(--p-line); border-radius:18px; padding:6px 22px; }
+      .p2-dl-row { display:flex; align-items:center; flex-wrap:wrap; gap:16px; padding:15px 0; border-bottom:1px solid var(--p-line); }
+      .p2-dl-row:last-child { border-bottom:0; }
+      .p2-tag { font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--p-signal); background:var(--p-signal-soft); padding:4px 10px; border-radius:999px; white-space:nowrap; }
+      .p2-dl-row p { flex:1; min-width:220px; margin:0; }
+      .p2-dl-row p b { display:block; font-family:"Sora",sans-serif; font-weight:600; color:var(--p-ink); }
+      .p2-dl-row p span { display:block; font-size:14.5px; color:var(--p-muted); }
+      .p2-dl-link,.p2-week-links a,.p2-episode a { font-weight:600; text-decoration:none; }
+      .p2-dl-link { display:inline-flex; align-items:center; min-height:40px; padding:6px 4px; white-space:nowrap; }
+      .p2-dl-link:hover,.p2-week-links a:hover,.p2-episode a:hover { text-decoration:underline; }
+      .p2-section-head { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:16px; margin:44px 0 6px; }
+      .p2-section-head h2 { font-size:clamp(25px,3.6vw,33px); letter-spacing:-.015em; margin:0; }
+      .p2-section-head p { margin:4px 0 0; }
+      .p2-expand { display:flex; gap:8px; }
+      .p2-expand button { min-height:40px; padding:8px 16px; border-radius:999px; border:1.5px solid var(--p-line); background:var(--p-panel); color:var(--p-ink); font:600 14px "IBM Plex Sans",sans-serif; cursor:pointer; }
+      .p2-expand button:hover { border-color:var(--p-signal); color:var(--p-signal); }
+      .p2-time-note { font-size:14px; margin:10px 0 18px; }
+      .p2-phase { background:var(--p-panel); border:1px solid var(--p-line); border-radius:18px; margin-bottom:14px; overflow:hidden; }
+      .p2-phase[open] { box-shadow:var(--p-shadow); }
+      .p2-phase summary { list-style:none; cursor:pointer; padding:20px 22px; display:grid; grid-template-columns:auto 1fr auto; gap:16px; align-items:center; min-height:44px; }
+      .p2-phase summary::-webkit-details-marker { display:none; }
+      .p2-phase-num { width:52px; height:52px; border-radius:15px; display:grid; place-items:center; font-family:"Sora",sans-serif; font-weight:800; font-size:22px; background:var(--p-panel2); border:1px solid var(--p-line); color:var(--p-muted); }
+      .p2-phase.current .p2-phase-num { background:var(--p-volt-soft); border-color:var(--p-volt); color:var(--p-volt); }
+      .p2-phase h3 { font-size:20px; line-height:1.25; margin:0; }
+      .p2-goal { font-size:14.5px; margin:3px 0 0; }
+      .p2-phase-meta { text-align:right; }
+      .p2-phase-meta .weeks { display:block; font-family:"IBM Plex Mono",monospace; font-size:12.5px; text-transform:uppercase; color:var(--p-muted); }
+      .p2-state { font-size:13px; font-weight:600; color:var(--p-muted); }
+      .p2-phase.current .p2-state { color:var(--p-volt); }
+      .p2-chev { display:inline-block; font-size:18px; color:var(--p-muted); transition:transform .2s ease; }
+      .p2-phase[open] .p2-chev { transform:rotate(180deg); }
+      .p2-weeks-list { border-top:1px solid var(--p-line); }
+      .p2-week { display:grid; grid-template-columns:118px 1fr 168px; gap:18px; padding:18px 22px; border-bottom:1px solid var(--p-line); }
+      .p2-week:last-child { border-bottom:0; }
+      .p2-week-label { font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--p-muted); padding-top:3px; }
+      .p2-week-label b { display:block; font-family:"Sora",sans-serif; font-size:16px; color:var(--p-ink); }
+      .p2-week h4 { font-size:17px; line-height:1.3; margin:0 0 5px; }
+      .p2-make { font-size:15px; margin:0; }
+      .p2-make b { color:var(--p-ink); font-weight:600; }
+      .p2-week-side { font-size:13.5px; color:var(--p-muted); }
+      .p2-status { display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:11.5px; font-weight:600; letter-spacing:.04em; padding:4px 10px; border-radius:999px; background:var(--p-panel2); border:1px solid var(--p-line); color:var(--p-muted); margin-bottom:7px; }
+      .p2-status.now { background:var(--p-volt-soft); border-color:var(--p-volt); color:var(--p-volt); }
+      .p2-time { display:block; margin-bottom:9px; }
+      .p2-week-links { display:flex; flex-wrap:wrap; gap:4px 14px; }
+      .p2-week-links a { display:inline-flex; align-items:center; min-height:36px; }
+      .p2-bottom { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:44px; }
+      .p2-card { background:var(--p-panel); border:1px solid var(--p-line); border-radius:18px; padding:22px; }
+      .p2-card h2 { font-size:20px; margin:0 0 14px; }
+      .p2-episode { display:flex; gap:15px; align-items:flex-start; }
+      .p2-play { flex:none; width:52px; height:52px; border-radius:50%; background:var(--p-coral-soft); color:var(--p-coral) !important; font-size:19px; display:grid; place-items:center; text-decoration:none !important; }
+      .p2-episode h3 { font-size:16.5px; margin:2px 0 3px; }
+      .p2-episode p { font-size:14.5px; margin:0; }
+      .p2-episode p + p { margin-top:8px; }
+      .p2-note { font-size:15px; margin:0 0 12px; }
+      .p2-note:last-child { margin-bottom:0; }
+      @media (max-width:860px) {
+        .p2-hero,.p2-bottom { grid-template-columns:1fr; }
+        .p2-glance { grid-template-columns:repeat(2,1fr); }
+      }
+      @media (max-width:640px) {
+        .wrap:has(> article.paths2-page) { padding:0 14px; }
+        article.paths2-page { padding:20px 0 52px; }
+        .p2-downloads { padding:2px 16px; }
+        .p2-phase summary { padding:16px; gap:12px; }
+        .p2-phase-num { width:44px; height:44px; font-size:19px; border-radius:12px; }
+        .p2-phase h3 { font-size:17.5px; }
+        .p2-phase-meta .weeks { display:none; }
+        .p2-week { grid-template-columns:1fr; gap:8px; padding:16px; }
+        .p2-week-label b { display:inline; font-size:14px; margin-right:8px; }
+        .p2-week-side { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; }
+        .p2-status,.p2-time { margin-bottom:0; }
+      }
+      @media (prefers-reduced-motion:reduce) {
+        .p2-btn,.p2-chev { transition:none; }
+      }
 
       /* Learning Paths week pages (Dec 14, 2026) */
       .path-goal { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 12px; padding: 14px 16px; margin: 0 0 14px; background: var(--card); font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); }
@@ -412,8 +519,14 @@
       .path-prevnext .off { color: var(--ink-faint); font-family: "IBM Plex Mono", monospace; font-size: 13px; }
     </style>
   <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261229-5" />
-    <script src="/assets/v3.js?v=20261229-5" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261229-6" />
+    <script src="/assets/v3.js?v=20261229-6" defer></script>
+    
+    
+    
+    
+      
+      
     
     
   </head>
@@ -475,7 +588,7 @@
           </div>
         </div>
       </div>
-      <nav class="dtb-nav" aria-label="Site"><a href="../../index.html" class="dtb-navitem">Briefing</a><a href="../../shows/" class="dtb-navitem">Shows</a><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn sr-active" aria-expanded="false" aria-haspopup="true">Learn <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../../learn/" class="dtb-drop-link sr-active" aria-current="page">Learning Center</a><a href="../../paths/" class="dtb-drop-link">Learning Paths</a><a href="../../glossary/" class="dtb-drop-link">Glossary</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Editor&rsquo;s Take <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../../takes/" class="dtb-drop-link">Editor&rsquo;s Take</a><a href="../../leaders/" class="dtb-drop-link">The Leaders&rsquo; Desk</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Events <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../../ces-2027/" class="dtb-drop-link">CES 2027</a><a href="../../events/" class="dtb-drop-link">All events</a></span></span><a href="../../newsroom/" class="dtb-navitem">Newsroom</a><button class="dtb-navitem sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><a class="dtb-subscribe" href="../../subscribe/">Subscribe</a></nav>      <nav class="dtb-secondary" aria-label="More sections"><a href="../../archive.html">Archive</a><a href="../../from-the-source/">From the Source</a><a href="../../breaking/">Breaking</a></nav>      <nav class="dtb-tabrow" aria-label="Main"><a href="../../index.html" class="dtb-tab">Briefing</a><a href="../../shows/" class="dtb-tab">Shows</a><a href="../../learn/" class="dtb-tab sr-active" aria-current="page">Learn</a><a href="../../takes/" class="dtb-tab">Takes</a></nav>      <div class="dtb-menu" id="dtb-menu" hidden><div class="dtb-menu-group"><h3>Read</h3><a href="../../from-the-source/" class="dtb-menu-link">From the Source</a><a href="../../archive.html" class="dtb-menu-link">Archive</a><a href="../../leaders/" class="dtb-menu-link">The Leaders&rsquo; Desk</a><a href="../../breaking/" class="dtb-menu-link">Breaking</a></div><div class="dtb-menu-group"><h3>Explore</h3><a href="../../events/" class="dtb-menu-link">Events</a><a href="../../ces-2027/" class="dtb-menu-link">CES 2027</a><a href="../../glossary/" class="dtb-menu-link">Glossary</a><a href="../../paths/" class="dtb-menu-link">Learning Paths</a></div><div class="dtb-menu-group"><h3>About</h3><a href="../../newsroom/" class="dtb-menu-link">Newsroom</a><a href="../../standards.html" class="dtb-menu-link">How we pick stories</a><a href="../../ethics.html" class="dtb-menu-link">Editor&rsquo;s Code of Ethics</a></div><div class="dtb-menu-group"><h3>Listen</h3><a class="dtb-menu-link" href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><a class="dtb-menu-link" href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a></div><div class="dtb-menu-group dtb-menu-theme"><h3>Theme</h3><div class="sr-theme-toggle" role="group" aria-label="Color theme"><button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button><button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button></div></div><a class="dtb-subscribe dtb-menu-sub" href="../../subscribe/">Subscribe</a></div>
+      <nav class="dtb-nav" aria-label="Site"><a href="../../index.html" class="dtb-navitem">Briefing</a><a href="../../shows/" class="dtb-navitem">Shows</a><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn sr-active" aria-expanded="false" aria-haspopup="true">Learn <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../../learn/" class="dtb-drop-link sr-active" aria-current="page">Learning Center</a><a href="../../paths/" class="dtb-drop-link">Learning Paths</a><a href="../../learn/python-ai/" class="dtb-drop-link">Python for AI</a><a href="../../glossary/" class="dtb-drop-link">Glossary</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Editor&rsquo;s Take <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../../takes/" class="dtb-drop-link">Editor&rsquo;s Take</a><a href="../../leaders/" class="dtb-drop-link">The Leaders&rsquo; Desk</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Events <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../../ces-2027/" class="dtb-drop-link">CES 2027</a><a href="../../events/" class="dtb-drop-link">All events</a></span></span><a href="../../newsroom/" class="dtb-navitem">Newsroom</a><button class="dtb-navitem sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><a class="dtb-subscribe" href="../../subscribe/">Subscribe</a></nav>      <nav class="dtb-secondary" aria-label="More sections"><a href="../../archive.html">Archive</a><a href="../../from-the-source/">From the Source</a><a href="../../breaking/">Breaking</a></nav>      <nav class="dtb-tabrow" aria-label="Main"><a href="../../index.html" class="dtb-tab">Briefing</a><a href="../../shows/" class="dtb-tab">Shows</a><a href="../../learn/" class="dtb-tab sr-active" aria-current="page">Learn</a><a href="../../takes/" class="dtb-tab">Takes</a></nav>      <div class="dtb-menu" id="dtb-menu" hidden><div class="dtb-menu-group"><h3>Read</h3><a href="../../from-the-source/" class="dtb-menu-link">From the Source</a><a href="../../archive.html" class="dtb-menu-link">Archive</a><a href="../../leaders/" class="dtb-menu-link">The Leaders&rsquo; Desk</a><a href="../../breaking/" class="dtb-menu-link">Breaking</a></div><div class="dtb-menu-group"><h3>Explore</h3><a href="../../events/" class="dtb-menu-link">Events</a><a href="../../ces-2027/" class="dtb-menu-link">CES 2027</a><a href="../../glossary/" class="dtb-menu-link">Glossary</a><a href="../../paths/" class="dtb-menu-link">Learning Paths</a><a href="../../learn/python-ai/" class="dtb-menu-link">Python for AI</a></div><div class="dtb-menu-group"><h3>About</h3><a href="../../newsroom/" class="dtb-menu-link">Newsroom</a><a href="../../standards.html" class="dtb-menu-link">How we pick stories</a><a href="../../ethics.html" class="dtb-menu-link">Editor&rsquo;s Code of Ethics</a></div><div class="dtb-menu-group"><h3>Listen</h3><a class="dtb-menu-link" href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><a class="dtb-menu-link" href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a></div><div class="dtb-menu-group dtb-menu-theme"><h3>Theme</h3><div class="sr-theme-toggle" role="group" aria-label="Color theme"><button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button><button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button></div></div><a class="dtb-subscribe dtb-menu-sub" href="../../subscribe/">Subscribe</a></div>
       <div class="sr-searchrow sitehdr-searchrow" id="sitehdr-searchrow" hidden>
         <div class="sr-searchinner">
           <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search everything &mdash; try &ldquo;packaging&rdquo; or &ldquo;Anthropic&rdquo;" autocomplete="off" aria-label="Search the briefing" />
@@ -647,7 +760,7 @@
         <h2>Why it matters</h2>
         <div class="path-goal">Proof beats promises. This is the first thing you can actually show another person — and the first line of the portfolio Phase 5 assembles.</div>
 
-        <p class="path-note" style="margin-top:18px">Free means free to learn when checked (November 2026; links re-verified December 14, 2026). Providers change free tiers &mdash; if a link now asks for payment, skip to the next free resource rather than paying. Full plan PDF and study guide are on the <a href="../">Learning Paths page</a>.</p>
+        <p class="path-note" style="margin-top:18px">Free means free to learn when checked (November 2026; links re-verified December 14, 2026). Providers change free tiers &mdash; if a link now asks for payment, skip to the next free resource rather than paying. Full plan PDF and study guide are on the <a href="../agentic-ai/">Learning Paths page</a>.</p>
 
         <div class="path-prevnext">
           <a href="../week-3/">&larr; Week 3: Identity, Security, Billing</a>
@@ -699,7 +812,7 @@
         </div>
         <div class="site-footer-cols">
           <div><h4>Read</h4><a href="../../index.html">Briefing</a><a href="../../takes/">Editor&rsquo;s Take</a><a href="../../from-the-source/">From the Source</a><a href="../../breaking/">Breaking</a><a href="../../archive.html">Archive</a></div>
-          <div><h4>Learn</h4><a href="../../learn/">Learning Center</a><a href="../../glossary/">Glossary</a><a href="../../paths/">Learning Paths</a><a href="../../events/">Events</a><a href="../../ces-2027/">CES 2027</a></div>
+          <div><h4>Learn</h4><a href="../../learn/">Learning Center</a><a href="../../glossary/">Glossary</a><a href="../../paths/">Learning Paths</a><a href="../../learn/python-ai/">Python for AI</a><a href="../../events/">Events</a><a href="../../ces-2027/">CES 2027</a></div>
           <div><h4>Topics</h4><a href="../../sections/ai.html">AI</a><a href="../../sections/chips.html">Chips</a><a href="../../sections/big-tech.html">Big Tech</a><a href="../../sections/business.html">Business</a><a href="../../sections/security.html">Security</a></div>
           <div><h4>Listen and follow</h4><a href="../../shows/">Shows</a><a href="../../subscribe/">Subscribe</a><a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
             <span class="site-footer-social"><a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>X &middot; @dtbrief</span></a><a class="social-btn" href="https://whatsapp.com/channel/0029VbEElQg59PwPjHt18P2r" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on WhatsApp"><span>WhatsApp</span></a><a class="social-btn" href="https://www.facebook.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047v-2.66c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z"/></svg><span>Facebook</span></a><a class="social-btn" href="https://www.instagram.com/dtbrief/" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Instagram (@dtbrief)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98C.014 8.333 0 8.741 0 12s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.668-.072-4.948-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg><span>Instagram &middot; @dtbrief</span></a></span></div>

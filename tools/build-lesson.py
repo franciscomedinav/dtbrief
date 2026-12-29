@@ -537,7 +537,7 @@ def build_index(registry):
     h = re.sub(r"[ ]*<!-- seo-go-deeper -->.*?<!-- /seo-go-deeper -->\n?", "", h, flags=re.S)
     h = re.sub(r"[ ]*<!-- today-lesson -->.*?<!-- /today-lesson -->\n?", "", h, flags=re.S)
     # Fresh asset token, never fetched pre-deploy (cache trap rule).
-    h = re.sub(r"(/assets/v3\.(?:css|js)\?v=)[0-9-]+", r"\g<1>20261229-5", h)
+    h = re.sub(r"(/assets/v3\.(?:css|js)\?v=)[0-9-]+", r"\g<1>20261229-6", h)
     latest = registry[0]
     h = sub_once(h, r'    </style>', EXTRA_CSS + INDEX_CSS + '    </style>', "idx extra css")
     h = sub_once(h, r'<meta name="description" content="[^"]*" />',
@@ -698,10 +698,10 @@ def build_index(registry):
           '        <p class="lc-sub">Francisco&rsquo;s own paths, learning in public.</p>',
           '        <div class="lc-paths">',
           '          <section class="lc-path"><span class="lc-label">Francisco&rsquo;s path</span>',
-          '            <h3><a href="../paths/">Learning Agentic AI, in Public</a></h3>',
+          '            <h3><a href="../paths/agentic-ai/">Learning Agentic AI, in Public</a></h3>',
           '            <p>His 16-week path to cloud consultant in agentic AI &mdash; '
           'the plan, the study guide, the videos, and his progress. Free resources only.</p>',
-          '            <a class="lc-btn" href="../paths/">Follow the path &rarr;</a></section>',
+          '            <a class="lc-btn" href="../paths/agentic-ai/">Follow the path &rarr;</a></section>',
           '          <section class="lc-path"><span class="lc-label">Francisco&rsquo;s path</span>',
           '            <h3><a href="python-ai/">Python for AI</a></h3>',
           '            <p>Learning Python for AI in public, lesson by lesson, '

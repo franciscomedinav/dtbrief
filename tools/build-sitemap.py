@@ -27,6 +27,10 @@ entries.append(("/shows/", newest, "weekly", "0.7"))
 entries.append(("/glossary/", newest, "weekly", "0.7"))
 # Learning Paths (Dec 14, 2026): agentic-AI journey section.
 entries.append(("/paths/", newest, "weekly", "0.7"))
+# Dec 29, 2026: /paths/ is the two-card hub; the 16-week agentic path
+# lives at /paths/agentic-ai/ (week URLs unchanged); Python for AI hub.
+entries.append(("/paths/agentic-ai/", newest, "weekly", "0.7"))
+entries.append(("/learn/python-ai/", newest, "weekly", "0.7"))
 for _n in range(1, 17):
     entries.append(("/paths/week-%d/" % _n, newest, "monthly", "0.6"))
 # Subscribe page (Dec 12, 2026): the newsletter offer page.

@@ -264,6 +264,8 @@ def nav_html(p, active, search_id):
         + _a(p, "shows/", "Shows", "shows", active, "dtb-navitem")
         + dd("Learn", "learn", [("learn", "Learning Center", "learn/"),
                                 ("paths", "Learning Paths", "paths/"),
+                                ("python", "Python for AI",
+                                 "learn/python-ai/"),
                                 ("glossary", "Glossary", "glossary/")])
         + dd("Editor&rsquo;s Take", "takes",
              [("takes", "Editor&rsquo;s Take", "takes/"),
@@ -296,7 +298,9 @@ def nav_html(p, active, search_id):
         + group("Explore", [("events", "Events", "events/"),
                             ("ces", "CES 2027", "ces-2027/"),
                             ("glossary", "Glossary", "glossary/"),
-                            ("paths", "Learning Paths", "paths/")])
+                            ("paths", "Learning Paths", "paths/"),
+                            ("python", "Python for AI",
+                             "learn/python-ai/")])
         + group("About", [("newsroom", "Newsroom", "newsroom/"),
                           ("standards", "How we pick stories", "standards.html"),
                           ("ethics", "Editor&rsquo;s Code of Ethics", "ethics.html")])

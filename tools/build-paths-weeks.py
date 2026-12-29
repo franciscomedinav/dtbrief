@@ -138,7 +138,7 @@ def build_week(w, weeks, template, topnav, paths_mod):
         "isPartOf": {"@type": "CollectionPage",
                      "name": "Learning Paths — Learning Agentic AI, "
                              "in Public",
-                     "url": "https://dtbrief.com/paths/"},
+                     "url": "https://dtbrief.com/paths/agentic-ai/"},
     }
     h = paths_mod.sub_once(
         h, r'\{"@context":"https://schema\.org".*?\}\n    </script>',
@@ -222,7 +222,7 @@ def build_week(w, weeks, template, topnav, paths_mod):
           're-verified December 14, 2026). Providers change free '
           'tiers &mdash; if a link now asks for payment, skip to the '
           'next free resource rather than paying. Full plan PDF and '
-          'study guide are on the <a href="../">Learning Paths '
+          'study guide are on the <a href="../agentic-ai/">Learning Paths '
           'page</a>.</p>',
           '']
     prev_w = weeks[n - 2] if n > 1 else None
@@ -240,7 +240,7 @@ def build_week(w, weeks, template, topnav, paths_mod):
                  '&rarr;</a>' % (next_w["week"], next_w["week"],
                                  esc(next_w["title"])))
     else:
-        a.append('          <a href="../">Back to Learning Paths '
+        a.append('          <a href="../agentic-ai/">Back to Learning Paths '
                  '&rarr;</a>')
     a += ['        </div>', '', '        ' + SUBSCRIBE_BAND,
           '      </article>']
@@ -255,6 +255,17 @@ def build_week(w, weeks, template, topnav, paths_mod):
     tail = tail.replace('src="../', 'src="../../')
     h = head + sep + tail
     h = h.replace('href="../favicon.svg"', 'href="../../favicon.svg"')
+    # Footer Learn column: Python for AI (Dec 29, 2026; source
+    # template tools/add-footer.py).
+    foot_old = ('<a href="../../paths/">Learning Paths</a>'
+                '<a href="../../events/">')
+    assert foot_old in h, "week footer anchor not found"
+    h = h.replace(foot_old,
+                  '<a href="../../paths/">Learning Paths</a>'
+                  '<a href="../../learn/python-ai/">Python for AI</a>'
+                  '<a href="../../events/">', 1)
+    h = re.sub(r"(/assets/v3\.(?:css|js)\?v=)[0-9-]+",
+               r"\g<1>20261229-6", h)
     return h
 
 

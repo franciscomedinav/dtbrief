@@ -3670,13 +3670,33 @@
     "type": "Glossary"
   },
   {
-    "title": "Learning Agentic AI, in Public",
-    "excerpt": "I’m Francisco Medina, editor of the Daily Tech Briefing. I’m learning to become a cloud consultant in agentic AI — and publishing the whole path: the plan, the study guides, the videos, and my progress. Free resources only, about 1 to 1.5 hours a day alongside a job. Follow along or steal the map.",
+    "title": "Two paths. Pick the one that fits where you’re headed.",
+    "excerpt": "Learning Paths — Francisco Medina learning in public: Python for AI (7 phases) and the free 16-week agentic AI path to cloud consultant. Two paths, free, built around making things.",
     "date": "",
     "date_iso": "",
     "episode": null,
     "spotify": null,
     "url": "paths/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Learning Agentic AI, in public.",
+    "excerpt": "Learning Agentic AI, in Public — Francisco Medina learning agentic AI in public: the free 16-week path to cloud consultant, episode by episode, with plan, study guide and progress.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "paths/agentic-ai/",
+    "type": "Learning Path"
+  },
+  {
+    "title": "Python for AI: my 7-phase learning map",
+    "excerpt": "I’m Francisco Medina. I run a daily tech publication with AI agents. Now I’m learning the Python underneath — in public, phase by phase.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/python-ai/",
     "type": "Learning Path"
   },
   {

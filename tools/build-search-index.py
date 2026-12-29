@@ -134,7 +134,8 @@ def main():
                                  "From the Source"))
 
     # Learning Paths: index + week pages
-    for rel in ["paths/index.html"] + sorted(
+    for rel in ["paths/index.html", "paths/agentic-ai/index.html",
+                "learn/python-ai/index.html"] + sorted(
             glob.glob(os.path.join(ROOT, "paths", "week-*", "index.html"))):
         path = rel if os.path.isabs(rel) else os.path.join(ROOT, rel)
         if not os.path.exists(path):
