@@ -65,6 +65,98 @@ EXTRA_CSS = """
       }
 """
 
+INDEX_CSS = """
+      /* Learning Center index v2 (Dec 28, 2026, Pepe approved preview
+         learn-organized): scan-first, Start here, topic cards.
+         Exact Signal Room tokens via --sr-* in /assets/v3.css. */
+      .wrap article { max-width: 960px; }
+      .lc-how { color: var(--sr-air-dim, #A9B4CC); font-size: 16.5px; line-height: 1.6; margin: 10px 0 26px; max-width: 760px; }
+      .lc-label { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sr-signal, #00C2FF); }
+      .lc-today { border: 1px solid var(--sr-signal, #00C2FF); border-top: 4px solid var(--sr-signal, #00C2FF); border-radius: 14px; background: var(--sr-panel, #101830); padding: 22px 24px; margin: 0 0 34px; }
+      .lc-today h2 { font-family: "Sora", sans-serif; font-size: 26px; text-transform: none; letter-spacing: normal; line-height: 1.25; margin: 8px 0; }
+      .lc-today h2 a { color: var(--sr-air, #EDF1F8); text-decoration: none; }
+      .lc-today h2 a:hover { color: var(--sr-signal, #00C2FF); }
+      .lc-today p { color: var(--sr-air-dim, #A9B4CC); font-size: 16px; line-height: 1.6; margin: 0 0 12px; }
+      .lc-today .figure { margin: 16px 0 4px; }
+      .lc-btn { display: inline-block; background: var(--sr-signal, #00C2FF); color: var(--sr-on-signal, #0A0F1E); font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 999px; text-decoration: none; }
+      .lc-sec { font-family: "Sora", sans-serif; font-size: 24px; text-transform: none; letter-spacing: normal; margin: 36px 0 6px; color: var(--sr-air, #EDF1F8); }
+      .lc-sub { color: var(--sr-air-dim, #A9B4CC); font-size: 15.5px; line-height: 1.55; margin: 0 0 18px; }
+      .lc-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+      .lc-step { border: 1px solid var(--sr-line, rgba(0,194,255,.22)); border-radius: 14px; background: var(--sr-panel, #101830); padding: 16px; text-decoration: none; display: block; }
+      .lc-step:hover { border-color: var(--sr-signal, #00C2FF); }
+      .lc-step .n { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: var(--sr-volt, #FFC800); color: var(--sr-on-volt, #0A0F1E); font-family: "IBM Plex Mono", monospace; font-weight: 700; align-items: center; justify-content: center; margin-bottom: 10px; }
+      .lc-step strong { display: block; font-family: "Sora", sans-serif; font-size: 16.5px; line-height: 1.3; color: var(--sr-air, #EDF1F8); margin-bottom: 6px; }
+      .lc-step span { display: block; font-size: 14px; line-height: 1.5; color: var(--sr-air-dim, #A9B4CC); }
+      .lc-filterbar { position: sticky; top: 0; z-index: 20; background: var(--sr-ink, #0A0F1E); padding: 14px 0 10px; margin-top: 30px; }
+      .lc-search { width: 100%; box-sizing: border-box; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, rgba(0,194,255,.22)); border-radius: 999px; color: var(--sr-air, #EDF1F8); font-size: 16px; padding: 12px 18px; outline: none; }
+      .lc-search:focus { border-color: var(--sr-signal, #00C2FF); }
+      .lc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .lc-chip { border: 1px solid var(--sr-line, rgba(0,194,255,.22)); background: transparent; color: var(--sr-air-dim, #A9B4CC); border-radius: 999px; padding: 7px 13px; font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: inherit; }
+      .lc-chip[aria-pressed="true"] { background: var(--sr-signal, #00C2FF); color: var(--sr-on-signal, #0A0F1E); border-color: var(--sr-signal, #00C2FF); }
+      .lc-count { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--sr-air-faint, #6E7B99); margin: 12px 0 0; }
+      .lc-topics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+      @media (max-width: 720px) { .lc-topics { grid-template-columns: 1fr; } }
+      .lc-topic { border: 1px solid var(--sr-line-soft, rgba(237,241,248,.09)); border-radius: 14px; background: var(--sr-panel, #101830); padding: 20px; }
+      .lc-topic h3 { font-family: "Sora", sans-serif; font-size: 19px; margin: 0 0 4px; color: var(--sr-air, #EDF1F8); }
+      .lc-topic .lc-tcount { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sr-air-faint, #6E7B99); text-transform: uppercase; letter-spacing: .08em; }
+      .lc-lessons { list-style: none; margin: 14px 0 0; padding: 0; }
+      .lc-lessons li { padding: 11px 0; border-top: 1px solid var(--sr-line-soft, rgba(237,241,248,.09)); }
+      .lc-lessons .rank { font-family: "IBM Plex Mono", monospace; color: var(--sr-signal, #00C2FF); font-weight: 700; margin-right: 8px; }
+      .lc-lessons a.lc-title { color: var(--sr-air, #EDF1F8); font-weight: 600; font-size: 15.5px; line-height: 1.4; text-decoration: none; }
+      .lc-lessons a.lc-title:hover { color: var(--sr-signal, #00C2FF); }
+      .lc-date { display: block; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sr-air-faint, #6E7B99); margin-top: 3px; }
+      .lc-new { background: var(--sr-coral, #FF5A3C); color: #fff; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; margin-left: 8px; vertical-align: 2px; }
+      .lc-terms { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+      .lc-terms a { font-size: 12px; color: var(--sr-air-dim, #A9B4CC); border: 1px solid var(--sr-line-soft, rgba(237,241,248,.09)); border-radius: 999px; padding: 3px 9px; text-decoration: none; }
+      .lc-terms a:hover { color: var(--sr-signal, #00C2FF); border-color: var(--sr-signal, #00C2FF); }
+      .lc-seeall { margin-top: 14px; background: none; border: 1px solid var(--sr-line, rgba(0,194,255,.22)); color: var(--sr-signal, #00C2FF); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
+      .lc-hidden { display: none !important; }
+      .lc-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+      @media (max-width: 720px) { .lc-paths { grid-template-columns: 1fr; } }
+      .lc-path { border: 1px solid var(--sr-line, rgba(0,194,255,.22)); border-radius: 14px; background: var(--sr-panel, #101830); padding: 20px; }
+      .lc-path h3 { font-family: "Sora", sans-serif; font-size: 19px; margin: 6px 0 8px; }
+      .lc-path h3 a { color: var(--sr-air, #EDF1F8); text-decoration: none; }
+      .lc-path p { color: var(--sr-air-dim, #A9B4CC); font-size: 15px; line-height: 1.6; margin: 0 0 12px; }
+      .lc-empty { color: var(--sr-air-dim, #A9B4CC); padding: 24px 0; font-size: 16px; }
+"""
+
+# Basic-to-advanced rank per topic (Dec 28, 2026 preview). New lessons
+# not listed here append at the end of their topic by date until ranked.
+LESSON_RANK = {
+ "2026-12-04-ai-inference-explained": 1, "2026-12-02-open-weight-models-explained": 2,
+ "2026-11-16-mixture-of-experts-explained": 3, "2026-11-23-vision-encoders-explained": 4,
+ "2026-12-14-native-multimodality-explained": 5, "2026-11-20-diffusion-language-models-explained": 6,
+ "2026-11-19-world-models-explained": 7, "2026-11-17-model-distillation-explained": 8,
+ "2026-12-16-interpretability-explained": 9,
+ "2026-11-10-ai-agents-explained": 1, "2026-12-15-computer-use-explained": 2,
+ "2026-12-10-agent-search-explained": 3, "2026-12-08-interoperable-context-explained": 4,
+ "2026-12-22-agent-standards-explained": 5, "2026-12-11-neuralese-explained": 6,
+ "2026-12-21-misalignment-explained": 7,
+ "2026-11-18-on-device-ai-explained": 1, "2026-11-30-custom-ai-chips-explained": 2,
+ "2026-11-13-neoclouds-explained": 3, "2026-11-26-ebpf-explained": 4,
+ "2026-12-18-advanced-packaging-explained": 5, "2026-12-09-export-controls-explained": 6,
+ "2026-12-23-rare-earths-explained": 7, "2026-12-25-chip-bricking-explained": 8,
+ "2026-12-28-social-engineering-explained": 1, "2026-12-17-zero-day-vulnerabilities-explained": 2,
+ "2026-11-24-formal-verification-explained": 3, "2026-11-25-quantum-computing-explained": 4,
+ "2026-12-01-post-quantum-cryptography-explained": 5,
+ "2026-12-07-vibe-coding-explained": 1, "2026-12-24-formal-verification-explained": 2,
+ "2026-11-11-vla-robot-brains": 1, "2026-11-27-brain-computer-interfaces-explained": 2,
+ "2026-11-12-alphagenome-dna": 1, "2026-12-03-ai-scientists-explained": 2,
+}
+START_HERE = [
+ ("2026-12-04-ai-inference-explained", "AI Inference", "How a model makes its answer \u2014 and why it is now the money layer."),
+ ("2026-11-10-ai-agents-explained", "AI Agents", "A chatbot answers you. An agent does the job."),
+ ("2026-12-02-open-weight-models-explained", "Open-Weight Models", "What you really get when you download the model."),
+ ("2026-11-16-mixture-of-experts-explained", "Mixture of Experts", "Hundreds of specialists, one tiny traffic cop."),
+ ("2026-12-15-computer-use-explained", "Computer Use", "Look, decide, click, look again."),
+]
+DISPLAY_TITLE = {
+ "2026-11-24-formal-verification-explained": "Formal Verification, Part 1: Checking proofs",
+ "2026-12-24-formal-verification-explained": "Formal Verification, Part 2: Checking code",
+}
+TOPIC_MERGE = {"Chips & Hardware": "Chips & Infrastructure",
+               "Cloud & Infrastructure": "Chips & Infrastructure"}
+
 
 def sub_once(html, pattern, repl, name):
     new, n = re.subn(pattern, repl, html, count=1, flags=re.S)
@@ -403,10 +495,9 @@ def save_registry(lessons):
 # by topic. Topic lives in each lesson JSON ("topic"); the registry
 # entry carries it too. A lesson with no topic lands in "More lessons"
 # so a missing field never breaks the index — add "topic" to the JSON.
-TOPIC_ORDER = ["Agents", "AI Models", "Building with AI",
-               "Chips & Hardware", "Robotics & New Interfaces",
-               "Cloud & Infrastructure", "Security & Quantum",
-               "AI for Science"]
+TOPIC_ORDER = ["AI Models", "Agents", "Chips & Infrastructure",
+               "Security & Quantum", "Building with AI",
+               "Robotics & New Interfaces", "AI for Science"]
 
 
 def lesson_topics():
@@ -424,87 +515,113 @@ def lesson_topics():
 
 
 def build_index(registry):
+    """Learning Center index v2 (Dec 28, 2026): transplant of the
+    Pepe-approved learn-organized preview — today's lesson, Start here
+    foundations, search + topic chips, topic cards basic-to-advanced
+    with See all, glossary term chips, Francisco's paths at the bottom.
+    Daily builds keep this design; new lessons append to their topic."""
     with open(newest_post_template(), encoding="utf-8") as f:
         h = f.read()
     h = fix_learn_nav(h)
-    # Strip the template post's PodcastEpisode + BreadcrumbList blocks
-    # (Dec 12, 2026): a lesson is not a podcast episode, and its own
-    # breadcrumb is added fresh by _add_breadcrumbs() after the build.
-    h = re.sub(r"[ ]*<!-- podcast-schema -->.*?<!-- /podcast-schema -->\n?",
-               "", h, flags=re.S)
-    h = re.sub(r"[ ]*<!-- breadcrumbs -->.*?<!-- /breadcrumbs -->\n?",
-               "", h, flags=re.S)
-    h = re.sub(r"[ ]*<!-- seo-go-deeper -->.*?<!-- /seo-go-deeper -->\n?",
-               "", h, flags=re.S)
-    h = re.sub(r"[ ]*<!-- today-lesson -->.*?<!-- /today-lesson -->\n?",
-               "", h, flags=re.S)
+    h = re.sub(r"[ ]*<!-- podcast-schema -->.*?<!-- /podcast-schema -->\n?", "", h, flags=re.S)
+    h = re.sub(r"[ ]*<!-- breadcrumbs -->.*?<!-- /breadcrumbs -->\n?", "", h, flags=re.S)
+    h = re.sub(r"[ ]*<!-- seo-go-deeper -->.*?<!-- /seo-go-deeper -->\n?", "", h, flags=re.S)
+    h = re.sub(r"[ ]*<!-- today-lesson -->.*?<!-- /today-lesson -->\n?", "", h, flags=re.S)
+    # Fresh asset token, never fetched pre-deploy (cache trap rule).
+    h = h.replace("/assets/v3.css?v=20261222-2", "/assets/v3.css?v=20261228-4")
+    h = h.replace("/assets/v3.js?v=20261222-2", "/assets/v3.js?v=20261228-4")
     latest = registry[0]
-    h = sub_once(h, r'    </style>', EXTRA_CSS + '    </style>', "idx extra css")
+    h = sub_once(h, r'    </style>', EXTRA_CSS + INDEX_CSS + '    </style>', "idx extra css")
     h = sub_once(h, r'<meta name="description" content="[^"]*" />',
                  '<meta name="description" content="Learning Center &mdash; '
                  'one technology from the Daily Tech Briefing, explained in '
-                 'plain English. A new lesson every day." />', "idx meta")
+                 'plain English. A new lesson every weekday." />', "idx meta")
     h = sub_once(h, r'<meta property="og:title" content="[^"]*" />',
                  '<meta property="og:title" content="Learning Center '
                  '&mdash; Daily Tech Briefing" />', "idx og title")
     h = sub_once(h, r'<meta property="og:description" content="[^"]*" />',
                  '<meta property="og:description" content="One technology '
                  'from the daily briefing, explained in plain English. A '
-                 'new lesson every day." />', "idx og desc")
+                 'new lesson every weekday." />', "idx og desc")
     h = sub_once(h, r'<meta property="og:url" content="[^"]*" />',
-                 '<meta property="og:url" content="https://dtbrief.com/learn/" />',
-                 "idx og url")
+                 '<meta property="og:url" content="https://dtbrief.com/learn/" />', "idx og url")
     h = set_canonical(h, "https://dtbrief.com/learn/")
     h = set_share_image(h, GENERIC_OG)
     h = sub_once(h, r'\{"@context":"https://schema\.org".*?\}\n    </script>',
                  '{"@context":"https://schema.org","@type":"WebPage",'
-                 '"name":"Learning Center","url":"https://dtbrief.com/learn/"}\n    </script>',
-                 "idx json-ld")
+                 '"name":"Learning Center","url":"https://dtbrief.com/learn/"}\n    </script>', "idx json-ld")
     h = sub_once(h, r'<title>[^<]*</title>',
-                 '<title>Learning Center &mdash; Daily Tech Briefing</title>',
-                 "idx title")
+                 '<title>Learning Center &mdash; Daily Tech Briefing</title>', "idx title")
     h = sub_once(h, r'<div class="sr-mast-date">.*?</div>',
-                 '<div class="sr-mast-date">'
-                 '<strong>Learning Center</strong>'
-                 '<span>One technology, explained in plain English</span>'
-                 '</div>', "idx masthead meta")
+                 '<div class="sr-mast-date"><strong>Learning Center</strong>'
+                 '<span>One technology, explained in plain English</span></div>', "idx masthead meta")
 
-    def watch_item(e):
-        return ('            <li>\n'
-                '              <span class="w-label">%s &middot; %s</span>\n'
-                '              <span><a href="%s.html"><strong>%s</strong></a>'
-                ' &mdash; %s</span>\n'
-                '            </li>' % (e["date_long"], e["read_time"],
-                                       e["slug"], e["title"], e["deck_short"]))
+    by_slug = {e["slug"]: e for e in registry}
+    topics_map = lesson_topics()
+    groups = {}
+    for e in registry:
+        topic = e.get("topic") or topics_map.get(e["slug"]) or "More lessons"
+        topic = TOPIC_MERGE.get(topic, topic)
+        groups.setdefault(topic, []).append(e)
+    for topic in groups:
+        groups[topic].sort(key=lambda e: (LESSON_RANK.get(e["slug"], 99), e["date"]))
+    ordered = [t for t in TOPIC_ORDER if t in groups]
+    ordered += sorted(t for t in groups if t not in TOPIC_ORDER and t != "More lessons")
+    if "More lessons" in groups:
+        ordered.append("More lessons")
 
-    article = ['      <article>',
-               '        <div class="dateline-row">',
-               '          <span class="kicker">Learning Center</span>',
-               '        </div>',
-               '',
-               '        <h1>Learning Center</h1>',
-               '',
-               '        <p class="deck">One technology from the Daily Tech '
-               'Briefing, explained in plain English. A new lesson every day '
-               '&mdash; no jargon, no hype, just what it is, how it works, '
-               'and why it matters. Browse by topic below.</p>',
-               '']
-    # Latest lesson up top (Pepe, Dec 14, 2026): today's lesson used to
-    # sit buried in its topic group with an unlinked hero — clicking
-    # Learning Center showed no obvious today's post. Linked title
-    # block + linked hero, before the topic sections.
-    article += ['        <section class="latest-lesson" '
-                'aria-label="Today&rsquo;s lesson">',
-                '          <span class="w-label">Today&rsquo;s lesson '
-                '&middot; %s &middot; %s</span>'
-                % (latest["date_long"], latest["read_time"]),
-                '          <h2><a href="%s.html"><strong>%s</strong></a></h2>'
-                % (latest["slug"], latest["title"]),
-                '          <p>%s</p>' % latest["deck_short"],
-                '          <a class="read-latest" href="%s.html">'
-                'Read today&rsquo;s lesson &rarr;</a>' % latest["slug"],
-                '        </section>',
-                '']
+    from datetime import date as _date
+    latest_d = _date.fromisoformat(latest["date"])
+
+    def is_new(e):
+        return (latest_d - _date.fromisoformat(e["date"])).days <= 6
+
+    gloss_path = os.path.join(BASE, "glossary", "index.html")
+    gloss_ids = set()
+    if os.path.exists(gloss_path):
+        gloss_ids = set(re.findall(r'id="(term-[^"]+)"',
+                                   open(gloss_path, encoding="utf-8").read()))
+
+    def term_chip(t):
+        slug = "term-" + re.sub(r"[^a-z0-9]+", "-", t["term"].lower()).strip("-")
+        href = "../glossary/#" + slug if slug in gloss_ids else "../glossary/"
+        return '<a href="%s">%s</a>' % (href, t["term"])
+
+    def lesson_li(e, rank, extra):
+        title = DISPLAY_TITLE.get(e["slug"], e["title"])
+        search = html_mod.escape((title + " " + e["deck_short"] + " " +
+                                  " ".join(t["term"] for t in e.get("terms", []))).lower(), quote=True)
+        new = '<span class="lc-new">New</span>' if is_new(e) else ""
+        terms = ""
+        if e.get("terms"):
+            terms = ('<div class="lc-terms">' +
+                     "".join(term_chip(t) for t in e["terms"]) + '</div>')
+        part = ""
+        if e["slug"] == "2026-11-24-formal-verification-explained":
+            part = ' &middot; <a href="2026-12-24-formal-verification-explained.html">Part 2: Checking code</a>'
+        if e["slug"] == "2026-12-24-formal-verification-explained":
+            part = ' &middot; <a href="2026-11-24-formal-verification-explained.html">Part 1: Checking proofs</a>'
+        return ('<li class="lc-lesson%s" data-search="%s">'
+                '<span class="rank">%d</span>'
+                '<a class="lc-title" href="%s.html">%s</a>%s'
+                '<span class="lc-date">%s &middot; %s%s</span>%s</li>'
+                % (" lc-extra lc-hidden" if extra else "", search, rank,
+                   e["slug"], title, new, e["date_long"], e["read_time"],
+                   part, terms))
+
+    a = ['      <article>',
+         '        <div class="dateline-row"><span class="kicker">Learning Center</span></div>',
+         '        <h1>Learning Center</h1>',
+         '        <p class="lc-how"><strong>How it works:</strong> one lesson '
+         'every weekday, in plain English, about 4 minutes &mdash; what it is, '
+         'how it works, and why it matters. New here? Start with the five '
+         'foundations below.</p>']
+    # Today's lesson
+    a += ['        <section class="lc-today" aria-label="Today&rsquo;s lesson">',
+          '          <span class="lc-label">Today&rsquo;s lesson &middot; %s &middot; %s</span>'
+          % (latest["date_long"], latest["read_time"]),
+          '          <h2><a href="%s.html">%s</a></h2>' % (latest["slug"], latest["title"]),
+          '          <p>%s</p>' % latest["deck_short"]]
     hero = latest.get("hero")
     if hero:
         hero = dict(hero)
@@ -512,81 +629,113 @@ def build_index(registry):
         hero["caption"] = hero.get("index_caption", hero["caption"])
         fig = figure_html(hero)
         fig = fig.replace('<figure class="figure">',
-                          '<figure class="figure">\n'
-                          '          <a href="%s.html">' % latest["slug"], 1)
-        fig = fig.replace('</figcaption>',
-                          '</figcaption>\n          </a>', 1)
-        article.append(fig)
-        article.append('')
-    article += ['        <div class="byline">',
-                '          <span class="who">Daily Tech Briefing</span>',
-                '          <span class="dot" aria-hidden="true"></span>',
-                '          <span>Updated every weekday</span>',
-                '        </div>',
-                '',
-                # Learning Paths (Pepe, Dec 14, 2026): public agentic-AI
-                # journey section, linked from Learning Center.
-                '        <section class="latest-lesson" '
-                'aria-label="Learning Paths">',
-                '          <span class="w-label">Learning Paths</span>',
-                '          <h2><a href="../paths/"><strong>Learning '
-                'Agentic AI, in Public</strong></a></h2>',
-                '          <p>My 16-week path to cloud consultant in '
-                'agentic AI &mdash; the plan, the study guide, the '
-                'videos, and my progress. Free resources only.</p>',
-                '          <a class="read-latest" href="../paths/">'
-                'Follow the path &rarr;</a>',
-                '        </section>',
-                '']
-    # Grouped by topic (Dec 12, 2026): newest first inside each group.
-    topics = lesson_topics()
-    groups = {}
-    for e in registry:
-        topic = e.get("topic") or topics.get(e["slug"]) or "More lessons"
-        groups.setdefault(topic, []).append(e)
-    ordered = [t for t in TOPIC_ORDER if t in groups]
-    ordered += sorted(t for t in groups
-                      if t not in TOPIC_ORDER and t != "More lessons")
-    if "More lessons" in groups:
-        ordered.append("More lessons")
-    for num, topic in enumerate(ordered, 1):
+                          '<figure class="figure">\n          <a href="%s.html">' % latest["slug"], 1)
+        fig = fig.replace('</figcaption>', '</figcaption>\n          </a>', 1)
+        a.append(fig)
+    a += ['          <a class="lc-btn" href="%s.html">Read today&rsquo;s lesson &rarr;</a>' % latest["slug"],
+          '        </section>']
+    # Start here
+    a += ['        <h2 class="lc-sec">Start here</h2>',
+          '        <p class="lc-sub">Five foundation lessons, in order. '
+          'Finish these and the rest of the Learning Center opens up.</p>',
+          '        <div class="lc-start">']
+    for i, (slug, name, why) in enumerate(START_HERE, 1):
+        if slug in by_slug:
+            a.append('          <a class="lc-step" href="%s.html">'
+                     '<span class="n">%d</span><strong>%s</strong>'
+                     '<span>%s</span></a>' % (slug, i, name, why))
+    a.append('        </div>')
+    # Filter bar
+    a += ['        <div class="lc-filterbar">',
+          '          <input class="lc-search" id="lc-search" type="search" '
+          'placeholder="Search %d lessons&hellip;" aria-label="Search lessons">' % len(registry),
+          '          <div class="lc-chips" role="group" aria-label="Filter by topic">',
+          '            <button class="lc-chip" data-topic="all" aria-pressed="true">All &middot; %d</button>' % len(registry)]
+    for topic in ordered:
+        a.append('            <button class="lc-chip" data-topic="%s" aria-pressed="false">%s &middot; %d</button>'
+                 % (topic, topic, len(groups[topic])))
+    a += ['          </div>',
+          '          <p class="lc-count" id="lc-count">%d lessons shown</p>' % len(registry),
+          '        </div>',
+          '        <div class="lc-topics" id="lc-topics">']
+    for topic in ordered:
+        lessons = groups[topic]
         tid = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")
-        article += ['        <section aria-labelledby="topic-%s">' % tid,
-                    '          <h2 id="topic-%s"><span class="num">%d</span> %s</h2>'
-                    % (tid, num, topic),
-                    '          <ul class="watch">']
-        for e in groups[topic]:
-            article.append(watch_item(e))
-        article += ['          </ul>',
-                    '        </section>',
-                    '']
-    how_num = len(ordered) + 1
-    article += ['        <section aria-labelledby="how">',
-                '          <h2 id="how"><span class="num">%d</span> How it works</h2>'
-                % how_num,
-                '          <p>Every weekday, the briefing picks one technology '
-                'from that day&rsquo;s news &mdash; a model, a chip, a protocol, '
-                'a product &mdash; and explains it from zero: what it is, how '
-                'it works, and why it matters. Lessons build on each other, '
-                'and every one links back to the briefing it came from.</p>',
-                '          <p>A new lesson lands here every weekday. Start with '
-                'the latest above, or come back tomorrow for the next one.</p>',
-                '        </section>',
-                '',
-                '        <div class="source-card">',
-                '          <div class="sc-label">New here?</div>',
-                '          <p>The Learning Center is the classroom next to the '
-                'newsroom. The <a href="../index.html">Daily Tech Briefing</a> '
-                'tells you what happened today; this is where you learn the '
-                'technology behind it.</p>',
-                '        </div>',
-                '',
-                '        ' + newsletter_block(),
-                '      </article>']
-    h = sub_once(h, r'      <article>.*?</article>', "\n".join(article),
-                 "idx article")
-    # Footer: same note as build_lesson — the shared site footer is
-    # inherited from the template unchanged.
+        a += ['          <section class="lc-topic" data-topic="%s" aria-labelledby="topic-%s">' % (topic, tid),
+              '            <h3 id="topic-%s">%s</h3>' % (tid, topic),
+              '            <span class="lc-tcount">%d lessons &middot; basic to advanced</span>' % len(lessons),
+              '            <ol class="lc-lessons">']
+        for i, e in enumerate(lessons, 1):
+            a.append('              ' + lesson_li(e, i, extra=i > 3))
+        a.append('            </ol>')
+        if len(lessons) > 3:
+            a.append('            <button class="lc-seeall" type="button">See all %d lessons</button>' % len(lessons))
+        a.append('          </section>')
+    a += ['        </div>',
+          '        <p class="lc-empty lc-hidden" id="lc-empty">No lessons match. '
+          'Try a different search.</p>']
+    # Learning paths, Francisco's, near the bottom
+    a += ['        <h2 class="lc-sec">Learning paths</h2>',
+          '        <p class="lc-sub">Francisco&rsquo;s own paths, learning in public.</p>',
+          '        <div class="lc-paths">',
+          '          <section class="lc-path"><span class="lc-label">Francisco&rsquo;s path</span>',
+          '            <h3><a href="../paths/">Learning Agentic AI, in Public</a></h3>',
+          '            <p>His 16-week path to cloud consultant in agentic AI &mdash; '
+          'the plan, the study guide, the videos, and his progress. Free resources only.</p>',
+          '            <a class="lc-btn" href="../paths/">Follow the path &rarr;</a></section>',
+          '          <section class="lc-path"><span class="lc-label">Francisco&rsquo;s path</span>',
+          '            <h3><a href="python-ai/">Python for AI</a></h3>',
+          '            <p>Learning Python for AI in public, lesson by lesson, '
+          'with real code and real output.</p>',
+          '            <a class="lc-btn" href="python-ai/">Start Python &rarr;</a></section>',
+          '        </div>',
+          '        <div class="source-card" style="margin-top:34px">',
+          '          <div class="sc-label">New here?</div>',
+          '          <p>The Learning Center is the classroom next to the newsroom. '
+          'The <a href="../index.html">Daily Tech Briefing</a> tells you what '
+          'happened today; this is where you learn the technology behind it. '
+          'Key terms link to the <a href="../glossary/">Glossary</a>.</p>',
+          '        </div>',
+          '        ' + newsletter_block(),
+          '      </article>',
+          '''<script>
+(function(){
+  var q=document.getElementById('lc-search'),count=document.getElementById('lc-count'),
+      empty=document.getElementById('lc-empty'),topic='all';
+  function apply(){
+    var needle=(q.value||'').trim().toLowerCase(),shown=0;
+    document.querySelectorAll('.lc-topic').forEach(function(card){
+      var topicOk=(topic==='all'||card.dataset.topic===topic),cardShown=0;
+      card.querySelectorAll('.lc-lesson').forEach(function(li){
+        var ok=topicOk&&(!needle||li.dataset.search.indexOf(needle)>-1);
+        if(ok&&needle){li.classList.remove('lc-hidden');}
+        else if(ok&&li.classList.contains('lc-extra')&&!card.dataset.open){li.classList.add('lc-hidden');}
+        else{li.classList.toggle('lc-hidden',!ok);}
+        if(ok){cardShown++;shown++;}
+      });
+      card.classList.toggle('lc-hidden',cardShown===0);
+    });
+    count.textContent=shown+' lessons shown';
+    empty.classList.toggle('lc-hidden',shown>0);
+  }
+  q.addEventListener('input',apply);
+  document.querySelectorAll('.lc-chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      topic=chip.dataset.topic;
+      document.querySelectorAll('.lc-chip').forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false');});
+      apply();
+    });
+  });
+  document.querySelectorAll('.lc-seeall').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var card=btn.closest('.lc-topic');card.dataset.open='1';
+      card.querySelectorAll('.lc-extra').forEach(function(li){li.classList.remove('lc-hidden');});
+      btn.remove();
+    });
+  });
+})();
+</script>''']
+    h = sub_once(h, r'      <article>.*?</article>', "\n".join(a), "idx article")
     return h
 
 
