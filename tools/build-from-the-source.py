@@ -21,9 +21,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, "tools", "from-the-source.json")
 SHELL_SRC = os.path.join(ROOT, "archive.html")
 OUT_DIR = os.path.join(ROOT, "from-the-source")
-# Fresh asset token for this page (never fetched before Dec 28, 2026):
-# archive.html still references the stale 20261222-2 token.
-ASSET_TOKEN = "20261228-2"
+# Sitewide asset token (Dec 29, 2026 strips pass, never fetched pre-deploy).
+ASSET_TOKEN = "20261229-5"
 
 TYPES = OrderedDict([
     ("models", "Models"),

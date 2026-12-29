@@ -101,66 +101,12 @@ def _load(name, fname):
 
 
 def breaking_strip():
-    """Breaking News strip (Pepe approved Dec 14, 2026): reads
-    tools/breaking-news.json (items newest-first) and renders a thin
-    strip for the newest item with live:true — BREAKING label, blinking
-    headline link (first link in the item), time_label or date_label.
-    External links open in a new tab; site/internal links are plain.
-    Returns "" when no item is live, so the strip is hidden completely
-    and the page matches the no-breaking-news layout. Supersedes the
-    old Breaking News card; the card is never carried over."""
-    try:
-        reg = json.load(open(os.path.join(HERE, "breaking-news.json"),
-                             encoding="utf-8"))
-    except (OSError, ValueError):
-        return ""
-    item = next((i for i in reg.get("items", []) if i.get("live")), None)
-    if not item or not item.get("headline"):
-        return ""
-    links = item.get("links") or []
-    first = links[0] if links else {}
-    # Pepe Dec 20, 2026: strip links to the DTBrief breaking post; the
-    # post links out to sources. Fall back to first source link only
-    # when an item has no post yet.
-    href = item.get("post") or first.get("href", "breaking/")
-    if item.get("post") or first.get("site") or not href.startswith(("http://", "https://")):
-        attrs = ""
-    else:
-        attrs = ' target="_blank" rel="noopener"'
-    when = item.get("time_label") or item.get("date_label") or ""
-    # V16 (Dec 28, 2026): dated label ("Sun 8:30 PM ET", never a bare
-    # time that reads as tonight) + 12-hour auto-expiry, so a stale
-    # live:true item cannot render on a later rebuild.
-    try:
-        day = datetime.strptime(item.get("date") or "", "%Y-%m-%d").date()
-        if when and not re.match(r"(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b", when):
-            when = day.strftime("%a ") + when
-        m = re.search(r"(\d{1,2}):(\d{2})\s*([AP]M)", when or "", re.I)
-        if m:
-            hour = int(m.group(1)) % 12 + (12 if m.group(3).upper() == "PM" else 0)
-            stamp = datetime(day.year, day.month, day.day, hour,
-                             int(m.group(2)), tzinfo=ZoneInfo("America/New_York"))
-            if datetime.now(ZoneInfo("America/New_York")) > stamp + timedelta(hours=12):
-                print("breaking strip expired (>12h): %s" % item["headline"],
-                      file=sys.stderr)
-                return ""
-    except (ValueError, TypeError):
-        pass
-    when_html = ""
-    if when:
-        when_html = (f'\n        <span class="sr-sep" aria-hidden="true">'
-                     f'&middot;</span>\n'
-                     f'        <span class="sr-breaking-time">'
-                     f'{esc(when)}</span>')
-    return f"""    <div class="sr-statusbar sr-breaking-strip" role="alert">
-      <div class="sr-wrap">
-        <span class="sr-breaking-dot" aria-hidden="true"></span>
-        <span class="sr-breaking-label">Breaking</span>
-        <span class="sr-sep" aria-hidden="true">&middot;</span>
-        <a class="sr-breaking-headline" href="{esc(href)}"{attrs}>{esc(item["headline"])}</a>{when_html}
-      </div>
-    </div>"""
-
+    """Breaking News band (Pepe, Dec 29, 2026: sitewide, red band
+    matching the blue CES strip design). Shared markup/gating in
+    tools/breaking_strip.py — renders only for a live:true item
+    inside its 12-hour window; hidden completely otherwise."""
+    mod = _load("breaking_strip", "breaking_strip.py")
+    return mod.strip_html("")
 
 def _post_card(path):
     """Synthesize a Previous-briefings card from a post file (V16 fix:
@@ -269,8 +215,8 @@ def head(data):
       rel="stylesheet"
     />
   <script>(function(){{try{{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261229-1" />
-    <script src="/assets/v3.js?v=20261228-1" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261229-5" />
+    <script src="/assets/v3.js?v=20261229-5" defer></script>
   </head>"""
 
 
@@ -598,8 +544,8 @@ def ces_strip(data):
     linking /ces-2027/, through the show wrap Jan 9, 2027; label
     "CES 2027" switching to "Live coverage" Jan 4-9, removed after
     Jan 9. Shared markup/gating in tools/ces_strip.py
-    (variant="blue"; inner pages keep the thin strip via
-    tools/set-topnav.py); here gated on data["date"]."""
+    (variant="blue", sitewide via tools/set-topnav.py on inner
+    pages); here gated on data["date"]."""
     mod = _load("ces_strip", "ces_strip.py")
     return mod.strip_html("", date=data.get("date") or None,
                           variant="blue")

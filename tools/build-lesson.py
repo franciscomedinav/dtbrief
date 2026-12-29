@@ -537,8 +537,7 @@ def build_index(registry):
     h = re.sub(r"[ ]*<!-- seo-go-deeper -->.*?<!-- /seo-go-deeper -->\n?", "", h, flags=re.S)
     h = re.sub(r"[ ]*<!-- today-lesson -->.*?<!-- /today-lesson -->\n?", "", h, flags=re.S)
     # Fresh asset token, never fetched pre-deploy (cache trap rule).
-    h = h.replace("/assets/v3.css?v=20261222-2", "/assets/v3.css?v=20261228-5")
-    h = h.replace("/assets/v3.js?v=20261222-2", "/assets/v3.js?v=20261228-5")
+    h = re.sub(r"(/assets/v3\.(?:css|js)\?v=)[0-9-]+", r"\g<1>20261229-5", h)
     latest = registry[0]
     h = sub_once(h, r'    </style>', EXTRA_CSS + INDEX_CSS + '    </style>', "idx extra css")
     h = sub_once(h, r'<meta name="description" content="[^"]*" />',

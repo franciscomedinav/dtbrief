@@ -54,13 +54,13 @@ def strip_html(prefix="", inner_class="sr-wrap", date=None, indent="    ",
     'ces-strip-inner' on inner pages (aligned to the 1080px header
     container; styled in tools/set-topnav.py). date: YYYY-MM-DD the
     gating is evaluated against (homepage JSON date); default today ET.
-    variant="blue" (Pepe, Dec 29, 2026): homepage-only breaking-style
+    variant="blue" (Pepe, Dec 29, 2026): SITEWIDE breaking-style
     blue band, inside the layout width (the caller places it inside
-    .sr-wrap; no nested wrap, no full-viewport breakout), darker
-    label segment ("CES 2027", switching to "Live coverage"
-    Jan 4–9), three verified rotating headlines with prev/next.
-    Inner pages keep the thin strip. Both variants remove
-    themselves after Jan 9, 2027.
+    .sr-wrap / .srm-inner; no nested wrap, no full-viewport
+    breakout), darker label segment ("CES 2027", switching to
+    "Live coverage" Jan 4–9), three verified rotating headlines
+    with prev/next. The thin variant is legacy only. Both variants
+    remove themselves after Jan 9, 2027.
     """
     d = date or today_et()
     if not (START <= d <= END):

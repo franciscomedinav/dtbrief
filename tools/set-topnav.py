@@ -40,14 +40,18 @@ Generators (build-lesson.py, build-sections.py, build-breaking-archive.py,
 build-events.py) import apply_to_html() from this file so rebuilt pages
 keep the header. Run from anywhere:  python3 tools/set-topnav.py
 
-CES 2027 strip (Pepe, Dec 18, 2026: on ALL pages beside the front
-page): header_block() appends the shared strip from tools/ces_strip.py
-directly under the masthead, inside the marked block, so every page
-carrying this header — and every builder importing apply_to_html —
-keeps it through daily rebuilds. Date-gated Dec 17, 2026–Jan 9, 2027
-(label switches to "Live coverage" Jan 4); the strip's inline script
-removes it after Jan 9 even on never-rebuilt pages, and builders
-render nothing outside the window, so post-wrap removal is automatic.
+Sitewide strips (Pepe, Dec 29, 2026): header_block() appends BOTH
+bands directly under the masthead, inside the layout width and the
+marked block — the red Breaking band (tools/breaking_strip.py, only
+for a live item inside its 12-hour window) above the blue CES 2027
+band (tools/ces_strip.py variant="blue", date-gated Dec 17, 2026–
+Jan 9, 2027, label switches to "Live coverage" Jan 4) — so every
+page carrying this header, and every builder importing
+apply_to_html, keeps them through daily rebuilds. Inline scripts
+remove each band after its window even on never-rebuilt pages.
+When a breaking item goes live/changes/expires, re-run this file
+(tools/set-topnav.py) plus tools/apply-strips.py and push the
+changed pages so the band appears/disappears sitewide.
 
 Note: the search-result card's kicker class is "pkicker", not "kicker" —
 build-lesson.py swaps the first <span class="kicker"> in the template,
@@ -65,15 +69,27 @@ ROOT = os.path.dirname(HERE)
 START = "<!-- site-topnav -->"
 END = "<!-- /site-topnav -->"
 
-def _ces_strip_html(prefix):
-    """Shared CES 2027 strip (tools/ces_strip.py), loaded by path so
-    builders importing this file from anywhere keep working."""
+def _load_tool(name):
     import importlib.util
     spec = importlib.util.spec_from_file_location(
-        "ces_strip", os.path.join(HERE, "ces_strip.py"))
+        name, os.path.join(HERE, name + ".py"))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return mod.strip_html(prefix, inner_class="ces-strip-inner", indent="")
+    return mod
+
+
+def _strips_html(prefix):
+    """Sitewide bands under the masthead (Pepe, Dec 29, 2026): red
+    Breaking band above blue CES 2027 band, inside the layout width
+    (.srm-inner, same container as the masthead). Loaded by path so
+    builders importing this file from anywhere keep working."""
+    breaking = _load_tool("breaking_strip").strip_html(prefix, indent="")
+    ces = _load_tool("ces_strip").strip_html(prefix, indent="",
+                                             variant="blue")
+    bands = "\n".join(b for b in (breaking, ces) if b)
+    if not bands:
+        return ""
+    return '<div class="srm-inner">\n' + bands + "\n</div>"
 
 
 SPOTIFY = "https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls"
@@ -362,8 +378,8 @@ def header_block(prefix, active, meta=DEFAULT_META):
     strong, sub = meta
     nav = nav_html(p, active, "sitehdr-searchrow")
     script = SCRIPT.replace("__PREFIX__", p)
-    ces = _ces_strip_html(p)
-    ces_block = (ces + "\n") if ces else ""
+    strips = _strips_html(p)
+    ces_block = (strips + "\n") if strips else ""
     return f"""{START}
 {CSS}
     <header class="sr-masthead">
@@ -564,7 +580,8 @@ def targets():
                 "glossary/index.html",
                 "newsroom/*.html", "plans/*.html",
                 "paths/index.html", "paths/week-*/index.html",
-                "subscribe/index.html", "press/index.html"]:
+                "subscribe/index.html", "press/index.html",
+                "system/index.html", "kit/index.html"]:
         out.extend(glob.glob(os.path.join(ROOT, pat)))
     # 404.html is a standalone page (no masthead/nav) — same exclusion as
     # tools/add-footer.py.

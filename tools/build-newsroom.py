@@ -35,7 +35,7 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHELL_SRC = os.path.join(ROOT, "archive.html")
-TOKEN = "20261228-8"
+TOKEN = "20261229-5"
 
 
 def _load_topnav():

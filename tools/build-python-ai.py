@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
 """Build learn/python-ai/index.html from tools/python-ai.json.
 Future lessons: add youtube_id in the JSON, rerun, push both files."""
-import json, math, html, pathlib
+import json, math, html, pathlib, importlib.util
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 d = json.loads((ROOT/'tools/python-ai.json').read_text())
+def _strip(name, **kw):
+    spec = importlib.util.spec_from_file_location(name, ROOT/'tools'/(name+'.py'))
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod.strip_html('../../', indent='    ', **kw)
+# Sitewide bands (Pepe, Dec 29, 2026): red Breaking above blue CES.
+_bands = '\n'.join(b for b in (_strip('breaking_strip'),
+                               _strip('ces_strip', variant='blue')) if b)
+STRIPS = ('    <div class="strips-wrap">\n' + _bands + '\n    </div>') if _bands else '' 
 e = html.escape
 
 def embed(vid, title):
@@ -40,6 +48,7 @@ page = f'''<!doctype html><html lang="en" data-theme="dark"><head><meta charset=
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg"/>
+<link rel="stylesheet" href="/assets/v3.css?v=20261229-5"/>
 <meta name="description" content="Python for AI — Pepe's 7-phase learning map, in public. Free resources only, one build per phase, no tutorial collecting."/>
 <meta property="og:title" content="Python for AI — Learning in Public | Daily Tech Briefing"/>
 <meta property="og:description" content="I run a daily publication with AI agents. Now I'm learning the Python underneath — 7 phases, free resources, learn by building."/>
@@ -81,6 +90,7 @@ a{{color:var(--accent)}}.coming{{color:var(--faint)}}.build{{border-left:3px sol
 .cap{{border-color:var(--gold)}}footer{{color:var(--faint);font-size:14px;margin-top:36px}}
 </style></head><body><div class="wrap">
 <div class="top"><a href="../../">← Daily Tech Briefing</a><a href="../">Learning Center</a><button class="theme" id="themeBtn" type="button">Light</button></div>
+{STRIPS}
 <p class="kicker">Learning in public · January 2027</p>
 <h1>Python for AI: my 7-phase learning map</h1>
 <p class="deck">I run a daily tech publication with AI agents. Now I'm learning the Python underneath — in public, phase by phase. Tap a node on the map.</p>
