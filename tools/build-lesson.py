@@ -23,6 +23,23 @@ JSON by hand):
     the LAST paragraph.
   - "pull": a pull-quote string, rendered last in the section.
   - "hero": page-level figure rendered right after the byline.
+
+Tightened template (Pepe approved Dec 29, 2026, preview
+lesson-template-tightened): lessons dated 2026-12-30 or later (or with
+"template": "tightened-v2") render the 12-part layout exactly as
+previewed -- short title + one-line promise, byline, In short (3),
+hero + Watch instead, What it is (analogy), How it works (4-step cards
++ one example), How it differs (side-by-side), The honest part
+(numbers-only stats), dated "In the news when we wrote this" box,
+glossary-linked Key terms, Check yourself (2), linked Sources, Next
+lesson card, then author / subscribe / share. New JSON fields:
+promise, in_short[3], watch_url, analogy, example, compare[3]
+({who,label,text,agent}), stats[3] ({fig,lbl}, numbers only),
+newsbox {paras} (or the old "Why now" section is moved into the box),
+check_yourself[2] ({q,a}), next {slug,title,deck,lesson_no}.
+Missing fields fall back to the old fields so a lesson still builds.
+Lessons dated before 2026-12-30 keep the old layout byte-for-byte;
+past lessons are NOT rebuilt under the new template (Pepe, Dec 29).
 """
 import glob
 import html as html_mod
@@ -62,6 +79,66 @@ EXTRA_CSS = """
       .vs-card span { display: block; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
       @media (max-width: 560px) {
         .loop-grid, .vs-grid { grid-template-columns: 1fr; }
+      }
+"""
+
+
+# Tightened lesson template CSS (Dec 29, 2026): verbatim values from the
+# approved preview lesson-template-tightened, colors via --sr-* tokens.
+TEMPLATE_V2_CSS = """
+      article.lt-page { max-width: 760px; font-size: 18px; line-height: 1.65; }
+      .lt-page h1 { font-size: clamp(34px, 7vw, 54px); line-height: 1.08; margin: 14px 0 12px; }
+      .lt-page .deck { font-size: 21px; font-style: normal; color: var(--sr-air-dim, #A7B3CC); margin: 0 0 18px; }
+      .lt-kicker { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--sr-signal, #00C2FF); margin: 0; }
+      .lt-byline { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--sr-air-dim, #A7B3CC); display: flex; gap: 10px; flex-wrap: wrap; margin: 0; }
+      .lt-page h2 { font-family: "Sora", sans-serif; font-size: clamp(24px, 4.5vw, 32px); line-height: 1.2; margin: 44px 0 14px; text-transform: none; letter-spacing: normal; display: block; }
+      .lt-page section { margin-bottom: 0; }
+      .lt-inshort { background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, #24315E); border-left: 4px solid var(--sr-signal, #00C2FF); border-radius: 16px; padding: 20px 24px; margin: 28px 0; }
+      .lt-inshort h2 { margin: 0 0 10px; font-size: 20px; }
+      .lt-inshort ul { margin: 0; padding-left: 22px; }
+      .lt-inshort li { margin: 8px 0; }
+      .lt-page figure { margin: 28px 0; }
+      .lt-page figure img { width: 100%; height: auto; border-radius: 18px; display: block; }
+      .lt-page figcaption { font-size: 14px; color: var(--sr-air-dim, #A7B3CC); margin-top: 10px; }
+      .lt-watch { display: inline-block; margin-top: 12px; color: var(--sr-signal, #00C2FF); font-weight: 600; text-decoration: none; }
+      .lt-loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
+      .lt-step { background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, #24315E); border-radius: 16px; padding: 18px 14px; position: relative; }
+      .lt-step .n { font-family: "IBM Plex Mono", monospace; color: var(--sr-volt-text, #FFC800); font-size: 13px; }
+      .lt-step h3 { font-family: "Sora", sans-serif; margin: 6px 0 8px; font-size: 19px; }
+      .lt-step p { margin: 0; font-size: 15px; color: var(--sr-air-dim, #A7B3CC); }
+      .lt-loopback { text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--sr-signal, #00C2FF); margin: 4px 0 18px; }
+      .lt-example, .lt-newsbox { background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, #24315E); border-radius: 16px; padding: 20px 24px; margin: 20px 0; }
+      .lt-compare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+      .lt-compare.lt-cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .lt-col { background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, #24315E); border-radius: 16px; padding: 18px; }
+      .lt-col.agent { border-color: var(--sr-signal, #00C2FF); box-shadow: 0 0 0 1px var(--sr-signal, #00C2FF); }
+      .lt-col h3 { font-family: "Sora", sans-serif; margin: 0 0 10px; font-size: 19px; }
+      .lt-col p { font-size: 15px; color: var(--sr-air-dim, #A7B3CC); margin: 0; }
+      .lt-col .who { font-family: "IBM Plex Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--sr-volt-text, #FFC800); margin: 0 0 6px; }
+      .lt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+      .lt-stat { background: var(--sr-panel2, #141E3D); border: 1px solid var(--sr-line, #24315E); border-radius: 16px; padding: 18px; text-align: center; }
+      .lt-stat b { font-family: "Sora", sans-serif; font-size: 34px; color: var(--sr-coral, #FF5A3C); display: block; line-height: 1.1; }
+      .lt-stat span { font-size: 13px; color: var(--sr-air-dim, #A7B3CC); }
+      .lt-newsbox { border-left: 4px solid var(--sr-volt, #FFC800); }
+      .lt-newsbox h2 { margin-top: 0; }
+      .lt-terms { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+      .lt-term { background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, #24315E); border-radius: 14px; padding: 16px; }
+      .lt-term a { font-family: "Sora", sans-serif; font-weight: 700; text-decoration: none; color: var(--sr-signal, #00C2FF); }
+      .lt-term p { margin: 6px 0 0; font-size: 15px; color: var(--sr-air-dim, #A7B3CC); }
+      .lt-q { background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, #24315E); border-radius: 16px; padding: 20px 24px; margin: 14px 0; }
+      .lt-q button, .lt-share-btn { font: inherit; cursor: pointer; border: 1px solid var(--sr-line, #24315E); background: var(--sr-panel, #101830); color: var(--sr-air, #EDF1F8); border-radius: 999px; padding: 8px 16px; font-size: 14px; min-height: 44px; }
+      .lt-q button:hover, .lt-share-btn:hover { border-color: var(--sr-signal, #00C2FF); }
+      .lt-answer { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--sr-line, #24315E); color: var(--sr-air-dim, #A7B3CC); }
+      .lt-answer.open { display: block; }
+      .lt-sources li { margin: 10px 0; }
+      .lt-next { display: block; background: var(--sr-panel, #101830); border: 1px solid var(--sr-signal, #00C2FF); border-radius: 18px; padding: 24px; text-decoration: none; color: var(--sr-air, #EDF1F8); margin: 20px 0; }
+      .lt-next b { font-family: "Sora", sans-serif; font-size: 24px; display: block; margin: 6px 0; }
+      .lt-footer { border-top: 1px solid var(--sr-line, #24315E); margin-top: 44px; padding-top: 24px; display: grid; gap: 18px; }
+      .lt-footer p { margin: 6px 0 0; }
+      @media (max-width: 640px) {
+        .lt-loop, .lt-compare, .lt-stats { grid-template-columns: 1fr; }
+        .lt-terms { grid-template-columns: 1fr; }
+        article.lt-page { font-size: 17px; }
       }
 """
 
@@ -403,6 +480,304 @@ def newsletter_block():
         '</div>')
 
 
+# ---- Tightened template v2 (Dec 29, 2026) -------------------------------
+TEMPLATE_V2_FROM = "2026-12-30"
+
+
+def is_template_v2(lesson):
+    return (lesson.get("template") == "tightened-v2"
+            or lesson.get("date", "") >= TEMPLATE_V2_FROM)
+
+
+def _p(text):
+    text = text.strip()
+    return text if text.startswith("<p") else "<p>%s</p>" % text
+
+
+def _paras(sec):
+    return [_p(x) for x in sec.get("paras", [])]
+
+
+def _section_by(lesson, *needles):
+    for sec in lesson.get("sections", []):
+        title = sec.get("title", "").lower()
+        if any(n in title for n in needles):
+            return sec
+    return None
+
+
+def _glossary_ids():
+    path = os.path.join(BASE, "glossary", "index.html")
+    if not os.path.exists(path):
+        return set()
+    return set(re.findall(r'id="([^"]+)"',
+                          open(path, encoding="utf-8").read()))
+
+
+def _term_href(term, gloss_ids):
+    slug = re.sub(r"[^a-z0-9]+", "-", term.lower()).strip("-")
+    for cand in (slug, "term-" + slug):
+        if cand in gloss_ids:
+            return "../glossary/#" + cand
+    return "../glossary/"
+
+
+def next_card_html(nxt):
+    """Next-lesson card (preview footer order: next first). Marker-wrapped
+    so tomorrow's build can point yesterday's card at the new lesson."""
+    if nxt and nxt.get("slug"):
+        href = "%s.html" % nxt["slug"]
+        kicker = "Next lesson"
+        if nxt.get("lesson_no"):
+            kicker += " &middot; Lesson %d" % nxt["lesson_no"]
+        title = nxt.get("title_short") or nxt.get("title", "")
+        deck = nxt.get("deck_short") or nxt.get("promise") or nxt.get("deck", "")
+    else:
+        href, kicker = "index.html", "Next lesson"
+        title = "A new lesson every weekday"
+        deck = ("Tomorrow&rsquo;s lesson lands here. Until then, browse "
+                "the Learning Center.")
+    return ('<!-- lt-next -->\n'
+            '        <a class="lt-next" href="%s">\n'
+            '          <span class="lt-kicker">%s</span>\n'
+            '          <b>%s &rarr;</b>\n'
+            '          <span>%s</span>\n'
+            '        </a>\n'
+            '        <!-- /lt-next -->' % (href, kicker, title, deck))
+
+
+def lesson_body_v2(lesson):
+    """12-part tightened layout, exact preview structure. Content comes
+    from the new JSON fields, falling back to the old section schema:
+    s1 What it is / s2 How it works / s3 How it differs / s4 Why now
+    (moved into the dated news box) / s5 The honest part."""
+    parts = []
+    in_short = lesson.get("in_short") or [k["lbl"] for k in
+                                          lesson.get("key_ideas", [])][:3]
+    if in_short:
+        parts.append('        <section class="lt-inshort" aria-label="In short">')
+        parts.append('          <h2>In short</h2>')
+        parts.append('          <ul>')
+        for item in in_short[:3]:
+            parts.append('            <li>%s</li>' % item)
+        parts.append('          </ul>')
+        parts.append('        </section>')
+    if lesson.get("hero"):
+        fig = lesson["hero"]
+        parts.append('        <figure>')
+        parts.append('          <img src="%s" alt="%s" width="2048" '
+                     'height="1152" />' % (fig["src"], fig["alt"]))
+        parts.append('          <figcaption>%s</figcaption>' % fig["caption"])
+        if lesson.get("watch_url"):
+            parts.append('          <a class="lt-watch" href="%s" '
+                         'target="_blank" rel="noopener">&#9654; Watch '
+                         'instead &mdash; the video version of this '
+                         'lesson</a>' % lesson["watch_url"])
+        else:
+            # add-lesson-embeds.py swaps this placeholder for the Watch
+            # instead link once the lesson video is public.
+            parts.append('          <!-- lt-watch -->')
+        parts.append('        </figure>')
+    what = _section_by(lesson, "what it is")
+    how = _section_by(lesson, "how it works")
+    differs = _section_by(lesson, "how it differs", "differs")
+    why = _section_by(lesson, "why")
+    honest = _section_by(lesson, "honest")
+    used = {id(x) for x in (what, how, differs, why, honest) if x}
+    if what:
+        parts.append('        <h2>What it is</h2>')
+        parts.extend("        " + x for x in _paras(what))
+        if lesson.get("analogy"):
+            parts.append("        " + _p(lesson["analogy"]))
+    if how:
+        parts.append('        <h2>How it works</h2>')
+        paras = _paras(how)
+        loop = how.get("loop")
+        loop_after = how.get("loop_after", 0)
+        for i, para in enumerate(paras):
+            if loop and i == loop_after + 1:
+                break
+            parts.append("        " + para)
+        if loop:
+            steps = loop["steps"]
+            parts.append('        <div class="lt-loop" aria-label="The '
+                         'steps">')
+            for j, step in enumerate(steps, 1):
+                parts.append('          <div class="lt-step"><span '
+                             'class="n">%02d</span><h3>%s</h3><p>%s</p>'
+                             '</div>' % (j, step["t"], step["d"]))
+            parts.append('        </div>')
+            parts.append('        <p class="lt-loopback">&#8635; then '
+                         'repeat &mdash; until the goal is met, or it hits '
+                         'a limit and asks a human</p>')
+            for para in paras[loop_after + 1:]:
+                parts.append("        " + para)
+        if lesson.get("example"):
+            parts.append('        <div class="lt-example">')
+            parts.append('          <p class="lt-kicker">One concrete '
+                         'example</p>')
+            parts.append("          " + _p(lesson["example"]))
+            parts.append('        </div>')
+    if differs:
+        parts.append('        <h2>How it differs</h2>')
+        compare = lesson.get("compare") or differs.get("vs") or []
+        if compare:
+            cls = "lt-compare" + (" lt-cols-2" if len(compare) == 2 else "")
+            parts.append('        <div class="%s">' % cls)
+            for card in compare:
+                ccls = "lt-col agent" if card.get("agent") else "lt-col"
+                who = ('<p class="who">%s</p>' % card["who"]
+                       if card.get("who") else "")
+                parts.append('          <div class="%s">%s<h3>%s</h3>'
+                             '<p>%s</p></div>'
+                             % (ccls, who, card["label"], card["text"]))
+            parts.append('        </div>')
+        parts.extend("        " + x for x in _paras(differs))
+        if differs.get("pull"):
+            parts.append("        " + _p("<strong>%s</strong>"
+                                         % differs["pull"]))
+    if honest:
+        parts.append('        <h2>The honest part</h2>')
+        stats = lesson.get("stats")
+        if not stats:
+            # Numbers only: keep key ideas whose figure is a number.
+            stats = [k for k in lesson.get("key_ideas", [])
+                     if re.search(r"\d", k.get("fig", ""))
+                     and len(k["fig"]) <= 12][:3]
+        if stats:
+            parts.append('        <div class="lt-stats">')
+            for st in stats[:3]:
+                parts.append('          <div class="lt-stat"><b>%s</b>'
+                             '<span>%s</span></div>'
+                             % (st["fig"], st["lbl"]))
+            parts.append('        </div>')
+        parts.extend("        " + x for x in _paras(honest))
+    # Any section the template did not claim keeps its place before the
+    # news box, under its own title -- nothing is silently dropped.
+    for sec in lesson.get("sections", []):
+        if id(sec) not in used:
+            parts.append('        <h2>%s</h2>' % sec["title"])
+            parts.extend("        " + x for x in _paras(sec))
+    news_paras = []
+    if lesson.get("newsbox"):
+        news_paras = [_p(x) for x in lesson["newsbox"].get("paras", [])]
+    elif why:
+        news_paras = _paras(why)
+    b = lesson.get("briefing") or {}
+    parts.append('        <aside class="lt-newsbox" aria-label="In the '
+                 'news when we wrote this">')
+    parts.append('          <p class="lt-kicker">Dated context &mdash; '
+                 '%s</p>' % lesson["date_long"])
+    parts.append('          <h2>In the news when we wrote this</h2>')
+    parts.append('          <p><em>This box is frozen at publication. '
+                 'The lesson above is written to stay true; the news '
+                 'below is what was happening that week.</em></p>')
+    parts.extend("          " + x for x in news_paras)
+    if b.get("url"):
+        parts.append('          <p><a href="%s">Read the briefing from '
+                     'that day &mdash; Episode %d: %s</a></p>'
+                     % (b["url"], b["episode"], b["label"]))
+    parts.append('        </aside>')
+    if lesson.get("terms"):
+        gloss_ids = _glossary_ids()
+        parts.append('        <h2>Key terms</h2>')
+        parts.append('        <div class="lt-terms">')
+        for t in lesson["terms"]:
+            parts.append('          <div class="lt-term"><a href="%s">%s'
+                         '</a><p>%s</p></div>'
+                         % (_term_href(t["term"], gloss_ids), t["term"],
+                            t["def"]))
+        parts.append('        </div>')
+    if lesson.get("check_yourself"):
+        parts.append('        <h2>Check yourself</h2>')
+        for i, qa in enumerate(lesson["check_yourself"][:2], 1):
+            parts.append('        <div class="lt-q">')
+            parts.append('          <p><strong>%d.</strong> %s</p>'
+                         % (i, qa["q"]))
+            parts.append('          <button type="button" class="lt-reveal"'
+                         ' aria-expanded="false">Reveal answer</button>')
+            parts.append('          <div class="lt-answer">%s</div>'
+                         % qa["a"])
+            parts.append('        </div>')
+    parts.append('        <h2>Sources</h2>')
+    sources = lesson.get("sources")
+    parts.append('        <ul class="lt-sources">')
+    if isinstance(sources, list):
+        for src in sources:
+            note = (" &mdash; %s" % src["note"]) if src.get("note") else ""
+            if src.get("url"):
+                parts.append('          <li><a href="%s" target="_blank" '
+                             'rel="noopener">%s</a>%s</li>'
+                             % (src["url"], src["label"], note))
+            else:
+                parts.append('          <li>%s%s</li>'
+                             % (src["label"], note))
+    elif sources:
+        parts.append('          <li>%s</li>' % sources)
+    parts.append('        </ul>')
+    parts.append(next_card_html(lesson.get("next")))
+    parts.append('        <footer class="lt-footer">')
+    parts.append('          <div><p class="lt-kicker">Author</p>'
+                 '<p><strong>Francisco Medina</strong> &mdash; editor of '
+                 'the Daily Tech Briefing. No noise, just signal.</p></div>')
+    parts.append('          <div><p class="lt-kicker">Subscribe</p>'
+                 '<p>One briefing, every weekday morning. '
+                 '<a href="../subscribe/">Get it at dtbrief.com</a></p>'
+                 '</div>')
+    parts.append('          <div><p class="lt-kicker">Share</p>'
+                 '<button type="button" class="lt-share-btn" '
+                 'id="lt-share">Share this lesson</button> '
+                 '<span id="lt-share-msg" role="status"></span></div>')
+    parts.append('        </footer>')
+    parts.append("""        <script>
+(function(){
+  document.querySelectorAll('.lt-reveal').forEach(function(b){
+    b.addEventListener('click',function(){
+      var a=b.nextElementSibling,o=a.classList.toggle('open');
+      b.setAttribute('aria-expanded',o);
+      b.textContent=o?'Hide answer':'Reveal answer';
+    });
+  });
+  var sb=document.getElementById('lt-share');
+  if(sb){sb.addEventListener('click',async function(){
+    var d={title:document.title,url:location.href};
+    try{
+      if(navigator.share){await navigator.share(d);}
+      else{await navigator.clipboard.writeText(location.href);
+        document.getElementById('lt-share-msg').textContent='Link copied.';}
+    }catch(e){}
+  });}
+})();
+        </script>""")
+    return "\n".join(parts)
+
+
+def update_previous_next(lesson, registry):
+    """Point the previous v2 lesson's Next card at this lesson."""
+    older = [e for e in registry if e["date"] < lesson["date"]]
+    if not older:
+        return None
+    prev = max(older, key=lambda e: e["date"])
+    if prev["date"] < TEMPLATE_V2_FROM:
+        return None  # past lessons stay unchanged
+    path = os.path.join(LEARN_DIR, prev["slug"] + ".html")
+    if not os.path.exists(path):
+        return None
+    h = open(path, encoding="utf-8").read()
+    card = next_card_html({"slug": lesson["slug"],
+                           "title_short": lesson.get("title_short"),
+                           "title": lesson["title"],
+                           "deck_short": lesson.get("deck_short"),
+                           "lesson_no": lesson.get("lesson_no")})
+    new, n = re.subn(r"<!-- lt-next -->.*?<!-- /lt-next -->",
+                     lambda _: card, h, count=1, flags=re.S)
+    if n == 1 and new != h:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(new)
+        return prev["slug"]
+    return None
+
+
 def build_lesson(lesson):
     with open(newest_post_template(), encoding="utf-8") as f:
         h = f.read()
@@ -419,7 +794,13 @@ def build_lesson(lesson):
     h = re.sub(r"[ ]*<!-- today-lesson -->.*?<!-- /today-lesson -->\n?",
                "", h, flags=re.S)
     h = fix_learn_nav(h)
-    h = sub_once(h, r'    </style>', EXTRA_CSS + '    </style>', "extra css")
+    v2 = is_template_v2(lesson)
+    h = sub_once(h, r'    </style>',
+                 EXTRA_CSS + (TEMPLATE_V2_CSS if v2 else "")
+                 + '    </style>', "extra css")
+    if v2:
+        h = sub_once(h, r'<article>', '<article class="lt-page">',
+                     "lt article class")
     h = sub_once(h, r'<meta name="description" content="[^"]*" />',
                  '<meta name="description" content="%s" />'
                  % lesson["meta_description"], "meta description")
@@ -460,24 +841,52 @@ def build_lesson(lesson):
                  '<strong>Learning Center</strong>'
                  '<span>One technology, explained in plain English</span>'
                  '</div>', "masthead meta")
-    h = sub_once(h, r'<span class="kicker">[^<]*</span>',
-                 '<span class="kicker">Learning Center &middot; Lesson %d</span>'
-                 % lesson["lesson_no"], "kicker")
-    h = sub_once(h, r'<h1>.*?</h1>',
-                 '<h1>%s</h1>' % lesson["title"], "h1")
-    h = sub_once(h, r'<p class="deck">.*?</p>',
-                 '<p class="deck">%s</p>' % lesson["deck"], "deck")
-    h = sub_once(h, r'<span>\d+ min read</span>',
-                 '<span>%s</span>' % lesson["read_time"], "read time")
-    h = sub_once(h, r'<span>[A-Z][a-z]+ \d{1,2}, \d{4}</span>',
-                 '<span>%s</span>' % lesson["date_long"], "byline date")
+    if v2:
+        kicker = "Lesson %d" % lesson["lesson_no"]
+        if lesson.get("topic"):
+            kicker += " &middot; %s" % lesson["topic"]
+        h = sub_once(h, r'<span class="kicker">[^<]*</span>',
+                     '<span class="kicker">%s</span>' % kicker, "kicker")
+        # Short title (under 10 words) + one-line promise, as previewed.
+        h = sub_once(h, r'<h1>.*?</h1>',
+                     '<h1>%s</h1>' % lesson.get("title_short",
+                                                 lesson["title"]), "h1")
+        h = sub_once(h, r'<p class="deck">.*?</p>',
+                     '<p class="deck">%s</p>'
+                     % (lesson.get("promise") or lesson.get("deck_short")
+                        or lesson["deck"]), "deck")
+        h = sub_once(
+            h, r'<!-- byline -->.*?<!-- /byline -->',
+            '<!-- byline -->\n        <p class="lt-byline">'
+            '<span>By Francisco Medina</span><span>&middot;</span>'
+            '<span>%s</span><span>&middot;</span><span>%s</span></p>\n'
+            '        <!-- /byline -->'
+            % (lesson["date_long"], lesson["read_time"]), "lt byline")
+    else:
+        h = sub_once(h, r'<span class="kicker">[^<]*</span>',
+                     '<span class="kicker">Learning Center &middot; '
+                     'Lesson %d</span>' % lesson["lesson_no"], "kicker")
+        h = sub_once(h, r'<h1>.*?</h1>',
+                     '<h1>%s</h1>' % lesson["title"], "h1")
+        h = sub_once(h, r'<p class="deck">.*?</p>',
+                     '<p class="deck">%s</p>' % lesson["deck"], "deck")
+    if not v2:
+        h = sub_once(h, r'<span>\d+ min read</span>',
+                     '<span>%s</span>' % lesson["read_time"], "read time")
+        h = sub_once(h, r'<span>[A-Z][a-z]+ \d{1,2}, \d{4}</span>',
+                     '<span>%s</span>' % lesson["date_long"], "byline date")
     # Replace everything from the key-numbers block to </article> with the
     # lesson body (this also drops the listen bar, digest, episode note).
     start = h.index('<div class="keynums"')
     end = h.index('      </article>')
-    h = h[:start] + lesson_body(lesson) + "\n" + newsletter_block() + "\n" + share_row(
-        "https://dtbrief.com/learn/%s.html" % slug,
-        lesson["title"], "Share this lesson") + "\n" + h[end:]
+    if v2:
+        # Exact preview footer (next / author / subscribe / share) is
+        # inside lesson_body_v2 -- no newsletter band or share row.
+        h = h[:start] + lesson_body_v2(lesson) + "\n" + h[end:]
+    else:
+        h = h[:start] + lesson_body(lesson) + "\n" + newsletter_block() + "\n" + share_row(
+            "https://dtbrief.com/learn/%s.html" % slug,
+            lesson["title"], "Share this lesson") + "\n" + h[end:]
     # Exit-intent CES guide popup (Layer 2, Dec 17, 2026): inline, no
     # shared-asset change. Lesson pages only, not the learn index.
     import ces_guide_popup
@@ -853,8 +1262,13 @@ def main():
     out = os.path.join(LEARN_DIR, lesson["slug"] + ".html")
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
-    _add_byline(out)
-    _add_related(out)
+    if is_template_v2(lesson):
+        # Preview order ends next/author/subscribe/share -- the author
+        # box, Keep learning and SEO module would break it.
+        print("template: tightened-v2 (new lessons only)")
+    else:
+        _add_byline(out)
+        _add_related(out)
     _add_breadcrumbs(out)
     registry = load_registry()
     entry = {"date": lesson["date"], "date_long": lesson["date_long"],
@@ -870,7 +1284,12 @@ def main():
     registry.insert(0, entry)
     registry.sort(key=lambda e: e["date"], reverse=True)
     save_registry(registry)
-    _add_seo_links(out)
+    if is_template_v2(lesson):
+        prev = update_previous_next(lesson, registry)
+        if prev:
+            print("next-card: %s now points here" % prev)
+    else:
+        _add_seo_links(out)
     idx = build_index(registry)
     with open(os.path.join(LEARN_DIR, "index.html"), "w",
               encoding="utf-8") as f:

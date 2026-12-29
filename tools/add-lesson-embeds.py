@@ -50,6 +50,19 @@ def main():
         if f'data-video-id="{e["video_id"]}"' in html:
             print(f"lesson {e['lesson']}: already present ({e['slug']})")
             continue
+        if "<!-- lt-watch -->" in html:
+            # Tightened template (Dec 29, 2026): hero carries a small
+            # "Watch instead" link instead of the embed facade.
+            watch = ('<a class="lt-watch" href="https://youtu.be/%s" '
+                     'target="_blank" rel="noopener">&#9654; Watch '
+                     'instead &mdash; the video version of this lesson</a>'
+                     % e["video_id"])
+            if not dry:
+                page.write_text(html.replace("<!-- lt-watch -->", watch, 1),
+                                encoding="utf-8")
+            print(f"lesson {e['lesson']}: watch link "
+                  f"{'would insert' if dry else 'inserted'} ({e['slug']})")
+            continue
         m = BYLINE_END.search(html)
         if not m:
             print(f"ERROR lesson {e['lesson']}: byline anchor not found in {e['slug']}")
