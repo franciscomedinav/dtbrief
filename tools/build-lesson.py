@@ -204,6 +204,14 @@ INDEX_CSS = """
       .lc-path h3 a { color: var(--sr-air, #EDF1F8); text-decoration: none; }
       .lc-path p { color: var(--sr-air-dim, #A9B4CC); font-size: 15px; line-height: 1.6; margin: 0 0 12px; }
       .lc-empty { color: var(--sr-air-dim, #A9B4CC); padding: 24px 0; font-size: 16px; }
+      /* Atlas card (atlas-organized preview, Dec 29, 2026) */
+      .lc-atlas { background: #0A0F1E; color: #fff; border: 1px solid var(--sr-line, rgba(0,194,255,.22)); border-radius: 20px; padding: 26px; display: grid; gap: 18px; margin-top: 34px; }
+      @media (min-width: 760px) { .lc-atlas { grid-template-columns: auto 1fr auto; align-items: center; } }
+      .lc-atlas img { width: 104px; height: auto; border-radius: 8px; display: block; }
+      .lc-atlas h3 { font-family: "Sora", sans-serif; font-size: 21px; margin: 0 0 6px; color: #fff; text-transform: none; letter-spacing: normal; }
+      .lc-atlas p { margin: 0; color: #c4d2ea; font-size: 15px; line-height: 1.55; max-width: 36em; }
+      .lc-atlas .where { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #ffc400; margin: 0 0 8px; }
+      .lc-atlas a.btn { display: inline-block; min-height: 48px; line-height: 48px; padding: 0 20px; border-radius: 12px; background: #ffc400; color: #141414; font-weight: 600; text-decoration: none; text-align: center; }
 """
 
 # Basic-to-advanced rank per topic (Dec 28, 2026 preview). New lessons
@@ -1073,6 +1081,14 @@ def build_index(registry):
                                          '<span class="n">%d</span>' % i),
                         name, why))
     a.append('        </div>')
+    # Atlas card for beginners (atlas-organized preview, Dec 29, 2026)
+    a += ['        <section class="lc-atlas" aria-labelledby="lc-atlas-h">',
+          '          <img src="../atlas/assets/cover.svg" alt="Cover of The 60-Second AI Atlas" width="104" height="135" loading="lazy">',
+          '          <div><p class="where">Free for subscribers</p>',
+          '          <h3 id="lc-atlas-h">New to AI? Start with the Atlas.</h3>',
+          '          <p>Ten one-page diagrams, 60 seconds apiece, free with the weekday briefing &mdash; the ideas behind the headlines, before the full lessons.</p></div>',
+          '          <a class="btn" href="../atlas/">Get the free Atlas</a>',
+          '        </section>']
     # Filter bar
     a += ['        <div class="lc-filterbar">',
           '          <input class="lc-search" id="lc-search" type="search" '
