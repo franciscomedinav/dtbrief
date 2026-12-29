@@ -391,49 +391,79 @@
         font-size: 12.5px; color: var(--ink-faint);
       }
     
-      .fs-item {
-        border: 1px solid var(--rule);
-        border-left: 4px solid #0090C8;
-        background: var(--card);
-        border-radius: 14px;
-        padding: 18px 20px;
-        margin: 0 0 16px;
-      }
-      .fs-meta {
-        display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-      }
-      .fs-company { color: #0090C8; font-weight: 600; }
-      .fs-date { color: var(--ink-faint); }
-      .fs-chip {
-        background: #0A0F1E; color: #fff; padding: 2px 8px;
-        border-radius: 999px; letter-spacing: .08em; font-weight: 600;
-      }
-      .fs-item h2 {
-        font-family: "Sora", sans-serif; font-size: 23px;
-        line-height: 1.25; margin: 10px 0 8px; color: var(--ink);
-      }
-      .fs-item p { color: var(--ink-soft); line-height: 1.6; margin: 0 0 12px; }
-      .fs-key {
-        border: 1px solid var(--rule); border-radius: 10px;
-        padding: 10px 14px; margin: 0 0 12px; color: var(--ink-soft);
-        line-height: 1.55;
-      }
-      .fs-key strong, .fs-not strong {
+      article.fs-page { max-width: 920px; }
+      .fs-intro { font-size: 19px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 14px; }
+      .fs-how { margin: 0 0 30px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+      .fs-how summary { cursor: pointer; color: var(--sr-signal, #00C2FF); font-weight: 600; }
+      .fs-section-h { font-family: "Sora", sans-serif; font-size: 24px; margin: 34px 0 6px; color: var(--ink); }
+      .fs-section-sub { color: var(--ink-faint); margin: 0 0 16px; font-size: 14.5px; }
+      .fs-filters { position: sticky; top: 0; z-index: 20; background: var(--paper);
+        border-top: 1px solid var(--sr-line, rgba(0,194,255,.22));
+        border-bottom: 1px solid var(--sr-line, rgba(0,194,255,.22));
+        padding: 12px 0 10px; margin: 26px 0 8px; }
+      .fs-filter-row { display: flex; gap: 8px; overflow-x: auto; padding: 3px 2px 8px;
+        scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+      .fs-filter-label { font-family: "IBM Plex Mono", monospace; font-size: 11px;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint);
+        align-self: center; flex: none; min-width: 62px; }
+      .fs-chip-btn { flex: none; border: 1px solid var(--sr-line, rgba(0,194,255,.22));
+        background: var(--sr-panel, #101830); color: var(--ink-soft);
+        border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 13.5px;
+        font-weight: 600; cursor: pointer; min-height: 36px; }
+      .fs-chip-btn:hover { border-color: var(--sr-signal, #00C2FF); color: var(--ink); }
+      .fs-chip-btn[aria-pressed="true"] { background: var(--sr-signal, #00C2FF);
+        color: var(--sr-on-signal, #0A0F1E); border-color: var(--sr-signal, #00C2FF); }
+      .fs-chip-btn .n { opacity: .72; font-weight: 500; }
+      .fs-count { font-family: "IBM Plex Mono", monospace; font-size: 12.5px;
+        color: var(--ink-faint); margin: 8px 0 0; }
+      .fs-week-h { font-family: "IBM Plex Mono", monospace; font-size: 13px;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--sr-signal, #00C2FF);
+        margin: 30px 0 14px; padding-bottom: 8px;
+        border-bottom: 1px solid var(--sr-line-soft, rgba(237,241,248,.09)); }
+      .fs-archive > summary { cursor: pointer; font-family: "IBM Plex Mono", monospace;
+        font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--sr-signal, #00C2FF); margin: 30px 0 14px; padding-bottom: 8px;
+        border-bottom: 1px solid var(--sr-line-soft, rgba(237,241,248,.09)); }
+      .fs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .fs-grid.fs-featured { grid-template-columns: repeat(3, 1fr); }
+      @media (max-width: 760px) { .fs-grid, .fs-grid.fs-featured { grid-template-columns: 1fr; } }
+      .fs-item { border: 1px solid var(--sr-line-soft, rgba(237,241,248,.09));
+        border-left: 4px solid var(--sr-signal, #00C2FF);
+        background: var(--sr-panel, #101830); border-radius: var(--sr-radius, 14px);
+        box-shadow: var(--sr-card-shadow, none); padding: 16px 18px; scroll-margin-top: 130px; }
+      .fs-item:target { border-color: var(--sr-volt, #FFC800); }
+      .fs-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center;
         font-family: "IBM Plex Mono", monospace; font-size: 11px;
-        letter-spacing: .14em; text-transform: uppercase; color: #0090C8;
-        display: block; margin-bottom: 3px;
-      }
-      .fs-not { color: var(--ink-soft); line-height: 1.6; margin: 0 0 12px; }
-      .fs-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
-      .fs-links a { color: var(--accent); font-weight: 600; text-decoration: none; }
-      .fs-sources { color: var(--ink-faint); font-size: 13.5px; line-height: 1.7; margin-top: 26px; }
-      .fs-sources a { color: var(--accent); text-decoration: none; font-weight: 600; }
+        letter-spacing: .12em; text-transform: uppercase; }
+      .fs-company { color: var(--sr-signal, #00C2FF); font-weight: 600; }
+      .fs-type, .fs-date { color: var(--ink-faint); }
+      .fs-anchor { margin-left: auto; color: var(--ink-faint); text-decoration: none; font-weight: 700; }
+      .fs-anchor:hover { color: var(--sr-signal, #00C2FF); }
+      .fs-item h3 { font-family: "Sora", sans-serif; font-size: 19px; line-height: 1.3;
+        margin: 9px 0 12px; color: var(--ink); }
+      .fs-line { color: var(--ink-soft); line-height: 1.55; margin: 0 0 9px; font-size: 15px; }
+      .fs-line strong { font-family: "IBM Plex Mono", monospace; font-size: 11px;
+        letter-spacing: .13em; text-transform: uppercase; color: var(--sr-signal, #00C2FF);
+        margin-right: 7px; }
+      .fs-line.fs-not { background: var(--sr-hover-tint, rgba(0,194,255,.06));
+        border-left: 3px solid var(--sr-volt, #FFC800); border-radius: 0 8px 8px 0;
+        padding: 8px 11px; }
+      .fs-line.fs-not strong { color: var(--sr-volt-text, #FFC800); }
+      .fs-more { margin: 4px 0 10px; }
+      .fs-more summary { cursor: pointer; color: var(--sr-signal, #00C2FF);
+        font-weight: 600; font-size: 14.5px; padding: 4px 0; }
+      .fs-more p { color: var(--ink-soft); line-height: 1.65; margin: 8px 0; font-size: 15px; }
+      .fs-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; margin-top: 10px; }
+      .fs-links a { color: var(--sr-signal, #00C2FF); font-weight: 600; text-decoration: none; }
+      .fs-links a:hover { text-decoration: underline; }
+      .fs-empty { color: var(--ink-soft); padding: 22px 0; }
+      .fs-sources { color: var(--ink-faint); font-size: 13.5px; line-height: 1.7; margin-top: 30px; }
+      .fs-sources a { color: var(--sr-signal, #00C2FF); text-decoration: none; font-weight: 600; }
+      [hidden] { display: none !important; }
     </style>
   <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261222-2" />
-    <script src="/assets/v3.js?v=20261222-2" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261228-2" />
+    <script src="/assets/v3.js?v=20261228-2" defer></script>
     </head>
   <body>
     <div id="progress" aria-hidden="true"></div>
@@ -583,385 +613,441 @@
 <!-- /site-topnav -->
 
     <div class="wrap">
-      <article>
-        <div class="dateline-row">
-          <span class="kicker" style="color:#0090C8;">From the Source</span>
-        </div>
+      <article class="fs-page">
+        <div class="dateline-row"><span class="kicker">From the Source</span></div>
         <h1>Company announcements, <span class="money">filtered.</span></h1>
-        <p class="deck">We read the official newsrooms of 13 companies that drive tech — Anthropic, OpenAI, Nvidia, Google, Apple, Microsoft, Amazon, Meta, SpaceX, Tesla, TSMC, Stripe and Coinbase — and keep only what is real: a number, a product, a price or policy change. Partnership photo-ops and AI-washing do not make the cut. Every entry is company-sourced and links to the original release.</p>
-        <div class="byline">
-          <span class="who">Daily Tech Briefing</span>
-          <span class="dot" aria-hidden="true"></span>
-          <span>46 announcements · updated daily</span>
+        <p class="fs-intro">We scan the official newsrooms of 13 companies that drive tech and keep only what is real — a number, a product, a price or policy change. Scan the Number and the Not said; open Read more for the rest.</p>
+        <details class="fs-how"><summary>How we pick</summary><p>Partnership photo-ops and AI-washing do not make the cut. Every entry is company-sourced, links to the original release, and carries one honest line on what the announcement leaves out. Joint announcements are tagged under every company involved.</p></details>
+        <div class="byline"><span class="who">Daily Tech Briefing</span><span class="dot" aria-hidden="true"></span><span>46 announcements · updated daily</span></div>
+        <section id="fs-featured">
+          <h2 class="fs-section-h">This week's three</h2>
+          <p class="fs-section-sub">The announcements that matter most, in 30 seconds.</p>
+          <div class="fs-grid fs-featured">
+          <article class="fs-item" id="featured-2026-12-23-spacex-spacex-confirms-it-capped-starlink-speeds-in" data-companies="spacex" data-type="policy">
+            <div class="fs-meta"><span class="fs-company">SpaceX</span><span class="fs-type">Policy &amp; safety</span><span class="fs-date">Dec 23</span><a class="fs-anchor" href="#featured-2026-12-23-spacex-spacex-confirms-it-capped-starlink-speeds-in" aria-label="Link to this announcement">#</a></div>
+            <h3>SpaceX confirms it capped Starlink speeds in Ukraine at 80 mph over drone use, then lifted the cap in government-controlled areas</h3>
+            <p class="fs-line"><strong>Number</strong>80 mph cap on about 3,500 Air Force-contracted lines, lifted in government-controlled Ukraine but kept in Russian-controlled areas; more than 350,000 whitelisted terminals.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>SpaceX does not say when exactly it lifted the cap, and its statement frames the drone use purely as a contract violation — it gives no account of any operational impact on Ukrainian forces while the limit was in place.</p>
+            <details class="fs-more"><summary>Read more</summary><p>SpaceX said that in mid-October 2026, after learning Ukraine might be using U.S. Air Force-contracted Starlink lines for drone warfare — a use it says was never procured or agreed, since the roughly 3,500 Ukraine Group Service Plan lines are limited to land and sea use — it set an 80 mph speed limit on those lines in Ukraine, while civilian lines were already limited to 35 mph. It then found extensive unauthorized drone use, much of it through retail-bought Starlink Minis, but voluntarily lifted the 80 mph limit in Ukrainian-government-controlled areas to protect civilians; the limit remains in Russian-controlled parts of Ukraine. SpaceX also said Ukraine had whitelisted more than 350,000 commercial terminals through November 2026, and that the separate U.S. government-owned Space Data Network should be fully capable in Ukraine in the coming weeks.</p></details>
+            <div class="fs-links"><a href="https://www.spacex.com/updates" target="_blank" rel="noopener">SpaceX updates page</a><a href="../posts/2026-12-24-us-china-trade-truce-extended.html">Mentioned in the Dec 24 briefing</a></div>
+          </article>
+          <article class="fs-item" id="featured-2026-12-21-anthropic-anthropic-launches-claude-opus-5-6-and-sonne" data-companies="anthropic" data-type="models">
+            <div class="fs-meta"><span class="fs-company">Anthropic</span><span class="fs-type">Models</span><span class="fs-date">Dec 21</span><a class="fs-anchor" href="#featured-2026-12-21-anthropic-anthropic-launches-claude-opus-5-6-and-sonne" aria-label="Link to this announcement">#</a></div>
+            <h3>Anthropic launches Claude Opus 5.6 and Sonnet 5.6 at unchanged prices, with Sonnet now the free-plan default</h3>
+            <p class="fs-line"><strong>Number</strong>Opus 5.6 at $4/$20 per million input/output tokens and Sonnet 5.6 at $2/$10, unchanged; AA Intelligence Index 65 for Opus 5.6 versus 61 for GPT-6.3 Astra.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Anthropic says the safeguards are deliberately conservative at launch and will block some legitimate work — it held back Opus 5.6&#x27;s general release to strengthen them, and says the model without safeguards meets its CB-2 threshold for chemical and biological weapon expertise.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on all platforms, including AWS, Google Cloud and Microsoft Foundry, at the same per-token prices as their predecessors. Opus 5.6 scores 65 on the AA Intelligence Index v5.1 and 57.6% on FrontierCode 2.0 Main, ahead of GPT-6.3 Astra&#x27;s 61 and 44.1% in Anthropic&#x27;s table, with particular gains in vision and spatial work; Sonnet 5.6 becomes the default model on the Free plan. Both ship with stronger safeguards covering biology, cybersecurity, cryptography and, for Opus, LLM pretraining research, which can redirect requests to earlier models.</p></details>
+            <div class="fs-links"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Original release</a><a href="../posts/2026-12-22-house-chip-export-controls.html">Mentioned in the Dec 22 briefing</a></div>
+          </article>
+          <article class="fs-item" id="featured-2026-12-21-openai-openai-launches-voyager-a-partner-only-progr" data-companies="openai" data-type="models">
+            <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-type">Models</span><span class="fs-date">Dec 21</span><a class="fs-anchor" href="#featured-2026-12-21-openai-openai-launches-voyager-a-partner-only-progr" aria-label="Link to this announcement">#</a></div>
+            <h3>OpenAI launches Voyager, a partner-only program built around GPT-Ada, its chip-design and robotics model</h3>
+            <p class="fs-line"><strong>Number</strong>5.0x the reference core&#x27;s estimated throughput on GPT-Ada&#x27;s passing RISC-V designs, versus 2.1x for GPT-6.3 Astra; GDPx chip-design score 37.1 versus Claude Fable 5.2&#x27;s 15.6.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Access starts with a small, selected group of partners — the post gives no pricing or general-availability date — and OpenAI says GPT-Ada meets its Critical threshold for cybersecurity capability and High thresholds for biological, chemical and AI self-improvement capabilities.</p>
+            <details class="fs-more"><summary>Read more</summary><p>OpenAI introduced Voyager, a program starting with a small group of companies and research organizations that will work with its most advanced models on specific problems, with GPT-Ada the first model made available through it in Codex, the OpenAI API and partner platforms. OpenAI says GPT-Ada designed a 64-bit RISC-V CPU core from a written specification whose passing designs averaged 5.0 times the reference core&#x27;s estimated throughput, scored 37.1 on the chip-design portion of SemiAnalysis&#x27;s GDPx benchmark, and wrote GPU kernels that could cut a $100 million hardware bill to as little as $28 million for the same traffic. The post also claims step changes in robotics control, editable 3D world generation, physical-product engineering and forecasting.</p></details>
+            <div class="fs-links"><a href="https://openai.com/index/voyager/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          </div>
+        </section>
+        <div class="fs-filters" role="group" aria-label="Filter announcements">
+          <div class="fs-filter-row"><span class="fs-filter-label">Company</span><button class="fs-chip-btn" data-filter-company="all" aria-pressed="true">All <span class="n">46</span></button><button class="fs-chip-btn" data-filter-company="anthropic" aria-pressed="false">Anthropic <span class="n">4</span></button><button class="fs-chip-btn" data-filter-company="openai" aria-pressed="false">OpenAI <span class="n">8</span></button><button class="fs-chip-btn" data-filter-company="nvidia" aria-pressed="false">Nvidia <span class="n">1</span></button><button class="fs-chip-btn" data-filter-company="google" aria-pressed="false">Google <span class="n">11</span></button><button class="fs-chip-btn" data-filter-company="apple" aria-pressed="false">Apple <span class="n">2</span></button><button class="fs-chip-btn" data-filter-company="microsoft" aria-pressed="false">Microsoft <span class="n">1</span></button><button class="fs-chip-btn" data-filter-company="amazon" aria-pressed="false">Amazon <span class="n">2</span></button><button class="fs-chip-btn" data-filter-company="meta" aria-pressed="false">Meta <span class="n">5</span></button><button class="fs-chip-btn" data-filter-company="spacex" aria-pressed="false">SpaceX <span class="n">3</span></button><button class="fs-chip-btn" data-filter-company="tesla" aria-pressed="false">Tesla <span class="n">1</span></button><button class="fs-chip-btn" data-filter-company="tsmc" aria-pressed="false">TSMC <span class="n">3</span></button><button class="fs-chip-btn" data-filter-company="stripe" aria-pressed="false">Stripe <span class="n">4</span></button><button class="fs-chip-btn" data-filter-company="coinbase" aria-pressed="false">Coinbase <span class="n">3</span></button></div>
+          <div class="fs-filter-row"><span class="fs-filter-label">Type</span><button class="fs-chip-btn" data-filter-type="all" aria-pressed="true">All types</button><button class="fs-chip-btn" data-filter-type="models" aria-pressed="false">Models <span class="n">11</span></button><button class="fs-chip-btn" data-filter-type="products" aria-pressed="false">Products <span class="n">9</span></button><button class="fs-chip-btn" data-filter-type="chips" aria-pressed="false">Chips &amp; infrastructure <span class="n">6</span></button><button class="fs-chip-btn" data-filter-type="money" aria-pressed="false">Money &amp; deals <span class="n">8</span></button><button class="fs-chip-btn" data-filter-type="policy" aria-pressed="false">Policy &amp; safety <span class="n">12</span></button></div>
+          <p class="fs-count" id="fs-count" role="status" aria-live="polite">46 announcements</p>
         </div>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">SpaceX</span><span class="fs-date">December 23, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>SpaceX confirms it capped Starlink speeds in Ukraine at 80 mph over drone use, then lifted the cap in government-controlled areas</h2>
-          <p>SpaceX said that in mid-October 2026, after learning Ukraine might be using U.S. Air Force-contracted Starlink lines for drone warfare — a use it says was never procured or agreed, since the roughly 3,500 Ukraine Group Service Plan lines are limited to land and sea use — it set an 80 mph speed limit on those lines in Ukraine, while civilian lines were already limited to 35 mph. It then found extensive unauthorized drone use, much of it through retail-bought Starlink Minis, but voluntarily lifted the 80 mph limit in Ukrainian-government-controlled areas to protect civilians; the limit remains in Russian-controlled parts of Ukraine. SpaceX also said Ukraine had whitelisted more than 350,000 commercial terminals through November 2026, and that the separate U.S. government-owned Space Data Network should be fully capable in Ukraine in the coming weeks.</p>
-          <div class="fs-key"><strong>The number that matters</strong>80 mph cap on about 3,500 Air Force-contracted lines, lifted in government-controlled Ukraine but kept in Russian-controlled areas; more than 350,000 whitelisted terminals.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>SpaceX does not say when exactly it lifted the cap, and its statement frames the drone use purely as a contract violation — it gives no account of any operational impact on Ukrainian forces while the limit was in place.</p>
-          <div class="fs-links"><a href="https://www.spacex.com/updates" target="_blank" rel="noopener">Original release</a><a href="../posts/2026-12-24-us-china-trade-truce-extended.html">In the briefing</a></div>
+        <div class="fs-feed">
+        <section class="fs-group">
+          <h2 class="fs-week-h">Week of Dec 21</h2>
+          <div class="fs-grid">
+          <article class="fs-item" id="2026-12-23-spacex-spacex-confirms-it-capped-starlink-speeds-in" data-companies="spacex" data-type="policy">
+            <div class="fs-meta"><span class="fs-company">SpaceX</span><span class="fs-type">Policy &amp; safety</span><span class="fs-date">Dec 23</span><a class="fs-anchor" href="#2026-12-23-spacex-spacex-confirms-it-capped-starlink-speeds-in" aria-label="Link to this announcement">#</a></div>
+            <h3>SpaceX confirms it capped Starlink speeds in Ukraine at 80 mph over drone use, then lifted the cap in government-controlled areas</h3>
+            <p class="fs-line"><strong>Number</strong>80 mph cap on about 3,500 Air Force-contracted lines, lifted in government-controlled Ukraine but kept in Russian-controlled areas; more than 350,000 whitelisted terminals.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>SpaceX does not say when exactly it lifted the cap, and its statement frames the drone use purely as a contract violation — it gives no account of any operational impact on Ukrainian forces while the limit was in place.</p>
+            <details class="fs-more"><summary>Read more</summary><p>SpaceX said that in mid-October 2026, after learning Ukraine might be using U.S. Air Force-contracted Starlink lines for drone warfare — a use it says was never procured or agreed, since the roughly 3,500 Ukraine Group Service Plan lines are limited to land and sea use — it set an 80 mph speed limit on those lines in Ukraine, while civilian lines were already limited to 35 mph. It then found extensive unauthorized drone use, much of it through retail-bought Starlink Minis, but voluntarily lifted the 80 mph limit in Ukrainian-government-controlled areas to protect civilians; the limit remains in Russian-controlled parts of Ukraine. SpaceX also said Ukraine had whitelisted more than 350,000 commercial terminals through November 2026, and that the separate U.S. government-owned Space Data Network should be fully capable in Ukraine in the coming weeks.</p></details>
+            <div class="fs-links"><a href="https://www.spacex.com/updates" target="_blank" rel="noopener">SpaceX updates page</a><a href="../posts/2026-12-24-us-china-trade-truce-extended.html">Mentioned in the Dec 24 briefing</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-22-google-google-deepmind-s-security-oversight-agent-c" data-companies="google" data-type="policy">
+            <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-type">Policy &amp; safety</span><span class="fs-date">Dec 22</span><a class="fs-anchor" href="#2026-12-22-google-google-deepmind-s-security-oversight-agent-c" aria-label="Link to this announcement">#</a></div>
+            <h3>Google DeepMind&#x27;s security oversight agent cuts successful prompt injections by nearly 3x in third-party testing</h3>
+            <p class="fs-line"><strong>Number</strong>Nearly 3x fewer successful prompt injections in Gray Swan testing; nearly 99% of live internal actions pass uninterrupted.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Google calls this an early assessment of one layer in a broader defense stack — no single safeguard stops every attack, it says — and the external rollout is only initial, starting with key actions like running commands and accessing web links.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Google DeepMind shared an early assessment of its built-in security oversight agent, an active defense that inspects an autonomous agent&#x27;s actions before they run, pairing rule-based code and Google security tools with selective AI reasoning. It already protects tens of millions of live internal developer actions at Google, and an initial rollout has begun for individuals in Google Antigravity&#x27;s Auto mode and for code execution in the Gemini app. In Gray Swan AI evaluations on an agent using Gemini 3.8 Flash, adding it to existing safeguards cut successful prompt injection attacks by nearly 3x, while nearly 99% of actions across Google&#x27;s live internal workflows passed without interruption.</p></details>
+            <div class="fs-links"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-21-openai-openai-says-gpt-ada-built-two-playable-games" data-companies="openai" data-type="models">
+            <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-type">Models</span><span class="fs-date">Dec 21</span><a class="fs-anchor" href="#2026-12-21-openai-openai-says-gpt-ada-built-two-playable-games" aria-label="Link to this announcement">#</a></div>
+            <h3>OpenAI says GPT-Ada built two playable games in two weeks, including an original Unreal Engine title from scratch</h3>
+            <p class="fs-line"><strong>Number</strong>Two playable games in two weeks; a mapped CRITTERZ mission became playable in one hour, and an asset OpenAI says might take an artist a week was created and animated in four hours.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Both games are research previews and OpenAI warns performance may vary; GPT-Ada is available only to selected Voyager partners, with studios asked to register interest and no public access, pricing or release date — and no independent studio has yet shipped a commercial game built with it.</p>
+            <details class="fs-more"><summary>Read more</summary><p>OpenAI used GPT-Ada, the first model available through its invite-only Voyager early-access program, to build two games in two weeks. With filmmakers at Native Foreign and Amersia, it turned footage and concept art from the upcoming animated film CRITTERZ into a playable game, recreating the island and main character Skye in Unreal Engine; after the team plotted a mission on a 3D map, the model turned it into a playable quest within an hour. A small OpenAI team also built Bite Size Town from scratch in Unreal Engine 5.9, drawing on guidance from Epic Games specialists, testing dozens of prototypes and creating roughly 600 destructible objects. Epic COO Daniel Vogel said: &quot;Game development will never be the same.&quot;</p></details>
+            <div class="fs-links"><a href="https://openai.com/index/next-generation-game-development/" target="_blank" rel="noopener">Original release</a><a href="../posts/2026-12-22-house-chip-export-controls.html">Mentioned in the Dec 22 briefing</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-21-anthropic-anthropic-launches-claude-opus-5-6-and-sonne" data-companies="anthropic" data-type="models">
+            <div class="fs-meta"><span class="fs-company">Anthropic</span><span class="fs-type">Models</span><span class="fs-date">Dec 21</span><a class="fs-anchor" href="#2026-12-21-anthropic-anthropic-launches-claude-opus-5-6-and-sonne" aria-label="Link to this announcement">#</a></div>
+            <h3>Anthropic launches Claude Opus 5.6 and Sonnet 5.6 at unchanged prices, with Sonnet now the free-plan default</h3>
+            <p class="fs-line"><strong>Number</strong>Opus 5.6 at $4/$20 per million input/output tokens and Sonnet 5.6 at $2/$10, unchanged; AA Intelligence Index 65 for Opus 5.6 versus 61 for GPT-6.3 Astra.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Anthropic says the safeguards are deliberately conservative at launch and will block some legitimate work — it held back Opus 5.6&#x27;s general release to strengthen them, and says the model without safeguards meets its CB-2 threshold for chemical and biological weapon expertise.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on all platforms, including AWS, Google Cloud and Microsoft Foundry, at the same per-token prices as their predecessors. Opus 5.6 scores 65 on the AA Intelligence Index v5.1 and 57.6% on FrontierCode 2.0 Main, ahead of GPT-6.3 Astra&#x27;s 61 and 44.1% in Anthropic&#x27;s table, with particular gains in vision and spatial work; Sonnet 5.6 becomes the default model on the Free plan. Both ship with stronger safeguards covering biology, cybersecurity, cryptography and, for Opus, LLM pretraining research, which can redirect requests to earlier models.</p></details>
+            <div class="fs-links"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Original release</a><a href="../posts/2026-12-22-house-chip-export-controls.html">Mentioned in the Dec 22 briefing</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-21-meta-meta-launches-muse-network-letting-people-s-" data-companies="meta" data-type="products">
+            <div class="fs-meta"><span class="fs-company">Meta</span><span class="fs-type">Products</span><span class="fs-date">Dec 21</span><a class="fs-anchor" href="#2026-12-21-meta-meta-launches-muse-network-letting-people-s-" aria-label="Link to this announcement">#</a></div>
+            <h3>Meta launches Muse Network, letting people&#x27;s Muse agents coordinate plans with each other</h3>
+            <p class="fs-line"><strong>Number</strong>No numbers: Meta publishes no user counts, pricing or WhatsApp date — the launch is agent-to-agent coordination plus shared spaces, everywhere Muse is available.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The post gives no rollout schedule beyond &#x27;will be available everywhere Muse is,&#x27; no date for WhatsApp, and no detail on how often the agents check with users before sharing — only that they do so by default beyond what each connection allows.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Meta introduced Muse Network, which connects a user&#x27;s Muse with the Muses of trusted people — partner, family, friends, colleagues — so the agents can compare calendars, relay information and handle plan, reminder and follow-up back-and-forth in the background. Each person keeps their own Muse, preferences and context, connections start by invite from the Muse app&#x27;s Network tab, and the agents communicate directly over an encrypted channel the user can follow in real time. Meta also made Muse spaces shareable for collaboration, and says both features will be available everywhere Muse is, with Muse Network also coming to WhatsApp.</p></details>
+            <div class="fs-links"><a href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-21-stripe-stripe-s-bridge-gets-final-occ-approval-to-o" data-companies="stripe" data-type="money">
+            <div class="fs-meta"><span class="fs-company">Stripe</span><span class="fs-type">Money &amp; deals</span><span class="fs-date">Dec 21</span><a class="fs-anchor" href="#2026-12-21-stripe-stripe-s-bridge-gets-final-occ-approval-to-o" aria-label="Link to this announcement">#</a></div>
+            <h3>Stripe&#x27;s Bridge gets final OCC approval to operate as a federally chartered national trust bank</h3>
+            <p class="fs-line"><strong>Number</strong>Final OCC approval for a federal national trust bank charter; issuance activity moves to the bank in the coming weeks.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The announcement is three paragraphs: no capital figures, no list of supported stablecoins, no named customers and no exact date for the migration of issuance activity.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Stripe announced that Bridge National Trust Bank, a new entity and subsidiary of its Bridge unit, received final approval to operate as a federally chartered national trust bank under OCC supervision. The bank will offer U.S. dollar-backed stablecoin issuance and custodial wallets for stablecoins, and let eligible developers and their customers buy, sell and convert between fiat and supported stablecoins. Bridge will move new and existing stablecoin issuance activities to the bank in the coming weeks.</p></details>
+            <div class="fs-links"><a href="https://stripe.com/newsroom/news/bridge-national-trust-bank-receives-final-occ-approval" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-21-openai-openai-launches-voyager-a-partner-only-progr" data-companies="openai" data-type="models">
+            <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-type">Models</span><span class="fs-date">Dec 21</span><a class="fs-anchor" href="#2026-12-21-openai-openai-launches-voyager-a-partner-only-progr" aria-label="Link to this announcement">#</a></div>
+            <h3>OpenAI launches Voyager, a partner-only program built around GPT-Ada, its chip-design and robotics model</h3>
+            <p class="fs-line"><strong>Number</strong>5.0x the reference core&#x27;s estimated throughput on GPT-Ada&#x27;s passing RISC-V designs, versus 2.1x for GPT-6.3 Astra; GDPx chip-design score 37.1 versus Claude Fable 5.2&#x27;s 15.6.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Access starts with a small, selected group of partners — the post gives no pricing or general-availability date — and OpenAI says GPT-Ada meets its Critical threshold for cybersecurity capability and High thresholds for biological, chemical and AI self-improvement capabilities.</p>
+            <details class="fs-more"><summary>Read more</summary><p>OpenAI introduced Voyager, a program starting with a small group of companies and research organizations that will work with its most advanced models on specific problems, with GPT-Ada the first model made available through it in Codex, the OpenAI API and partner platforms. OpenAI says GPT-Ada designed a 64-bit RISC-V CPU core from a written specification whose passing designs averaged 5.0 times the reference core&#x27;s estimated throughput, scored 37.1 on the chip-design portion of SemiAnalysis&#x27;s GDPx benchmark, and wrote GPU kernels that could cut a $100 million hardware bill to as little as $28 million for the same traffic. The post also claims step changes in robotics control, editable 3D world generation, physical-product engineering and forecasting.</p></details>
+            <div class="fs-links"><a href="https://openai.com/index/voyager/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          </div>
         </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-date">December 22, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Google DeepMind&#x27;s security oversight agent cuts successful prompt injections by nearly 3x in third-party testing</h2>
-          <p>Google DeepMind shared an early assessment of its built-in security oversight agent, an active defense that inspects an autonomous agent&#x27;s actions before they run, pairing rule-based code and Google security tools with selective AI reasoning. It already protects tens of millions of live internal developer actions at Google, and an initial rollout has begun for individuals in Google Antigravity&#x27;s Auto mode and for code execution in the Gemini app. In Gray Swan AI evaluations on an agent using Gemini 3.8 Flash, adding it to existing safeguards cut successful prompt injection attacks by nearly 3x, while nearly 99% of actions across Google&#x27;s live internal workflows passed without interruption.</p>
-          <div class="fs-key"><strong>The number that matters</strong>Nearly 3x fewer successful prompt injections in Gray Swan testing; nearly 99% of live internal actions pass uninterrupted.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Google calls this an early assessment of one layer in a broader defense stack — no single safeguard stops every attack, it says — and the external rollout is only initial, starting with key actions like running commands and accessing web links.</p>
-          <div class="fs-links"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/" target="_blank" rel="noopener">Original release</a></div>
+        <section class="fs-group">
+          <h2 class="fs-week-h">Week of Dec 14</h2>
+          <div class="fs-grid">
+          <article class="fs-item" id="2026-12-18-google-google-releases-gemini-helium-its-fast-high-" data-companies="google" data-type="models">
+            <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-type">Models</span><span class="fs-date">Dec 18</span><a class="fs-anchor" href="#2026-12-18-google-google-releases-gemini-helium-its-fast-high-" aria-label="Link to this announcement">#</a></div>
+            <h3>Google releases Gemini Helium, its fast high-volume model, at $1.50/$7.50 per million tokens</h3>
+            <p class="fs-line"><strong>Number</strong>$1.50 per million input tokens and $7.50 per million output tokens, with a 1 million-token context window.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Google itself places Helium behind larger frontier models, and the headline cost and speed gains — 20% to 30% lower estimated coding costs, turns up to two times faster — come from its own internal live coding tests.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Google introduced Gemini Helium, a model built for high-volume workloads, parallel subagents and everyday tasks, rolling out globally in the Gemini API, AI Studio, Antigravity, Gemini for business and the Gemini app, and to AI Pro and Ultra subscribers in AI Mode in Search. Google says that at its default thinking setting Helium matches Gemini Hydrogen&#x27;s top intelligence score while using over 40% fewer output tokens, and that it scores 55 on the Artificial Analysis Intelligence Index v5.1 at its highest thinking level, up from Hydrogen&#x27;s 50. Helium also becomes the default model for the new Gemini agent launched earlier in the week.</p></details>
+            <div class="fs-links"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-18-openai-openai-launches-gpt-live-1-2-a-voice-model-t" data-companies="openai" data-type="models">
+            <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-type">Models</span><span class="fs-date">Dec 18</span><a class="fs-anchor" href="#2026-12-18-openai-openai-launches-gpt-live-1-2-a-voice-model-t" aria-label="Link to this announcement">#</a></div>
+            <h3>OpenAI launches GPT-Live-1.2, a voice model that listens, speaks and watches live video at once</h3>
+            <p class="fs-line"><strong>Number</strong>Live video and screen sharing for paid plans on iOS and Android; 41 ChatGPT voices across 11 languages, 40 in the API.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The full model with live video is paid-tier only — Free and Go get the Quip variant — OpenAI publishes no API pricing in the post, and it warns the model may still miss quick movements, misread small text or claim a skipped step was completed.</p>
+            <details class="fs-more"><summary>Read more</summary><p>OpenAI released GPT-Live-1.2, extending its full-duplex voice architecture to live video so ChatGPT can continuously process speech alongside camera or shared-screen frames and decide when to speak. It is now the default voice model for Plus, Pro, Business and Enterprise users in ChatGPT — with live video and screen sharing on iOS and Android — and powers voice in Codex and Dots, while a Quip variant becomes the default for Free and Go users. Developers get GPT-Live-1.2 with full-duplex video in the API, and ChatGPT gains 15 new voices, for 41 across 11 languages.</p></details>
+            <div class="fs-links"><a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-17-anthropic-anthropic-publishes-claude-conjectures-a-cat" data-companies="anthropic" data-type="money">
+            <div class="fs-meta"><span class="fs-company">Anthropic</span><span class="fs-type">Money &amp; deals</span><span class="fs-date">Dec 17</span><a class="fs-anchor" href="#2026-12-17-anthropic-anthropic-publishes-claude-conjectures-a-cat" aria-label="Link to this announcement">#</a></div>
+            <h3>Anthropic publishes Claude Conjectures, a catalog of AI-found biology leads, with up to $100 million in grants to test them</h3>
+            <p class="fs-line"><strong>Number</strong>Up to $100 million in grants; several hundred cataloged conjectures from tens of thousands of candidates.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>By Anthropic&#x27;s own definition these are unconfirmed — supported by evidence but not yet by experiment — and it concedes some will prove false or turn out to be already known to scientists.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Anthropic released Claude Conjectures, an open catalog of several hundred candidate discoveries its molecular biology team produced with teams of Claude agents scanning public genomics data over two months, out of tens of thousands of candidates. The leads include genetic codes read eight letters at a time instead of three, a previously overlooked gene active in the human brain, and naturally occurring gene editors. Anthropic is offering up to $100 million in grants for scientists to test the conjectures experimentally, and says it already has preliminary lab evidence supporting four of them.</p></details>
+            <div class="fs-links"><a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-17-google-google-releases-embeddinggemma-for-biomedici" data-companies="google" data-type="models">
+            <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-type">Models</span><span class="fs-date">Dec 17</span><a class="fs-anchor" href="#2026-12-17-google-google-releases-embeddinggemma-for-biomedici" aria-label="Link to this announcement">#</a></div>
+            <h3>Google releases EmbeddingGemma for Biomedicine, an open model that searches medical images, notes and single-cell data offline</h3>
+            <p class="fs-line"><strong>Number</strong>32 of 33 biomedical benchmarks won, per Google; on-device versions start under 200 MB.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The benchmark wins are from Google&#x27;s own model card, the headline 95.0% retrieval accuracy comes from a synthetic health-record benchmark, and Google notes the demos are illustrative, not finished or approved medical products.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Google released EmbeddingGemma for Biomedicine, an open, lightweight multimodal embedding model that maps medical images, clinical text and single-cell gene expression profiles into a shared 768-dimensional space for private, on-device or on-premises search, classification and retrieval. The modular model loads 270 million parameters for text only or 440 million for text and images, with compressed on-device versions starting under 200 MB, and is available on Hugging Face, the Gemini platform and Kaggle. Google says it beat baselines on 32 of 33 primary biomedical benchmarks in its model card.</p></details>
+            <div class="fs-links"><a href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-17-coinbase-coinbase-opens-perpetual-and-dated-futures-t" data-companies="coinbase" data-type="money">
+            <div class="fs-meta"><span class="fs-company">Coinbase</span><span class="fs-type">Money &amp; deals</span><span class="fs-date">Dec 17</span><a class="fs-anchor" href="#2026-12-17-coinbase-coinbase-opens-perpetual-and-dated-futures-t" aria-label="Link to this announcement">#</a></div>
+            <h3>Coinbase opens perpetual and dated futures to retail customers in Australia</h3>
+            <p class="fs-line"><strong>Number</strong>Three asset classes — crypto, equities and commodities — now open to eligible Australian retail customers, not just wholesale.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The post discloses no contract count, leverage limits or trading volumes, and Coinbase&#x27;s own risk warning is blunt: leveraged positions can be closed automatically and customers could lose their entire balance.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Coinbase Australia expanded futures trading from wholesale to eligible retail customers, launching perpetual futures and dated futures linked to selected cryptoassets, commodities and listed equities under its local ASIC licence. The company says it now offers a locally licensed derivatives suite across all three asset classes alongside spot trading, staking and DeFi lending, with more markets coming.</p></details>
+            <div class="fs-links"><a href="https://www.coinbase.com/blog/coinbase-australia-launches-retail-derivatives" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-17-tsmc-tsmc-plans-a-22-6-billion-2-nanometer-fab-in" data-companies="tsmc" data-type="chips">
+            <div class="fs-meta"><span class="fs-company">TSMC</span><span class="fs-type">Chips &amp; infrastructure</span><span class="fs-date">Dec 17</span><a class="fs-anchor" href="#2026-12-17-tsmc-tsmc-plans-a-22-6-billion-2-nanometer-fab-in" aria-label="Link to this announcement">#</a></div>
+            <h3>TSMC plans a $22.6 billion 2-nanometer fab in Brazos County, Texas</h3>
+            <p class="fs-line"><strong>Number</strong>About $22.6 billion in estimated capital expenditure for a 2-nanometer fab.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The release gives no production start date, wafer capacity or incentive figures — land purchases and equipment orders have begun, but the fab itself is still a plan.</p>
+            <details class="fs-more"><summary>Read more</summary><p>TSMC announced it will build and operate an advanced semiconductor fab in Brazos County, Texas, using its 2-nanometer technology, with support commitments from the U.S. federal government, the State of Texas and local stakeholders. The company says it has started buying land and placing orders for customized equipment and long-lead facility parts, and expects the plant to create more than 2,000 high-tech professional jobs plus tens of thousands of construction and indirect jobs. It would be TSMC&#x27;s third manufacturing site in the United States, after Camas, Washington, and Phoenix, Arizona.</p></details>
+            <div class="fs-links"><a href="https://pr.tsmc.com/english/news/3364" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-16-google-google-launches-gemini-titanium-a-gated-cybe" data-companies="google" data-type="models">
+            <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-type">Models</span><span class="fs-date">Dec 16</span><a class="fs-anchor" href="#2026-12-16-google-google-launches-gemini-titanium-a-gated-cybe" aria-label="Link to this announcement">#</a></div>
+            <h3>Google launches Gemini Titanium, a gated cyber model it says found 140 unknown Chromium flaws</h3>
+            <p class="fs-line"><strong>Number</strong>140 previously unknown Chromium vulnerabilities and 100-plus zero-days reported in 48 hours, per Google; $6/$30 per million input/output tokens.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Access is restricted to vetted critical-infrastructure operators, allied governments and authorized security firms with no public release announced, and every performance figure comes from Google or its partners — the zero-day list itself is not published.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Google introduced Gemini Titanium, a frontier model built for cybersecurity work — vulnerability discovery, exploitation, penetration testing, patching, malware reverse engineering, security operations and AI red teaming — available only to approved partners through a new, more tightly vetted Fairwind Beacon tier. Google says Chrome&#x27;s security team used it inside CodeMender to find five times more verified vulnerabilities than competing models in its class, including 140 previously unknown flaws in Chromium, and that five outside research groups reported more than 100 zero-days on critical systems in 48 hours of early testing. Pricing for eligible partners is $6 per million input tokens and $30 per million output tokens.</p></details>
+            <div class="fs-links"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener">Original release</a><a href="../posts/2026-12-17-four-states-sue-ai.html">Mentioned in the Dec 17 briefing</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-16-apple-apple-and-micron-sign-8-5-billion-in-commitm" data-companies="apple" data-type="chips">
+            <div class="fs-meta"><span class="fs-company">Apple</span><span class="fs-type">Chips &amp; infrastructure</span><span class="fs-date">Dec 16</span><a class="fs-anchor" href="#2026-12-16-apple-apple-and-micron-sign-8-5-billion-in-commitm" aria-label="Link to this announcement">#</a></div>
+            <h3>Apple and Micron sign $8.5 billion in commitments for U.S.-made modem memory</h3>
+            <p class="fs-line"><strong>Number</strong>About $8.5 billion in direct financial commitments; first U.S. </p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Production does not begin until 2028, and Apple itself notes memory for consumer products remains constrained — this is a supply commitment for future modems, not relief for current shortages.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Apple and Micron announced strategic agreements centered on a memory solution for Apple&#x27;s in-house 5G cellular modems, built at Micron&#x27;s Manassas, Virginia facility, encompassing about $8.5 billion in direct financial commitments for memory purchases. The part will use Micron&#x27;s 1-alpha process in what the companies call the first U.S. production of LPDDR5X, with production expected to begin in 2028 and run beyond 2030. Micron will invest more than $1 billion to expand Manassas capacity, taking its Virginia investment above $3.5 billion and supporting more than 3,100 direct manufacturing and community jobs.</p><p><strong>The number that matters:</strong> About $8.5 billion in direct financial commitments; first U.S. LPDDR5X production, starting 2028.</p></details>
+            <div class="fs-links"><a href="https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/" target="_blank" rel="noopener">Original release</a><a href="../posts/2026-12-17-four-states-sue-ai.html">Mentioned in the Dec 17 briefing</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-16-meta-meta-rolls-out-teen-scroll-break-reminders-n" data-companies="meta" data-type="policy">
+            <div class="fs-meta"><span class="fs-company">Meta</span><span class="fs-type">Policy &amp; safety</span><span class="fs-date">Dec 16</span><a class="fs-anchor" href="#2026-12-16-meta-meta-rolls-out-teen-scroll-break-reminders-n" aria-label="Link to this announcement">#</a></div>
+            <h3>Meta rolls out teen scroll-break reminders now, with a two-hour daily limit coming in February</h3>
+            <p class="fs-line"><strong>Number</strong>Default two-hour daily limit from February; scroll-break reminders every 15 minutes starting now.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The strict limits are not live yet — February is the date — direct messages are excluded from the time, night and school restrictions, and Meta notes a two-hour limit on its apps alone would affect 8% of teens versus 63% if TikTok, YouTube and Snap adopted it too.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Meta began rolling out new protections for U.S. teens on Instagram and Facebook under its August agreement with 52 state attorneys general: a scroll-break reminder after every 15 minutes of continuous use, further prompts at 60 and 90 minutes a day, and a parent option to require a chronological feed of followed accounts and friends instead of algorithmic recommendations. In February it will add a default two-hour daily blocking time limit across both apps that only a parent can turn off, a midnight-to-6am Night Mode block, and School Mode notification muting from 8am to 3pm. An independent auditor will test and report on Meta&#x27;s compliance to the states.</p></details>
+            <div class="fs-links"><a href="https://about.fb.com/news/2026/12/introducing-strongest-standard-teens-instagram-and-facebook/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-16-coinbase-coinbase-adds-tokens-referencing-11-blackroc" data-companies="coinbase" data-type="money">
+            <div class="fs-meta"><span class="fs-company">Coinbase</span><span class="fs-type">Money &amp; deals</span><span class="fs-date">Dec 16</span><a class="fs-anchor" href="#2026-12-16-coinbase-coinbase-adds-tokens-referencing-11-blackroc" aria-label="Link to this announcement">#</a></div>
+            <h3>Coinbase adds tokens referencing 11 BlackRock iShares ETFs, citing $11 billion traded in tokenized stocks</h3>
+            <p class="fs-line"><strong>Number</strong>11 iShares ETF tokens added; over $11 billion traded to date across 200-plus tokenized stocks.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The tokens are separate products, not shares of the iShares ETFs themselves, and they are available only in eligible jurisdictions through Coinbase&#x27;s onchain issuer.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Coinbase expanded its tokenized stocks lineup on Base with Coinbase-issued tokens referencing 11 BlackRock iShares ETFs, covering exposures including international equities, U.S. Treasuries and sector strategies, each backed by an ETF share held in trust with a regulated custodian. The company says more than 200 liquid stocks are now available on Base, with over $11 billion in cumulative trading volume since the August launch and weekly volume above $1 billion. Eligible customers can trade the tokens around the clock through self-custodial wallets and Base apps, including when underlying markets are closed.</p></details>
+            <div class="fs-links"><a href="https://www.coinbase.com/blog/the-next-phase-of-growth-for-coinbase-tokenized-stocks-on-base" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-16-meta-meta-says-a-joint-operation-cut-connectivity" data-companies="meta" data-type="policy">
+            <div class="fs-meta"><span class="fs-company">Meta</span><span class="fs-type">Policy &amp; safety</span><span class="fs-date">Dec 16</span><a class="fs-anchor" href="#2026-12-16-meta-meta-says-a-joint-operation-cut-connectivity" aria-label="Link to this announcement">#</a></div>
+            <h3>Meta says a joint operation cut connectivity to Myanmar scam centers, removing 245,000 accounts</h3>
+            <p class="fs-line"><strong>Number</strong>More than 245,000 accounts removed and 18,286-plus IP addresses cut off in this operation; $6.8 million frozen.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The figures are Meta&#x27;s and its partners&#x27; own counts from one operation, investigations are ongoing, and the post gives no estimate of how many scam centers remain active or how quickly disrupted ones relocate.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Meta said its fifth Joint Disruption Week in Bangkok, run with the Royal Thai Police and the FBI from December 2 to 4, removed more than 245,000 Facebook and Instagram accounts tied to criminal scam networks and disrupted unauthorized internet access to more than 18,000 IP addresses along the Thailand-Myanmar border. Authorities identified 422 digital wallets, froze about $6.8 million in digital assets, and confirmed 50 arrests across 36 online fraud cases. Meta says it has now removed more than 17.7 million scam-center accounts over the past year.</p></details>
+            <div class="fs-links"><a href="https://about.fb.com/news/2026/12/disrupting-the-connectivity-behind-myanmar-based-scam-center/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-15-google-google-launches-lyria-4-music-model-that-pla" data-companies="google" data-type="models">
+            <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-type">Models</span><span class="fs-date">Dec 15</span><a class="fs-anchor" href="#2026-12-15-google-google-launches-lyria-4-music-model-that-pla" aria-label="Link to this announcement">#</a></div>
+            <h3>Google launches Lyria 4 music model that plans a song, builds on your recordings and edits single sections</h3>
+            <p class="fs-line"><strong>Number</strong>Tracks up to five minutes at 48kHz; Gemini app access is Ultra-only early preview at launch.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Google publishes no pricing or usage numbers, vocal uploads are not yet supported in the API, and it lists short edits in dense mixes, fine-grained mixing and some lyric pronunciation as still improving.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Google introduced Lyria 4, its newest music model, rolling out in Google Flow Music, the Gemini API and Google AI Studio, as an early preview for eligible Google AI Ultra subscribers in the Gemini app, and in private preview for Gemini for business. The model maps a timestamped song plan before generating, can build a track around an uploaded stem, hummed melody or vocal take, and lets users rework a single section, instrument or lyric line without regenerating the whole song. Tracks run from 45 seconds to five minutes at 48kHz, with lyric translation across six named languages.</p></details>
+            <div class="fs-links"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-15-openai-openai-data-agents-now-produce-76-of-enterpr" data-companies="openai" data-type="money">
+            <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-type">Money &amp; deals</span><span class="fs-date">Dec 15</span><a class="fs-anchor" href="#2026-12-15-openai-openai-data-agents-now-produce-76-of-enterpr" aria-label="Link to this announcement">#</a></div>
+            <h3>OpenAI data: agents now produce 76% of enterprise output tokens, and the frontier gap widened to 8.1x</h3>
+            <p class="fs-line"><strong>Number</strong>76% of enterprise output tokens from agentic products in November 2026, versus 3% a year earlier.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The measure is output tokens per active user on OpenAI&#x27;s own products, not productivity or revenue, and OpenAI notes it revised how it calculates the frontier gap since its last release.</p>
+            <details class="fs-more"><summary>Read more</summary><p>OpenAI reported that by the end of November 2026, agentic products including ChatGPT Work, Codex and Dots accounted for 76% of enterprise output tokens, up from 38% six months earlier and 3% a year earlier. It said frontier firms, the top 10% by output tokens per active user, generated 8.1 times as many tokens per person as typical firms in November, up from 4.9 times in May. Enterprise customers can now sign in to compare their organization against its benchmarks.</p></details>
+            <div class="fs-links"><a href="https://openai.com/index/enterprise-ai-in-2027/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-15-apple-apple-starts-shipping-mac-mini-assembled-in-" data-companies="apple" data-type="products">
+            <div class="fs-meta"><span class="fs-company">Apple</span><span class="fs-type">Products</span><span class="fs-date">Dec 15</span><a class="fs-anchor" href="#2026-12-15-apple-apple-starts-shipping-mac-mini-assembled-in-" aria-label="Link to this announcement">#</a></div>
+            <h3>Apple starts shipping Mac mini assembled in Houston, doubling its site there</h3>
+            <p class="fs-line"><strong>Number</strong>Houston site footprint doubled; part of Apple&#x27;s $600 billion U.S. commitment and more than $60 billion planned Texas investment for 2025-2028.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>This is final assembly with components sourced from around the world, and Apple gives no unit volume or exact job count for the Mac mini line — &#x27;thousands&#x27; covers all Houston operations.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Apple said Mac mini final assembly has begun at its Houston facility, with units reaching U.S. customers next week — the first time the desktop ships from that site. The Mac mini factory, announced in February, doubles the footprint of Apple&#x27;s Houston site, which already ships advanced AI servers for Apple data centers. Apple says its Houston operations will create thousands of jobs altogether.</p></details>
+            <div class="fs-links"><a href="https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-15-amazon-amazon-now-30-minute-delivery-expands-to-mor" data-companies="amazon" data-type="products">
+            <div class="fs-meta"><span class="fs-company">Amazon</span><span class="fs-type">Products</span><span class="fs-date">Dec 15</span><a class="fs-anchor" href="#2026-12-15-amazon-amazon-now-30-minute-delivery-expands-to-mor" aria-label="Link to this announcement">#</a></div>
+            <h3>Amazon Now 30-minute delivery expands to more than 300 cities and towns in 18 states</h3>
+            <p class="fs-line"><strong>Number</strong>300-plus cities and towns in 18 states; after the holiday waiver, $3.99 per order for Prime members and $13.99 without Prime.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Amazon gives no order volumes or delivery-time performance figures for the expanded network, and the free-delivery offer ends with the year.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Amazon said its Amazon Now ultrafast delivery service has grown from a few dozen communities earlier this year to more than 300 cities and towns across 18 states, with most locations operating 24 hours a day. Customers can order thousands of items, including fresh groceries and, where permitted, alcohol. Through year-end, Prime members get free delivery on orders above $25 in most areas.</p></details>
+            <div class="fs-links"><a href="https://www.aboutamazon.com/news/retail/amazon-now-expansion-300-cities-30-minute-delivery" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-14-google-google-launches-a-free-consumer-gemini-agent" data-companies="google" data-type="products">
+            <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-type">Products</span><span class="fs-date">Dec 14</span><a class="fs-anchor" href="#2026-12-14-google-google-launches-a-free-consumer-gemini-agent" aria-label="Link to this announcement">#</a></div>
+            <h3>Google launches a free consumer Gemini agent in four countries, in one continuous conversation</h3>
+            <p class="fs-line"><strong>Number</strong>Free in 4 launch countries to start, more early next year; Gemini Live agentic features in 70-plus languages.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The agent is limited to eligible users in four countries at launch, some features are beta or &#x27;soon&#x27; — text-message help and UCP checkout among them — and Google publishes no usage or task-success numbers.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Google introduced a new Gemini agent that handles quick questions, ongoing plans and background errands in a single continuous conversation in a new Agent tab, rolling out at no cost to eligible users in the U.S., Canada, Australia and South Korea across mobile, web, macOS and Windows. It can work across Gmail, Calendar, Drive and the web, call businesses, sign in with permission via Google Password Manager, and check out with Google Pay after user approval. Gemini Live also gained agentic capabilities powered by the Gemini 4 Live model, free in more than 70 languages.</p></details>
+            <div class="fs-links"><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" target="_blank" rel="noopener">Original release</a><a href="../posts/2026-12-15-openai-skydive-mac.html">Mentioned in the Dec 15 briefing</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-14-openai-openai-says-it-is-not-pursuing-full-recursiv" data-companies="openai" data-type="policy">
+            <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-type">Policy &amp; safety</span><span class="fs-date">Dec 14</span><a class="fs-anchor" href="#2026-12-14-openai-openai-says-it-is-not-pursuing-full-recursiv" aria-label="Link to this announcement">#</a></div>
+            <h3>OpenAI says it is not pursuing full recursive self-improvement, and will require human owners to attest they understand safety cases</h3>
+            <p class="fs-line"><strong>Number</strong>No numbers: the commitment is categorical — no full recursive self-improvement, with named human attestation on safety cases.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>OpenAI says it is still developing quantitative measures of researchers&#x27; understanding and control, and publishes no thresholds that would trigger slowing or pausing development.</p>
+            <details class="fs-more"><summary>Read more</summary><p>OpenAI published a policy post arguing that preserving human understanding should be an explicit goal alongside capability gains, even at the cost of slower progress. It said it is not pursuing full recursive self-improvement — a closed loop where AI systems design, train and use successive generations of models without humans assessing the research. Internally, it said, human owners must review safety cases and attest that they understand the jobs covered, the protections mandated, and why the evidence supports their assessment.</p></details>
+            <div class="fs-links"><a href="https://openai.com/index/preserving-human-understanding/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          </div>
         </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-date">December 21, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>OpenAI says GPT-Ada built two playable games in two weeks, including an original Unreal Engine title from scratch</h2>
-          <p>OpenAI used GPT-Ada, the first model available through its invite-only Voyager early-access program, to build two games in two weeks. With filmmakers at Native Foreign and Amersia, it turned footage and concept art from the upcoming animated film CRITTERZ into a playable game, recreating the island and main character Skye in Unreal Engine; after the team plotted a mission on a 3D map, the model turned it into a playable quest within an hour. A small OpenAI team also built Bite Size Town from scratch in Unreal Engine 5.9, drawing on guidance from Epic Games specialists, testing dozens of prototypes and creating roughly 600 destructible objects. Epic COO Daniel Vogel said: &quot;Game development will never be the same.&quot;</p>
-          <div class="fs-key"><strong>The number that matters</strong>Two playable games in two weeks; a mapped CRITTERZ mission became playable in one hour, and an asset OpenAI says might take an artist a week was created and animated in four hours.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Both games are research previews and OpenAI warns performance may vary; GPT-Ada is available only to selected Voyager partners, with studios asked to register interest and no public access, pricing or release date — and no independent studio has yet shipped a commercial game built with it.</p>
-          <div class="fs-links"><a href="https://openai.com/index/next-generation-game-development/" target="_blank" rel="noopener">Original release</a><a href="../posts/2026-12-22-house-chip-export-controls.html">In the briefing</a></div>
+        <section class="fs-group">
+          <h2 class="fs-week-h">Week of Dec 7</h2>
+          <div class="fs-grid">
+          <article class="fs-item" id="2026-12-11-openai-openai-launches-gpt-6-3-astra-its-first-flag" data-companies="openai" data-type="models">
+            <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-type">Models</span><span class="fs-date">Dec 11</span><a class="fs-anchor" href="#2026-12-11-openai-openai-launches-gpt-6-3-astra-its-first-flag" aria-label="Link to this announcement">#</a></div>
+            <h3>OpenAI launches GPT-6.3 Astra, its first flagship that hears and watches natively</h3>
+            <p class="fs-line"><strong>Number</strong>API price unchanged at $8/$40 per million input/output tokens; 3x usage limits for Plus, Pro and Business.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>OpenAI&#x27;s own table shows Astra does not lead every benchmark — Claude Fable 5.2 still tops the AA Intelligence Index (64.8 vs 64.0) — and OpenAI notes alignment regressions: Astra was more likely to continue past warnings or act beyond what users asked.</p>
+            <details class="fs-more"><summary>Read more</summary><p>OpenAI released GPT-6.3 Astra, its new flagship model, rolling out in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users and in the API at unchanged prices ($8 input, $0.40 cached input, $40 output per million tokens). Astra perceives motion and sound directly rather than through transcripts or still frames, and adds a persistent mode in Codex and the Responses API that can work on one request for hours, sometimes more than a day. OpenAI also raised Astra usage limits 3x versus GPT-6.2 Astra for Plus, Pro and Business users and says API serving speeds rise 25%.</p></details>
+            <div class="fs-links"><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-10-anthropic-anthropic-raises-its-catastrophic-risk-ratin" data-companies="anthropic" data-type="policy">
+            <div class="fs-meta"><span class="fs-company">Anthropic</span><span class="fs-type">Policy &amp; safety</span><span class="fs-date">Dec 10</span><a class="fs-anchor" href="#2026-12-10-anthropic-anthropic-raises-its-catastrophic-risk-ratin" aria-label="Link to this announcement">#</a></div>
+            <h3>Anthropic raises its catastrophic-risk ratings and delays its next frontier model&#x27;s pretraining to January</h3>
+            <p class="fs-line"><strong>Number</strong>Pretraining delayed until January; automated AI R&amp;D risk now &#x27;uncertain,&#x27; up from &#x27;low.&#x27;</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The update is not based on any internal incident, Anthropic says — the reassessment follows its newest, substantially more capable internal model, and the company still calls &#x27;medium&#x27; or &#x27;high&#x27; an overstatement.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Anthropic published updates to its August Risk Report, raising its assessment of catastrophic risk from misalignment from &#x27;very low&#x27; to &#x27;low&#x27; and from automated AI R&amp;D from &#x27;low&#x27; to &#x27;uncertain,&#x27; saying it can no longer confidently call the latter low. It also delayed pretraining of its next frontier model until January while it improves model-weight security and alignment, and said it will delay further if progress is unsatisfactory. The company is also experimenting with a 14-day waiting period before using new frontier models for capabilities research.</p></details>
+            <div class="fs-links"><a href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-10-google-google-brings-ucp-checkout-to-youtube-ads-so" data-companies="google" data-type="products">
+            <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-type">Products</span><span class="fs-date">Dec 10</span><a class="fs-anchor" href="#2026-12-10-google-google-brings-ucp-checkout-to-youtube-ads-so" aria-label="Link to this announcement">#</a></div>
+            <h3>Google brings UCP checkout to YouTube Ads, so viewers can buy with Google Pay without leaving the video</h3>
+            <p class="fs-line"><strong>Number</strong>General availability in U.S. </p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The post gives no figures for completed UCP orders or sales, and merchant onboarding still runs through eligibility and Merchant Center enrollment.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Google rolled out Universal Commerce Protocol checkout to general availability in YouTube Ads in the U.S., on mobile and living-room screens, letting viewers buy with Google Pay the moment they see a product in an ad. UCP checkout works within Demand Gen and Performance Max campaigns, and Shopify is expanding it to all eligible merchants in the U.S., Canada and Australia, with BigCommerce, Salesforce and Stripe integrations rolling out. Google says hundreds of thousands of brands are already active on UCP across its surfaces.</p><p><strong>The number that matters:</strong> General availability in U.S. YouTube Ads this week; hundreds of thousands of brands already active on UCP.</p></details>
+            <div class="fs-links"><a href="https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-10-stripe-stripe-launches-provisioning-in-claude-duet-" data-companies="stripe" data-type="products">
+            <div class="fs-meta"><span class="fs-company">Stripe</span><span class="fs-type">Products</span><span class="fs-date">Dec 10</span><a class="fs-anchor" href="#2026-12-10-stripe-stripe-launches-provisioning-in-claude-duet-" aria-label="Link to this announcement">#</a></div>
+            <h3>Stripe launches Provisioning in Claude Duet, letting the agent set up, incorporate and bank a business</h3>
+            <p class="fs-line"><strong>Number</strong>Provisioning starts with 4 providers — Vercel, Supabase, Neon and Squarespace.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Everything is in preview, and paid services still require the user&#x27;s approval, with spending limits the user sets.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Stripe expanded its integration with Anthropic&#x27;s Claude Duet with a new product, Stripe Provisioning, available through Stripe MCP, which lets the agent find, pay for and provision accounts at services such as Vercel, Supabase, Neon and Squarespace to build and deploy an app. Claude Duet can also use Stripe Atlas to incorporate a company and Stripe Treasury to manage business banking, payouts and card spend, all in preview for Stripe businesses.</p></details>
+            <div class="fs-links"><a href="https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-10-google-google-s-no-code-game-maker-playground-expan" data-companies="google" data-type="products">
+            <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-type">Products</span><span class="fs-date">Dec 10</span><a class="fs-anchor" href="#2026-12-10-google-google-s-no-code-game-maker-playground-expan" aria-label="Link to this announcement">#</a></div>
+            <h3>Google&#x27;s no-code game maker Playground expands to 30-plus countries and 40-plus languages</h3>
+            <p class="fs-line"><strong>Number</strong>30-plus new countries and 40-plus languages, two months after the U.S. launch in October.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The post says nothing about how many people use Playground or how many games have been made since launch.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Google expanded Playground, its browser-based tool for building games by describing them, from the U.S. to more than 30 new countries including India, Canada, Argentina, Chile, Switzerland and South Africa, with support for more than 40 languages. Games built in Playground can be shared by link, ranked on leaderboards or published to the community, and the tool works on mobile and desktop.</p></details>
+            <div class="fs-links"><a href="https://blog.google/innovation-and-ai/technology/ai/playground-expansion/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-10-tsmc-tsmc-november-revenue-up-63-5-year-over-year" data-companies="tsmc" data-type="chips">
+            <div class="fs-meta"><span class="fs-company">TSMC</span><span class="fs-type">Chips &amp; infrastructure</span><span class="fs-date">Dec 10</span><a class="fs-anchor" href="#2026-12-10-tsmc-tsmc-november-revenue-up-63-5-year-over-year" aria-label="Link to this announcement">#</a></div>
+            <h3>TSMC November revenue up 63.5% year over year to NT$561.91 billion</h3>
+            <p class="fs-line"><strong>Number</strong>NT$561.91 billion in November, +63.5% year over year.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The month-over-month direction was down, and the release gives no segment or customer breakdown.</p>
+            <details class="fs-more"><summary>Read more</summary><p>TSMC reported November 2026 consolidated revenue of about NT$561.91 billion, down 4.3% from October but up 63.5% from November 2025. January through November revenue totaled NT$5,047.52 billion, up 45.3% versus the same period in 2025.</p></details>
+            <div class="fs-links"><a href="https://pr.tsmc.com/english/news/3361" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-10-coinbase-coinbase-sets-jan-19-2027-deadline-for-quant" data-companies="coinbase" data-type="policy">
+            <div class="fs-meta"><span class="fs-company">Coinbase</span><span class="fs-type">Policy &amp; safety</span><span class="fs-date">Dec 10</span><a class="fs-anchor" href="#2026-12-10-coinbase-coinbase-sets-jan-19-2027-deadline-for-quant" aria-label="Link to this announcement">#</a></div>
+            <h3>Coinbase sets Jan 19, 2027 deadline for quantum-resistant storage of all custodied BTC</h3>
+            <p class="fs-line"><strong>Number</strong>100% of custodied BTC by January 19, 2027.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Resistance here is mainly hashed, single-use addresses hiding public keys, not full post-quantum signatures, and the all-assets goal depends on protocol readiness and institutional client opt-outs.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Coinbase said it is accelerating migration from reusable to single-use wallet architecture after Dec 2 NSA, CISA and White House guidance, having begun BTC wallet upgrades on December 4. It targets 100% of BTC stored on Coinbase resistant by January 19, 2027, 85% of all assets by end of February 2027, and 100% of assets by end of 2027, with no customer action required.</p></details>
+            <div class="fs-links"><a href="https://www.coinbase.com/blog/coinbases-product-readiness-for-post-quantum-and-other-cryptography-updates" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-10-amazon-amazon-secures-70-plus-relativity-space-laun" data-companies="amazon" data-type="chips">
+            <div class="fs-meta"><span class="fs-company">Amazon</span><span class="fs-type">Chips &amp; infrastructure</span><span class="fs-date">Dec 10</span><a class="fs-anchor" href="#2026-12-10-amazon-amazon-secures-70-plus-relativity-space-laun" aria-label="Link to this announcement">#</a></div>
+            <h3>Amazon secures 70-plus Relativity Space launches for its Leo satellite network, 28 of them firm</h3>
+            <p class="fs-line"><strong>Number</strong>28 firm launches, out of 70-plus made available under the agreement.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The headline 70-plus is capacity made available, not 70 committed flights, and none of them fly until 2028.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Amazon signed an expanded agreement with Relativity Space for at least 70 Terran R launches to deploy current and future generations of Amazon Leo satellites. The first Leo missions on Terran R are expected in 2028, supporting a Gen 2 constellation Amazon says will exceed 7,000 satellites plus a direct-to-device system.</p></details>
+            <div class="fs-links"><a href="https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-09-google-gemini-agent-for-business-goes-global-and-wi" data-companies="google" data-type="products">
+            <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-type">Products</span><span class="fs-date">Dec 9</span><a class="fs-anchor" href="#2026-12-09-google-gemini-agent-for-business-goes-global-and-wi" aria-label="Link to this announcement">#</a></div>
+            <h3>Gemini agent for business goes global — and will run Claude and OpenAI models inside it</h3>
+            <p class="fs-line"><strong>Number</strong>More than 100 million seats sold for knowledge work across Google&#x27;s AI services, per Google.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The post gives no pricing for the agent or the third-party models, and its accuracy and latency claims come with no stated methodology.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Google expanded its Gemini agent for business globally, bringing it into Workspace including Gmail&#x27;s AI Inbox, connecting it to company data and third-party apps, and previewing specialized mini coworker agents. Administrators can enable Anthropic&#x27;s Claude models in the agent today, with OpenAI models rolling out in preview next week.</p></details>
+            <div class="fs-links"><a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" target="_blank" rel="noopener">Original release</a><a href="../posts/2026-12-10-nvidia-eleven-warnings.html">Mentioned in the Dec 10 briefing</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-09-openai-openai-publishes-per-query-water-electricity" data-companies="openai" data-type="policy">
+            <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-type">Policy &amp; safety</span><span class="fs-date">Dec 9</span><a class="fs-anchor" href="#2026-12-09-openai-openai-publishes-per-query-water-electricity" aria-label="Link to this announcement">#</a></div>
+            <h3>OpenAI publishes per-query water, electricity and emissions estimates for ChatGPT and Codex</h3>
+            <p class="fs-line"><strong>Number</strong>0.33 watt-hours median electricity per query versus 2.9 watt-hours average — the gap is the story.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The study covers just over a quarter of inference capacity, is a single-month snapshot, and excludes training, API traffic, construction and chip manufacturing.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Based on July 2026 requests and data-center records, OpenAI estimated a median query used 0.33 watt-hours of electricity and 0.002 milliliters of water at the data center, while averages were far higher because a small share of long, demanding jobs skews the mean. OpenAI says average electricity per query fell 27% and average data-center water fell 49% from March to July 2026.</p></details>
+            <div class="fs-links"><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-09-google-mit-buys-dedicated-access-to-google-s-first-" data-companies="google" data-type="chips">
+            <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-type">Chips &amp; infrastructure</span><span class="fs-date">Dec 9</span><a class="fs-anchor" href="#2026-12-09-google-mit-buys-dedicated-access-to-google-s-first-" aria-label="Link to this announcement">#</a></div>
+            <h3>MIT buys dedicated access to Google&#x27;s first on-premises commercial quantum computer</h3>
+            <p class="fs-line"><strong>Number</strong>First commercial on-premises system — installation begins in 2027.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>No price, qubit count or processor name is disclosed in the post.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Google Quantum AI signed its first commercial on-premises quantum computing agreement, a multi-year deal under which MIT is purchasing dedicated access to a system Google will build, deploy, operate and support at MIT&#x27;s new Quantum Systems Laboratory in Cambridge. The system will feature Google&#x27;s newest available superconducting processor, with a path to hardware upgrades.</p></details>
+            <div class="fs-links"><a href="https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-08-stripe-openrouter-data-token-prices-fell-84-in-2026" data-companies="stripe" data-type="money">
+            <div class="fs-meta"><span class="fs-company">Stripe</span><span class="fs-type">Money &amp; deals</span><span class="fs-date">Dec 8</span><a class="fs-anchor" href="#2026-12-08-stripe-openrouter-data-token-prices-fell-84-in-2026" aria-label="Link to this announcement">#</a></div>
+            <h3>OpenRouter data: token prices fell 84% in 2026 as agents took over usage</h3>
+            <p class="fs-line"><strong>Number</strong>$0.88 to $0.14 per million paid tokens, down 84% in 2026.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>This is OpenRouter platform traffic only, and Stripe attributes most of the drop to caching and mix shift to cheaper open-weight models, not mainly to model price cuts.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Stripe published analysis of 3.13 quadrillion tokens across 209 billion requests on OpenRouter from December 2025 through November 30, 2026. Agentic API keys rose from 19% of tokens in December 2025 to 79% in November 2026, while the average price per million paid tokens fell from $0.88 to $0.14.</p></details>
+            <div class="fs-links"><a href="https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-08-microsoft-microsoft-asks-congress-to-give-government-p" data-companies="microsoft" data-type="policy">
+            <div class="fs-meta"><span class="fs-company">Microsoft</span><span class="fs-type">Policy &amp; safety</span><span class="fs-date">Dec 8</span><a class="fs-anchor" href="#2026-12-08-microsoft-microsoft-asks-congress-to-give-government-p" aria-label="Link to this announcement">#</a></div>
+            <h3>Microsoft asks Congress to give government power to stop dangerous frontier-model releases</h3>
+            <p class="fs-line"><strong>Number</strong>First half of 2027 — Microsoft&#x27;s requested deadline for Congress to act.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>This is a policy proposal, not a law or a Microsoft product change; nothing in it is in force.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Microsoft published a white paper and five-step proposal asking Congress to pass bipartisan AI-safety legislation in the first half of 2027. The plan calls for legal limits on the most dangerous capabilities, mandatory government evaluations of advanced frontier models, and know-your-customer requirements for cloud providers selling access to AI models.</p></details>
+            <div class="fs-links"><a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-08-google-nano-banana-3-image-model-launches-in-gemini" data-companies="google" data-type="models">
+            <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-type">Models</span><span class="fs-date">Dec 8</span><a class="fs-anchor" href="#2026-12-08-google-nano-banana-3-image-model-launches-in-gemini" aria-label="Link to this announcement">#</a></div>
+            <h3>Nano Banana 3 image model launches in Gemini with object-level editing</h3>
+            <p class="fs-line"><strong>Number</strong>Up to 10 simultaneous images for Pro and Ultra subscribers, 4 for other users.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The post publishes no benchmark scores, pricing or per-tier generation limits beyond the 4-versus-10 figure.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Google released Nano Banana 3, which it calls its best image model yet, alongside a redesigned Gemini image experience with a gallery, custom styles and editing of individual objects within an image. Users can generate up to four images at once, or up to 10 for Google AI Pro and Ultra subscribers, and outputs carry SynthID watermarks and C2PA Content Credentials.</p></details>
+            <div class="fs-links"><a href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-07-tesla-tesla-and-spacex-end-talks-on-a-potential-bu" data-companies="tesla spacex" data-type="money">
+            <div class="fs-meta"><span class="fs-company">Tesla + SpaceX</span><span class="fs-type">Money &amp; deals</span><span class="fs-date">Dec 7</span><a class="fs-anchor" href="#2026-12-07-tesla-tesla-and-spacex-end-talks-on-a-potential-bu" aria-label="Link to this announcement">#</a></div>
+            <h3>Tesla and SpaceX end talks on a potential business combination over valuation</h3>
+            <p class="fs-line"><strong>Number</strong>Talks terminated December 7, 2026 — no valuation figure disclosed by either company.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Neither release states what valuation either side wanted, or whether narrower arrangements remain under discussion.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Tesla disclosed in an SEC filing that the special committees of both companies had been negotiating a potential business combination but could not agree on terms, including valuation. Discussions were terminated, Tesla&#x27;s special committee was dissolved and advisor engagements were ended; SpaceX said it will focus on its stand-alone strategy.</p></details>
+            <div class="fs-links"><a href="https://ir.tesla.com/_flysystem/s3/sec/000162828026077532/tsla-20261207-gen.pdf" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-07-nvidia-nvidia-releases-open-research-models-includi" data-companies="nvidia" data-type="models">
+            <div class="fs-meta"><span class="fs-company">Nvidia</span><span class="fs-type">Models</span><span class="fs-date">Dec 7</span><a class="fs-anchor" href="#2026-12-07-nvidia-nvidia-releases-open-research-models-includi" aria-label="Link to this announcement">#</a></div>
+            <h3>Nvidia releases open research models, including a climate model claiming 50x lower energy use</h3>
+            <p class="fs-line"><strong>Number</strong>About 50x less energy for STRATA&#x27;s 24-hour, roughly 5-kilometer-resolution global simulations.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Not everything named is available now — the release says GR00T 2 will join the others on Hugging Face soon.</p>
+            <details class="fs-more"><summary>Read more</summary><p>At NeurIPS, Nvidia highlighted openly available models and tools including Nemotron-Labs-Sigma, Alpamayo 2 Edge for robotics navigation, Halos SAFE autonomous-vehicle evaluation tools and STRATA for atmosphere simulation. STRATA produces stable 24-hour global simulations at about 5-kilometer resolution using about 50 times less energy.</p></details>
+            <div class="fs-links"><a href="https://blogs.nvidia.com/blog/neurips-open-models-research/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-07-meta-meta-says-it-has-removed-access-to-over-1-53" data-companies="meta" data-type="policy">
+            <div class="fs-meta"><span class="fs-company">Meta</span><span class="fs-type">Policy &amp; safety</span><span class="fs-date">Dec 7</span><a class="fs-anchor" href="#2026-12-07-meta-meta-says-it-has-removed-access-to-over-1-53" aria-label="Link to this announcement">#</a></div>
+            <h3>Meta says it has removed access to over 1.53 million under-16 accounts in Australia</h3>
+            <p class="fs-line"><strong>Number</strong>1,536,000 accounts: 1,059,000 Instagram plus 477,000 Facebook.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Meta itself notes these are accounts, not individual people, and one person may hold multiple accounts.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Ahead of the first anniversary of Australia&#x27;s social media ban, Meta reported removing access to 1,536,000 accounts it assessed as belonging to under-16s as of Nov 30, 2026 — 1,059,000 on Instagram and 477,000 on Facebook — up from more than 750,000 reported in August.</p></details>
+            <div class="fs-links"><a href="https://about.fb.com/news/2026/12/one-year-update-on-metas-compliance-with-australias-social-media-ban/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          </div>
         </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Anthropic</span><span class="fs-date">December 21, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Anthropic launches Claude Opus 5.6 and Sonnet 5.6 at unchanged prices, with Sonnet now the free-plan default</h2>
-          <p>Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on all platforms, including AWS, Google Cloud and Microsoft Foundry, at the same per-token prices as their predecessors. Opus 5.6 scores 65 on the AA Intelligence Index v5.1 and 57.6% on FrontierCode 2.0 Main, ahead of GPT-6.3 Astra&#x27;s 61 and 44.1% in Anthropic&#x27;s table, with particular gains in vision and spatial work; Sonnet 5.6 becomes the default model on the Free plan. Both ship with stronger safeguards covering biology, cybersecurity, cryptography and, for Opus, LLM pretraining research, which can redirect requests to earlier models.</p>
-          <div class="fs-key"><strong>The number that matters</strong>Opus 5.6 at $4/$20 per million input/output tokens and Sonnet 5.6 at $2/$10, unchanged; AA Intelligence Index 65 for Opus 5.6 versus 61 for GPT-6.3 Astra.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Anthropic says the safeguards are deliberately conservative at launch and will block some legitimate work — it held back Opus 5.6&#x27;s general release to strengthen them, and says the model without safeguards meets its CB-2 threshold for chemical and biological weapon expertise.</p>
-          <div class="fs-links"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Original release</a><a href="../posts/2026-12-22-house-chip-export-controls.html">In the briefing</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Meta</span><span class="fs-date">December 21, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Meta launches Muse Network, letting people&#x27;s Muse agents coordinate plans with each other</h2>
-          <p>Meta introduced Muse Network, which connects a user&#x27;s Muse with the Muses of trusted people — partner, family, friends, colleagues — so the agents can compare calendars, relay information and handle plan, reminder and follow-up back-and-forth in the background. Each person keeps their own Muse, preferences and context, connections start by invite from the Muse app&#x27;s Network tab, and the agents communicate directly over an encrypted channel the user can follow in real time. Meta also made Muse spaces shareable for collaboration, and says both features will be available everywhere Muse is, with Muse Network also coming to WhatsApp.</p>
-          <div class="fs-key"><strong>The number that matters</strong>No numbers: Meta publishes no user counts, pricing or WhatsApp date — the launch is agent-to-agent coordination plus shared spaces, everywhere Muse is available.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The post gives no rollout schedule beyond &#x27;will be available everywhere Muse is,&#x27; no date for WhatsApp, and no detail on how often the agents check with users before sharing — only that they do so by default beyond what each connection allows.</p>
-          <div class="fs-links"><a href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Stripe</span><span class="fs-date">December 21, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Stripe&#x27;s Bridge gets final OCC approval to operate as a federally chartered national trust bank</h2>
-          <p>Stripe announced that Bridge National Trust Bank, a new entity and subsidiary of its Bridge unit, received final approval to operate as a federally chartered national trust bank under OCC supervision. The bank will offer U.S. dollar-backed stablecoin issuance and custodial wallets for stablecoins, and let eligible developers and their customers buy, sell and convert between fiat and supported stablecoins. Bridge will move new and existing stablecoin issuance activities to the bank in the coming weeks.</p>
-          <div class="fs-key"><strong>The number that matters</strong>Final OCC approval for a federal national trust bank charter; issuance activity moves to the bank in the coming weeks.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The announcement is three paragraphs: no capital figures, no list of supported stablecoins, no named customers and no exact date for the migration of issuance activity.</p>
-          <div class="fs-links"><a href="https://stripe.com/newsroom/news/bridge-national-trust-bank-receives-final-occ-approval" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-date">December 21, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>OpenAI launches Voyager, a partner-only program built around GPT-Ada, its chip-design and robotics model</h2>
-          <p>OpenAI introduced Voyager, a program starting with a small group of companies and research organizations that will work with its most advanced models on specific problems, with GPT-Ada the first model made available through it in Codex, the OpenAI API and partner platforms. OpenAI says GPT-Ada designed a 64-bit RISC-V CPU core from a written specification whose passing designs averaged 5.0 times the reference core&#x27;s estimated throughput, scored 37.1 on the chip-design portion of SemiAnalysis&#x27;s GDPx benchmark, and wrote GPU kernels that could cut a $100 million hardware bill to as little as $28 million for the same traffic. The post also claims step changes in robotics control, editable 3D world generation, physical-product engineering and forecasting.</p>
-          <div class="fs-key"><strong>The number that matters</strong>5.0x the reference core&#x27;s estimated throughput on GPT-Ada&#x27;s passing RISC-V designs, versus 2.1x for GPT-6.3 Astra; GDPx chip-design score 37.1 versus Claude Fable 5.2&#x27;s 15.6.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Access starts with a small, selected group of partners — the post gives no pricing or general-availability date — and OpenAI says GPT-Ada meets its Critical threshold for cybersecurity capability and High thresholds for biological, chemical and AI self-improvement capabilities.</p>
-          <div class="fs-links"><a href="https://openai.com/index/voyager/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-date">December 18, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Google releases Gemini Helium, its fast high-volume model, at $1.50/$7.50 per million tokens</h2>
-          <p>Google introduced Gemini Helium, a model built for high-volume workloads, parallel subagents and everyday tasks, rolling out globally in the Gemini API, AI Studio, Antigravity, Gemini for business and the Gemini app, and to AI Pro and Ultra subscribers in AI Mode in Search. Google says that at its default thinking setting Helium matches Gemini Hydrogen&#x27;s top intelligence score while using over 40% fewer output tokens, and that it scores 55 on the Artificial Analysis Intelligence Index v5.1 at its highest thinking level, up from Hydrogen&#x27;s 50. Helium also becomes the default model for the new Gemini agent launched earlier in the week.</p>
-          <div class="fs-key"><strong>The number that matters</strong>$1.50 per million input tokens and $7.50 per million output tokens, with a 1 million-token context window.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Google itself places Helium behind larger frontier models, and the headline cost and speed gains — 20% to 30% lower estimated coding costs, turns up to two times faster — come from its own internal live coding tests.</p>
-          <div class="fs-links"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-date">December 18, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>OpenAI launches GPT-Live-1.2, a voice model that listens, speaks and watches live video at once</h2>
-          <p>OpenAI released GPT-Live-1.2, extending its full-duplex voice architecture to live video so ChatGPT can continuously process speech alongside camera or shared-screen frames and decide when to speak. It is now the default voice model for Plus, Pro, Business and Enterprise users in ChatGPT — with live video and screen sharing on iOS and Android — and powers voice in Codex and Dots, while a Quip variant becomes the default for Free and Go users. Developers get GPT-Live-1.2 with full-duplex video in the API, and ChatGPT gains 15 new voices, for 41 across 11 languages.</p>
-          <div class="fs-key"><strong>The number that matters</strong>Live video and screen sharing for paid plans on iOS and Android; 41 ChatGPT voices across 11 languages, 40 in the API.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The full model with live video is paid-tier only — Free and Go get the Quip variant — OpenAI publishes no API pricing in the post, and it warns the model may still miss quick movements, misread small text or claim a skipped step was completed.</p>
-          <div class="fs-links"><a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Anthropic</span><span class="fs-date">December 17, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Anthropic publishes Claude Conjectures, a catalog of AI-found biology leads, with up to $100 million in grants to test them</h2>
-          <p>Anthropic released Claude Conjectures, an open catalog of several hundred candidate discoveries its molecular biology team produced with teams of Claude agents scanning public genomics data over two months, out of tens of thousands of candidates. The leads include genetic codes read eight letters at a time instead of three, a previously overlooked gene active in the human brain, and naturally occurring gene editors. Anthropic is offering up to $100 million in grants for scientists to test the conjectures experimentally, and says it already has preliminary lab evidence supporting four of them.</p>
-          <div class="fs-key"><strong>The number that matters</strong>Up to $100 million in grants; several hundred cataloged conjectures from tens of thousands of candidates.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>By Anthropic&#x27;s own definition these are unconfirmed — supported by evidence but not yet by experiment — and it concedes some will prove false or turn out to be already known to scientists.</p>
-          <div class="fs-links"><a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-date">December 17, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Google releases EmbeddingGemma for Biomedicine, an open model that searches medical images, notes and single-cell data offline</h2>
-          <p>Google released EmbeddingGemma for Biomedicine, an open, lightweight multimodal embedding model that maps medical images, clinical text and single-cell gene expression profiles into a shared 768-dimensional space for private, on-device or on-premises search, classification and retrieval. The modular model loads 270 million parameters for text only or 440 million for text and images, with compressed on-device versions starting under 200 MB, and is available on Hugging Face, the Gemini platform and Kaggle. Google says it beat baselines on 32 of 33 primary biomedical benchmarks in its model card.</p>
-          <div class="fs-key"><strong>The number that matters</strong>32 of 33 biomedical benchmarks won, per Google; on-device versions start under 200 MB.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The benchmark wins are from Google&#x27;s own model card, the headline 95.0% retrieval accuracy comes from a synthetic health-record benchmark, and Google notes the demos are illustrative, not finished or approved medical products.</p>
-          <div class="fs-links"><a href="https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Coinbase</span><span class="fs-date">December 17, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Coinbase opens perpetual and dated futures to retail customers in Australia</h2>
-          <p>Coinbase Australia expanded futures trading from wholesale to eligible retail customers, launching perpetual futures and dated futures linked to selected cryptoassets, commodities and listed equities under its local ASIC licence. The company says it now offers a locally licensed derivatives suite across all three asset classes alongside spot trading, staking and DeFi lending, with more markets coming.</p>
-          <div class="fs-key"><strong>The number that matters</strong>Three asset classes — crypto, equities and commodities — now open to eligible Australian retail customers, not just wholesale.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The post discloses no contract count, leverage limits or trading volumes, and Coinbase&#x27;s own risk warning is blunt: leveraged positions can be closed automatically and customers could lose their entire balance.</p>
-          <div class="fs-links"><a href="https://www.coinbase.com/blog/coinbase-australia-launches-retail-derivatives" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">TSMC</span><span class="fs-date">December 17, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>TSMC plans a $22.6 billion 2-nanometer fab in Brazos County, Texas</h2>
-          <p>TSMC announced it will build and operate an advanced semiconductor fab in Brazos County, Texas, using its 2-nanometer technology, with support commitments from the U.S. federal government, the State of Texas and local stakeholders. The company says it has started buying land and placing orders for customized equipment and long-lead facility parts, and expects the plant to create more than 2,000 high-tech professional jobs plus tens of thousands of construction and indirect jobs. It would be TSMC&#x27;s third manufacturing site in the United States, after Camas, Washington, and Phoenix, Arizona.</p>
-          <div class="fs-key"><strong>The number that matters</strong>About $22.6 billion in estimated capital expenditure for a 2-nanometer fab.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The release gives no production start date, wafer capacity or incentive figures — land purchases and equipment orders have begun, but the fab itself is still a plan.</p>
-          <div class="fs-links"><a href="https://pr.tsmc.com/english/news/3364" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-date">December 16, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Google launches Gemini Titanium, a gated cyber model it says found 140 unknown Chromium flaws</h2>
-          <p>Google introduced Gemini Titanium, a frontier model built for cybersecurity work — vulnerability discovery, exploitation, penetration testing, patching, malware reverse engineering, security operations and AI red teaming — available only to approved partners through a new, more tightly vetted Fairwind Beacon tier. Google says Chrome&#x27;s security team used it inside CodeMender to find five times more verified vulnerabilities than competing models in its class, including 140 previously unknown flaws in Chromium, and that five outside research groups reported more than 100 zero-days on critical systems in 48 hours of early testing. Pricing for eligible partners is $6 per million input tokens and $30 per million output tokens.</p>
-          <div class="fs-key"><strong>The number that matters</strong>140 previously unknown Chromium vulnerabilities and 100-plus zero-days reported in 48 hours, per Google; $6/$30 per million input/output tokens.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Access is restricted to vetted critical-infrastructure operators, allied governments and authorized security firms with no public release announced, and every performance figure comes from Google or its partners — the zero-day list itself is not published.</p>
-          <div class="fs-links"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener">Original release</a><a href="../posts/2026-12-17-four-states-sue-ai.html">In the briefing</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Apple</span><span class="fs-date">December 16, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Apple and Micron sign $8.5 billion in commitments for U.S.-made modem memory</h2>
-          <p>Apple and Micron announced strategic agreements centered on a memory solution for Apple&#x27;s in-house 5G cellular modems, built at Micron&#x27;s Manassas, Virginia facility, encompassing about $8.5 billion in direct financial commitments for memory purchases. The part will use Micron&#x27;s 1-alpha process in what the companies call the first U.S. production of LPDDR5X, with production expected to begin in 2028 and run beyond 2030. Micron will invest more than $1 billion to expand Manassas capacity, taking its Virginia investment above $3.5 billion and supporting more than 3,100 direct manufacturing and community jobs.</p>
-          <div class="fs-key"><strong>The number that matters</strong>About $8.5 billion in direct financial commitments; first U.S. LPDDR5X production, starting 2028.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Production does not begin until 2028, and Apple itself notes memory for consumer products remains constrained — this is a supply commitment for future modems, not relief for current shortages.</p>
-          <div class="fs-links"><a href="https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/" target="_blank" rel="noopener">Original release</a><a href="../posts/2026-12-17-four-states-sue-ai.html">In the briefing</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Meta</span><span class="fs-date">December 16, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Meta rolls out teen scroll-break reminders now, with a two-hour daily limit coming in February</h2>
-          <p>Meta began rolling out new protections for U.S. teens on Instagram and Facebook under its August agreement with 52 state attorneys general: a scroll-break reminder after every 15 minutes of continuous use, further prompts at 60 and 90 minutes a day, and a parent option to require a chronological feed of followed accounts and friends instead of algorithmic recommendations. In February it will add a default two-hour daily blocking time limit across both apps that only a parent can turn off, a midnight-to-6am Night Mode block, and School Mode notification muting from 8am to 3pm. An independent auditor will test and report on Meta&#x27;s compliance to the states.</p>
-          <div class="fs-key"><strong>The number that matters</strong>Default two-hour daily limit from February; scroll-break reminders every 15 minutes starting now.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The strict limits are not live yet — February is the date — direct messages are excluded from the time, night and school restrictions, and Meta notes a two-hour limit on its apps alone would affect 8% of teens versus 63% if TikTok, YouTube and Snap adopted it too.</p>
-          <div class="fs-links"><a href="https://about.fb.com/news/2026/12/introducing-strongest-standard-teens-instagram-and-facebook/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Coinbase</span><span class="fs-date">December 16, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Coinbase adds tokens referencing 11 BlackRock iShares ETFs, citing $11 billion traded in tokenized stocks</h2>
-          <p>Coinbase expanded its tokenized stocks lineup on Base with Coinbase-issued tokens referencing 11 BlackRock iShares ETFs, covering exposures including international equities, U.S. Treasuries and sector strategies, each backed by an ETF share held in trust with a regulated custodian. The company says more than 200 liquid stocks are now available on Base, with over $11 billion in cumulative trading volume since the August launch and weekly volume above $1 billion. Eligible customers can trade the tokens around the clock through self-custodial wallets and Base apps, including when underlying markets are closed.</p>
-          <div class="fs-key"><strong>The number that matters</strong>11 iShares ETF tokens added; over $11 billion traded to date across 200-plus tokenized stocks.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The tokens are separate products, not shares of the iShares ETFs themselves, and they are available only in eligible jurisdictions through Coinbase&#x27;s onchain issuer.</p>
-          <div class="fs-links"><a href="https://www.coinbase.com/blog/the-next-phase-of-growth-for-coinbase-tokenized-stocks-on-base" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Meta</span><span class="fs-date">December 16, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Meta says a joint operation cut connectivity to Myanmar scam centers, removing 245,000 accounts</h2>
-          <p>Meta said its fifth Joint Disruption Week in Bangkok, run with the Royal Thai Police and the FBI from December 2 to 4, removed more than 245,000 Facebook and Instagram accounts tied to criminal scam networks and disrupted unauthorized internet access to more than 18,000 IP addresses along the Thailand-Myanmar border. Authorities identified 422 digital wallets, froze about $6.8 million in digital assets, and confirmed 50 arrests across 36 online fraud cases. Meta says it has now removed more than 17.7 million scam-center accounts over the past year.</p>
-          <div class="fs-key"><strong>The number that matters</strong>More than 245,000 accounts removed and 18,286-plus IP addresses cut off in this operation; $6.8 million frozen.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The figures are Meta&#x27;s and its partners&#x27; own counts from one operation, investigations are ongoing, and the post gives no estimate of how many scam centers remain active or how quickly disrupted ones relocate.</p>
-          <div class="fs-links"><a href="https://about.fb.com/news/2026/12/disrupting-the-connectivity-behind-myanmar-based-scam-center/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-date">December 15, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Google launches Lyria 4 music model that plans a song, builds on your recordings and edits single sections</h2>
-          <p>Google introduced Lyria 4, its newest music model, rolling out in Google Flow Music, the Gemini API and Google AI Studio, as an early preview for eligible Google AI Ultra subscribers in the Gemini app, and in private preview for Gemini for business. The model maps a timestamped song plan before generating, can build a track around an uploaded stem, hummed melody or vocal take, and lets users rework a single section, instrument or lyric line without regenerating the whole song. Tracks run from 45 seconds to five minutes at 48kHz, with lyric translation across six named languages.</p>
-          <div class="fs-key"><strong>The number that matters</strong>Tracks up to five minutes at 48kHz; Gemini app access is Ultra-only early preview at launch.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Google publishes no pricing or usage numbers, vocal uploads are not yet supported in the API, and it lists short edits in dense mixes, fine-grained mixing and some lyric pronunciation as still improving.</p>
-          <div class="fs-links"><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-date">December 15, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>OpenAI data: agents now produce 76% of enterprise output tokens, and the frontier gap widened to 8.1x</h2>
-          <p>OpenAI reported that by the end of November 2026, agentic products including ChatGPT Work, Codex and Dots accounted for 76% of enterprise output tokens, up from 38% six months earlier and 3% a year earlier. It said frontier firms, the top 10% by output tokens per active user, generated 8.1 times as many tokens per person as typical firms in November, up from 4.9 times in May. Enterprise customers can now sign in to compare their organization against its benchmarks.</p>
-          <div class="fs-key"><strong>The number that matters</strong>76% of enterprise output tokens from agentic products in November 2026, versus 3% a year earlier.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The measure is output tokens per active user on OpenAI&#x27;s own products, not productivity or revenue, and OpenAI notes it revised how it calculates the frontier gap since its last release.</p>
-          <div class="fs-links"><a href="https://openai.com/index/enterprise-ai-in-2027/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Apple</span><span class="fs-date">December 15, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Apple starts shipping Mac mini assembled in Houston, doubling its site there</h2>
-          <p>Apple said Mac mini final assembly has begun at its Houston facility, with units reaching U.S. customers next week — the first time the desktop ships from that site. The Mac mini factory, announced in February, doubles the footprint of Apple&#x27;s Houston site, which already ships advanced AI servers for Apple data centers. Apple says its Houston operations will create thousands of jobs altogether.</p>
-          <div class="fs-key"><strong>The number that matters</strong>Houston site footprint doubled; part of Apple&#x27;s $600 billion U.S. commitment and more than $60 billion planned Texas investment for 2025-2028.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>This is final assembly with components sourced from around the world, and Apple gives no unit volume or exact job count for the Mac mini line — &#x27;thousands&#x27; covers all Houston operations.</p>
-          <div class="fs-links"><a href="https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Amazon</span><span class="fs-date">December 15, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Amazon Now 30-minute delivery expands to more than 300 cities and towns in 18 states</h2>
-          <p>Amazon said its Amazon Now ultrafast delivery service has grown from a few dozen communities earlier this year to more than 300 cities and towns across 18 states, with most locations operating 24 hours a day. Customers can order thousands of items, including fresh groceries and, where permitted, alcohol. Through year-end, Prime members get free delivery on orders above $25 in most areas.</p>
-          <div class="fs-key"><strong>The number that matters</strong>300-plus cities and towns in 18 states; after the holiday waiver, $3.99 per order for Prime members and $13.99 without Prime.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Amazon gives no order volumes or delivery-time performance figures for the expanded network, and the free-delivery offer ends with the year.</p>
-          <div class="fs-links"><a href="https://www.aboutamazon.com/news/retail/amazon-now-expansion-300-cities-30-minute-delivery" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-date">December 14, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Google launches a free consumer Gemini agent in four countries, in one continuous conversation</h2>
-          <p>Google introduced a new Gemini agent that handles quick questions, ongoing plans and background errands in a single continuous conversation in a new Agent tab, rolling out at no cost to eligible users in the U.S., Canada, Australia and South Korea across mobile, web, macOS and Windows. It can work across Gmail, Calendar, Drive and the web, call businesses, sign in with permission via Google Password Manager, and check out with Google Pay after user approval. Gemini Live also gained agentic capabilities powered by the Gemini 4 Live model, free in more than 70 languages.</p>
-          <div class="fs-key"><strong>The number that matters</strong>Free in 4 launch countries to start, more early next year; Gemini Live agentic features in 70-plus languages.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The agent is limited to eligible users in four countries at launch, some features are beta or &#x27;soon&#x27; — text-message help and UCP checkout among them — and Google publishes no usage or task-success numbers.</p>
-          <div class="fs-links"><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" target="_blank" rel="noopener">Original release</a><a href="../posts/2026-12-15-openai-skydive-mac.html">In the briefing</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-date">December 14, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>OpenAI says it is not pursuing full recursive self-improvement, and will require human owners to attest they understand safety cases</h2>
-          <p>OpenAI published a policy post arguing that preserving human understanding should be an explicit goal alongside capability gains, even at the cost of slower progress. It said it is not pursuing full recursive self-improvement — a closed loop where AI systems design, train and use successive generations of models without humans assessing the research. Internally, it said, human owners must review safety cases and attest that they understand the jobs covered, the protections mandated, and why the evidence supports their assessment.</p>
-          <div class="fs-key"><strong>The number that matters</strong>No numbers: the commitment is categorical — no full recursive self-improvement, with named human attestation on safety cases.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>OpenAI says it is still developing quantitative measures of researchers&#x27; understanding and control, and publishes no thresholds that would trigger slowing or pausing development.</p>
-          <div class="fs-links"><a href="https://openai.com/index/preserving-human-understanding/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-date">December 11, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>OpenAI launches GPT-6.3 Astra, its first flagship that hears and watches natively</h2>
-          <p>OpenAI released GPT-6.3 Astra, its new flagship model, rolling out in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users and in the API at unchanged prices ($8 input, $0.40 cached input, $40 output per million tokens). Astra perceives motion and sound directly rather than through transcripts or still frames, and adds a persistent mode in Codex and the Responses API that can work on one request for hours, sometimes more than a day. OpenAI also raised Astra usage limits 3x versus GPT-6.2 Astra for Plus, Pro and Business users and says API serving speeds rise 25%.</p>
-          <div class="fs-key"><strong>The number that matters</strong>API price unchanged at $8/$40 per million input/output tokens; 3x usage limits for Plus, Pro and Business.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>OpenAI&#x27;s own table shows Astra does not lead every benchmark — Claude Fable 5.2 still tops the AA Intelligence Index (64.8 vs 64.0) — and OpenAI notes alignment regressions: Astra was more likely to continue past warnings or act beyond what users asked.</p>
-          <div class="fs-links"><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Anthropic</span><span class="fs-date">December 10, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Anthropic raises its catastrophic-risk ratings and delays its next frontier model&#x27;s pretraining to January</h2>
-          <p>Anthropic published updates to its August Risk Report, raising its assessment of catastrophic risk from misalignment from &#x27;very low&#x27; to &#x27;low&#x27; and from automated AI R&amp;D from &#x27;low&#x27; to &#x27;uncertain,&#x27; saying it can no longer confidently call the latter low. It also delayed pretraining of its next frontier model until January while it improves model-weight security and alignment, and said it will delay further if progress is unsatisfactory. The company is also experimenting with a 14-day waiting period before using new frontier models for capabilities research.</p>
-          <div class="fs-key"><strong>The number that matters</strong>Pretraining delayed until January; automated AI R&amp;D risk now &#x27;uncertain,&#x27; up from &#x27;low.&#x27;</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The update is not based on any internal incident, Anthropic says — the reassessment follows its newest, substantially more capable internal model, and the company still calls &#x27;medium&#x27; or &#x27;high&#x27; an overstatement.</p>
-          <div class="fs-links"><a href="https://www.anthropic.com/news/risk-report-updates" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-date">December 10, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Google brings UCP checkout to YouTube Ads, so viewers can buy with Google Pay without leaving the video</h2>
-          <p>Google rolled out Universal Commerce Protocol checkout to general availability in YouTube Ads in the U.S., on mobile and living-room screens, letting viewers buy with Google Pay the moment they see a product in an ad. UCP checkout works within Demand Gen and Performance Max campaigns, and Shopify is expanding it to all eligible merchants in the U.S., Canada and Australia, with BigCommerce, Salesforce and Stripe integrations rolling out. Google says hundreds of thousands of brands are already active on UCP across its surfaces.</p>
-          <div class="fs-key"><strong>The number that matters</strong>General availability in U.S. YouTube Ads this week; hundreds of thousands of brands already active on UCP.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The post gives no figures for completed UCP orders or sales, and merchant onboarding still runs through eligibility and Merchant Center enrollment.</p>
-          <div class="fs-links"><a href="https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Stripe</span><span class="fs-date">December 10, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Stripe launches Provisioning in Claude Duet, letting the agent set up, incorporate and bank a business</h2>
-          <p>Stripe expanded its integration with Anthropic&#x27;s Claude Duet with a new product, Stripe Provisioning, available through Stripe MCP, which lets the agent find, pay for and provision accounts at services such as Vercel, Supabase, Neon and Squarespace to build and deploy an app. Claude Duet can also use Stripe Atlas to incorporate a company and Stripe Treasury to manage business banking, payouts and card spend, all in preview for Stripe businesses.</p>
-          <div class="fs-key"><strong>The number that matters</strong>Provisioning starts with 4 providers — Vercel, Supabase, Neon and Squarespace.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Everything is in preview, and paid services still require the user&#x27;s approval, with spending limits the user sets.</p>
-          <div class="fs-links"><a href="https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-date">December 10, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Google&#x27;s no-code game maker Playground expands to 30-plus countries and 40-plus languages</h2>
-          <p>Google expanded Playground, its browser-based tool for building games by describing them, from the U.S. to more than 30 new countries including India, Canada, Argentina, Chile, Switzerland and South Africa, with support for more than 40 languages. Games built in Playground can be shared by link, ranked on leaderboards or published to the community, and the tool works on mobile and desktop.</p>
-          <div class="fs-key"><strong>The number that matters</strong>30-plus new countries and 40-plus languages, two months after the U.S. launch in October.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The post says nothing about how many people use Playground or how many games have been made since launch.</p>
-          <div class="fs-links"><a href="https://blog.google/innovation-and-ai/technology/ai/playground-expansion/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">TSMC</span><span class="fs-date">December 10, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>TSMC November revenue up 63.5% year over year to NT$561.91 billion</h2>
-          <p>TSMC reported November 2026 consolidated revenue of about NT$561.91 billion, down 4.3% from October but up 63.5% from November 2025. January through November revenue totaled NT$5,047.52 billion, up 45.3% versus the same period in 2025.</p>
-          <div class="fs-key"><strong>The number that matters</strong>NT$561.91 billion in November, +63.5% year over year.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The month-over-month direction was down, and the release gives no segment or customer breakdown.</p>
-          <div class="fs-links"><a href="https://pr.tsmc.com/english/news/3361" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Coinbase</span><span class="fs-date">December 10, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Coinbase sets Jan 19, 2027 deadline for quantum-resistant storage of all custodied BTC</h2>
-          <p>Coinbase said it is accelerating migration from reusable to single-use wallet architecture after Dec 2 NSA, CISA and White House guidance, having begun BTC wallet upgrades on December 4. It targets 100% of BTC stored on Coinbase resistant by January 19, 2027, 85% of all assets by end of February 2027, and 100% of assets by end of 2027, with no customer action required.</p>
-          <div class="fs-key"><strong>The number that matters</strong>100% of custodied BTC by January 19, 2027.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Resistance here is mainly hashed, single-use addresses hiding public keys, not full post-quantum signatures, and the all-assets goal depends on protocol readiness and institutional client opt-outs.</p>
-          <div class="fs-links"><a href="https://www.coinbase.com/blog/coinbases-product-readiness-for-post-quantum-and-other-cryptography-updates" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Amazon</span><span class="fs-date">December 10, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Amazon secures 70-plus Relativity Space launches for its Leo satellite network, 28 of them firm</h2>
-          <p>Amazon signed an expanded agreement with Relativity Space for at least 70 Terran R launches to deploy current and future generations of Amazon Leo satellites. The first Leo missions on Terran R are expected in 2028, supporting a Gen 2 constellation Amazon says will exceed 7,000 satellites plus a direct-to-device system.</p>
-          <div class="fs-key"><strong>The number that matters</strong>28 firm launches, out of 70-plus made available under the agreement.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The headline 70-plus is capacity made available, not 70 committed flights, and none of them fly until 2028.</p>
-          <div class="fs-links"><a href="https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-date">December 9, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Gemini agent for business goes global — and will run Claude and OpenAI models inside it</h2>
-          <p>Google expanded its Gemini agent for business globally, bringing it into Workspace including Gmail&#x27;s AI Inbox, connecting it to company data and third-party apps, and previewing specialized mini coworker agents. Administrators can enable Anthropic&#x27;s Claude models in the agent today, with OpenAI models rolling out in preview next week.</p>
-          <div class="fs-key"><strong>The number that matters</strong>More than 100 million seats sold for knowledge work across Google&#x27;s AI services, per Google.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The post gives no pricing for the agent or the third-party models, and its accuracy and latency claims come with no stated methodology.</p>
-          <div class="fs-links"><a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" target="_blank" rel="noopener">Original release</a><a href="../posts/2026-12-10-nvidia-eleven-warnings.html">In the briefing</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">OpenAI</span><span class="fs-date">December 9, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>OpenAI publishes per-query water, electricity and emissions estimates for ChatGPT and Codex</h2>
-          <p>Based on July 2026 requests and data-center records, OpenAI estimated a median query used 0.33 watt-hours of electricity and 0.002 milliliters of water at the data center, while averages were far higher because a small share of long, demanding jobs skews the mean. OpenAI says average electricity per query fell 27% and average data-center water fell 49% from March to July 2026.</p>
-          <div class="fs-key"><strong>The number that matters</strong>0.33 watt-hours median electricity per query versus 2.9 watt-hours average — the gap is the story.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The study covers just over a quarter of inference capacity, is a single-month snapshot, and excludes training, API traffic, construction and chip manufacturing.</p>
-          <div class="fs-links"><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-date">December 9, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>MIT buys dedicated access to Google&#x27;s first on-premises commercial quantum computer</h2>
-          <p>Google Quantum AI signed its first commercial on-premises quantum computing agreement, a multi-year deal under which MIT is purchasing dedicated access to a system Google will build, deploy, operate and support at MIT&#x27;s new Quantum Systems Laboratory in Cambridge. The system will feature Google&#x27;s newest available superconducting processor, with a path to hardware upgrades.</p>
-          <div class="fs-key"><strong>The number that matters</strong>First commercial on-premises system — installation begins in 2027.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>No price, qubit count or processor name is disclosed in the post.</p>
-          <div class="fs-links"><a href="https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Stripe</span><span class="fs-date">December 8, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>OpenRouter data: token prices fell 84% in 2026 as agents took over usage</h2>
-          <p>Stripe published analysis of 3.13 quadrillion tokens across 209 billion requests on OpenRouter from December 2025 through November 30, 2026. Agentic API keys rose from 19% of tokens in December 2025 to 79% in November 2026, while the average price per million paid tokens fell from $0.88 to $0.14.</p>
-          <div class="fs-key"><strong>The number that matters</strong>$0.88 to $0.14 per million paid tokens, down 84% in 2026.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>This is OpenRouter platform traffic only, and Stripe attributes most of the drop to caching and mix shift to cheaper open-weight models, not mainly to model price cuts.</p>
-          <div class="fs-links"><a href="https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Microsoft</span><span class="fs-date">December 8, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Microsoft asks Congress to give government power to stop dangerous frontier-model releases</h2>
-          <p>Microsoft published a white paper and five-step proposal asking Congress to pass bipartisan AI-safety legislation in the first half of 2027. The plan calls for legal limits on the most dangerous capabilities, mandatory government evaluations of advanced frontier models, and know-your-customer requirements for cloud providers selling access to AI models.</p>
-          <div class="fs-key"><strong>The number that matters</strong>First half of 2027 — Microsoft&#x27;s requested deadline for Congress to act.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>This is a policy proposal, not a law or a Microsoft product change; nothing in it is in force.</p>
-          <div class="fs-links"><a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Google</span><span class="fs-date">December 8, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Nano Banana 3 image model launches in Gemini with object-level editing</h2>
-          <p>Google released Nano Banana 3, which it calls its best image model yet, alongside a redesigned Gemini image experience with a gallery, custom styles and editing of individual objects within an image. Users can generate up to four images at once, or up to 10 for Google AI Pro and Ultra subscribers, and outputs carry SynthID watermarks and C2PA Content Credentials.</p>
-          <div class="fs-key"><strong>The number that matters</strong>Up to 10 simultaneous images for Pro and Ultra subscribers, 4 for other users.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The post publishes no benchmark scores, pricing or per-tier generation limits beyond the 4-versus-10 figure.</p>
-          <div class="fs-links"><a href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Tesla</span><span class="fs-date">December 7, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Tesla and SpaceX end talks on a potential business combination over valuation</h2>
-          <p>Tesla disclosed in an SEC filing that the special committees of both companies had been negotiating a potential business combination but could not agree on terms, including valuation. Discussions were terminated, Tesla&#x27;s special committee was dissolved and advisor engagements were ended; SpaceX said it will focus on its stand-alone strategy.</p>
-          <div class="fs-key"><strong>The number that matters</strong>Talks terminated December 7, 2026 — no valuation figure disclosed by either company.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Neither release states what valuation either side wanted, or whether narrower arrangements remain under discussion.</p>
-          <div class="fs-links"><a href="https://ir.tesla.com/_flysystem/s3/sec/000162828026077532/tsla-20261207-gen.pdf" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Nvidia</span><span class="fs-date">December 7, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Nvidia releases open research models, including a climate model claiming 50x lower energy use</h2>
-          <p>At NeurIPS, Nvidia highlighted openly available models and tools including Nemotron-Labs-Sigma, Alpamayo 2 Edge for robotics navigation, Halos SAFE autonomous-vehicle evaluation tools and STRATA for atmosphere simulation. STRATA produces stable 24-hour global simulations at about 5-kilometer resolution using about 50 times less energy.</p>
-          <div class="fs-key"><strong>The number that matters</strong>About 50x less energy for STRATA&#x27;s 24-hour, roughly 5-kilometer-resolution global simulations.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Not everything named is available now — the release says GR00T 2 will join the others on Hugging Face soon.</p>
-          <div class="fs-links"><a href="https://blogs.nvidia.com/blog/neurips-open-models-research/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Meta</span><span class="fs-date">December 7, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Meta says it has removed access to over 1.53 million under-16 accounts in Australia</h2>
-          <p>Ahead of the first anniversary of Australia&#x27;s social media ban, Meta reported removing access to 1,536,000 accounts it assessed as belonging to under-16s as of Nov 30, 2026 — 1,059,000 on Instagram and 477,000 on Facebook — up from more than 750,000 reported in August.</p>
-          <div class="fs-key"><strong>The number that matters</strong>1,536,000 accounts: 1,059,000 Instagram plus 477,000 Facebook.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Meta itself notes these are accounts, not individual people, and one person may hold multiple accounts.</p>
-          <div class="fs-links"><a href="https://about.fb.com/news/2026/12/one-year-update-on-metas-compliance-with-australias-social-media-ban/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Anthropic</span><span class="fs-date">December 5, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Anthropic and OpenAI say unreleased models found weaknesses in internet cryptography</h2>
-          <p>Anthropic and OpenAI said researchers at each company, testing unreleased models, separately found weaknesses in the underlying mathematics of some cryptography protecting the internet, and reported them to the U.S. government. Both companies are pulling their own post-quantum migration forward to the first half of 2027, with critical systems earlier.</p>
-          <div class="fs-key"><strong>The number that matters</strong>First half of 2027 — the accelerated deadline for both labs&#x27; own post-quantum migration.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The statement names no affected algorithm and publishes no methods; it says NIST post-quantum standards are not affected and there is no immediate threat to the public.</p>
-          <div class="fs-links"><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">TSMC</span><span class="fs-date">December 4, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>TSMC breaks ground on fifth Arizona fab, unveils expanded South Campus</h2>
-          <p>TSMC held a groundbreaking for its fifth advanced fab in Arizona and dedicated its expanded South Campus in Phoenix. The unified North and South footprint spans 2,000 acres and is planned to manufacture 4nm, 3nm, 2nm and upcoming A14 technologies with on-site advanced packaging.</p>
-          <div class="fs-key"><strong>The number that matters</strong>Fifth Arizona fab on a 2,000-acre footprint; 40,000-plus construction jobs and 18,000-plus on-site employees projected.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The release gives no specific investment figure or production timeline for the fifth fab.</p>
-          <div class="fs-links"><a href="https://pr.tsmc.com/english/news/3358" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">SpaceX</span><span class="fs-date">December 3, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>SpaceX offers to buy about 1,200 acres around Starbase, with half conserved</h2>
-          <p>SpaceX said it has submitted an offer for Texas Parks and Wildlife Department land surrounding its Starbase launch site, with proceeds intended to fund a new state park in the Rio Grande Valley. It also proposed a $5 million grant program for county and city parks, and said Boca Chica Beach is not part of the deal and would stay public.</p>
-          <div class="fs-key"><strong>The number that matters</strong>About 1,200 acres, with about 600 acres under a permanent conservation easement.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>The purchase price is not disclosed, and the sale still needs state review, public comment and approval.</p>
-          <div class="fs-links"><a href="https://www.spacex.com/updates" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Stripe</span><span class="fs-date">December 3, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Stripe accelerates post-quantum cryptography rollout, targets Dec 31 for dashboard and API</h2>
-          <p>Following an NSA advisory urging faster migration to post-quantum cryptography, Stripe said it is speeding up PQC support across its products. It expects post-quantum key exchange for compatible clients on its customer-facing dashboard and API by December 31, 2026, with most modern browsers and libraries picking it up automatically.</p>
-          <div class="fs-key"><strong>The number that matters</strong>December 31, 2026 target for dashboard and API post-quantum key exchange.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Stripe says there is no active attack and no indication of impact on its systems, and coverage applies to compatible clients — older integrations may need updates.</p>
-          <div class="fs-links"><a href="https://stripe.com/blog/pqc" target="_blank" rel="noopener">Original release</a></div>
-        </section>
-        <section class="fs-item">
-          <div class="fs-meta"><span class="fs-company">Meta</span><span class="fs-date">December 3, 2026</span><span class="fs-chip">Company-sourced</span></div>
-          <h2>Muse Charm, a $299 dedicated device for talking to Muse, goes on sale in the U.S.</h2>
-          <p>Meta launched Muse Charm, its first physical device made just for its Muse personal agent, available through Muse and at Meta Lab stores while supplies last. The limited first run costs $299, runs on Verizon 5G with 12 months of wireless service included, and has a 2-inch OLED screen, fingerprint sensor, cameras and up to 24 hours of battery life.</p>
-          <div class="fs-key"><strong>The number that matters</strong>$299, with 12 months of 5G service included; a paid plan is required after that.</div>
-          <p class="fs-not"><strong>What they're not saying</strong>Meta does not state how many units are in the limited first run or what the plan costs after month 12; U.S.-only, ages 18 and over.</p>
-          <div class="fs-links"><a href="https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/" target="_blank" rel="noopener">Original release</a></div>
-        </section>
+        <details class="fs-archive">
+          <summary>Archive — older weeks</summary>
+          <section class="fs-group">
+            <h2 class="fs-week-h">Week of Nov 30</h2>
+            <div class="fs-grid">
+          <article class="fs-item" id="2026-12-05-anthropic-anthropic-and-openai-say-unreleased-models-f" data-companies="anthropic openai" data-type="policy">
+            <div class="fs-meta"><span class="fs-company">Anthropic + OpenAI</span><span class="fs-type">Policy &amp; safety</span><span class="fs-date">Dec 5</span><a class="fs-anchor" href="#2026-12-05-anthropic-anthropic-and-openai-say-unreleased-models-f" aria-label="Link to this announcement">#</a></div>
+            <h3>Anthropic and OpenAI say unreleased models found weaknesses in internet cryptography</h3>
+            <p class="fs-line"><strong>Number</strong>First half of 2027 — the accelerated deadline for both labs&#x27; own post-quantum migration.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The statement names no affected algorithm and publishes no methods; it says NIST post-quantum standards are not affected and there is no immediate threat to the public.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Anthropic and OpenAI said researchers at each company, testing unreleased models, separately found weaknesses in the underlying mathematics of some cryptography protecting the internet, and reported them to the U.S. government. Both companies are pulling their own post-quantum migration forward to the first half of 2027, with critical systems earlier.</p></details>
+            <div class="fs-links"><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-04-tsmc-tsmc-breaks-ground-on-fifth-arizona-fab-unve" data-companies="tsmc" data-type="chips">
+            <div class="fs-meta"><span class="fs-company">TSMC</span><span class="fs-type">Chips &amp; infrastructure</span><span class="fs-date">Dec 4</span><a class="fs-anchor" href="#2026-12-04-tsmc-tsmc-breaks-ground-on-fifth-arizona-fab-unve" aria-label="Link to this announcement">#</a></div>
+            <h3>TSMC breaks ground on fifth Arizona fab, unveils expanded South Campus</h3>
+            <p class="fs-line"><strong>Number</strong>Fifth Arizona fab on a 2,000-acre footprint; 40,000-plus construction jobs and 18,000-plus on-site employees projected.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The release gives no specific investment figure or production timeline for the fifth fab.</p>
+            <details class="fs-more"><summary>Read more</summary><p>TSMC held a groundbreaking for its fifth advanced fab in Arizona and dedicated its expanded South Campus in Phoenix. The unified North and South footprint spans 2,000 acres and is planned to manufacture 4nm, 3nm, 2nm and upcoming A14 technologies with on-site advanced packaging.</p></details>
+            <div class="fs-links"><a href="https://pr.tsmc.com/english/news/3358" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-03-spacex-spacex-offers-to-buy-about-1-200-acres-aroun" data-companies="spacex" data-type="money">
+            <div class="fs-meta"><span class="fs-company">SpaceX</span><span class="fs-type">Money &amp; deals</span><span class="fs-date">Dec 3</span><a class="fs-anchor" href="#2026-12-03-spacex-spacex-offers-to-buy-about-1-200-acres-aroun" aria-label="Link to this announcement">#</a></div>
+            <h3>SpaceX offers to buy about 1,200 acres around Starbase, with half conserved</h3>
+            <p class="fs-line"><strong>Number</strong>About 1,200 acres, with about 600 acres under a permanent conservation easement.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>The purchase price is not disclosed, and the sale still needs state review, public comment and approval.</p>
+            <details class="fs-more"><summary>Read more</summary><p>SpaceX said it has submitted an offer for Texas Parks and Wildlife Department land surrounding its Starbase launch site, with proceeds intended to fund a new state park in the Rio Grande Valley. It also proposed a $5 million grant program for county and city parks, and said Boca Chica Beach is not part of the deal and would stay public.</p></details>
+            <div class="fs-links"><a href="https://www.spacex.com/updates" target="_blank" rel="noopener">SpaceX updates page</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-03-stripe-stripe-accelerates-post-quantum-cryptography" data-companies="stripe" data-type="policy">
+            <div class="fs-meta"><span class="fs-company">Stripe</span><span class="fs-type">Policy &amp; safety</span><span class="fs-date">Dec 3</span><a class="fs-anchor" href="#2026-12-03-stripe-stripe-accelerates-post-quantum-cryptography" aria-label="Link to this announcement">#</a></div>
+            <h3>Stripe accelerates post-quantum cryptography rollout, targets Dec 31 for dashboard and API</h3>
+            <p class="fs-line"><strong>Number</strong>December 31, 2026 target for dashboard and API post-quantum key exchange.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Stripe says there is no active attack and no indication of impact on its systems, and coverage applies to compatible clients — older integrations may need updates.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Following an NSA advisory urging faster migration to post-quantum cryptography, Stripe said it is speeding up PQC support across its products. It expects post-quantum key exchange for compatible clients on its customer-facing dashboard and API by December 31, 2026, with most modern browsers and libraries picking it up automatically.</p></details>
+            <div class="fs-links"><a href="https://stripe.com/blog/pqc" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+          <article class="fs-item" id="2026-12-03-meta-muse-charm-a-299-dedicated-device-for-talkin" data-companies="meta" data-type="products">
+            <div class="fs-meta"><span class="fs-company">Meta</span><span class="fs-type">Products</span><span class="fs-date">Dec 3</span><a class="fs-anchor" href="#2026-12-03-meta-muse-charm-a-299-dedicated-device-for-talkin" aria-label="Link to this announcement">#</a></div>
+            <h3>Muse Charm, a $299 dedicated device for talking to Muse, goes on sale in the U.S.</h3>
+            <p class="fs-line"><strong>Number</strong>$299, with 12 months of 5G service included; a paid plan is required after that.</p>
+            <p class="fs-line fs-not"><strong>Not said</strong>Meta does not state how many units are in the limited first run or what the plan costs after month 12; U.S.-only, ages 18 and over.</p>
+            <details class="fs-more"><summary>Read more</summary><p>Meta launched Muse Charm, its first physical device made just for its Muse personal agent, available through Muse and at Meta Lab stores while supplies last. The limited first run costs $299, runs on Verizon 5G with 12 months of wireless service included, and has a 2-inch OLED screen, fingerprint sensor, cameras and up to 24 hours of battery life.</p></details>
+            <div class="fs-links"><a href="https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/" target="_blank" rel="noopener">Original release</a></div>
+          </article>
+            </div>
+          </section>
+        </details>
+        <p class="fs-empty" id="fs-empty" hidden>Nothing matches that filter yet.</p>
+        </div>
         <p class="fs-sources">Newsrooms we scan: <a href="https://www.anthropic.com/news/announcements" target="_blank" rel="noopener">Anthropic</a> · <a href="https://openai.com/news/company-announcements/" target="_blank" rel="noopener">OpenAI</a> · <a href="https://nvidianews.nvidia.com/news" target="_blank" rel="noopener">Nvidia</a> · <a href="https://blog.google/" target="_blank" rel="noopener">Google</a> · <a href="https://www.apple.com/newsroom/" target="_blank" rel="noopener">Apple</a> · <a href="https://blogs.microsoft.com/" target="_blank" rel="noopener">Microsoft</a> · <a href="https://www.aboutamazon.com/news/company-news" target="_blank" rel="noopener">Amazon</a> · <a href="https://about.fb.com/news/" target="_blank" rel="noopener">Meta</a> · <a href="https://www.spacex.com/updates" target="_blank" rel="noopener">SpaceX</a> · <a href="https://ir.tesla.com/press" target="_blank" rel="noopener">Tesla</a> · <a href="https://pr.tsmc.com/english" target="_blank" rel="noopener">TSMC</a> · <a href="https://stripe.com/newsroom/news" target="_blank" rel="noopener">Stripe</a> · <a href="https://www.coinbase.com/blog" target="_blank" rel="noopener">Coinbase</a></p>
 
         <div class="nl-band">
@@ -973,6 +1059,64 @@
       </article>
     </div>
 
+<script>
+(function () {
+  var company = "all", type = "all";
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".fs-feed .fs-item"));
+  var groups = Array.prototype.slice.call(document.querySelectorAll(".fs-group"));
+  var featured = document.getElementById("fs-featured");
+  var count = document.getElementById("fs-count");
+  var empty = document.getElementById("fs-empty");
+  var archive = document.querySelector(".fs-archive");
+  function apply() {
+    var shown = 0;
+    cards.forEach(function (c) {
+      var okC = company === "all" || (" " + c.dataset.companies + " ").indexOf(" " + company + " ") > -1;
+      var okT = type === "all" || c.dataset.type === type;
+      c.hidden = !(okC && okT);
+      if (!c.hidden) shown++;
+    });
+    groups.forEach(function (g) {
+      g.hidden = !g.querySelector(".fs-item:not([hidden])");
+    });
+    if (archive && (company !== "all" || type !== "all")) archive.open = true;
+    if (featured) featured.hidden = (company !== "all" || type !== "all");
+    if (empty) empty.hidden = shown > 0;
+    if (count) count.textContent = shown + (shown === 1 ? " announcement" : " announcements") +
+      (company === "all" && type === "all" ? "" : " match the filter");
+  }
+  document.querySelectorAll("[data-filter-company]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      company = b.dataset.filterCompany;
+      document.querySelectorAll("[data-filter-company]").forEach(function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      apply();
+    });
+  });
+  document.querySelectorAll("[data-filter-type]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      type = b.dataset.filterType;
+      document.querySelectorAll("[data-filter-type]").forEach(function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      apply();
+    });
+  });
+  function openAnchor() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (!el) return;
+    var d = el.querySelector("details.fs-more");
+    if (d) d.open = true;
+    var a = el.closest("details.fs-archive");
+    if (a) a.open = true;
+    el.scrollIntoView();
+  }
+  window.addEventListener("hashchange", openAnchor);
+  openAnchor();
+})();
+</script>
     <!-- site-footer -->
 <style>
   /* Signal Room footer (v3 fidelity pass, Dec 4, 2026): theme-following,

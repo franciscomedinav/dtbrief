@@ -1,5 +1,5 @@
 {
-  "note": "From the Source pilot (Pepe, Dec 10, 2026; judgment Dec 24). Sources: 13 official newsrooms. Entries newest first; materiality filter in the dtbrief-from-the-source-refresh cron body. Entry schema: date, company, headline, summary, key_number, not_saying, source_url, briefing_url (nullable, site-relative).",
+  "note": "From the Source pilot (Pepe, Dec 10, 2026; judgment Dec 24). Sources: 13 official newsrooms. Entries newest first; materiality filter in the dtbrief-from-the-source-refresh cron body. Entry schema: date, company, headline, summary, key_number, not_saying, source_url, briefing_url (nullable, site-relative); optional type (models|products|chips|money|policy), companies[] for joint announcements, featured:true for This week's three. Builder classifies type when absent.",
   "sources": [
     {
       "company": "Anthropic",
@@ -63,7 +63,9 @@
       "key_number": "80 mph cap on about 3,500 Air Force-contracted lines, lifted in government-controlled Ukraine but kept in Russian-controlled areas; more than 350,000 whitelisted terminals.",
       "not_saying": "SpaceX does not say when exactly it lifted the cap, and its statement frames the drone use purely as a contract violation — it gives no account of any operational impact on Ukrainian forces while the limit was in place.",
       "source_url": "https://www.spacex.com/updates",
-      "briefing_url": "posts/2026-12-24-us-china-trade-truce-extended.html"
+      "briefing_url": "posts/2026-12-24-us-china-trade-truce-extended.html",
+      "type": "policy",
+      "featured": true
     },
     {
       "date": "2026-12-22",
@@ -73,7 +75,8 @@
       "key_number": "Nearly 3x fewer successful prompt injections in Gray Swan testing; nearly 99% of live internal actions pass uninterrupted.",
       "not_saying": "Google calls this an early assessment of one layer in a broader defense stack — no single safeguard stops every attack, it says — and the external rollout is only initial, starting with key actions like running commands and accessing web links.",
       "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "policy"
     },
     {
       "date": "2026-12-21",
@@ -83,7 +86,8 @@
       "key_number": "Two playable games in two weeks; a mapped CRITTERZ mission became playable in one hour, and an asset OpenAI says might take an artist a week was created and animated in four hours.",
       "not_saying": "Both games are research previews and OpenAI warns performance may vary; GPT-Ada is available only to selected Voyager partners, with studios asked to register interest and no public access, pricing or release date — and no independent studio has yet shipped a commercial game built with it.",
       "source_url": "https://openai.com/index/next-generation-game-development/",
-      "briefing_url": "posts/2026-12-22-house-chip-export-controls.html"
+      "briefing_url": "posts/2026-12-22-house-chip-export-controls.html",
+      "type": "models"
     },
     {
       "date": "2026-12-21",
@@ -93,7 +97,9 @@
       "key_number": "Opus 5.6 at $4/$20 per million input/output tokens and Sonnet 5.6 at $2/$10, unchanged; AA Intelligence Index 65 for Opus 5.6 versus 61 for GPT-6.3 Astra.",
       "not_saying": "Anthropic says the safeguards are deliberately conservative at launch and will block some legitimate work — it held back Opus 5.6's general release to strengthen them, and says the model without safeguards meets its CB-2 threshold for chemical and biological weapon expertise.",
       "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "briefing_url": "posts/2026-12-22-house-chip-export-controls.html"
+      "briefing_url": "posts/2026-12-22-house-chip-export-controls.html",
+      "type": "models",
+      "featured": true
     },
     {
       "date": "2026-12-21",
@@ -103,7 +109,8 @@
       "key_number": "No numbers: Meta publishes no user counts, pricing or WhatsApp date — the launch is agent-to-agent coordination plus shared spaces, everywhere Muse is available.",
       "not_saying": "The post gives no rollout schedule beyond 'will be available everywhere Muse is,' no date for WhatsApp, and no detail on how often the agents check with users before sharing — only that they do so by default beyond what each connection allows.",
       "source_url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "products"
     },
     {
       "date": "2026-12-21",
@@ -113,7 +120,8 @@
       "key_number": "Final OCC approval for a federal national trust bank charter; issuance activity moves to the bank in the coming weeks.",
       "not_saying": "The announcement is three paragraphs: no capital figures, no list of supported stablecoins, no named customers and no exact date for the migration of issuance activity.",
       "source_url": "https://stripe.com/newsroom/news/bridge-national-trust-bank-receives-final-occ-approval",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "money"
     },
     {
       "date": "2026-12-21",
@@ -123,7 +131,9 @@
       "key_number": "5.0x the reference core's estimated throughput on GPT-Ada's passing RISC-V designs, versus 2.1x for GPT-6.3 Astra; GDPx chip-design score 37.1 versus Claude Fable 5.2's 15.6.",
       "not_saying": "Access starts with a small, selected group of partners — the post gives no pricing or general-availability date — and OpenAI says GPT-Ada meets its Critical threshold for cybersecurity capability and High thresholds for biological, chemical and AI self-improvement capabilities.",
       "source_url": "https://openai.com/index/voyager/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "models",
+      "featured": true
     },
     {
       "date": "2026-12-18",
@@ -133,7 +143,8 @@
       "key_number": "$1.50 per million input tokens and $7.50 per million output tokens, with a 1 million-token context window.",
       "not_saying": "Google itself places Helium behind larger frontier models, and the headline cost and speed gains — 20% to 30% lower estimated coding costs, turns up to two times faster — come from its own internal live coding tests.",
       "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "models"
     },
     {
       "date": "2026-12-18",
@@ -143,7 +154,8 @@
       "key_number": "Live video and screen sharing for paid plans on iOS and Android; 41 ChatGPT voices across 11 languages, 40 in the API.",
       "not_saying": "The full model with live video is paid-tier only — Free and Go get the Quip variant — OpenAI publishes no API pricing in the post, and it warns the model may still miss quick movements, misread small text or claim a skipped step was completed.",
       "source_url": "https://openai.com/index/introducing-gpt-live-1-2/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "models"
     },
     {
       "date": "2026-12-17",
@@ -153,7 +165,8 @@
       "key_number": "Up to $100 million in grants; several hundred cataloged conjectures from tens of thousands of candidates.",
       "not_saying": "By Anthropic's own definition these are unconfirmed — supported by evidence but not yet by experiment — and it concedes some will prove false or turn out to be already known to scientists.",
       "source_url": "https://www.anthropic.com/conjectures",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "money"
     },
     {
       "date": "2026-12-17",
@@ -163,7 +176,8 @@
       "key_number": "32 of 33 biomedical benchmarks won, per Google; on-device versions start under 200 MB.",
       "not_saying": "The benchmark wins are from Google's own model card, the headline 95.0% retrieval accuracy comes from a synthetic health-record benchmark, and Google notes the demos are illustrative, not finished or approved medical products.",
       "source_url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "models"
     },
     {
       "date": "2026-12-17",
@@ -173,7 +187,8 @@
       "key_number": "Three asset classes — crypto, equities and commodities — now open to eligible Australian retail customers, not just wholesale.",
       "not_saying": "The post discloses no contract count, leverage limits or trading volumes, and Coinbase's own risk warning is blunt: leveraged positions can be closed automatically and customers could lose their entire balance.",
       "source_url": "https://www.coinbase.com/blog/coinbase-australia-launches-retail-derivatives",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "money"
     },
     {
       "date": "2026-12-17",
@@ -183,7 +198,8 @@
       "key_number": "About $22.6 billion in estimated capital expenditure for a 2-nanometer fab.",
       "not_saying": "The release gives no production start date, wafer capacity or incentive figures — land purchases and equipment orders have begun, but the fab itself is still a plan.",
       "source_url": "https://pr.tsmc.com/english/news/3364",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "chips"
     },
     {
       "date": "2026-12-16",
@@ -193,7 +209,8 @@
       "key_number": "140 previously unknown Chromium vulnerabilities and 100-plus zero-days reported in 48 hours, per Google; $6/$30 per million input/output tokens.",
       "not_saying": "Access is restricted to vetted critical-infrastructure operators, allied governments and authorized security firms with no public release announced, and every performance figure comes from Google or its partners — the zero-day list itself is not published.",
       "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-      "briefing_url": "posts/2026-12-17-four-states-sue-ai.html"
+      "briefing_url": "posts/2026-12-17-four-states-sue-ai.html",
+      "type": "models"
     },
     {
       "date": "2026-12-16",
@@ -203,7 +220,8 @@
       "key_number": "About $8.5 billion in direct financial commitments; first U.S. LPDDR5X production, starting 2028.",
       "not_saying": "Production does not begin until 2028, and Apple itself notes memory for consumer products remains constrained — this is a supply commitment for future modems, not relief for current shortages.",
       "source_url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/",
-      "briefing_url": "posts/2026-12-17-four-states-sue-ai.html"
+      "briefing_url": "posts/2026-12-17-four-states-sue-ai.html",
+      "type": "chips"
     },
     {
       "date": "2026-12-16",
@@ -213,7 +231,8 @@
       "key_number": "Default two-hour daily limit from February; scroll-break reminders every 15 minutes starting now.",
       "not_saying": "The strict limits are not live yet — February is the date — direct messages are excluded from the time, night and school restrictions, and Meta notes a two-hour limit on its apps alone would affect 8% of teens versus 63% if TikTok, YouTube and Snap adopted it too.",
       "source_url": "https://about.fb.com/news/2026/12/introducing-strongest-standard-teens-instagram-and-facebook/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "policy"
     },
     {
       "date": "2026-12-16",
@@ -223,7 +242,8 @@
       "key_number": "11 iShares ETF tokens added; over $11 billion traded to date across 200-plus tokenized stocks.",
       "not_saying": "The tokens are separate products, not shares of the iShares ETFs themselves, and they are available only in eligible jurisdictions through Coinbase's onchain issuer.",
       "source_url": "https://www.coinbase.com/blog/the-next-phase-of-growth-for-coinbase-tokenized-stocks-on-base",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "money"
     },
     {
       "date": "2026-12-16",
@@ -233,7 +253,8 @@
       "key_number": "More than 245,000 accounts removed and 18,286-plus IP addresses cut off in this operation; $6.8 million frozen.",
       "not_saying": "The figures are Meta's and its partners' own counts from one operation, investigations are ongoing, and the post gives no estimate of how many scam centers remain active or how quickly disrupted ones relocate.",
       "source_url": "https://about.fb.com/news/2026/12/disrupting-the-connectivity-behind-myanmar-based-scam-center/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "policy"
     },
     {
       "date": "2026-12-15",
@@ -243,7 +264,8 @@
       "key_number": "Tracks up to five minutes at 48kHz; Gemini app access is Ultra-only early preview at launch.",
       "not_saying": "Google publishes no pricing or usage numbers, vocal uploads are not yet supported in the API, and it lists short edits in dense mixes, fine-grained mixing and some lyric pronunciation as still improving.",
       "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "models"
     },
     {
       "date": "2026-12-15",
@@ -253,7 +275,8 @@
       "key_number": "76% of enterprise output tokens from agentic products in November 2026, versus 3% a year earlier.",
       "not_saying": "The measure is output tokens per active user on OpenAI's own products, not productivity or revenue, and OpenAI notes it revised how it calculates the frontier gap since its last release.",
       "source_url": "https://openai.com/index/enterprise-ai-in-2027/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "money"
     },
     {
       "date": "2026-12-15",
@@ -263,7 +286,8 @@
       "key_number": "Houston site footprint doubled; part of Apple's $600 billion U.S. commitment and more than $60 billion planned Texas investment for 2025-2028.",
       "not_saying": "This is final assembly with components sourced from around the world, and Apple gives no unit volume or exact job count for the Mac mini line — 'thousands' covers all Houston operations.",
       "source_url": "https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "products"
     },
     {
       "date": "2026-12-15",
@@ -273,7 +297,8 @@
       "key_number": "300-plus cities and towns in 18 states; after the holiday waiver, $3.99 per order for Prime members and $13.99 without Prime.",
       "not_saying": "Amazon gives no order volumes or delivery-time performance figures for the expanded network, and the free-delivery offer ends with the year.",
       "source_url": "https://www.aboutamazon.com/news/retail/amazon-now-expansion-300-cities-30-minute-delivery",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "products"
     },
     {
       "date": "2026-12-14",
@@ -283,7 +308,8 @@
       "key_number": "Free in 4 launch countries to start, more early next year; Gemini Live agentic features in 70-plus languages.",
       "not_saying": "The agent is limited to eligible users in four countries at launch, some features are beta or 'soon' — text-message help and UCP checkout among them — and Google publishes no usage or task-success numbers.",
       "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
-      "briefing_url": "posts/2026-12-15-openai-skydive-mac.html"
+      "briefing_url": "posts/2026-12-15-openai-skydive-mac.html",
+      "type": "products"
     },
     {
       "date": "2026-12-14",
@@ -293,7 +319,8 @@
       "key_number": "No numbers: the commitment is categorical — no full recursive self-improvement, with named human attestation on safety cases.",
       "not_saying": "OpenAI says it is still developing quantitative measures of researchers' understanding and control, and publishes no thresholds that would trigger slowing or pausing development.",
       "source_url": "https://openai.com/index/preserving-human-understanding/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "policy"
     },
     {
       "date": "2026-12-11",
@@ -303,7 +330,8 @@
       "key_number": "API price unchanged at $8/$40 per million input/output tokens; 3x usage limits for Plus, Pro and Business.",
       "not_saying": "OpenAI's own table shows Astra does not lead every benchmark — Claude Fable 5.2 still tops the AA Intelligence Index (64.8 vs 64.0) — and OpenAI notes alignment regressions: Astra was more likely to continue past warnings or act beyond what users asked.",
       "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "models"
     },
     {
       "date": "2026-12-10",
@@ -313,7 +341,8 @@
       "key_number": "Pretraining delayed until January; automated AI R&D risk now 'uncertain,' up from 'low.'",
       "not_saying": "The update is not based on any internal incident, Anthropic says — the reassessment follows its newest, substantially more capable internal model, and the company still calls 'medium' or 'high' an overstatement.",
       "source_url": "https://www.anthropic.com/news/risk-report-updates",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "policy"
     },
     {
       "date": "2026-12-10",
@@ -323,7 +352,8 @@
       "key_number": "General availability in U.S. YouTube Ads this week; hundreds of thousands of brands already active on UCP.",
       "not_saying": "The post gives no figures for completed UCP orders or sales, and merchant onboarding still runs through eligibility and Merchant Center enrollment.",
       "source_url": "https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "products"
     },
     {
       "date": "2026-12-10",
@@ -333,7 +363,8 @@
       "key_number": "Provisioning starts with 4 providers — Vercel, Supabase, Neon and Squarespace.",
       "not_saying": "Everything is in preview, and paid services still require the user's approval, with spending limits the user sets.",
       "source_url": "https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "products"
     },
     {
       "date": "2026-12-10",
@@ -343,7 +374,8 @@
       "key_number": "30-plus new countries and 40-plus languages, two months after the U.S. launch in October.",
       "not_saying": "The post says nothing about how many people use Playground or how many games have been made since launch.",
       "source_url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "products"
     },
     {
       "date": "2026-12-10",
@@ -353,7 +385,8 @@
       "key_number": "NT$561.91 billion in November, +63.5% year over year.",
       "not_saying": "The month-over-month direction was down, and the release gives no segment or customer breakdown.",
       "source_url": "https://pr.tsmc.com/english/news/3361",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "chips"
     },
     {
       "date": "2026-12-10",
@@ -363,7 +396,8 @@
       "key_number": "100% of custodied BTC by January 19, 2027.",
       "not_saying": "Resistance here is mainly hashed, single-use addresses hiding public keys, not full post-quantum signatures, and the all-assets goal depends on protocol readiness and institutional client opt-outs.",
       "source_url": "https://www.coinbase.com/blog/coinbases-product-readiness-for-post-quantum-and-other-cryptography-updates",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "policy"
     },
     {
       "date": "2026-12-10",
@@ -373,7 +407,8 @@
       "key_number": "28 firm launches, out of 70-plus made available under the agreement.",
       "not_saying": "The headline 70-plus is capacity made available, not 70 committed flights, and none of them fly until 2028.",
       "source_url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "chips"
     },
     {
       "date": "2026-12-09",
@@ -383,7 +418,8 @@
       "key_number": "More than 100 million seats sold for knowledge work across Google's AI services, per Google.",
       "not_saying": "The post gives no pricing for the agent or the third-party models, and its accuracy and latency claims come with no stated methodology.",
       "source_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
-      "briefing_url": "posts/2026-12-10-nvidia-eleven-warnings.html"
+      "briefing_url": "posts/2026-12-10-nvidia-eleven-warnings.html",
+      "type": "products"
     },
     {
       "date": "2026-12-09",
@@ -393,7 +429,8 @@
       "key_number": "0.33 watt-hours median electricity per query versus 2.9 watt-hours average — the gap is the story.",
       "not_saying": "The study covers just over a quarter of inference capacity, is a single-month snapshot, and excludes training, API traffic, construction and chip manufacturing.",
       "source_url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "policy"
     },
     {
       "date": "2026-12-09",
@@ -403,7 +440,8 @@
       "key_number": "First commercial on-premises system — installation begins in 2027.",
       "not_saying": "No price, qubit count or processor name is disclosed in the post.",
       "source_url": "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "chips"
     },
     {
       "date": "2026-12-08",
@@ -413,7 +451,8 @@
       "key_number": "$0.88 to $0.14 per million paid tokens, down 84% in 2026.",
       "not_saying": "This is OpenRouter platform traffic only, and Stripe attributes most of the drop to caching and mix shift to cheaper open-weight models, not mainly to model price cuts.",
       "source_url": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "money"
     },
     {
       "date": "2026-12-08",
@@ -423,7 +462,8 @@
       "key_number": "First half of 2027 — Microsoft's requested deadline for Congress to act.",
       "not_saying": "This is a policy proposal, not a law or a Microsoft product change; nothing in it is in force.",
       "source_url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "policy"
     },
     {
       "date": "2026-12-08",
@@ -433,7 +473,8 @@
       "key_number": "Up to 10 simultaneous images for Pro and Ultra subscribers, 4 for other users.",
       "not_saying": "The post publishes no benchmark scores, pricing or per-tier generation limits beyond the 4-versus-10 figure.",
       "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "models"
     },
     {
       "date": "2026-12-07",
@@ -443,7 +484,12 @@
       "key_number": "Talks terminated December 7, 2026 — no valuation figure disclosed by either company.",
       "not_saying": "Neither release states what valuation either side wanted, or whether narrower arrangements remain under discussion.",
       "source_url": "https://ir.tesla.com/_flysystem/s3/sec/000162828026077532/tsla-20261207-gen.pdf",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "money",
+      "companies": [
+        "Tesla",
+        "SpaceX"
+      ]
     },
     {
       "date": "2026-12-07",
@@ -453,7 +499,8 @@
       "key_number": "About 50x less energy for STRATA's 24-hour, roughly 5-kilometer-resolution global simulations.",
       "not_saying": "Not everything named is available now — the release says GR00T 2 will join the others on Hugging Face soon.",
       "source_url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "models"
     },
     {
       "date": "2026-12-07",
@@ -463,7 +510,8 @@
       "key_number": "1,536,000 accounts: 1,059,000 Instagram plus 477,000 Facebook.",
       "not_saying": "Meta itself notes these are accounts, not individual people, and one person may hold multiple accounts.",
       "source_url": "https://about.fb.com/news/2026/12/one-year-update-on-metas-compliance-with-australias-social-media-ban/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "policy"
     },
     {
       "date": "2026-12-05",
@@ -473,7 +521,12 @@
       "key_number": "First half of 2027 — the accelerated deadline for both labs' own post-quantum migration.",
       "not_saying": "The statement names no affected algorithm and publishes no methods; it says NIST post-quantum standards are not affected and there is no immediate threat to the public.",
       "source_url": "https://www.anthropic.com/news/joint-statement-cryptography",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "policy",
+      "companies": [
+        "Anthropic",
+        "OpenAI"
+      ]
     },
     {
       "date": "2026-12-04",
@@ -483,7 +536,8 @@
       "key_number": "Fifth Arizona fab on a 2,000-acre footprint; 40,000-plus construction jobs and 18,000-plus on-site employees projected.",
       "not_saying": "The release gives no specific investment figure or production timeline for the fifth fab.",
       "source_url": "https://pr.tsmc.com/english/news/3358",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "chips"
     },
     {
       "date": "2026-12-03",
@@ -493,7 +547,8 @@
       "key_number": "About 1,200 acres, with about 600 acres under a permanent conservation easement.",
       "not_saying": "The purchase price is not disclosed, and the sale still needs state review, public comment and approval.",
       "source_url": "https://www.spacex.com/updates",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "money"
     },
     {
       "date": "2026-12-03",
@@ -503,7 +558,8 @@
       "key_number": "December 31, 2026 target for dashboard and API post-quantum key exchange.",
       "not_saying": "Stripe says there is no active attack and no indication of impact on its systems, and coverage applies to compatible clients — older integrations may need updates.",
       "source_url": "https://stripe.com/blog/pqc",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "policy"
     },
     {
       "date": "2026-12-03",
@@ -513,7 +569,8 @@
       "key_number": "$299, with 12 months of 5G service included; a paid plan is required after that.",
       "not_saying": "Meta does not state how many units are in the limited first run or what the plan costs after month 12; U.S.-only, ages 18 and over.",
       "source_url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/",
-      "briefing_url": null
+      "briefing_url": null,
+      "type": "products"
     }
   ]
 }
