@@ -473,10 +473,10 @@ def newsletter_block():
     markup styled by /assets/v3.css (.nl-band — black in both themes)."""
     return (
         '<div class="newsletter-band nl-band">'
-        '<div class="nl-h">Get the free CES 2027 guide + the daily briefing</div>'
-        '<p class="nl-p"><em>CES 2027: The 10 Announcements That Will Matter</em> (free PDF, arrives with your welcome email) plus the 8&ndash;10 tech stories that matter, weekday mornings by 7 AM ET, in plain English in about 4 minutes. Free, no spam, unsubscribe anytime.</p>'
-        '<form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p></form>'
-        '<div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a></div>'
+        '<div class="nl-h">Get all 10 diagrams as one PDF</div>'
+        '<p class="nl-p">The free <em>60-Second AI Atlas</em>: ten ideas behind modern AI, one diagram per page, condensed from our daily lessons. It arrives with your welcome email, plus the briefing weekday mornings by 7 AM ET. Free, no spam, unsubscribe anytime.</p>'
+        '<form class="nl-form" data-nl-form data-source="atlas"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Get the free Atlas</button><p class="nl-msg" role="status" aria-live="polite"></p></form>'
+        '<div class="nl-more"><a href="/atlas/">See what\'s inside &rarr;</a></div>'
         '</div>')
 
 

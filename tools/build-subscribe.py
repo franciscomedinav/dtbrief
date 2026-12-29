@@ -59,19 +59,19 @@ def article_html():
 
         <h1>The Daily Tech Briefing, in your inbox by 7 AM</h1>
 
-        <p class="deck">Get the free CES 2027 guide + the daily briefing: <em>CES 2027: The 10 Announcements That Will Matter</em> (free PDF, arrives with your welcome email), then weekday mornings the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p>
+        <p class="deck">Get the free <em>60-Second AI Atlas</em> — ten ideas behind modern AI, one diagram per page (free PDF, arrives with your welcome email) — then weekday mornings the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p>
 
         <div class="sub-cta">
           <form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe free</button><p class="nl-msg" role="status" aria-live="polite"></p></form>
-          <p class="sub-fine">Confirm your email and the free CES 2027 guide arrives with your welcome email. One email each weekday morning. No spam, no selling your address, unsubscribe in one click.</p>
+          <p class="sub-fine">Confirm your email and the free 60-Second AI Atlas arrives with your welcome email — plus the CES 2027 guide until January 9. One email each weekday morning. No spam, no selling your address, unsubscribe in one click.</p>
         </div>
 
         <section aria-labelledby="what">
           <h2 id="what"><span class="num">1</span> What you get</h2>
           <ul class="watch">
             <li>
-              <span class="w-label">Free guide</span>
-              <span><strong>CES 2027: The 10 Announcements That Will Matter.</strong> What to watch at Media Days January 4&ndash;5 and the show floor January 6&ndash;9, from our credentialed-media coverage &mdash; a free PDF in your welcome email when you confirm.</span>
+              <span class="w-label">Free Atlas</span>
+              <span><strong>The 60-Second AI Atlas.</strong> Ten ideas behind modern AI, one diagram per page, condensed from our daily lessons &mdash; a free PDF in your welcome email when you confirm. Until January 9 the welcome email also carries the free CES 2027 guide.</span>
             </li>
             <li>
               <span class="w-label">Weekday mornings</span>
@@ -130,7 +130,7 @@ def main():
     spec.loader.exec_module(topnav)
     h = topnav.apply_to_html(h, "../", "")
 
-    desc = ("Get the free CES 2027 guide + the Daily Tech Briefing: the 8-10 tech stories "
+    desc = ("Get the free 60-Second AI Atlas: ten ideas behind modern AI, one diagram per page, plus the Daily Tech Briefing. The 8-10 tech stories "
             "that matter, in plain English, in your inbox by 7 AM every "
             "weekday. Friday: the week discussed. Free.")
     h = sub_once(h, r'<meta name="description" content="[^"]*" />',
