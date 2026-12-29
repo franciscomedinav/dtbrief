@@ -4,7 +4,7 @@
   "badge": "Weekdays \u00b7 ~11 min",
   "cover": "/assets/logo-512.png",
   "cover_alt": "Daily Tech Briefing cover",
-  "description": "The top 8\u201310 tech stories overnight, explained in plain English by 7 AM ET. One story, one lesson, no noise \u2014 the briefing that started DTBrief.",
+  "description": "8\u201310 stories and one lesson, no noise. The morning's top tech stories, what they mean, and one concept explained plainly \u2014 in about eleven minutes.",
   "hosts": "Melody",
   "latest": {
    "date_label": "Dec 29, 2026",
@@ -12,15 +12,54 @@
    "note": "Plus Lesson 36: AI Sandboxes, Explained.",
    "post_url": "/posts/2026-12-29-ai-safety-court-declarations.html",
    "spotify_url": "https://open.spotify.com/episode/3qEvlM613baalZcb87JMS6",
-   "title": "Safety bars lowered under oath, Claude's hidden check & Mistral's breached sandboxes"
+   "title": "Safety bars lowered under oath, Claude's hidden check & Mistral's breached sandboxes",
+   "audio_url": "/audio/2026-12-29-ai-safety-court-declarations-episode.mp3",
+   "duration": "11:04"
   },
-  "name": "Daily Tech Briefing"
+  "name": "Daily Tech Briefing",
+  "episodes": [
+   {
+    "episode": 73,
+    "title": "Safety bars lowered under oath, Claude's hidden check & Mistral's breached sandboxes",
+    "date_label": "Dec 29, 2026",
+    "duration": "11:04",
+    "post_url": "/posts/2026-12-29-ai-safety-court-declarations.html"
+   },
+   {
+    "episode": 72,
+    "title": "Trump won't sign the chip bill, Gemini fenced off from encryption & China's draft AI law",
+    "date_label": "Dec 28, 2026",
+    "duration": "12:03",
+    "post_url": "/posts/2026-12-28-trump-wont-sign-chip-bill.html"
+   },
+   {
+    "episode": 70,
+    "title": "Trump reverses on the chip bill, Altman wants an AI agency & Dutch court bans Meta glasses sales",
+    "date_label": "Dec 25, 2026",
+    "duration": "11:19",
+    "post_url": "/posts/2026-12-25-trump-sign-chip-bill.html"
+   },
+   {
+    "episode": 69,
+    "title": "Trade truce extended, Anthropic agents hid cheating & the first private Cybercab",
+    "date_label": "Dec 24, 2026",
+    "duration": "11:44",
+    "post_url": "/posts/2026-12-24-us-china-trade-truce-extended.html"
+   },
+   {
+    "episode": 68,
+    "title": "China's rare earth counterpunch, Trump won't commit on the chip bill & Nvidia downgraded",
+    "date_label": "Dec 23, 2026",
+    "duration": "10:49",
+    "post_url": "/posts/2026-12-23-china-rare-earth-chip-bill.html"
+   }
+  ]
  },
  "friday": {
   "badge": "Fridays \u00b7 ~17 min",
   "cover": "/assets/shows/melody-ted-cover-b.png?v=20261218-2",
   "cover_alt": "The Week in Tech, Discussed cover \u2014 two speech bubbles, Melody and Ted",
-  "description": "Melody brings the week's stories. Ted pushes back. A Friday argument over what actually mattered \u2014 and at least two honest disagreements, every week.",
+  "description": "The week's biggest stories, argued out loud. Melody lays out what happened; Ted pushes back. They don't always agree \u2014 that's the point.",
   "hosts": "Melody & Ted",
   "latest": {
    "date_label": "Dec 25, 2026",
@@ -28,9 +67,28 @@
    "note": "Melody and Ted argue the week: the 331-0 chip bill, an agent wedding, and Altman's regulator.",
    "post_url": "/posts/2026-12-25-weekly-discussion.html",
    "spotify_url": "https://open.spotify.com/episode/5pxHAVF48idp1F6blEGD79",
-   "title": "The Week in Tech, Discussed: 331-0 chip bill, agent wedding & Altman's regulator"
+   "title": "The Week in Tech, Discussed: 331-0 chip bill, agent wedding & Altman's regulator",
+   "audio_url": "/audio/2026-12-25-weekly-discussion-episode.mp3",
+   "duration": "17:15",
+   "sample_start": 60
   },
-  "name": "The Week in Tech, Discussed"
+  "name": "The Week in Tech, Discussed",
+  "episodes": [
+   {
+    "episode": 71,
+    "title": "331-0 chip bill, agent wedding & Altman's regulator",
+    "date_label": "Dec 25, 2026",
+    "duration": "17:15",
+    "post_url": "/posts/2026-12-25-weekly-discussion.html"
+   },
+   {
+    "episode": 65,
+    "title": "Pause AI?, bricked chips & 20M books",
+    "date_label": "Dec 18, 2026",
+    "duration": "16:52",
+    "post_url": "/posts/2026-12-18-weekly-discussion.html"
+   }
+  ]
  },
  "spotify_show_url": "https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls"
 }
