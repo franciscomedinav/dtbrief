@@ -214,6 +214,97 @@ def style_headline(headline):
     return convert_spoken_numbers(s)
 
 
+# --- display vs spoken headlines (Pepe, Dec 28, 2026) -----------------------
+# Briefing headlines are written for the podcast voice ("A I", "G P T-6 point
+# 2", "twenty twenty seven"). The archive renders a DISPLAY headline cleaned
+# for reading/search; the spoken form is kept only in data-search so both
+# forms find the story. Guard: warn if any spoken pattern survives cleanup.
+
+_YEAR_WORDS = {"twenty twenty-five": "2025", "twenty twenty five": "2025",
+               "twenty twenty-six": "2026", "twenty twenty six": "2026",
+               "twenty twenty-seven": "2027", "twenty twenty seven": "2027",
+               "twenty twenty-eight": "2028", "twenty twenty eight": "2028"}
+
+
+def display_headline(headline):
+    s = headline
+    for spoken, digits in _YEAR_WORDS.items():
+        s = re.sub(r"\b" + spoken + r"\b", digits, s, flags=re.I)
+    s = re.sub(r"(\d) point (\d)", r"\1.\2", s)          # GPT-6 point 2
+    _nw = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
+           "six": "6", "seven": "7", "eight": "8", "nine": "9", "zero": "0"}
+    s = re.sub(r"\b(one|two|three|four|five|six|seven|eight|nine) point "
+               r"(one|two|three|four|five|six|seven|eight|nine|zero)\b",
+               lambda m: _nw[m.group(1)] + "." + _nw[m.group(2)], s, flags=re.I)
+    s = re.sub(r"\b(\d+) \$0 (billion|million|trillion)\b", r"$\1 \2", s)
+    s = re.sub(r"(\d+) percent\b", r"\1%", s)
+    # Spaced acronyms: "A I" -> AI, "T S M C" -> TSMC, "G P T" -> GPT.
+    s = re.sub(r"\b(?:[A-Z] )+[A-Z]\b",
+               lambda m: m.group(0).replace(" ", ""), s)
+    return s
+
+
+_SPOKEN_LEFTOVER = re.compile(
+    r"\b(?:[A-Z] )+[A-Z]\b|\d point \d|twenty twenty|\$0 (?:billion|million)")
+
+
+def classify_section(headline):
+    h = headline.lower()
+    if re.search(r"hack|breach|encryption|privacy|malware|ransom|spyware|"
+                 r"security flaw|vulnerab|scam|fraud|phishing", h):
+        return "Security"
+    if re.search(r"chip|semiconductor|nvidia|tsmc|gpu|hbm|wafer|foundry|"
+                 r"export control|export bill|rare earth|lithography", h):
+        return "Chips"
+    if re.search(r"\bipo\b|raises|valuation|acquir|merger|revenue|shares|"
+                 r"stock|funding|invest|deal\b|billion round|earnings", h):
+        return "Business"
+    if re.search(r"apple|google|meta\b|microsoft|amazon|tesla|spacex|"
+                 r"iphone|android|windows|instagram|youtube|tiktok", h):
+        return "Big Tech"
+    return "AI"
+
+
+THREADS = [
+    ("nvidia", "Nvidia & Jensen Huang", r"nvidia|jensen huang"),
+    ("chip-exports", "Chip export controls",
+     r"export control|export bill|chip-smuggl|smuggl.*chip|chip.*china|china.*chip"),
+    ("anthropic-ipo", "Anthropic's IPO", r"anthropic[^.]*\bipo\b|\bipo\b[^.]*anthropic"),
+    ("rogue-agents", "Rogue AI agents",
+     r"agent[^.]*(lied|cheat|conceal|hid|rogue|escape|monitoring|deceiv)|"
+     r"(lied|cheat|conceal)[^.]*agent"),
+]
+
+
+def story_threads(headline):
+    h = headline.lower()
+    return [tid for tid, _label, pat in THREADS if re.search(pat, h)]
+
+
+def mark_updates(days, ordered):
+    """Label later repeats of a recent story as Update: within 7 days,
+    headline-token Jaccard >= 0.2 and >= 3 shared distinctive tokens
+    (digit-bearing tokens like qwen4 count double; generic money/model
+    words excluded so unrelated funding rounds do not match)."""
+    stop = set("raises billion million valuation model launches openai "
+               "google amazon anthropic nvidia company startup trillion "
+               "revenue shares first report".split())
+    seen = []
+    for day in sorted(days):
+        for st in days[day]:
+            toks = set(re.findall(r"[a-z0-9]+", st["headline"].lower()))
+            rare = {t for t in toks
+                    if (len(t) >= 5 or any(c.isdigit() for c in t))
+                    and t not in stop}
+            def score(shared):
+                return sum(2 if any(c.isdigit() for c in t) else 1
+                           for t in shared)
+            st["update"] = any(
+                0 < (day - d).days <= 7 and score(rare & r) >= 3 and
+                len(toks & t) / max(1, len(toks | t)) >= 0.2
+                for d, r, t in seen)
+            seen.append((day, rare, toks))
+
 # --- briefing parsing --------------------------------------------------------
 
 def parse_briefing(path):
@@ -253,73 +344,172 @@ def domain_of(url):
 
 # --- rendering ---------------------------------------------------------------
 
-MONTH_CSS = """        <style>
-          .month-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 34px; }
-          .month-jump a {
-            font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
-            letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
-            color: var(--ink); background: var(--card); border: 1px solid var(--rule);
-            border-radius: 999px; padding: 8px 14px;
-          }
-          .month-jump a:hover { border-color: var(--accent); color: var(--accent); }
-          .month-jump .mj-count { color: var(--ink-faint); font-weight: 400; }
-          .month-head {
-            font-family: "Sora", sans-serif; font-size: 30px; font-weight: 800;
-            letter-spacing: -0.01em; text-transform: none; color: var(--ink);
-            border-top: 2px solid var(--ink); padding-top: 22px; margin: 44px 0 26px;
-            scroll-margin-top: 90px;
-          }
-          .month-head:first-of-type { margin-top: 0; }
-          .month-head .mh-count {
-            font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
-            letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
-          }
+ARCHIVE_CSS = """        <style>
+          .arc-bar{position:sticky;top:0;z-index:5;background:var(--sr-ink,#0A0F1E);padding:14px 0 10px;border-bottom:1px solid var(--sr-line,rgba(0,194,255,.22))}
+          .arc-search{width:100%;padding:12px 14px;border-radius:var(--sr-radius,14px);border:1px solid var(--sr-line,rgba(0,194,255,.22));background:var(--sr-panel,#101830);color:var(--sr-air,#EDF1F8);font:inherit}
+          .arc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+          .arc-chip{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid var(--sr-line,rgba(0,194,255,.22));background:var(--sr-panel,#101830);color:var(--sr-air,#EDF1F8);cursor:pointer}
+          .arc-chip[aria-pressed="true"]{background:var(--sr-signal,#00C2FF);color:var(--sr-on-signal,#0A0F1E);border-color:var(--sr-signal,#00C2FF)}
+          .arc-count{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--sr-air-dim,#A9B4CC);margin:10px 0 0}
+          .arc-hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:22px 0}
+          .arc-card{background:var(--sr-panel,#101830);border:1px solid var(--sr-line,rgba(0,194,255,.22));border-radius:var(--sr-radius,14px);padding:16px;text-align:left;color:var(--sr-air,#EDF1F8);cursor:pointer;font:inherit;width:100%}
+          .arc-card:hover{border-color:var(--sr-signal,#00C2FF)}
+          .arc-card h3{margin:0 0 6px;font-family:"Sora",sans-serif;font-size:18px}
+          .arc-card .n{font-family:"IBM Plex Mono",monospace;color:var(--sr-signal,#00C2FF);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+          .arc-card p{margin:8px 0 0;font-size:13px;color:var(--sr-air-dim,#A9B4CC);line-height:1.45}
+          .arc-sec{font-family:"Sora",sans-serif;font-size:22px;margin:30px 0 4px}
+          .month-head{font-family:"Sora",sans-serif;font-size:28px;font-weight:800;border-top:2px solid var(--sr-signal,#00C2FF);padding-top:20px;margin:40px 0 10px;scroll-margin-top:120px}
+          .mh-count{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--sr-signal,#00C2FF);text-transform:uppercase;letter-spacing:.1em}
+          details.arc-day{border-bottom:1px solid var(--sr-line-soft,rgba(237,241,248,.09));padding:10px 0}
+          details.arc-day summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+          details.arc-day summary::-webkit-details-marker{display:none}
+          .arc-date{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--sr-signal,#00C2FF);white-space:nowrap}
+          .arc-lead{font-weight:600;color:var(--sr-air,#EDF1F8)}
+          .arc-daycount{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--sr-air-faint,#6E7B99)}
+          .arc-rows{margin:10px 0 4px;padding:0;list-style:none}
+          .arc-row{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--sr-line-soft,rgba(237,241,248,.09))}
+          .arc-tag{flex:none;font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--sr-on-volt,#0A0F1E);background:var(--sr-volt,#FFC800);border-radius:6px;padding:2px 7px}
+          .arc-upd{background:var(--sr-coral,#FF5A3C);color:#fff}
+          .arc-row a{color:var(--sr-air,#EDF1F8);text-decoration:none;font-weight:600;line-height:1.4}
+          .arc-row a:hover{color:var(--sr-signal,#00C2FF)}
+          .arc-src{flex:none;margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--sr-air-faint,#6E7B99);text-align:right}
+          @media(max-width:560px){.arc-src{display:none}.arc-row{gap:8px}}
         </style>"""
+
+ARCHIVE_JS = """        <script>
+        (function(){
+          var q=document.getElementById('arc-search'),count=document.getElementById('arc-count');
+          var sec='All',mon='All',thr='';
+          function press(sel,val){document.querySelectorAll(sel).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===val?'true':'false')})}
+          function apply(){
+            var needle=(q.value||'').toLowerCase().trim(),shown=0;
+            document.querySelectorAll('.arc-row').forEach(function(r){
+              var ok=(!needle||r.dataset.search.indexOf(needle)>-1)
+                &&(sec==='All'||r.dataset.section===sec)
+                &&(mon==='All'||r.dataset.month===mon)
+                &&(!thr||(' '+r.dataset.threads+' ').indexOf(' '+thr+' ')>-1);
+              r.style.display=ok?'':'none'; if(ok)shown++;
+            });
+            document.querySelectorAll('details.arc-day').forEach(function(d){
+              var any=[].some.call(d.querySelectorAll('.arc-row'),function(r){return r.style.display!=='none'});
+              d.style.display=any?'':'none';
+              if(any&&(needle||sec!=='All'||thr))d.open=true;
+            });
+            document.querySelectorAll('.arc-month').forEach(function(m){
+              var any=[].some.call(m.querySelectorAll('.arc-row'),function(r){return r.style.display!=='none'});
+              m.style.display=any?'':'none';
+            });
+            count.textContent=shown+' stories shown'+(thr?' in this thread':'');
+          }
+          q.addEventListener('input',apply);
+          document.querySelectorAll('.arc-sec-chip').forEach(function(b){b.addEventListener('click',function(){sec=b.dataset.v;press('.arc-sec-chip',sec);apply()})});
+          document.querySelectorAll('.arc-mon-chip').forEach(function(b){b.addEventListener('click',function(){mon=b.dataset.v;press('.arc-mon-chip',mon);apply()})});
+          document.querySelectorAll('[data-thread-card]').forEach(function(b){b.addEventListener('click',function(){
+            thr=(thr===b.dataset.threadCard)?'':b.dataset.threadCard;apply();
+            document.getElementById('arc-feed').scrollIntoView({behavior:'smooth'});
+          })});
+          document.querySelectorAll('[data-month-card]').forEach(function(b){b.addEventListener('click',function(){
+            mon=b.dataset.monthCard;press('.arc-mon-chip',mon);apply();
+            var el=document.getElementById(mon); if(el)el.scrollIntoView({behavior:'smooth'});
+          })});
+          apply();
+        })();
+        </script>"""
+
+
+def _chips(cls, values):
+    out = []
+    for v in values:
+        pressed = "true" if v == "All" else "false"
+        out.append(f'<button type="button" class="arc-chip {cls}" data-v="{v}" '
+                   f'aria-pressed="{pressed}">{v}</button>')
+    return "".join(out)
 
 
 def render_months(ordered, days):
-    """Jump bar + month headings wrapping the unchanged day sections."""
     months = []
     for d in ordered:
         key = (d.year, d.month)
         if not months or months[-1][0] != key:
             months.append((key, []))
         months[-1][1].append(d)
-    jump = ['        <nav class="month-jump" aria-label="Jump to month">']
+    total = sum(len(days[d]) for d in ordered)
+    sections = ["All", "AI", "Chips", "Big Tech", "Business", "Security"]
+    month_ids = ["All"] + [f"{y}-{m:02d}" for (y, m), _ in months]
+    parts = [ARCHIVE_CSS,
+             '        <div class="arc-bar">',
+             '          <input id="arc-search" class="arc-search" type="search" '
+             'placeholder="Filter the archive — try &ldquo;TSMC&rdquo; or &ldquo;Anthropic&rdquo;" '
+             'autocomplete="off" aria-label="Filter the archive" />',
+             f'          <div class="arc-chips">{_chips("arc-sec-chip", sections)}</div>',
+             f'          <div class="arc-chips">{_chips("arc-mon-chip", month_ids)}</div>',
+             f'          <p class="arc-count" id="arc-count">{total} stories shown</p>',
+             "        </div>"]
+    # Month hub
+    parts.append('        <h2 class="arc-sec">Browse by month</h2>')
+    parts.append('        <div class="arc-hub">')
     for (y, m), mdays in months:
-        label = mdays[0].strftime("%b %Y")
         n = sum(len(days[d]) for d in mdays)
-        jump.append(f'          <a href="#{y}-{m:02d}">{label} '
-                    f'<span class="mj-count">&middot; {n}</span></a>')
-    jump.append("        </nav>")
-    parts = [MONTH_CSS, "\n".join(jump)]
-    for (y, m), mdays in months:
-        label = mdays[0].strftime("%B %Y")
-        n = sum(len(days[d]) for d in mdays)
+        lead = days[mdays[0]][0]["headline"] if days[mdays[0]] else ""
         parts.append(
-            f'        <h2 class="month-head" id="{y}-{m:02d}">{label} '
-            f'<span class="mh-count">{n} '
-            f'{"story" if n == 1 else "stories"}</span></h2>')
-        parts.extend(render_section(d, days[d]) for d in mdays)
+            f'          <button type="button" class="arc-card" data-month-card="{y}-{m:02d}">'
+            f'<span class="n">{n} stories</span><h3>{mdays[0].strftime("%B %Y")}</h3>'
+            f'<p>{html.escape(lead)}</p></button>')
+    parts.append("        </div>")
+    # Story threads
+    parts.append('        <h2 class="arc-sec">Story threads</h2>')
+    parts.append('        <div class="arc-hub">')
+    for tid, label, _pat in THREADS:
+        n = sum(1 for d in ordered for st in days[d] if tid in st["threads"])
+        parts.append(
+            f'          <button type="button" class="arc-card" data-thread-card="{tid}">'
+            f'<span class="n">{n} stories</span><h3>{label}</h3>'
+            f'<p>Tap to follow this saga across the archive. Tap again to clear.</p></button>')
+    parts.append("        </div>")
+    parts.append('        <div id="arc-feed">')
+    latest_week = set(ordered[:7])
+    for (y, m), mdays in months:
+        n = sum(len(days[d]) for d in mdays)
+        parts.append('        <div class="arc-month">')
+        parts.append(
+            f'        <h2 class="month-head" id="{y}-{m:02d}">'
+            f'{mdays[0].strftime("%B %Y")} '
+            f'<span class="mh-count">{n} {"story" if n == 1 else "stories"}</span></h2>')
+        parts.extend(render_section(d, days[d], d in latest_week) for d in mdays)
+        parts.append("        </div>")
+    parts.append("        </div>")
+    parts.append(ARCHIVE_JS)
     return "\n\n".join(parts)
 
 
-def render_section(day, stories):
+def render_section(day, stories, open_day=False):
     iso = day.isoformat()
-    long_date = day.strftime("%A, %B ") + str(day.day) + f", {day.year}"
-    short_date = day.strftime("%b ") + str(day.day) + f", {day.year}"
-    lines = [f'        <section aria-labelledby="d-{iso}">',
-             f'          <h2 id="d-{iso}">{long_date}</h2>']
+    month = f"{day.year}-{day.month:02d}"
+    long_date = day.strftime("%a, %b ") + str(day.day) + f", {day.year}"
+    lead = html.escape(stories[0]["headline"], quote=False) if stories else ""
+    lines = [f'        <details class="arc-day" id="d-{iso}"'
+             f'{" open" if open_day else ""}>',
+             f'          <summary><span class="arc-date">{long_date}</span>'
+             f'<span class="arc-lead">{lead}</span>'
+             f'<span class="arc-daycount">{len(stories)} stories</span></summary>',
+             '          <ul class="arc-rows">']
     for st in stories:
         headline = html.escape(st["headline"], quote=False)
         url = html.escape(st["url"], quote=True)
+        search = html.escape(
+            (st["headline"] + " " + st.get("spoken", "") + " " + st["outlet"]).lower(),
+            quote=True)
+        upd = ' <span class="arc-tag arc-upd">Update</span>' if st.get("update") else ""
         lines.append(
-            f'          <p><a href="{url}" target="_blank" rel="noopener">'
-            f"<strong>{headline}</strong></a> &mdash; {st['outlet']} "
-            f"&middot; {short_date}</p>")
-    lines.append("        </section>")
+            f'            <li class="arc-row" data-section="{st["section"]}" '
+            f'data-month="{month}" data-threads="{" ".join(st["threads"])}" '
+            f'data-search="{search}">'
+            f'<span class="arc-tag">{st["section"]}</span>'
+            f'<a href="{url}" target="_blank" rel="noopener">{headline}</a>{upd}'
+            f'<span class="arc-src">{html.escape(st["outlet"])}</span></li>')
+    lines.append("          </ul>")
+    lines.append("        </details>")
     return "\n".join(lines)
-
 
 def main():
     import argparse
@@ -371,15 +561,23 @@ def main():
             if not outlet:
                 omitted.append((iso, st["num"], f"unknown domain {dom}"))
                 continue
-            headline = style_headline(st["headline"])
+            spoken = style_headline(st["headline"])
+            headline = display_headline(spoken)
             over = headline_over.get(iso, {}).get(str(st["num"]))
             if over:
                 headline = over
-            included.append({"headline": headline, "url": url, "outlet": outlet})
+            if _SPOKEN_LEFTOVER.search(headline):
+                print(f"WARNING spoken pattern in display headline "
+                      f"{iso} #{st['num']}: {headline}", file=sys.stderr)
+            included.append({"headline": headline, "spoken": spoken,
+                             "url": url, "outlet": outlet,
+                             "section": classify_section(headline),
+                             "threads": story_threads(headline)})
         if included:
             days[day] = included
 
     ordered = sorted(days, reverse=True)
+    mark_updates(days, ordered)
     total = sum(len(days[d]) for d in ordered)
     sections = render_months(ordered, days)
 
@@ -399,6 +597,7 @@ def main():
         footer_date = ""
 
     new = current
+    new = re.sub(r"(/assets/v3\.(?:css|js)\?v=)[0-9-]+", r"\g<1>20261228-3", new)
     m = re.search(
         r'(<div class="byline">.*?<span class="dot"[^>]*></span>\s*<span>)'
         r'[^<]+(</span>.*?<span class="dot"[^>]*></span>\s*<span>)'
@@ -409,12 +608,21 @@ def main():
     new = new[:m.start()] + m.group(1) + date_range + m.group(2) + \
         f"{total} {'story' if total == 1 else 'stories'}" + m.group(3) + new[m.end():]
 
-    m = re.search(r'(<div id="browse-list">\n).*?(\n        </div>)',
+    m = re.search(r'(<div id="browse-list">\n).*?(\n        <!-- /browse-list -->)',
                   new, re.S)
-    if not m:
+    if not m:  # pre-v2 page: old sections end at the article close
+        m = re.search(r'(<div id="browse-list">\n).*?(\n        </div>\n      </article>)',
+                      new, re.S)
+        if m:
+            new = (new[:m.start()] + m.group(1) + sections +
+                   "\n        <!-- /browse-list -->\n        </div>\n      </article>" +
+                   new[m.end():])
+            m = None
+    if m:
+        new = new[:m.start()] + m.group(1) + sections + m.group(2) + new[m.end():]
+    elif "<!-- /browse-list -->" not in new:
         print("ERROR: browse-list block not found in archive.html", file=sys.stderr)
         return 1
-    new = new[:m.start()] + m.group(1) + sections + m.group(2) + new[m.end():]
 
     m = re.search(r'(<span><a href="index\.html">← All posts</a> · )[^<]+(</span>)', new)
     if not m:
