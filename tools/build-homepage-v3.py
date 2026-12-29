@@ -59,6 +59,8 @@ BEEHIIV = "/subscribe/"
 SPOTIFY_SHOW = "https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls"
 APPLE_SHOW = ("https://podcasts.apple.com/us/podcast/"
               "daily-tech-briefing/id6822945922")
+AMAZON_SHOW = ("https://music.amazon.com/podcasts/"
+               "08af7052-6072-4ddc-be9c-0e9483bdd651")
 CLOUDFLARE_BEACON = (
     "<!-- Cloudflare Web Analytics --><script type='module' "
     "src='https://static.cloudflareinsights.com/beacon.min.js' "
@@ -315,7 +317,7 @@ def hero(data):
           <div class="sr-player-foot">
             <span>Ep. {ep['no']} · Full episode audio</span>
             <span>Chapters jump to each story</span>
-            <span class="sr-sp">Also on <a href="{esc(ep['spotify_url'])}" target="_blank" rel="noopener">Spotify</a> · <a href="{esc(ep['apple_url'])}" target="_blank" rel="noopener">Apple Podcasts</a></span>
+            <span class="sr-sp">Also on <a href="{esc(ep['spotify_url'])}" target="_blank" rel="noopener">Spotify</a> · <a href="{esc(ep.get('apple_url') or APPLE_SHOW)}" target="_blank" rel="noopener">Apple Podcasts</a> · <a href="{esc(ep.get('amazon_url') or AMAZON_SHOW)}" target="_blank" rel="noopener">Amazon Music</a></span>
           </div>
           <audio id="hp-audio" preload="metadata">
             <source src="{esc(ep['audio_episode'])}" type="audio/mpeg" />
@@ -687,7 +689,7 @@ def newsroom(data):
           <div class="sr-stat">
             <div class="sr-big">{nr['episodes']}</div>
             <div class="sr-lbl2">Episodes published</div>
-            <p>Episodes since October 8, 2026, including Friday discussions, on Spotify and Apple Podcasts.</p>
+            <p>Episodes since October 8, 2026, including Friday discussions, on Spotify, Apple Podcasts and Amazon Music.</p>
           </div>
           <div class="sr-stat">
             <div class="sr-big">{nr['runs']}</div>
