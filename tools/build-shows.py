@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, "tools", "shows.json")
 SHELL_SRC = os.path.join(ROOT, "archive.html")
 OUT_DIR = os.path.join(ROOT, "shows")
-ASSET_TOKEN = "20261229-2"
+ASSET_TOKEN = "20261229-4"
 
 BAND = """
         <div class="nl-band">
@@ -234,7 +234,7 @@ def index_page(reg):
                       + json.dumps(schema, ensure_ascii=False)
                       + "</script>\n  </head>", 1)
     parts = [top]
-    parts.append("""      <article>
+    parts.append("""      <article class="sh2-page">
         <div class="dateline-row">
           <span class="kicker" style="color:#0090C8;">Shows</span>
         </div>

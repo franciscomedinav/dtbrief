@@ -812,7 +812,9 @@ body.sr-home .dtb-secondary a, .dtb-secondary a { color:var(--sr-air-faint); tex
 }
 
 /* Shows organized (Dec 29, 2026, Pepe approved preview): players,
-   last-five lists, host intros. Token 20261229-2. */
+   last-five lists, host intros. Token 20261229-4. Width matches preview: wrap 1120/20px, content 1080px. */
+.wrap:has(> article.sh2-page){max-width:1120px;padding:0 20px}
+article.sh2-page{max-width:1080px}
 .sh2-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
 .sh2-pill{font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding:7px 12px;border:1px solid var(--sr-line-soft);border-radius:999px;background:var(--sr-panel);color:var(--sr-air-dim)}
 .sh2-pill strong{color:var(--sr-signal)}
