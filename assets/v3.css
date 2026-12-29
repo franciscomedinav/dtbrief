@@ -206,14 +206,14 @@ body.sr-home .sr-breaking-strip a.sr-breaking-headline:hover,
   .sr-breaking-strip a.sr-breaking-headline { animation: none; }
 }
 
-/* CES 2027 blue strip (Pepe, Dec 29, 2026): homepage-only,
-   breaking-style band in blue, inside the layout width — it sits
-   inside .sr-wrap like the hero, never full-viewport. Deep blue
+/* CES 2027 blue strip (Pepe, Dec 29, 2026): SITEWIDE breaking-style
+   band in blue, inside the layout width on every page — never
+   full-viewport. Deep blue
    #0066D6 with a cyan edge, darker label segment with a pulsing
    white dot, rotating verified headlines. Label reads "CES 2027"
    and switches to "Live coverage" Jan 4–9, 2027; the strip
    removes itself after Jan 9 (tools/ces_strip.py variant="blue"). */
-.ces-blue-strip {
+.ces-blue-strip, .breaking-band-strip {
   display: flex; align-items: stretch; gap: 0;
   max-width: 100%; box-sizing: border-box;
   margin: 14px 0 4px;
@@ -222,13 +222,13 @@ body.sr-home .sr-breaking-strip a.sr-breaking-headline:hover,
   overflow: hidden; position: relative; z-index: 1;
   font-family: "IBM Plex Mono", monospace;
 }
-.ces-blue-label {
+.ces-blue-label, .breaking-band-label {
   display: flex; align-items: center; gap: 8px; flex: none;
   background: #004A99; color: #FFFFFF;
   font-size: 12px; font-weight: 700; letter-spacing: .1em;
   text-transform: uppercase; padding: 10px 14px; white-space: nowrap;
 }
-.ces-blue-dot {
+.ces-blue-dot, .breaking-band-dot {
   width: 8px; height: 8px; border-radius: 50%; flex: none;
   background: #FFFFFF;
   box-shadow: 0 0 0 0 rgba(255, 255, 255, .55);
@@ -239,16 +239,18 @@ body.sr-home .sr-breaking-strip a.sr-breaking-headline:hover,
   70% { box-shadow: 0 0 0 9px rgba(255, 255, 255, 0); }
   100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
 }
-.ces-blue-headlines {
+.ces-blue-headlines, .breaking-band-headlines {
   display: flex; align-items: center; flex: 1 1 auto; min-width: 0;
   padding: 10px 14px;
 }
-body.sr-home .ces-blue-headlines a, .ces-blue-headlines a {
+body.sr-home .ces-blue-headlines a, .ces-blue-headlines a,
+body.sr-home .breaking-band-headlines a, .breaking-band-headlines a {
   color: #FFFFFF; text-decoration: none;
   font-size: 13.5px; letter-spacing: .02em; line-height: 1.35;
   overflow-wrap: anywhere;
 }
-body.sr-home .ces-blue-headlines a:hover, .ces-blue-headlines a:hover {
+body.sr-home .ces-blue-headlines a:hover, .ces-blue-headlines a:hover,
+body.sr-home .breaking-band-headlines a:hover, .breaking-band-headlines a:hover {
   color: #FFFFFF; text-decoration: underline;
 }
 .ces-blue-headlines a[hidden] { display: none; }
@@ -261,14 +263,24 @@ body.sr-home .ces-blue-headlines a:hover, .ces-blue-headlines a:hover {
 .ces-blue-nav button:hover { background: rgba(255, 255, 255, .16); }
 .ces-blue-nav button:focus-visible { outline: 2px solid #FFFFFF; outline-offset: -2px; }
 @media (max-width: 560px) {
-  .ces-blue-label { padding: 9px 10px; font-size: 11px; }
-  .ces-blue-headlines { padding: 9px 10px; }
-  body.sr-home .ces-blue-headlines a, .ces-blue-headlines a { font-size: 12.5px; }
+  .ces-blue-label, .breaking-band-label { padding: 9px 10px; font-size: 11px; }
+  .ces-blue-headlines, .breaking-band-headlines { padding: 9px 10px; }
+  body.sr-home .ces-blue-headlines a, .ces-blue-headlines a,
+  body.sr-home .breaking-band-headlines a, .breaking-band-headlines a { font-size: 12.5px; }
   .ces-blue-nav button { min-width: 34px; padding: 8px 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ces-blue-dot { animation: none; }
+  .ces-blue-dot, .breaking-band-dot { animation: none; }
 }
+/* Breaking News band (Pepe, Dec 29, 2026): same band design as the
+   blue CES strip, in red, SITEWIDE (tools/breaking_strip.py).
+   Renders only for a live item inside its 12-hour window. */
+.breaking-band-strip {
+  margin: 14px 0 0;
+  background: #C1272D; border-color: #FF5A3C;
+}
+.breaking-band-label { background: #7E1518; }
+.breaking-band-time { color: rgba(255, 255, 255, .82); white-space: nowrap; }
 
 /* ---------- 2. masthead ---------- */
 .sr-masthead { padding: 26px 0 0; position: relative; z-index: 60; }
