@@ -1,0 +1,175 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Daily Tech Briefing//Tech Events//EN
+X-WR-CALNAME:DTBrief Tech Events
+BEGIN:VEVENT
+UID:aws-reinvent-2026@dtbrief.com
+DTSTAMP:20261129T000000Z
+DTSTART:20261130T160000Z
+DTEND:20261205T010000Z
+SUMMARY:AWS re:Invent 2026
+DESCRIPTION:Amazon's giant cloud conference - five days of keynotes where AWS shows where cloud and AI go next. Guide: https://dtbrief.com/events/aws-reinvent-2026.html
+LOCATION:Las Vegas\, NV + online
+URL:https://dtbrief.com/events/aws-reinvent-2026.html
+END:VEVENT
+BEGIN:VEVENT
+UID:the-game-awards-2026@dtbrief.com
+DTSTAMP:20261206T000000Z
+DTSTART:20261211T003000Z
+DTEND:20261211T040000Z
+SUMMARY:The Game Awards 2026
+DESCRIPTION:Gaming's biggest night - the year's awards\, plus the world-premiere trailers everyone talks about the next day. Guide: https://dtbrief.com/events/the-game-awards-2026.html
+LOCATION:Los Angeles\, CA + online everywhere
+URL:https://dtbrief.com/events/the-game-awards-2026.html
+END:VEVENT
+BEGIN:VEVENT
+UID:ces-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270104T160000Z
+DTEND:20270110T000000Z
+SUMMARY:CES 2027
+DESCRIPTION:The biggest tech show on Earth - the week the year's gadgets\, cars and AI products make their debut. Guide: https://dtbrief.com/events/ces-2027.html
+LOCATION:Las Vegas\, NV
+URL:https://dtbrief.com/events/ces-2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:mwc-barcelona-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270301T080000Z
+DTEND:20270304T170000Z
+SUMMARY:MWC Barcelona 2027
+DESCRIPTION:The world's biggest mobile and connectivity show - phones\, networks and the tech that connects them. Guide: https://dtbrief.com/events/mwc-barcelona-2027.html
+LOCATION:Barcelona\, Spain
+URL:https://dtbrief.com/events/mwc-barcelona-2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:gdc-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270301T170000Z
+DTEND:20270305T020000Z
+SUMMARY:Game Developers Conference (GDC) 2027
+DESCRIPTION:Where the people who make games gather - new engines\, tools and deals surface here first. Guide: https://dtbrief.com/events/gdc-2027.html
+LOCATION:San Francisco\, CA
+URL:https://dtbrief.com/events/gdc-2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:sxsw-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270315T140000Z
+DTEND:20270322T030000Z
+SUMMARY:SXSW 2027
+DESCRIPTION:Where tech\, film\, music and startups collide and set the year's cultural agenda. Guide: https://dtbrief.com/events/sxsw-2027.html
+LOCATION:Austin\, TX
+URL:https://dtbrief.com/events/sxsw-2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:nvidia-gtc-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270315T160000Z
+DTEND:20270319T010000Z
+SUMMARY:NVIDIA GTC 2027
+DESCRIPTION:NVIDIA's AI roadmap event - new chips and models here ripple through the whole industry. Guide: https://dtbrief.com/events/nvidia-gtc-2027.html
+LOCATION:San Jose\, CA
+URL:https://dtbrief.com/events/nvidia-gtc-2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:rsa-conference-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270405T160000Z
+DTEND:20270409T010000Z
+SUMMARY:RSA Conference 2027
+DESCRIPTION:The biggest cybersecurity conference - where security products and threats are unveiled. Guide: https://dtbrief.com/events/rsa-conference-2027.html
+LOCATION:San Francisco\, CA
+URL:https://dtbrief.com/events/rsa-conference-2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:computex-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270601T010000Z
+DTEND:20270604T090000Z
+SUMMARY:Computex 2027
+DESCRIPTION:The main stage for AI chips\, PCs and the hardware supply chain behind them. Guide: https://dtbrief.com/events/computex-2027.html
+LOCATION:Taipei\, Taiwan
+URL:https://dtbrief.com/events/computex-2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:microsoft-build-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270609T160000Z
+DTEND:20270611T010000Z
+SUMMARY:Microsoft Build 2027
+DESCRIPTION:Microsoft's developer conference for Windows\, Azure\, GitHub and Copilot tools. Guide: https://dtbrief.com/events/microsoft-build-2027.html
+LOCATION:San Francisco\, CA
+URL:https://dtbrief.com/events/microsoft-build-2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:black-hat-usa-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270731T160000Z
+DTEND:20270806T010000Z
+SUMMARY:Black Hat USA 2027
+DESCRIPTION:Where security researchers disclose major vulnerabilities and defenses first. Guide: https://dtbrief.com/events/black-hat-usa-2027.html
+LOCATION:Las Vegas\, NV
+URL:https://dtbrief.com/events/black-hat-usa-2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:def-con-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270805T160000Z
+DTEND:20270809T010000Z
+SUMMARY:DEF CON 2027
+DESCRIPTION:The largest hacker convention\, with hands-on villages\, contests and Capture the Flag. Guide: https://dtbrief.com/events/def-con-2027.html
+LOCATION:Las Vegas\, NV
+URL:https://dtbrief.com/events/def-con-2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:ifa-berlin-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270903T080000Z
+DTEND:20270907T160000Z
+SUMMARY:IFA Berlin 2027
+DESCRIPTION:Europe's big consumer-electronics launch show before the holiday season. Guide: https://dtbrief.com/events/ifa-berlin-2027.html
+LOCATION:Berlin\, Germany
+URL:https://dtbrief.com/events/ifa-berlin-2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:dreamforce-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270921T160000Z
+DTEND:20270924T010000Z
+SUMMARY:Dreamforce 2027
+DESCRIPTION:Salesforce's flagship show - where enterprise AI agents for sales and service get launched. Guide: https://dtbrief.com/events/dreamforce-2027.html
+LOCATION:San Francisco\, CA + online
+URL:https://dtbrief.com/events/dreamforce-2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:web-summit-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20271108T090000Z
+DTEND:20271111T180000Z
+SUMMARY:Web Summit 2027
+DESCRIPTION:One of the world's biggest startup and tech gatherings - new companies and trends first. Guide: https://dtbrief.com/events/web-summit-2027.html
+LOCATION:Lisbon\, Portugal
+URL:https://dtbrief.com/events/web-summit-2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:aws-reinvent-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20271129T160000Z
+DTEND:20271204T020000Z
+SUMMARY:AWS re:Invent 2027
+DESCRIPTION:Amazon's giant cloud conference - the year's biggest AWS and AI announcements. Guide: https://dtbrief.com/events/aws-reinvent-2027.html
+LOCATION:Las Vegas\, NV + online
+URL:https://dtbrief.com/events/aws-reinvent-2027.html
+END:VEVENT
+BEGIN:VEVENT
+UID:the-game-awards-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20271210T003000Z
+DTEND:20271210T040000Z
+SUMMARY:The Game Awards 2027
+DESCRIPTION:Gaming's biggest night - awards plus world-premiere trailers. Guide: https://dtbrief.com/events/the-game-awards-2027.html
+LOCATION:To be announced + online everywhere
+URL:https://dtbrief.com/events/the-game-awards-2027.html
+END:VEVENT
+END:VCALENDAR

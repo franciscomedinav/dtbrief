@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Daily Tech Briefing//Tech Events//EN
+X-WR-CALNAME:DTBrief Tech Events
+BEGIN:VEVENT
+UID:dreamforce-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270921T160000Z
+DTEND:20270924T010000Z
+SUMMARY:Dreamforce 2027
+DESCRIPTION:Salesforce's flagship show - where enterprise AI agents for sales and service get launched. Guide: https://dtbrief.com/events/dreamforce-2027.html
+LOCATION:San Francisco\, CA + online
+URL:https://dtbrief.com/events/dreamforce-2027.html
+END:VEVENT
+END:VCALENDAR

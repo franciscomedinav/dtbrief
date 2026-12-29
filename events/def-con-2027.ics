@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Daily Tech Briefing//Tech Events//EN
+X-WR-CALNAME:DTBrief Tech Events
+BEGIN:VEVENT
+UID:def-con-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270805T160000Z
+DTEND:20270809T010000Z
+SUMMARY:DEF CON 2027
+DESCRIPTION:The largest hacker convention\, with hands-on villages\, contests and Capture the Flag. Guide: https://dtbrief.com/events/def-con-2027.html
+LOCATION:Las Vegas\, NV
+URL:https://dtbrief.com/events/def-con-2027.html
+END:VEVENT
+END:VCALENDAR

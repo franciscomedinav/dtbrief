@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Daily Tech Briefing//Tech Events//EN
+X-WR-CALNAME:DTBrief Tech Events
+BEGIN:VEVENT
+UID:black-hat-usa-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270731T160000Z
+DTEND:20270806T010000Z
+SUMMARY:Black Hat USA 2027
+DESCRIPTION:Where security researchers disclose major vulnerabilities and defenses first. Guide: https://dtbrief.com/events/black-hat-usa-2027.html
+LOCATION:Las Vegas\, NV
+URL:https://dtbrief.com/events/black-hat-usa-2027.html
+END:VEVENT
+END:VCALENDAR

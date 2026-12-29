@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Daily Tech Briefing//Tech Events//EN
+X-WR-CALNAME:DTBrief Tech Events
+BEGIN:VEVENT
+UID:mwc-barcelona-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270301T080000Z
+DTEND:20270304T170000Z
+SUMMARY:MWC Barcelona 2027
+DESCRIPTION:The world's biggest mobile and connectivity show - phones\, networks and the tech that connects them. Guide: https://dtbrief.com/events/mwc-barcelona-2027.html
+LOCATION:Barcelona\, Spain
+URL:https://dtbrief.com/events/mwc-barcelona-2027.html
+END:VEVENT
+END:VCALENDAR

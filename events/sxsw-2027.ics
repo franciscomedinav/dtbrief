@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Daily Tech Briefing//Tech Events//EN
+X-WR-CALNAME:DTBrief Tech Events
+BEGIN:VEVENT
+UID:sxsw-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270315T140000Z
+DTEND:20270322T030000Z
+SUMMARY:SXSW 2027
+DESCRIPTION:Where tech\, film\, music and startups collide and set the year's cultural agenda. Guide: https://dtbrief.com/events/sxsw-2027.html
+LOCATION:Austin\, TX
+URL:https://dtbrief.com/events/sxsw-2027.html
+END:VEVENT
+END:VCALENDAR

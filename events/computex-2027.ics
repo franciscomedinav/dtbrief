@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Daily Tech Briefing//Tech Events//EN
+X-WR-CALNAME:DTBrief Tech Events
+BEGIN:VEVENT
+UID:computex-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270601T010000Z
+DTEND:20270604T090000Z
+SUMMARY:Computex 2027
+DESCRIPTION:The main stage for AI chips\, PCs and the hardware supply chain behind them. Guide: https://dtbrief.com/events/computex-2027.html
+LOCATION:Taipei\, Taiwan
+URL:https://dtbrief.com/events/computex-2027.html
+END:VEVENT
+END:VCALENDAR

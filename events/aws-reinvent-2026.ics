@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Daily Tech Briefing//Tech Events//EN
+X-WR-CALNAME:DTBrief Tech Events
+BEGIN:VEVENT
+UID:aws-reinvent-2026@dtbrief.com
+DTSTAMP:20261129T000000Z
+DTSTART:20261130T160000Z
+DTEND:20261205T010000Z
+SUMMARY:AWS re:Invent 2026
+DESCRIPTION:Amazon's giant cloud conference - five days of keynotes where AWS shows where cloud and AI go next. Guide: https://dtbrief.com/events/aws-reinvent-2026.html
+LOCATION:Las Vegas\, NV + online
+URL:https://dtbrief.com/events/aws-reinvent-2026.html
+END:VEVENT
+END:VCALENDAR

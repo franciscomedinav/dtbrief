@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Daily Tech Briefing//Tech Events//EN
+X-WR-CALNAME:DTBrief Tech Events
+BEGIN:VEVENT
+UID:gdc-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20270301T170000Z
+DTEND:20270305T020000Z
+SUMMARY:Game Developers Conference (GDC) 2027
+DESCRIPTION:Where the people who make games gather - new engines\, tools and deals surface here first. Guide: https://dtbrief.com/events/gdc-2027.html
+LOCATION:San Francisco\, CA
+URL:https://dtbrief.com/events/gdc-2027.html
+END:VEVENT
+END:VCALENDAR

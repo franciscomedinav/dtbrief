@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Daily Tech Briefing//Tech Events//EN
+X-WR-CALNAME:DTBrief Tech Events
+BEGIN:VEVENT
+UID:the-game-awards-2026@dtbrief.com
+DTSTAMP:20261206T000000Z
+DTSTART:20261211T003000Z
+DTEND:20261211T040000Z
+SUMMARY:The Game Awards 2026
+DESCRIPTION:Gaming's biggest night - the year's awards\, plus the world-premiere trailers everyone talks about the next day. Guide: https://dtbrief.com/events/the-game-awards-2026.html
+LOCATION:Los Angeles\, CA + online everywhere
+URL:https://dtbrief.com/events/the-game-awards-2026.html
+END:VEVENT
+END:VCALENDAR

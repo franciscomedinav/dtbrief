@@ -442,10 +442,45 @@
       .ev-body p { color: var(--ink-soft); line-height: 1.65; margin: 0 0 12px; }
       .ev-body ul { color: var(--ink-soft); line-height: 1.65; margin: 0 0 12px; padding-left: 20px; }
       .ev-verified { font-size: 13px; color: var(--ink-faint); margin-top: 22px; }
+      /* Scan-first index (Pepe, Dec 28, 2026): Next-up card, topic
+         filters, quarter timeline, TBA strip — Signal Room --sr-*
+         vars shared with From the Source v2 / Archive v2. */
+      .ev-next { border:1px solid var(--sr-line); background:var(--sr-panel);
+        border-radius:var(--sr-radius,14px); padding:22px; margin:0 0 26px; }
+      .ev-next .ev-kicker { color:var(--sr-signal); }
+      .ev-next h2 { font-family:"Sora",sans-serif; font-size:30px; margin:8px 0; }
+      .ev-next h2 a { color:var(--sr-air); text-decoration:none; }
+      .ev-next p { color:var(--sr-air-dim); line-height:1.6; margin:0 0 14px; }
+      .ev-count { font-family:"IBM Plex Mono",monospace; color:var(--sr-volt-text);
+        font-size:13px; letter-spacing:.1em; text-transform:uppercase; }
+      .ev-btn { display:inline-block; background:var(--sr-signal); color:var(--sr-on-signal);
+        font-weight:700; padding:10px 18px; border-radius:999px; text-decoration:none; margin-right:14px; }
+      .ev-filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px; }
+      .ev-fchip { border:1px solid var(--sr-line); background:transparent; color:var(--sr-air-dim);
+        border-radius:999px; padding:6px 14px; font-size:13px; cursor:pointer; }
+      .ev-fchip[aria-pressed="true"] { background:var(--sr-signal); color:var(--sr-on-signal); font-weight:700; }
+      .ev-q { font-family:"Sora",sans-serif; font-size:16px; color:var(--sr-signal); margin:22px 0 6px; }
+      .ev-row { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline;
+        padding:12px 4px; border-bottom:1px solid var(--sr-line-soft); }
+      .ev-row .ev-when { flex:0 0 128px; font-family:"IBM Plex Mono",monospace;
+        font-size:12px; color:var(--sr-air-faint); }
+      .ev-row .ev-main { flex:1 1 260px; min-width:0; }
+      .ev-row .ev-main a { color:var(--sr-air); font-weight:600; text-decoration:none; }
+      .ev-row .ev-main a:hover { text-decoration:underline; }
+      .ev-row .ev-short { display:block; color:var(--sr-air-dim); font-size:14px; line-height:1.5; }
+      .ev-tag { font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+        color:var(--sr-signal); border:1px solid var(--sr-line); border-radius:999px; padding:2px 9px; }
+      .ev-row .ev-links { font-size:13px; }
+      .ev-tba { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px; }
+      .ev-tba a { border:1px dashed var(--sr-line); border-radius:999px; padding:7px 14px;
+        color:var(--sr-air-dim); text-decoration:none; font-size:14px; }
+      .ev-tba a b { color:var(--sr-air); font-weight:600; }
+      .ev-feed { font-size:14px; margin:6px 0 0; }
+      .ev-feed a { color:var(--sr-signal); font-weight:600; }
     </style>
   <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261222-2" />
-    <script src="/assets/v3.js?v=20261222-2" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261228-3" />
+    <script src="/assets/v3.js?v=20261228-3" defer></script>
     </head>
   <body>
     <div id="progress" aria-hidden="true"></div>
@@ -611,7 +646,8 @@
         <p>Web Summit in Lisbon brings tens of thousands of founders, investors and tech leaders together - a snapshot of where startups and policy are heading.</p>
         <h2 class="ev-sec">How to watch</h2>
         <p>DTBrief covers the announcements in the next morning&#x27;s briefing. </p>
-        <p><a href="https://websummit.com/web-summit-2027/" target="_blank" rel="noopener">Official watch page</a></p>
+        <p><a href="https://websummit.com/web-summit-2027/" target="_blank" rel="noopener">Official site</a></p>
+        <p><a href="web-summit-2027.ics">Add to calendar</a> · <a href="events.ics">Subscribe to the calendar feed</a></p>
         <p class="ev-verified">Dates last checked against the official source: 2026-12-27. <a href="index.html">All tech events</a></p>
 
         <div class="nl-band">

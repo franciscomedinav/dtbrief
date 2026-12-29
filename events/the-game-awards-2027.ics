@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Daily Tech Briefing//Tech Events//EN
+X-WR-CALNAME:DTBrief Tech Events
+BEGIN:VEVENT
+UID:the-game-awards-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20271210T003000Z
+DTEND:20271210T040000Z
+SUMMARY:The Game Awards 2027
+DESCRIPTION:Gaming's biggest night - awards plus world-premiere trailers. Guide: https://dtbrief.com/events/the-game-awards-2027.html
+LOCATION:To be announced + online everywhere
+URL:https://dtbrief.com/events/the-game-awards-2027.html
+END:VEVENT
+END:VCALENDAR

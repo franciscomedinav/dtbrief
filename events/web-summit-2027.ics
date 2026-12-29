@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Daily Tech Briefing//Tech Events//EN
+X-WR-CALNAME:DTBrief Tech Events
+BEGIN:VEVENT
+UID:web-summit-2027@dtbrief.com
+DTSTAMP:20261227T000000Z
+DTSTART:20271108T090000Z
+DTEND:20271111T180000Z
+SUMMARY:Web Summit 2027
+DESCRIPTION:One of the world's biggest startup and tech gatherings - new companies and trends first. Guide: https://dtbrief.com/events/web-summit-2027.html
+LOCATION:Lisbon\, Portugal
+URL:https://dtbrief.com/events/web-summit-2027.html
+END:VEVENT
+END:VCALENDAR

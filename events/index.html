@@ -442,10 +442,45 @@
       .ev-body p { color: var(--ink-soft); line-height: 1.65; margin: 0 0 12px; }
       .ev-body ul { color: var(--ink-soft); line-height: 1.65; margin: 0 0 12px; padding-left: 20px; }
       .ev-verified { font-size: 13px; color: var(--ink-faint); margin-top: 22px; }
+      /* Scan-first index (Pepe, Dec 28, 2026): Next-up card, topic
+         filters, quarter timeline, TBA strip — Signal Room --sr-*
+         vars shared with From the Source v2 / Archive v2. */
+      .ev-next { border:1px solid var(--sr-line); background:var(--sr-panel);
+        border-radius:var(--sr-radius,14px); padding:22px; margin:0 0 26px; }
+      .ev-next .ev-kicker { color:var(--sr-signal); }
+      .ev-next h2 { font-family:"Sora",sans-serif; font-size:30px; margin:8px 0; }
+      .ev-next h2 a { color:var(--sr-air); text-decoration:none; }
+      .ev-next p { color:var(--sr-air-dim); line-height:1.6; margin:0 0 14px; }
+      .ev-count { font-family:"IBM Plex Mono",monospace; color:var(--sr-volt-text);
+        font-size:13px; letter-spacing:.1em; text-transform:uppercase; }
+      .ev-btn { display:inline-block; background:var(--sr-signal); color:var(--sr-on-signal);
+        font-weight:700; padding:10px 18px; border-radius:999px; text-decoration:none; margin-right:14px; }
+      .ev-filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px; }
+      .ev-fchip { border:1px solid var(--sr-line); background:transparent; color:var(--sr-air-dim);
+        border-radius:999px; padding:6px 14px; font-size:13px; cursor:pointer; }
+      .ev-fchip[aria-pressed="true"] { background:var(--sr-signal); color:var(--sr-on-signal); font-weight:700; }
+      .ev-q { font-family:"Sora",sans-serif; font-size:16px; color:var(--sr-signal); margin:22px 0 6px; }
+      .ev-row { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline;
+        padding:12px 4px; border-bottom:1px solid var(--sr-line-soft); }
+      .ev-row .ev-when { flex:0 0 128px; font-family:"IBM Plex Mono",monospace;
+        font-size:12px; color:var(--sr-air-faint); }
+      .ev-row .ev-main { flex:1 1 260px; min-width:0; }
+      .ev-row .ev-main a { color:var(--sr-air); font-weight:600; text-decoration:none; }
+      .ev-row .ev-main a:hover { text-decoration:underline; }
+      .ev-row .ev-short { display:block; color:var(--sr-air-dim); font-size:14px; line-height:1.5; }
+      .ev-tag { font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+        color:var(--sr-signal); border:1px solid var(--sr-line); border-radius:999px; padding:2px 9px; }
+      .ev-row .ev-links { font-size:13px; }
+      .ev-tba { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px; }
+      .ev-tba a { border:1px dashed var(--sr-line); border-radius:999px; padding:7px 14px;
+        color:var(--sr-air-dim); text-decoration:none; font-size:14px; }
+      .ev-tba a b { color:var(--sr-air); font-weight:600; }
+      .ev-feed { font-size:14px; margin:6px 0 0; }
+      .ev-feed a { color:var(--sr-signal); font-weight:600; }
     </style>
   <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261222-2" />
-    <script src="/assets/v3.js?v=20261222-2" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261228-3" />
+    <script src="/assets/v3.js?v=20261228-3" defer></script>
     </head>
   <body>
     <div id="progress" aria-hidden="true"></div>
@@ -600,146 +635,128 @@
           <span class="kicker" style="color:#0090C8;">Tech Events</span>
         </div>
         <h1>Tech events, <span class="money">without the noise.</span></h1>
-        <p class="deck">The handful of tech events each year that are actually worth your time — when they are, what they are, what to expect and how to watch, in plain English. Dates are checked against the organizer every week.</p>
-        <div class="byline">
-          <span class="who">Daily Tech Briefing</span>
-          <span class="dot" aria-hidden="true"></span>
-          <span>22 events on the calendar</span>
-        </div>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">Consumer Technology Association (CTA)</span><span class="ev-date">Wed, Jan 6 - Sat, Jan 9, 2027</span><span class="ev-chip">In 9 days</span></div>
+        <p class="deck">The handful of tech events each year that are actually worth your time — when they are, what to expect and how to watch, in plain English. Dates checked against the organizer.</p>
+        <section class="ev-next" data-topic="Consumer hardware">
+          <div class="ev-meta"><span class="ev-kicker">Next up</span><span class="ev-date">Media Days Jan 4–5, show floor Jan 6–9, 2027</span><span class="ev-count">In 7 days</span></div>
           <h2><a href="ces-2027.html">CES 2027</a></h2>
           <p>The biggest tech show on Earth - the week the year&#x27;s gadgets, cars and AI products make their debut.</p>
-          <div class="ev-links"><a href="ces-2027.html">Full guide</a><a href="https://www.ces.tech/" target="_blank" rel="noopener">How to watch</a><a href="../ces-2027/">CES 2027 hub — live coverage</a></div>
+          <div><a class="ev-btn" href="../ces-2027/">CES 2027 hub — live coverage</a><span class="ev-links"><a href="ces-2027.ics">Add to calendar</a></span></div>
         </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">GSMA</span><span class="ev-date">Mon, Mar 1 - Thu, Mar 4, 2027</span><span class="ev-chip">In 63 days</span></div>
-          <h2><a href="mwc-barcelona-2027.html">MWC Barcelona 2027</a></h2>
-          <p>The world&#x27;s biggest mobile and connectivity show - phones, networks and the tech that connects them.</p>
-          <div class="ev-links"><a href="mwc-barcelona-2027.html">Full guide</a><a href="https://www.mwcbarcelona.com/about" target="_blank" rel="noopener">How to watch</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">Informa / GDC</span><span class="ev-date">Mon, Mar 1 - Thu, Mar 4, 2027</span><span class="ev-chip">In 63 days</span></div>
-          <h2><a href="gdc-2027.html">Game Developers Conference (GDC) 2027</a></h2>
-          <p>Where the people who make games gather - new engines, tools and deals surface here first.</p>
-          <div class="ev-links"><a href="gdc-2027.html">Full guide</a><a href="https://gdconf.com/" target="_blank" rel="noopener">How to watch</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">SXSW</span><span class="ev-date">Mon, Mar 15 - Sun, Mar 21, 2027</span><span class="ev-chip">In 77 days</span></div>
-          <h2><a href="sxsw-2027.html">SXSW 2027</a></h2>
-          <p>Where tech, film, music and startups collide and set the year&#x27;s cultural agenda.</p>
-          <div class="ev-links"><a href="sxsw-2027.html">Full guide</a><a href="https://www.sxsw.com/" target="_blank" rel="noopener">How to watch</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">NVIDIA</span><span class="ev-date">Mon, Mar 15 - Thu, Mar 18, 2027</span><span class="ev-chip">In 77 days</span></div>
-          <h2><a href="nvidia-gtc-2027.html">NVIDIA GTC 2027</a></h2>
-          <p>NVIDIA&#x27;s AI roadmap event - new chips and models here ripple through the whole industry.</p>
-          <div class="ev-links"><a href="nvidia-gtc-2027.html">Full guide</a><a href="https://www.nvidia.com/gtc/" target="_blank" rel="noopener">How to watch</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">RSA Conference</span><span class="ev-date">Mon, Apr 5 - Thu, Apr 8, 2027</span><span class="ev-chip">In 98 days</span></div>
-          <h2><a href="rsa-conference-2027.html">RSA Conference 2027</a></h2>
-          <p>The biggest cybersecurity conference - where security products and threats are unveiled.</p>
-          <div class="ev-links"><a href="rsa-conference-2027.html">Full guide</a><a href="https://www.rsaconference.com/" target="_blank" rel="noopener">How to watch</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">TAITRA / TCA</span><span class="ev-date">Mon, May 31 - Fri, Jun 4, 2027</span><span class="ev-chip">In 154 days</span></div>
-          <h2><a href="computex-2027.html">Computex 2027</a></h2>
-          <p>The main stage for AI chips, PCs and the hardware supply chain behind them.</p>
-          <div class="ev-links"><a href="computex-2027.html">Full guide</a><a href="https://www.computextaipei.com.tw/" target="_blank" rel="noopener">How to watch</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">Microsoft</span><span class="ev-date">Wed, Jun 9 - Thu, Jun 10, 2027</span><span class="ev-chip">In 163 days</span></div>
-          <h2><a href="microsoft-build-2027.html">Microsoft Build 2027</a></h2>
-          <p>Microsoft&#x27;s developer conference for Windows, Azure, GitHub and Copilot tools.</p>
-          <div class="ev-links"><a href="microsoft-build-2027.html">Full guide</a><a href="https://build.microsoft.com/" target="_blank" rel="noopener">How to watch</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">Informa / Black Hat</span><span class="ev-date">Sat, Jul 31 - Thu, Aug 5, 2027</span><span class="ev-chip">In 215 days</span></div>
-          <h2><a href="black-hat-usa-2027.html">Black Hat USA 2027</a></h2>
-          <p>Where security researchers disclose major vulnerabilities and defenses first.</p>
-          <div class="ev-links"><a href="black-hat-usa-2027.html">Full guide</a><a href="https://blackhat.com/upcoming.html" target="_blank" rel="noopener">How to watch</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">DEF CON</span><span class="ev-date">Thu, Aug 5 - Sun, Aug 8, 2027</span><span class="ev-chip">In 220 days</span></div>
-          <h2><a href="def-con-2027.html">DEF CON 2027</a></h2>
-          <p>The largest hacker convention, with hands-on villages, contests and Capture the Flag.</p>
-          <div class="ev-links"><a href="def-con-2027.html">Full guide</a><a href="https://defcon.org/" target="_blank" rel="noopener">How to watch</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">gfu / Messe Berlin</span><span class="ev-date">Fri, Sep 3 - Tue, Sep 7, 2027</span><span class="ev-chip">In 249 days</span></div>
-          <h2><a href="ifa-berlin-2027.html">IFA Berlin 2027</a></h2>
-          <p>Europe&#x27;s big consumer-electronics launch show before the holiday season.</p>
-          <div class="ev-links"><a href="ifa-berlin-2027.html">Full guide</a><a href="https://www.ifa-berlin.com/" target="_blank" rel="noopener">How to watch</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">Salesforce</span><span class="ev-date">Tue, Sep 21 - Thu, Sep 23, 2027</span><span class="ev-chip">In 267 days</span></div>
-          <h2><a href="dreamforce-2027.html">Dreamforce 2027</a></h2>
-          <p>Salesforce&#x27;s flagship show - where enterprise AI agents for sales and service get launched.</p>
-          <div class="ev-links"><a href="dreamforce-2027.html">Full guide</a><a href="https://www.salesforce.com/dreamforce/" target="_blank" rel="noopener">How to watch</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">Web Summit</span><span class="ev-date">Mon, Nov 8 - Thu, Nov 11, 2027</span><span class="ev-chip">In 315 days</span></div>
-          <h2><a href="web-summit-2027.html">Web Summit 2027</a></h2>
-          <p>One of the world&#x27;s biggest startup and tech gatherings - new companies and trends first.</p>
-          <div class="ev-links"><a href="web-summit-2027.html">Full guide</a><a href="https://websummit.com/web-summit-2027/" target="_blank" rel="noopener">How to watch</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">Amazon Web Services</span><span class="ev-date">Mon, Nov 29 - Fri, Dec 3, 2027</span><span class="ev-chip">In 336 days</span></div>
-          <h2><a href="aws-reinvent-2027.html">AWS re:Invent 2027</a></h2>
-          <p>Amazon&#x27;s giant cloud conference - the year&#x27;s biggest AWS and AI announcements.</p>
-          <div class="ev-links"><a href="aws-reinvent-2027.html">Full guide</a><a href="https://aws.amazon.com/events/reinvent/" target="_blank" rel="noopener">How to watch</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">Geoff Keighley / The Game Awards</span><span class="ev-date">Thursday, December 9, 2027</span><span class="ev-chip">In 346 days</span></div>
-          <h2><a href="the-game-awards-2027.html">The Game Awards 2027</a></h2>
-          <p>Gaming&#x27;s biggest night - awards plus world-premiere trailers.</p>
-          <div class="ev-links"><a href="the-game-awards-2027.html">Full guide</a><a href="https://thegameawards.com/" target="_blank" rel="noopener">How to watch</a></div>
-        </section>
-        <h2 class="ev-sec">Announced season, date still to come</h2>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">Samsung</span><span class="ev-date">Date to be announced</span><span class="ev-chip">Date to be announced</span></div>
-          <h2><a href="galaxy-unpacked-2027.html">Samsung Galaxy Unpacked</a></h2>
-          <p>Samsung&#x27;s first big launch event of the year - the new Galaxy phones, shown for the first time.</p>
-          <div class="ev-links"><a href="galaxy-unpacked-2027.html">Full guide</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">Google</span><span class="ev-date">Date to be announced</span><span class="ev-chip">Date to be announced</span></div>
-          <h2><a href="google-io-2027.html">Google I/O 2027</a></h2>
-          <p>Google&#x27;s developer keynote for Gemini, Android and Cloud announcements.</p>
-          <div class="ev-links"><a href="google-io-2027.html">Full guide</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">Apple</span><span class="ev-date">Date to be announced</span><span class="ev-chip">Date to be announced</span></div>
-          <h2><a href="apple-wwdc-2027.html">Apple WWDC 2027</a></h2>
-          <p>Apple previews the next iOS, macOS and AI features developers will build on.</p>
-          <div class="ev-links"><a href="apple-wwdc-2027.html">Full guide</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">Meta</span><span class="ev-date">Date to be announced</span><span class="ev-chip">Date to be announced</span></div>
-          <h2><a href="meta-connect-2027.html">Meta Connect 2027</a></h2>
-          <p>Meta&#x27;s main reveal for AI glasses, VR headsets and its AI assistant direction.</p>
-          <div class="ev-links"><a href="meta-connect-2027.html">Full guide</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">NeurIPS Foundation</span><span class="ev-date">Date to be announced</span><span class="ev-chip">Date to be announced</span></div>
-          <h2><a href="neurips-2027.html">NeurIPS 2027</a></h2>
-          <p>The top AI research conference - papers here often become next year&#x27;s products.</p>
-          <div class="ev-links"><a href="neurips-2027.html">Full guide</a></div>
-        </section>
+        <div class="ev-filters"><button type="button" class="ev-fchip" data-v="All" aria-pressed="true">All</button><button type="button" class="ev-fchip" data-v="AI &amp; cloud" aria-pressed="false">AI &amp; cloud</button><button type="button" class="ev-fchip" data-v="Consumer hardware" aria-pressed="false">Consumer hardware</button><button type="button" class="ev-fchip" data-v="Security" aria-pressed="false">Security</button><button type="button" class="ev-fchip" data-v="Gaming" aria-pressed="false">Gaming</button><button type="button" class="ev-fchip" data-v="Startups &amp; culture" aria-pressed="false">Startups &amp; culture</button></div>
+        <p class="ev-feed"><a href="events.ics">Subscribe to the calendar feed</a> — every dated event, updates as dates land.</p>
+        <h2 class="ev-q ev-qhead" data-q="2027-Q1">Q1 2027</h2>
+        <div class="ev-row" data-topic="Consumer hardware">
+          <span class="ev-when">Mon, Mar 1 - Thu, Mar 4, 2027</span>
+          <span class="ev-main"><a href="mwc-barcelona-2027.html">MWC Barcelona 2027</a><span class="ev-short">The world&#x27;s biggest mobile and connectivity show - phones, networks and the tech that connects them.</span></span>
+          <span class="ev-tag">Consumer hardware</span>
+          <span class="ev-links"><a href="mwc-barcelona-2027.html">Guide</a><a href="mwc-barcelona-2027.ics">Add to calendar</a><a href="https://www.mwcbarcelona.com/about" target="_blank" rel="noopener">Official site</a></span>
+        </div>
+        <div class="ev-row" data-topic="Gaming">
+          <span class="ev-when">Mon, Mar 1 - Thu, Mar 4, 2027</span>
+          <span class="ev-main"><a href="gdc-2027.html">Game Developers Conference (GDC) 2027</a><span class="ev-short">Where the people who make games gather - new engines, tools and deals surface here first.</span></span>
+          <span class="ev-tag">Gaming</span>
+          <span class="ev-links"><a href="gdc-2027.html">Guide</a><a href="gdc-2027.ics">Add to calendar</a><a href="https://gdconf.com/" target="_blank" rel="noopener">Official site</a></span>
+        </div>
+        <div class="ev-row" data-topic="Startups &amp; culture">
+          <span class="ev-when">Mon, Mar 15 - Sun, Mar 21, 2027</span>
+          <span class="ev-main"><a href="sxsw-2027.html">SXSW 2027</a><span class="ev-short">Where tech, film, music and startups collide and set the year&#x27;s cultural agenda.</span></span>
+          <span class="ev-tag">Startups &amp; culture</span>
+          <span class="ev-links"><a href="sxsw-2027.html">Guide</a><a href="sxsw-2027.ics">Add to calendar</a><a href="https://www.sxsw.com/" target="_blank" rel="noopener">Official site</a></span>
+        </div>
+        <div class="ev-row" data-topic="AI &amp; cloud">
+          <span class="ev-when">Mon, Mar 15 - Thu, Mar 18, 2027</span>
+          <span class="ev-main"><a href="nvidia-gtc-2027.html">NVIDIA GTC 2027</a><span class="ev-short">NVIDIA&#x27;s AI roadmap event - new chips and models here ripple through the whole industry.</span></span>
+          <span class="ev-tag">AI &amp; cloud</span>
+          <span class="ev-links"><a href="nvidia-gtc-2027.html">Guide</a><a href="nvidia-gtc-2027.ics">Add to calendar</a><a href="https://www.nvidia.com/gtc/" target="_blank" rel="noopener">Official site</a></span>
+        </div>
+        <h2 class="ev-q ev-qhead" data-q="2027-Q2">Q2 2027</h2>
+        <div class="ev-row" data-topic="Security">
+          <span class="ev-when">Mon, Apr 5 - Thu, Apr 8, 2027</span>
+          <span class="ev-main"><a href="rsa-conference-2027.html">RSA Conference 2027</a><span class="ev-short">The biggest cybersecurity conference - where security products and threats are unveiled.</span></span>
+          <span class="ev-tag">Security</span>
+          <span class="ev-links"><a href="rsa-conference-2027.html">Guide</a><a href="rsa-conference-2027.ics">Add to calendar</a><a href="https://www.rsaconference.com/" target="_blank" rel="noopener">Official site</a></span>
+        </div>
+        <div class="ev-row" data-topic="Consumer hardware">
+          <span class="ev-when">Mon, May 31 - Fri, Jun 4, 2027</span>
+          <span class="ev-main"><a href="computex-2027.html">Computex 2027</a><span class="ev-short">The main stage for AI chips, PCs and the hardware supply chain behind them.</span></span>
+          <span class="ev-tag">Consumer hardware</span>
+          <span class="ev-links"><a href="computex-2027.html">Guide</a><a href="computex-2027.ics">Add to calendar</a><a href="https://www.computextaipei.com.tw/" target="_blank" rel="noopener">Official site</a></span>
+        </div>
+        <div class="ev-row" data-topic="AI &amp; cloud">
+          <span class="ev-when">Wed, Jun 9 - Thu, Jun 10, 2027</span>
+          <span class="ev-main"><a href="microsoft-build-2027.html">Microsoft Build 2027</a><span class="ev-short">Microsoft&#x27;s developer conference for Windows, Azure, GitHub and Copilot tools.</span></span>
+          <span class="ev-tag">AI &amp; cloud</span>
+          <span class="ev-links"><a href="microsoft-build-2027.html">Guide</a><a href="microsoft-build-2027.ics">Add to calendar</a><a href="https://build.microsoft.com/" target="_blank" rel="noopener">Official site</a></span>
+        </div>
+        <h2 class="ev-q ev-qhead" data-q="2027-Q3">Q3 2027</h2>
+        <div class="ev-row" data-topic="Security">
+          <span class="ev-when">Sat, Jul 31 - Thu, Aug 5, 2027</span>
+          <span class="ev-main"><a href="black-hat-usa-2027.html">Black Hat USA 2027</a><span class="ev-short">Where security researchers disclose major vulnerabilities and defenses first.</span></span>
+          <span class="ev-tag">Security</span>
+          <span class="ev-links"><a href="black-hat-usa-2027.html">Guide</a><a href="black-hat-usa-2027.ics">Add to calendar</a><a href="https://blackhat.com/upcoming.html" target="_blank" rel="noopener">Official site</a></span>
+        </div>
+        <div class="ev-row" data-topic="Security">
+          <span class="ev-when">Thu, Aug 5 - Sun, Aug 8, 2027</span>
+          <span class="ev-main"><a href="def-con-2027.html">DEF CON 2027</a><span class="ev-short">The largest hacker convention, with hands-on villages, contests and Capture the Flag.</span></span>
+          <span class="ev-tag">Security</span>
+          <span class="ev-links"><a href="def-con-2027.html">Guide</a><a href="def-con-2027.ics">Add to calendar</a><a href="https://defcon.org/" target="_blank" rel="noopener">Official site</a></span>
+        </div>
+        <div class="ev-row" data-topic="Consumer hardware">
+          <span class="ev-when">Fri, Sep 3 - Tue, Sep 7, 2027</span>
+          <span class="ev-main"><a href="ifa-berlin-2027.html">IFA Berlin 2027</a><span class="ev-short">Europe&#x27;s big consumer-electronics launch show before the holiday season.</span></span>
+          <span class="ev-tag">Consumer hardware</span>
+          <span class="ev-links"><a href="ifa-berlin-2027.html">Guide</a><a href="ifa-berlin-2027.ics">Add to calendar</a><a href="https://www.ifa-berlin.com/" target="_blank" rel="noopener">Official site</a></span>
+        </div>
+        <div class="ev-row" data-topic="AI &amp; cloud">
+          <span class="ev-when">Tue, Sep 21 - Thu, Sep 23, 2027</span>
+          <span class="ev-main"><a href="dreamforce-2027.html">Dreamforce 2027</a><span class="ev-short">Salesforce&#x27;s flagship show - where enterprise AI agents for sales and service get launched.</span></span>
+          <span class="ev-tag">AI &amp; cloud</span>
+          <span class="ev-links"><a href="dreamforce-2027.html">Guide</a><a href="dreamforce-2027.ics">Add to calendar</a><a href="https://www.salesforce.com/dreamforce/" target="_blank" rel="noopener">Official site</a></span>
+        </div>
+        <h2 class="ev-q ev-qhead" data-q="2027-Q4">Q4 2027</h2>
+        <div class="ev-row" data-topic="Startups &amp; culture">
+          <span class="ev-when">Mon, Nov 8 - Thu, Nov 11, 2027</span>
+          <span class="ev-main"><a href="web-summit-2027.html">Web Summit 2027</a><span class="ev-short">One of the world&#x27;s biggest startup and tech gatherings - new companies and trends first.</span></span>
+          <span class="ev-tag">Startups &amp; culture</span>
+          <span class="ev-links"><a href="web-summit-2027.html">Guide</a><a href="web-summit-2027.ics">Add to calendar</a><a href="https://websummit.com/web-summit-2027/" target="_blank" rel="noopener">Official site</a></span>
+        </div>
+        <div class="ev-row" data-topic="AI &amp; cloud">
+          <span class="ev-when">Mon, Nov 29 - Fri, Dec 3, 2027</span>
+          <span class="ev-main"><a href="aws-reinvent-2027.html">AWS re:Invent 2027</a><span class="ev-short">Amazon&#x27;s giant cloud conference - the year&#x27;s biggest AWS and AI announcements.</span></span>
+          <span class="ev-tag">AI &amp; cloud</span>
+          <span class="ev-links"><a href="aws-reinvent-2027.html">Guide</a><a href="aws-reinvent-2027.ics">Add to calendar</a><a href="https://aws.amazon.com/events/reinvent/" target="_blank" rel="noopener">Official site</a></span>
+        </div>
+        <div class="ev-row" data-topic="Gaming">
+          <span class="ev-when">Thu, Dec 9, 2027</span>
+          <span class="ev-main"><a href="the-game-awards-2027.html">The Game Awards 2027</a><span class="ev-short">Gaming&#x27;s biggest night - awards plus world-premiere trailers.</span></span>
+          <span class="ev-tag">Gaming</span>
+          <span class="ev-links"><a href="the-game-awards-2027.html">Guide</a><a href="the-game-awards-2027.ics">Add to calendar</a><a href="https://thegameawards.com/" target="_blank" rel="noopener">Official site</a></span>
+        </div>
+        <h2 class="ev-sec">Date to be announced</h2>
+        <div class="ev-tba"><a href="galaxy-unpacked-2027.html" data-topic="Consumer hardware"><b>Samsung Galaxy Unpacked</b> · usually Jan–Feb</a><a href="google-io-2027.html" data-topic="AI &amp; cloud"><b>Google I/O 2027</b> · usually May</a><a href="apple-wwdc-2027.html" data-topic="Consumer hardware"><b>Apple WWDC 2027</b> · usually June</a><a href="meta-connect-2027.html" data-topic="Consumer hardware"><b>Meta Connect 2027</b> · usually September</a><a href="neurips-2027.html" data-topic="AI &amp; cloud"><b>NeurIPS 2027</b> · usually December</a></div>
         <h2 class="ev-sec">Recently covered</h2>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">Geoff Keighley / The Game Awards</span><span class="ev-date">Thursday, December 10, 2026</span><span class="ev-chip">Wrapped</span></div>
-          <h2><a href="the-game-awards-2026.html">The Game Awards 2026</a></h2>
-          <p>Gaming&#x27;s biggest night - the year&#x27;s awards, plus the world-premiere trailers everyone talks about the next day.</p>
-          <div class="ev-links"><a href="the-game-awards-2026.html">Full guide</a></div>
-        </section>
-        <section class="ev-item">
-          <div class="ev-meta"><span class="ev-kicker">Amazon Web Services</span><span class="ev-date">Mon, Nov 30 - Fri, Dec 4, 2026</span><span class="ev-chip">Wrapped</span></div>
-          <h2><a href="aws-reinvent-2026.html">AWS re:Invent 2026</a></h2>
-          <p>Amazon&#x27;s giant cloud conference - five days of keynotes where AWS shows where cloud and AI go next.</p>
-          <div class="ev-links"><a href="../posts/2026-11-30-aws-reinvent-quick-ai-agents.html">AWS re:Invent Opens With AI Agent Tools: What Happened, Why It Matters, What Comes Next</a><a href="../posts/2026-12-01-aws-reinvent-developer-keynote.html">AWS re:Invent&#x27;s Developer Keynote: What Happened, Why It Matters, What Comes Next</a><a href="../posts/2026-12-02-aws-reinvent-ceo-keynote.html">AWS re:Invent&#x27;s CEO Keynote: What Happened, Why It Matters, What Comes Next</a></div>
-        </section>
+        <div class="ev-row" data-topic="Gaming">
+          <span class="ev-when">Thu, Dec 10, 2026</span>
+          <span class="ev-main"><a href="the-game-awards-2026.html">The Game Awards 2026</a><span class="ev-short">Gaming&#x27;s biggest night - the year&#x27;s awards, plus the world-premiere trailers everyone talks about the next day.</span></span>
+          <span class="ev-tag">Gaming</span>
+          <span class="ev-links"><a href="the-game-awards-2026.html">Guide</a></span>
+        </div>
+        <div class="ev-row" data-topic="AI &amp; cloud">
+          <span class="ev-when">Mon, Nov 30 - Fri, Dec 4, 2026</span>
+          <span class="ev-main"><a href="aws-reinvent-2026.html">AWS re:Invent 2026</a><span class="ev-short">Amazon&#x27;s giant cloud conference - five days of keynotes where AWS shows where cloud and AI go next.</span></span>
+          <span class="ev-tag">AI &amp; cloud</span>
+          <span class="ev-links"><a href="../posts/2026-11-30-aws-reinvent-quick-ai-agents.html">AWS re:Invent Opens With AI Agent Tools: What Happened, Why It Matters, What Comes Next</a><a href="../posts/2026-12-01-aws-reinvent-developer-keynote.html">AWS re:Invent&#x27;s Developer Keynote: What Happened, Why It Matters, What Comes Next</a><a href="../posts/2026-12-02-aws-reinvent-ceo-keynote.html">AWS re:Invent&#x27;s CEO Keynote: What Happened, Why It Matters, What Comes Next</a><a href="aws-reinvent-2026.html">Guide</a></span>
+        </div>
+        <script>
+        document.querySelectorAll(".ev-fchip").forEach(function(b){
+          b.addEventListener("click",function(){
+            document.querySelectorAll(".ev-fchip").forEach(function(x){x.setAttribute("aria-pressed","false");});
+            b.setAttribute("aria-pressed","true");
+            var v=b.getAttribute("data-v");
+            document.querySelectorAll("[data-topic]").forEach(function(el){
+              el.style.display=(v==="All"||el.getAttribute("data-topic")===v)?"":"none";});
+          });});
+        </script>
 
         <div class="nl-band">
           <div class="nl-h nl-h-sm">The Daily Tech Briefing, in your inbox by 7 AM</div>
