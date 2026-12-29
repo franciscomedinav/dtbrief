@@ -266,6 +266,7 @@ def nav_html(p, active, search_id):
                                 ("paths", "Learning Paths", "paths/"),
                                 ("python", "Python for AI",
                                  "learn/python-ai/"),
+                                ("atlas", "60-Second AI Atlas", "atlas/"),
                                 ("glossary", "Glossary", "glossary/")])
         + dd("Editor&rsquo;s Take", "takes",
              [("takes", "Editor&rsquo;s Take", "takes/"),
@@ -300,7 +301,8 @@ def nav_html(p, active, search_id):
                             ("glossary", "Glossary", "glossary/"),
                             ("paths", "Learning Paths", "paths/"),
                             ("python", "Python for AI",
-                             "learn/python-ai/")])
+                             "learn/python-ai/"),
+                            ("atlas", "60-Second AI Atlas", "atlas/")])
         + group("About", [("newsroom", "Newsroom", "newsroom/"),
                           ("standards", "How we pick stories", "standards.html"),
                           ("ethics", "Editor&rsquo;s Code of Ethics", "ethics.html")])
@@ -552,6 +554,8 @@ def active_for(rel, topics):
         return "latest"
     if parts[0] == "posts":
         return topics.get(parts[1])
+    if parts[0] == "atlas":
+        return "atlas"
     if parts[0] in ("learn", "paths"):
         return "learn"
     if parts[0] == "glossary":
@@ -584,6 +588,8 @@ def targets():
                 "glossary/index.html",
                 "newsroom/*.html", "plans/*.html",
                 "paths/index.html", "paths/week-*/index.html",
+                "paths/agentic-ai/index.html", "learn/python-ai/index.html",
+                "atlas/index.html",
                 "subscribe/index.html", "press/index.html",
                 "system/index.html", "kit/index.html"]:
         out.extend(glob.glob(os.path.join(ROOT, pat)))

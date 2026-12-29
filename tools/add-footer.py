@@ -69,7 +69,7 @@ def footer_html(prefix):
         </div>
         <div class="site-footer-cols">
           <div><h4>Read</h4><a href="{p}index.html">Briefing</a><a href="{p}takes/">Editor&rsquo;s Take</a><a href="{p}from-the-source/">From the Source</a><a href="{p}breaking/">Breaking</a><a href="{p}archive.html">Archive</a></div>
-          <div><h4>Learn</h4><a href="{p}learn/">Learning Center</a><a href="{p}glossary/">Glossary</a><a href="{p}paths/">Learning Paths</a><a href="{p}learn/python-ai/">Python for AI</a><a href="{p}events/">Events</a><a href="{p}ces-2027/">CES 2027</a></div>
+          <div><h4>Learn</h4><a href="{p}learn/">Learning Center</a><a href="{p}glossary/">Glossary</a><a href="{p}paths/">Learning Paths</a><a href="{p}learn/python-ai/">Python for AI</a><a href="{p}atlas/">60-Second AI Atlas</a><a href="{p}events/">Events</a><a href="{p}ces-2027/">CES 2027</a></div>
           <div><h4>Topics</h4><a href="{p}sections/ai.html">AI</a><a href="{p}sections/chips.html">Chips</a><a href="{p}sections/big-tech.html">Big Tech</a><a href="{p}sections/business.html">Business</a><a href="{p}sections/security.html">Security</a></div>
           <div><h4>Listen and follow</h4><a href="{p}shows/">Shows</a><a href="{p}subscribe/">Subscribe</a><a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a><a href="https://music.amazon.com/podcasts/08af7052-6072-4ddc-be9c-0e9483bdd651" target="_blank" rel="noopener">Amazon Music</a>
             <span class="site-footer-social"><a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)">{X_SVG}<span>X &middot; @dtbrief</span></a><a class="social-btn" href="https://whatsapp.com/channel/0029VbEElQg59PwPjHt18P2r" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on WhatsApp"><span>WhatsApp</span></a><a class="social-btn" href="https://www.facebook.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Facebook">{FB_SVG}<span>Facebook</span></a><a class="social-btn" href="https://www.instagram.com/dtbrief/" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Instagram (@dtbrief)">{IG_SVG}<span>Instagram &middot; @dtbrief</span></a></span></div>
@@ -90,7 +90,7 @@ for pat in ["*.html", "breaking/index.html", "posts/*.html", "learn/*.html", "se
             "glossary/index.html", "paths/index.html", "paths/*/index.html", "press/index.html",
             "takes/*.html", "events/*.html",
             "from-the-source/index.html", "leaders/index.html", "shows/index.html", "ces-2027/index.html", "newsroom/index.html", "subscribe/index.html",
-            "plans/*.html", "breaking/*.html", "system/index.html", "kit/index.html", "about/index.html", "learn/python-ai/index.html"]:
+            "plans/*.html", "breaking/*.html", "system/index.html", "kit/index.html", "about/index.html", "learn/python-ai/index.html", "atlas/index.html"]:
     targets.extend(glob.glob(os.path.join(ROOT, pat)))
 targets = sorted(set(t for t in targets if os.path.basename(t) != "404.html"))
 

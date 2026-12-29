@@ -686,13 +686,14 @@ def shell_page(prefix, active, css, title, desc, og_title, url,
         tail = tail.replace('src="../', 'src="../../')
         h = head + sep + tail
         h = h.replace('href="../favicon.svg"', 'href="../../favicon.svg"')
-    # Footer Learn column: Python for AI after Learning Paths
-    # (source template: tools/add-footer.py footer_html).
+    # Footer Learn column: Python for AI + 60-Second AI Atlas after
+    # Learning Paths (source template: tools/add-footer.py footer_html).
     foot_old = ('<a href="%spaths/">Learning Paths</a>'
                 '<a href="%sevents/">' % (prefix, prefix))
     foot_new = ('<a href="%spaths/">Learning Paths</a>'
                 '<a href="%slearn/python-ai/">Python for AI</a>'
-                '<a href="%sevents/">' % (prefix, prefix, prefix))
+                '<a href="%satlas/">60-Second AI Atlas</a>'
+                '<a href="%sevents/">' % (prefix, prefix, prefix, prefix))
     assert foot_old in h, "footer Learn column anchor not found"
     h = h.replace(foot_old, foot_new, 1)
     # Never-fetched asset token (cache-trap rule).

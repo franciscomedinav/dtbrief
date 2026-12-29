@@ -255,14 +255,15 @@ def build_week(w, weeks, template, topnav, paths_mod):
     tail = tail.replace('src="../', 'src="../../')
     h = head + sep + tail
     h = h.replace('href="../favicon.svg"', 'href="../../favicon.svg"')
-    # Footer Learn column: Python for AI (Dec 29, 2026; source
-    # template tools/add-footer.py).
+    # Footer Learn column: Python for AI + 60-Second AI Atlas
+    # (Dec 29, 2026; source template tools/add-footer.py).
     foot_old = ('<a href="../../paths/">Learning Paths</a>'
                 '<a href="../../events/">')
     assert foot_old in h, "week footer anchor not found"
     h = h.replace(foot_old,
                   '<a href="../../paths/">Learning Paths</a>'
                   '<a href="../../learn/python-ai/">Python for AI</a>'
+                  '<a href="../../atlas/">60-Second AI Atlas</a>'
                   '<a href="../../events/">', 1)
     h = re.sub(r"(/assets/v3\.(?:css|js)\?v=)[0-9-]+",
                r"\g<1>20261229-6", h)
