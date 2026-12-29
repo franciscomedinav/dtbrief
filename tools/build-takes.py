@@ -91,6 +91,73 @@ EXTRA_CSS = """
       .tk-discuss a { color: var(--accent); font-weight: 600; text-decoration: none; }
       .tk-opinion { font-size: 13px; color: var(--ink-faint); margin-top: 14px; line-height: 1.55; }
       .tk-opinion a { color: var(--accent); text-decoration: none; }
+
+      /* Editor's Take column v2 = preview takes-organized (Pepe, Dec 28, 2026):
+         a column by a person. Signal Room --sr-* exact, DTBrief fonts:
+         Sora headlines, IBM Plex Sans body, IBM Plex Mono kickers. */
+      article.tk-page{max-width:960px;margin:0 auto;padding:0 0 64px;
+        font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.5;color:var(--sr-air)}
+      .tk-page :focus-visible{outline:3px solid var(--sr-signal);outline-offset:2px;border-radius:8px}
+      .tk-intro{padding:30px 0 6px}
+      .tk-kick{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--sr-signal);display:flex;align-items:center;gap:8px}
+      .tk-kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sr-signal);
+        box-shadow:0 0 0 4px var(--sr-step-on-bg)}
+      .tk-page h1{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(32px,5.4vw,46px);
+        line-height:1.06;letter-spacing:-.02em;margin:10px 0;color:var(--sr-air)}
+      .tk-page h1 .tk-blue{color:var(--sr-signal)}
+      .tk-lede{color:var(--sr-air-dim);font-size:16.5px;max-width:64ch;margin:0}
+      .tk-who{display:flex;gap:18px;align-items:center;background:var(--sr-panel);
+        border:1px solid var(--sr-line);border-radius:14px;padding:20px 22px;margin-top:24px}
+      .tk-who img{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;
+        border:2px solid var(--sr-signal)}
+      .tk-who-name{font-family:"Sora",sans-serif;font-weight:700;font-size:19px;color:var(--sr-air)}
+      .tk-who-role{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--sr-signal);margin:2px 0 8px}
+      .tk-who p{color:var(--sr-air-dim);font-size:15px;margin:0;max-width:62ch}
+      .tk-sec{margin-top:36px}
+      .tk-sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 2px 12px}
+      .tk-sec-head h2{font-family:"Sora",sans-serif;font-size:21px;text-transform:none;
+        letter-spacing:-.01em;margin:0;color:var(--sr-air)}
+      .tk-sec-head span{color:var(--sr-air-dim);font-size:14px}
+      .tk-feature{background:var(--sr-panel);border:1px solid var(--sr-line);
+        border-top:4px solid var(--sr-signal);border-radius:14px;padding:24px 26px}
+      .tk-respond{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.1em;
+        text-transform:uppercase;color:var(--sr-air-faint)}
+      .tk-respond b{color:var(--sr-signal);font-weight:600}
+      .tk-feature h3{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(24px,3.6vw,32px);
+        line-height:1.18;letter-spacing:-.015em;margin:12px 0 10px}
+      .tk-feature h3 a{color:var(--sr-air);text-decoration:none}
+      .tk-feature h3 a:hover{color:var(--sr-signal)}
+      .tk-position{font-size:18px;font-weight:700;color:var(--sr-air);margin:0 0 10px;max-width:58ch}
+      .tk-position .tk-mine{color:var(--sr-volt-text)}
+      .tk-dek{color:var(--sr-air-dim);font-size:15.5px;margin:0 0 18px;max-width:68ch}
+      .tk-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+      .tk-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;
+        background:var(--sr-signal);color:var(--sr-on-signal);font-weight:700;font-size:14.5px;
+        text-decoration:none;border:1px solid transparent}
+      .tk-btn:hover{filter:brightness(1.08)}
+      .tk-link{color:var(--sr-signal);font-weight:600;font-size:14.5px;text-decoration:none;padding:8px 4px}
+      .tk-link:hover{text-decoration:underline}
+      .tk-rows{background:var(--sr-panel);border:1px solid var(--sr-line);border-radius:14px;overflow:hidden}
+      .tk-row{padding:18px 22px}
+      .tk-row+.tk-row{border-top:1px solid var(--sr-line-soft)}
+      .tk-row h3{font-family:"Sora",sans-serif;font-size:19px;line-height:1.3;letter-spacing:-.01em;margin:8px 0 6px}
+      .tk-row h3 a{color:var(--sr-air);text-decoration:none}
+      .tk-row h3 a:hover{color:var(--sr-signal)}
+      .tk-row .tk-position{font-size:15.5px;font-weight:600;margin:0 0 10px}
+      .tk-row-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+      .tk-follow{background:var(--sr-panel);border:1px solid var(--sr-line);border-radius:14px;
+        padding:22px 26px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+      .tk-follow h3{font-family:"Sora",sans-serif;font-size:19px;margin:0 0 6px;color:var(--sr-air)}
+      .tk-follow p{color:var(--sr-air-dim);font-size:15px;margin:0;max-width:58ch}
+      .tk-foot{margin-top:36px;border-top:1px solid var(--sr-line-soft);padding-top:16px;
+        color:var(--sr-air-faint);font-size:13px}
+      @media (max-width:640px){
+        article.tk-page{padding:0 0 56px}
+        .tk-who{flex-direction:column;align-items:flex-start;padding:18px}
+        .tk-feature{padding:20px 18px}.tk-row{padding:16px 18px}.tk-follow{padding:18px}
+      }
 """
 
 BAND = """
@@ -140,6 +207,8 @@ def shell(title, description, url):
         assert old in top, "shell anchor missing: %s" % old
         top = top.replace(old, new)
     top = TOPNAV.apply_to_html(top, "../", "takes")
+    top = re.sub(r"/assets/v3\.(css|js)\?v=[^\"']+",
+                 r"/assets/v3.\1?v=20261228-7", top)
     assert "</style>" in top
     top = top.replace("</style>", EXTRA_CSS + "    </style>", 1)
     fmark = "    <!-- site-footer -->"
@@ -151,46 +220,124 @@ def shell(title, description, url):
     return top, tail
 
 
+def _read_min(tk):
+    words = sum(len(p.split()) for p in tk.get("body") or [])
+    import math
+    return max(1, math.ceil(words / 220)) if words else 2
+
+
+def _respond_line(tk):
+    doc = tk["document"]
+    who = tk.get("responding_to") or doc["author"]
+    return ('<div class="tk-respond">Responding to: <b>%s</b> &middot; %s</div>'
+            % (esc(who), esc(tk["date_label"])))
+
+
+def _take_links(tk, primary=False):
+    doc = tk["document"]
+    read = "Read the take (%d min)" % _read_min(tk)
+    parts = []
+    if primary:
+        parts.append('<a class="tk-btn" href="%s.html">%s</a>' % (tk["slug"], read))
+    else:
+        parts.append('<a class="tk-link" href="%s.html">%s</a>' % (tk["slug"], read))
+    parts.append('<a class="tk-link" href="%s" target="_blank" rel="noopener">'
+                 'Original document</a>'
+                 % html.escape(doc["url"], quote=True))
+    parts.append('<a class="tk-link" href="mailto:editor@dtbrief.com'
+                 '?subject=Disagreeing%%20with%%20your%%20take">'
+                 'Disagree? Tell me</a>')
+    return "".join(parts)
+
+
 def index_page(takes):
-    title = "The Editor's Take — Daily Tech Briefing"
+    title = "Editor's Take — Daily Tech Briefing"
     desc = ("A notable letter, essay or report — and the editor's answer "
-            "to it. Opinion from the editor of the Daily Tech Briefing.")
+            "to it. Opinion from Francisco Medina, editor of the Daily "
+            "Tech Briefing. New take most Mondays.")
     top, tail = shell(title, desc, "https://dtbrief.com/takes/")
-    parts = [top]
-    parts.append('      <article>\n')
-    parts.append('        <div class="dateline-row">\n'
-                 '          <span class="kicker" style="color:#0090C8;">The Editor&rsquo;s Take</span>\n'
-                 '        </div>\n')
-    parts.append('        <h1>The Editor&rsquo;s <span class="money">Take.</span></h1>\n')
-    parts.append('        <p class="deck">A notable letter, essay or report '
-                 '&mdash; and the editor&rsquo;s answer to it. Not a summary: '
-                 'an argument, in the first person, with the document linked '
-                 'so you can read it yourself.</p>\n')
-    n = len(takes)
-    parts.append('        <div class="byline">\n'
-                 '          <span class="who">Francisco Medina, Editor</span>\n'
-                 '          <span class="dot" aria-hidden="true"></span>\n'
-                 '          <span>%d %s so far</span>\n'
-                 '        </div>\n' % (n, "take" if n == 1 else "takes"))
-    for tk in takes:
-        doc = tk["document"]
-        parts.append(
-            '        <section class="tk-item">\n'
-            '          <div class="tk-meta"><span class="tk-kicker">The document &middot; %s</span>'
-            '<span class="tk-date">%s</span></div>\n'
-            '          <h2><a href="%s.html">%s</a></h2>\n'
-            '          <p>%s</p>\n'
-            '          <div class="tk-links"><a href="%s.html">Read the take</a></div>\n'
-            '        </section>\n'
-            % (esc(doc["author"]), esc(tk["date_label"]), tk["slug"],
-               esc(tk["headline"]), esc(tk["dek"]), tk["slug"]))
-    parts.append(BAND)
+    latest, earlier = takes[0], takes[1:]
+    parts = [top, '      <article class="tk-page">\n']
+    parts.append(
+        '        <div class="tk-intro">\n'
+        '          <div class="tk-kick">Editor&rsquo;s Take &middot; Opinion</div>\n'
+        '          <h1>One document. <span class="tk-blue">My answer.</span></h1>\n'
+        '          <p class="tk-lede">Once a week I take one letter, essay or '
+        'report that matters and argue with it in the open — not a summary, '
+        'an argument, with the original document linked so you can read it '
+        'yourself.</p>\n'
+        '        </div>\n')
+    parts.append(
+        '        <section class="tk-who" aria-label="Who is writing">\n'
+        '          <img src="../assets/francisco-medina.jpg" '
+        'alt="Francisco Medina" width="88" height="88" />\n'
+        '          <div>\n'
+        '            <div class="tk-who-name">Francisco Medina</div>\n'
+        '            <div class="tk-who-role">Editor, Daily Tech Briefing</div>\n'
+        '            <p>I build with these tools myself — my agents help '
+        'produce this publication every morning, and I read and answer for '
+        'everything we publish. That is the ground this column argues '
+        'from.</p>\n'
+        '          </div>\n'
+        '        </section>\n')
+    # Latest, featured
+    parts.append(
+        '        <section class="tk-sec" aria-label="Latest take">\n'
+        '          <div class="tk-sec-head"><h2>Latest take</h2>'
+        '<span>New take most Mondays</span></div>\n'
+        '          <div class="tk-feature">\n'
+        '            %s\n'
+        '            <h3><a href="%s.html">%s</a></h3>\n'
+        '            <p class="tk-position"><span class="tk-mine">My take:</span> %s</p>\n'
+        '            <p class="tk-dek">%s</p>\n'
+        '            <div class="tk-actions">%s</div>\n'
+        '          </div>\n'
+        '        </section>\n'
+        % (_respond_line(latest), latest["slug"], esc(latest["headline"]),
+           esc(latest.get("position") or latest["dek"]), esc(latest["dek"]),
+           _take_links(latest, primary=True)))
+    # Earlier takes, compact with the argument shown
+    rows = []
+    for tk in earlier:
+        rows.append(
+            '            <div class="tk-row">\n'
+            '              %s\n'
+            '              <h3><a href="%s.html">%s</a></h3>\n'
+            '              <p class="tk-position"><span class="tk-mine">My take:</span> %s</p>\n'
+            '              <div class="tk-row-links">%s</div>\n'
+            '            </div>\n'
+            % (_respond_line(tk), tk["slug"], esc(tk["headline"]),
+               esc(tk.get("position") or tk["dek"]), _take_links(tk)))
+    parts.append(
+        '        <section class="tk-sec" aria-label="Earlier takes">\n'
+        '          <div class="tk-sec-head"><h2>Earlier takes</h2>'
+        '<span>%d takes so far</span></div>\n'
+        '          <div class="tk-rows">\n%s          </div>\n'
+        '        </section>\n' % (len(takes), "".join(rows)))
+    parts.append(
+        '        <section class="tk-sec" aria-label="Follow the column">\n'
+        '          <div class="tk-follow">\n'
+        '            <div>\n'
+        '              <h3>Follow the column</h3>\n'
+        '              <p>A new Editor&rsquo;s Take most Mondays, in the '
+        'same free weekday briefing. Disagree with one? '
+        '<a class="tk-link" href="mailto:editor@dtbrief.com'
+        '?subject=Disagreeing%20with%20your%20take">Tell me</a> — good '
+        'reader responses may be published.</p>\n'
+        '            </div>\n'
+        '            <a class="tk-btn" href="/subscribe/">Subscribe free</a>\n'
+        '          </div>\n'
+        '        </section>\n')
+    parts.append(
+        '        <p class="tk-foot">Opinion — Editor&rsquo;s Take is the '
+        'editor&rsquo;s own view. The briefing&rsquo;s news coverage '
+        'follows our <a class="tk-link" href="../standards.html">editorial '
+        'standards</a>.</p>\n')
     parts.append('      </article>\n    </div>\n\n')
     parts.append(tail)
     page = "".join(parts)
     assert "cloudflareinsights" in page, "analytics beacon missing"
     return page
-
 
 AUTHOR = {"@type": "Person", "name": "Francisco Medina",
           "jobTitle": "Editor, Daily Tech Briefing",

@@ -9,11 +9,11 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Daily Tech Briefing" href="https://dtbrief.com/feed.xml" />
     <meta name="theme-color" content="#0A0F1E" />
-    <meta name="description" content="A notable letter, essay or report — and the editor's answer to it. Opinion from the editor of the Daily Tech Briefing." />
+    <meta name="description" content="A notable letter, essay or report — and the editor's answer to it. Opinion from Francisco Medina, editor of the Daily Tech Briefing. New take most Mondays." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Daily Tech Briefing" />
-    <meta property="og:title" content="The Editor's Take — Daily Tech Briefing" />
-    <meta property="og:description" content="A notable letter, essay or report — and the editor's answer to it. Opinion from the editor of the Daily Tech Briefing." />
+    <meta property="og:title" content="Editor's Take — Daily Tech Briefing" />
+    <meta property="og:description" content="A notable letter, essay or report — and the editor's answer to it. Opinion from Francisco Medina, editor of the Daily Tech Briefing. New take most Mondays." />
     <meta property="og:url" content="https://dtbrief.com/takes/" />
     <link rel="canonical" href="https://dtbrief.com/takes/" />
     <meta property="og:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
@@ -21,7 +21,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>The Editor's Take — Daily Tech Briefing</title>
+    <title>Editor's Take — Daily Tech Briefing</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -445,10 +445,77 @@
       .tk-discuss a { color: var(--accent); font-weight: 600; text-decoration: none; }
       .tk-opinion { font-size: 13px; color: var(--ink-faint); margin-top: 14px; line-height: 1.55; }
       .tk-opinion a { color: var(--accent); text-decoration: none; }
+
+      /* Editor's Take column v2 = preview takes-organized (Pepe, Dec 28, 2026):
+         a column by a person. Signal Room --sr-* exact, DTBrief fonts:
+         Sora headlines, IBM Plex Sans body, IBM Plex Mono kickers. */
+      article.tk-page{max-width:960px;margin:0 auto;padding:0 0 64px;
+        font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.5;color:var(--sr-air)}
+      .tk-page :focus-visible{outline:3px solid var(--sr-signal);outline-offset:2px;border-radius:8px}
+      .tk-intro{padding:30px 0 6px}
+      .tk-kick{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--sr-signal);display:flex;align-items:center;gap:8px}
+      .tk-kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sr-signal);
+        box-shadow:0 0 0 4px var(--sr-step-on-bg)}
+      .tk-page h1{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(32px,5.4vw,46px);
+        line-height:1.06;letter-spacing:-.02em;margin:10px 0;color:var(--sr-air)}
+      .tk-page h1 .tk-blue{color:var(--sr-signal)}
+      .tk-lede{color:var(--sr-air-dim);font-size:16.5px;max-width:64ch;margin:0}
+      .tk-who{display:flex;gap:18px;align-items:center;background:var(--sr-panel);
+        border:1px solid var(--sr-line);border-radius:14px;padding:20px 22px;margin-top:24px}
+      .tk-who img{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;
+        border:2px solid var(--sr-signal)}
+      .tk-who-name{font-family:"Sora",sans-serif;font-weight:700;font-size:19px;color:var(--sr-air)}
+      .tk-who-role{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--sr-signal);margin:2px 0 8px}
+      .tk-who p{color:var(--sr-air-dim);font-size:15px;margin:0;max-width:62ch}
+      .tk-sec{margin-top:36px}
+      .tk-sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 2px 12px}
+      .tk-sec-head h2{font-family:"Sora",sans-serif;font-size:21px;text-transform:none;
+        letter-spacing:-.01em;margin:0;color:var(--sr-air)}
+      .tk-sec-head span{color:var(--sr-air-dim);font-size:14px}
+      .tk-feature{background:var(--sr-panel);border:1px solid var(--sr-line);
+        border-top:4px solid var(--sr-signal);border-radius:14px;padding:24px 26px}
+      .tk-respond{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.1em;
+        text-transform:uppercase;color:var(--sr-air-faint)}
+      .tk-respond b{color:var(--sr-signal);font-weight:600}
+      .tk-feature h3{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(24px,3.6vw,32px);
+        line-height:1.18;letter-spacing:-.015em;margin:12px 0 10px}
+      .tk-feature h3 a{color:var(--sr-air);text-decoration:none}
+      .tk-feature h3 a:hover{color:var(--sr-signal)}
+      .tk-position{font-size:18px;font-weight:700;color:var(--sr-air);margin:0 0 10px;max-width:58ch}
+      .tk-position .tk-mine{color:var(--sr-volt-text)}
+      .tk-dek{color:var(--sr-air-dim);font-size:15.5px;margin:0 0 18px;max-width:68ch}
+      .tk-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+      .tk-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;
+        background:var(--sr-signal);color:var(--sr-on-signal);font-weight:700;font-size:14.5px;
+        text-decoration:none;border:1px solid transparent}
+      .tk-btn:hover{filter:brightness(1.08)}
+      .tk-link{color:var(--sr-signal);font-weight:600;font-size:14.5px;text-decoration:none;padding:8px 4px}
+      .tk-link:hover{text-decoration:underline}
+      .tk-rows{background:var(--sr-panel);border:1px solid var(--sr-line);border-radius:14px;overflow:hidden}
+      .tk-row{padding:18px 22px}
+      .tk-row+.tk-row{border-top:1px solid var(--sr-line-soft)}
+      .tk-row h3{font-family:"Sora",sans-serif;font-size:19px;line-height:1.3;letter-spacing:-.01em;margin:8px 0 6px}
+      .tk-row h3 a{color:var(--sr-air);text-decoration:none}
+      .tk-row h3 a:hover{color:var(--sr-signal)}
+      .tk-row .tk-position{font-size:15.5px;font-weight:600;margin:0 0 10px}
+      .tk-row-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+      .tk-follow{background:var(--sr-panel);border:1px solid var(--sr-line);border-radius:14px;
+        padding:22px 26px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+      .tk-follow h3{font-family:"Sora",sans-serif;font-size:19px;margin:0 0 6px;color:var(--sr-air)}
+      .tk-follow p{color:var(--sr-air-dim);font-size:15px;margin:0;max-width:58ch}
+      .tk-foot{margin-top:36px;border-top:1px solid var(--sr-line-soft);padding-top:16px;
+        color:var(--sr-air-faint);font-size:13px}
+      @media (max-width:640px){
+        article.tk-page{padding:0 0 56px}
+        .tk-who{flex-direction:column;align-items:flex-start;padding:18px}
+        .tk-feature{padding:20px 18px}.tk-row{padding:16px 18px}.tk-follow{padding:18px}
+      }
     </style>
   <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261222-2" />
-    <script src="/assets/v3.js?v=20261222-2" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261228-7" />
+    <script src="/assets/v3.js?v=20261228-7" defer></script>
     </head>
   <body>
     <div id="progress" aria-hidden="true"></div>
@@ -598,54 +665,69 @@
 <!-- /site-topnav -->
 
     <div class="wrap">
-      <article>
-        <div class="dateline-row">
-          <span class="kicker" style="color:#0090C8;">The Editor&rsquo;s Take</span>
+      <article class="tk-page">
+        <div class="tk-intro">
+          <div class="tk-kick">Editor&rsquo;s Take &middot; Opinion</div>
+          <h1>One document. <span class="tk-blue">My answer.</span></h1>
+          <p class="tk-lede">Once a week I take one letter, essay or report that matters and argue with it in the open — not a summary, an argument, with the original document linked so you can read it yourself.</p>
         </div>
-        <h1>The Editor&rsquo;s <span class="money">Take.</span></h1>
-        <p class="deck">A notable letter, essay or report &mdash; and the editor&rsquo;s answer to it. Not a summary: an argument, in the first person, with the document linked so you can read it yourself.</p>
-        <div class="byline">
-          <span class="who">Francisco Medina, Editor</span>
-          <span class="dot" aria-hidden="true"></span>
-          <span>5 takes so far</span>
-        </div>
-        <section class="tk-item">
-          <div class="tk-meta"><span class="tk-kicker">The document &middot; Riley Walz</span><span class="tk-date">December 28, 2026</span></div>
-          <h2><a href="2026-12-28-riley-walz-ai-degree.html">An AI Agent Earned a College Degree by Acting Mediocre. The Detector Was Never the Point.</a></h2>
-          <p>Riley Walz let an agent do an entire degree and nobody caught it, because the agent didn&#x27;t write like a machine. It wrote like a tired student. That should end the detection game, not start a better one.</p>
-          <div class="tk-links"><a href="2026-12-28-riley-walz-ai-degree.html">Read the take</a></div>
+        <section class="tk-who" aria-label="Who is writing">
+          <img src="../assets/francisco-medina.jpg" alt="Francisco Medina" width="88" height="88" />
+          <div>
+            <div class="tk-who-name">Francisco Medina</div>
+            <div class="tk-who-role">Editor, Daily Tech Briefing</div>
+            <p>I build with these tools myself — my agents help produce this publication every morning, and I read and answer for everything we publish. That is the ground this column argues from.</p>
+          </div>
         </section>
-        <section class="tk-item">
-          <div class="tk-meta"><span class="tk-kicker">The document &middot; OpenAI</span><span class="tk-date">December 21, 2026</span></div>
-          <h2><a href="2026-12-21-chatgpt-question-costs.html">Your ChatGPT Question Costs 15 Seconds of TV. My Agents Are the Problem.</a></h2>
-          <p>OpenAI finally measured what one query costs the planet, and the typical question is nearly free. The average is not — because people like me stopped asking questions and started running machines.</p>
-          <div class="tk-links"><a href="2026-12-21-chatgpt-question-costs.html">Read the take</a></div>
+        <section class="tk-sec" aria-label="Latest take">
+          <div class="tk-sec-head"><h2>Latest take</h2><span>New take most Mondays</span></div>
+          <div class="tk-feature">
+            <div class="tk-respond">Responding to: <b>Riley Walz · The New York Times</b> &middot; December 28, 2026</div>
+            <h3><a href="2026-12-28-riley-walz-ai-degree.html">An AI Agent Earned a College Degree by Acting Mediocre. The Detector Was Never the Point.</a></h3>
+            <p class="tk-position"><span class="tk-mine">My take:</span> Stop asking whether AI wrote it — ask whether it is true, and who answers for it.</p>
+            <p class="tk-dek">Riley Walz let an agent do an entire degree and nobody caught it, because the agent didn&#x27;t write like a machine. It wrote like a tired student. That should end the detection game, not start a better one.</p>
+            <div class="tk-actions"><a class="tk-btn" href="2026-12-28-riley-walz-ai-degree.html">Read the take (4 min)</a><a class="tk-link" href="https://www.nytimes.com/interactive/2026/12/14/opinion/ai-college-education.html" target="_blank" rel="noopener">Original document</a><a class="tk-link" href="mailto:editor@dtbrief.com?subject=Disagreeing%%20with%%20your%%20take">Disagree? Tell me</a></div>
+          </div>
         </section>
-        <section class="tk-item">
-          <div class="tk-meta"><span class="tk-kicker">The document &middot; Brad Smith</span><span class="tk-date">December 14, 2026</span></div>
-          <h2><a href="2026-12-14-brad-smith-ai-safety.html">Microsoft Just Asked Congress to Regulate AI. Read the Fine Print Before You Cheer.</a></h2>
-          <p>Brad Smith says AI is slipping beyond our control and the sector won&#x27;t save itself. He&#x27;s right. The question is who the rules he wants would actually land on.</p>
-          <div class="tk-links"><a href="2026-12-14-brad-smith-ai-safety.html">Read the take</a></div>
+        <section class="tk-sec" aria-label="Earlier takes">
+          <div class="tk-sec-head"><h2>Earlier takes</h2><span>5 takes so far</span></div>
+          <div class="tk-rows">
+            <div class="tk-row">
+              <div class="tk-respond">Responding to: <b>OpenAI</b> &middot; December 21, 2026</div>
+              <h3><a href="2026-12-21-chatgpt-question-costs.html">Your ChatGPT Question Costs 15 Seconds of TV. My Agents Are the Problem.</a></h3>
+              <p class="tk-position"><span class="tk-mine">My take:</span> Your question is nearly free — agent-scale users like me are the footprint, so publish the totals.</p>
+              <div class="tk-row-links"><a class="tk-link" href="2026-12-21-chatgpt-question-costs.html">Read the take (5 min)</a><a class="tk-link" href="https://openai.com/index/how-much-water-and-electricity-does-ai-use/" target="_blank" rel="noopener">Original document</a><a class="tk-link" href="mailto:editor@dtbrief.com?subject=Disagreeing%%20with%%20your%%20take">Disagree? Tell me</a></div>
+            </div>
+            <div class="tk-row">
+              <div class="tk-respond">Responding to: <b>Brad Smith · Microsoft</b> &middot; December 14, 2026</div>
+              <h3><a href="2026-12-14-brad-smith-ai-safety.html">Microsoft Just Asked Congress to Regulate AI. Read the Fine Print Before You Cheer.</a></h3>
+              <p class="tk-position"><span class="tk-mine">My take:</span> He&#x27;s right about the risk, but check who the rules would land on.</p>
+              <div class="tk-row-links"><a class="tk-link" href="2026-12-14-brad-smith-ai-safety.html">Read the take (3 min)</a><a class="tk-link" href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" target="_blank" rel="noopener">Original document</a><a class="tk-link" href="mailto:editor@dtbrief.com?subject=Disagreeing%%20with%%20your%%20take">Disagree? Tell me</a></div>
+            </div>
+            <div class="tk-row">
+              <div class="tk-respond">Responding to: <b>Shaya Zarkesh · ex-Anthropic</b> &middot; December 7, 2026</div>
+              <h3><a href="2026-12-07-zarkesh-anthropic-letter.html">The AI Labs Agree on Almost Everything. So Why Won&#x27;t They Talk?</a></h3>
+              <p class="tk-position"><span class="tk-mine">My take:</span> Believing you&#x27;re the good guys is what lets you justify going faster — somebody has to slow down first.</p>
+              <div class="tk-row-links"><a class="tk-link" href="2026-12-07-zarkesh-anthropic-letter.html">Read the take (2 min)</a><a class="tk-link" href="https://shayazarkesh.org/essays/the-paradox-of-competitive-altruism" target="_blank" rel="noopener">Original document</a><a class="tk-link" href="mailto:editor@dtbrief.com?subject=Disagreeing%%20with%%20your%%20take">Disagree? Tell me</a></div>
+            </div>
+            <div class="tk-row">
+              <div class="tk-respond">Responding to: <b>Bill Gates · Gates Notes</b> &middot; December 5, 2026</div>
+              <h3><a href="2026-12-05-gates-human-reserved.html">Bill Gates Asked Congress to Reserve Some Jobs for Humans. He&#x27;s Right — and It&#x27;s Harder Than It Sounds.</a></h3>
+              <p class="tk-position"><span class="tk-mine">My take:</span> He&#x27;s right about reserving human work — the hard part is who decides, and whether help arrives on time.</p>
+              <div class="tk-row-links"><a class="tk-link" href="2026-12-05-gates-human-reserved.html">Read the take (2 min)</a><a class="tk-link" href="https://www.gatesnotes.com/home/home-page-topic/reader/an-open-letter-to-congress" target="_blank" rel="noopener">Original document</a><a class="tk-link" href="mailto:editor@dtbrief.com?subject=Disagreeing%%20with%%20your%%20take">Disagree? Tell me</a></div>
+            </div>
+          </div>
         </section>
-        <section class="tk-item">
-          <div class="tk-meta"><span class="tk-kicker">The document &middot; Shaya Zarkesh</span><span class="tk-date">December 7, 2026</span></div>
-          <h2><a href="2026-12-07-zarkesh-anthropic-letter.html">The AI Labs Agree on Almost Everything. So Why Won&#x27;t They Talk?</a></h2>
-          <p>Shaya Zarkesh left Anthropic and wrote his former colleagues a letter. His charge is that believing you&#x27;re the good guys is exactly what lets you justify going faster.</p>
-          <div class="tk-links"><a href="2026-12-07-zarkesh-anthropic-letter.html">Read the take</a></div>
+        <section class="tk-sec" aria-label="Follow the column">
+          <div class="tk-follow">
+            <div>
+              <h3>Follow the column</h3>
+              <p>A new Editor&rsquo;s Take most Mondays, in the same free weekday briefing. Disagree with one? <a class="tk-link" href="mailto:editor@dtbrief.com?subject=Disagreeing%20with%20your%20take">Tell me</a> — good reader responses may be published.</p>
+            </div>
+            <a class="tk-btn" href="/subscribe/">Subscribe free</a>
+          </div>
         </section>
-        <section class="tk-item">
-          <div class="tk-meta"><span class="tk-kicker">The document &middot; Bill Gates</span><span class="tk-date">December 5, 2026</span></div>
-          <h2><a href="2026-12-05-gates-human-reserved.html">Bill Gates Asked Congress to Reserve Some Jobs for Humans. He&#x27;s Right — and It&#x27;s Harder Than It Sounds.</a></h2>
-          <p>Bill Gates wrote an open letter to Congress with a plan to protect human work from AI — including jobs he calls “Human Reserved.” I read it twice. He&#x27;s right, and the hard part is everything that comes after the letter.</p>
-          <div class="tk-links"><a href="2026-12-05-gates-human-reserved.html">Read the take</a></div>
-        </section>
-
-        <div class="nl-band">
-          <div class="nl-h nl-h-sm">The Daily Tech Briefing, in your inbox by 7 AM</div>
-          <p class="nl-p">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p>
-          <form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p></form>
-          <div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a></div>
-        </div>
+        <p class="tk-foot">Opinion — Editor&rsquo;s Take is the editor&rsquo;s own view. The briefing&rsquo;s news coverage follows our <a class="tk-link" href="../standards.html">editorial standards</a>.</p>
       </article>
     </div>
 

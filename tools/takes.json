@@ -1,5 +1,5 @@
 {
- "note": "DTBrief 'The Editor's Take' registry (Pepe, Dec 5, 2026). One entry per take; build-takes.py generates dtbrief.com/takes/ from this file, and build-homepage-v3.py surfaces the newest take on the homepage. Format: a notable letter, essay or report — and the editor's answer to it, in the editor's own first-person voice (do NOT polish the body into generic commentary). Fields: slug (YYYY-MM-DD-name), date + date_label, headline, dek, document {author, title, kind, summary, url}, linkedin_url (the discussion thread, or null), body (paragraphs of plain text; bare URLs are linkified by the builder).",
+ "note": "DTBrief 'The Editor's Take' registry (Pepe, Dec 5, 2026). One entry per take; build-takes.py generates dtbrief.com/takes/ from this file, and build-homepage-v3.py surfaces the newest take on the homepage. Format: a notable letter, essay or report — and the editor's answer to it, in the editor's own first-person voice (do NOT polish the body into generic commentary). Fields: slug (YYYY-MM-DD-name), date + date_label, headline, dek, responding_to, position (one-line argument for index), document {author, title, kind, summary, url}, linkedin_url (the discussion thread, or null), body (paragraphs of plain text; bare URLs are linkified by the builder).",
  "takes": [
   {
    "slug": "2026-12-28-riley-walz-ai-degree",
@@ -32,7 +32,9 @@
     "Liang et al., \"GPT detectors are biased against non-native English writers,\" Patterns (Cell Press), Jul 2023 — https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/",
     "Becker's Hospital Review, \"'Where are they ripping me off?' Mark Cuban's blueprint for taking on payers,\" Nov 2026 — https://www.beckershospitalreview.com/finance/where-are-they-ripping-me-off-mark-cubans-blueprint-for-taking-on-payers/",
     "Becker's Hospital Review, \"'We love the relationship, but not at these prices': How CFOs are using AI to negotiate better contracts,\" Dec 2026 — https://www.beckershospitalreview.com/finance/we-love-the-relationship-but-not-at-these-prices-how-cfos-are-using-ai-to-negotiate-better-contracts/"
-   ]
+   ],
+   "responding_to": "Riley Walz · The New York Times",
+   "position": "Stop asking whether AI wrote it — ask whether it is true, and who answers for it."
   },
   {
    "slug": "2026-12-21-chatgpt-question-costs",
@@ -68,7 +70,9 @@
     "WIRED, \"OpenAI Power Users Are Driving a Massive Amount of Water and Energy Use,\" Dec 9, 2026 — https://www.wired.com/story/openai-power-users-water-and-energy-use",
     "Sam Altman, \"The Gentle Singularity,\" Jun 10, 2025 (0.34 Wh \"average query\")",
     "Google / Elsworth et al., arXiv:2508.15734, Aug 2025 (Gemini median 0.24 Wh, text prompts, market-based emissions)"
-   ]
+   ],
+   "responding_to": "OpenAI",
+   "position": "Your question is nearly free — agent-scale users like me are the footprint, so publish the totals."
   },
   {
    "slug": "2026-12-14-brad-smith-ai-safety",
@@ -92,7 +96,9 @@
     "Now the part where I slow down. Microsoft is a cloud provider. Know-your-customer checks at cloud providers, government evaluations that only the biggest labs can staff for, compliance regimes with real legal departments — every one of those lands softest on the companies that already have the infrastructure. Smith knows this. He even says the evaluation requirement shouldn't fall on open-weight models or smaller developers, and I'll give him credit for writing that down. But a sentence in a white paper is not a line in a law. The whole fight, when Congress actually writes this, will be over where \"the frontier\" starts. Set that line wrong and safety law becomes a moat: the giants get regulated, which they can afford, and everybody building underneath them gets priced out of building at all.",
     "I'm not against the law. Voluntary promises have had their run, and the results are in his paper. I just don't want the cure written by the biggest patient in the hospital.",
     "So yes, Congress should act in 2027. And the first question I want answered isn't whether. It's where the line is, and who drew it."
-   ]
+   ],
+   "responding_to": "Brad Smith · Microsoft",
+   "position": "He's right about the risk, but check who the rules would land on."
   },
   {
    "slug": "2026-12-07-zarkesh-anthropic-letter",
@@ -116,7 +122,9 @@
     "Where I slow down is the trust part. Zarkesh wants the labs to assume good intentions and talk more. I want that too. But trust between companies spending billions to beat each other is not a personality problem. It is structural. Nobody gets to be the first to slow down, because the first one to slow down loses. That is not cynicism, that is the math of the race they built.",
     "Still. The part of the letter I keep coming back to is not the policy. It is the phone call. Zarkesh wants Dario and Sam to spend time talking to each other, not as leaders of competing institutions, but as two human beings. That sounds naive until you remember that every hard negotiation in history started with two people in a room deciding the other one was not the enemy.",
     "Who do you trust to slow down first? Because somebody has to."
-   ]
+   ],
+   "responding_to": "Shaya Zarkesh · ex-Anthropic",
+   "position": "Believing you're the good guys is what lets you justify going faster — somebody has to slow down first."
   },
   {
    "body": [
@@ -142,7 +150,9 @@
    },
    "headline": "Bill Gates Asked Congress to Reserve Some Jobs for Humans. He's Right — and It's Harder Than It Sounds.",
    "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:activity:7534710719683051520/",
-   "slug": "2026-12-05-gates-human-reserved"
+   "slug": "2026-12-05-gates-human-reserved",
+   "responding_to": "Bill Gates · Gates Notes",
+   "position": "He's right about reserving human work — the hard part is who decides, and whether help arrives on time."
   }
  ]
 }
