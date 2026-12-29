@@ -5,7 +5,7 @@
     "date": "December 29, 2026",
     "date_iso": "2026-12-29",
     "episode": 73,
-    "spotify": null,
+    "spotify": "3qEvlM613baalZcb87JMS6",
     "url": "posts/2026-12-29-ai-safety-court-declarations.html",
     "type": "Briefing"
   },
@@ -921,7 +921,7 @@
   },
   {
     "title": "State Department payment system SHIFTS shut down after hack",
-    "excerpt": "The State Department confirmed hackers breached SHIFTS, the unclassified system that pays rents, schools and living costs for Americans at embassies worldwide, and it remained offline Tuesday with no restart date. Officials say the exploited flaw is patched and a workaround is keeping payments moving while cyber teams hunt for other weaknesses.",
+    "excerpt": "The State Department confirmed hackers breached SHIFTS, the unclassified system that pays rents, schools and living costs for Americans at embassies worldwide, and it remained offline Monday with no restart date. Officials say the exploited flaw is patched and a workaround is keeping payments moving while cyber teams hunt for other weaknesses.",
     "date": "December 7, 2026",
     "date_iso": "2026-12-07",
     "episode": null,
@@ -930,8 +930,8 @@
     "type": "Breaking"
   },
   {
-    "title": "DoorDash breach leaks home addresses of 273 million users",
-    "excerpt": "A breach at DoorDash exposed the names, email addresses, phone numbers and home addresses of more than 273 million customers, breach tracker Have I Been Pwned reported Monday. Hackers stole the data in a November breach, using AI tools to break in, DoorDash says. The company shut the access down and notified users; it has not named the hackers.",
+    "title": "DoorDash breach leaks home addresses tied to 273.9 million email addresses",
+    "excerpt": "A breach at DoorDash exposed names, email addresses, phone numbers and home addresses tied to 273.9 million unique email addresses in a leaked dataset, breach tracker Have I Been Pwned reported Monday. Hackers stole the data in a November breach, using AI tools to break in, DoorDash says. The company shut the access down and notified users; it has not named the hackers or confirmed a victim count.",
     "date": "December 7, 2026",
     "date_iso": "2026-12-07",
     "episode": null,
@@ -1121,7 +1121,7 @@
   },
   {
     "title": "Cyberattack takes UK benefits and pensions services offline",
-    "excerpt": "Britain's pensions department has put 600 extra staff on its helplines as benefits services stay offline on Monday, more than 48 hours after a cyberattack. Universal Credit, state pension and PIP portals are still down with no date for their return, while investigators work with GCHQ's cyber centre. Payments continue as normal, and officials say no customer data was compromised.",
+    "excerpt": "Britain's pensions department has put 600 extra staff on its helplines as benefits services stay offline on Monday, Nov 30, more than 48 hours after a cyberattack. Universal Credit, state pension and PIP portals are still down with no date for their return, while investigators work with GCHQ's cyber centre. Payments continue as normal, and officials say no customer data was compromised.",
     "date": "November 29, 2026",
     "date_iso": "2026-11-29",
     "episode": null,
@@ -3891,7 +3891,7 @@
   },
   {
     "title": "Briefed on weekdays. Argued on Fridays.",
-    "excerpt": "Two shows, one feed, edited by Francisco Medina. Subscribe once and both land in your podcast app.",
+    "excerpt": "Two shows, one feed. A tight morning briefing Monday through Friday, then a Friday discussion where the week’s biggest stories get taken apart. Press play right here — no app required.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -3910,8 +3910,8 @@
     "type": "Events"
   },
   {
-    "title": "CES 2027",
-    "excerpt": "The world's biggest tech show, condensed. Media Days January 4–5, show floor January 6–9 — covered live online by the Daily Tech Briefing, with the announcements that matter explained in plain English. No noise. Just signal.",
+    "title": "CES starts before the doors open.",
+    "excerpt": "CES 2027 covered live online by credentialed media: five things to watch, Media Days January 4-5 and show floor January 6-9 schedule in PT and ET, free guide signup.",
     "date": "",
     "date_iso": "",
     "episode": null,

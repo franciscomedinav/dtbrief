@@ -28,6 +28,7 @@ def _load_topnav():
 
 
 TOPNAV = _load_topnav()
+ASSET_TOKEN = "20261229-3"
 SHELL_SRC = os.path.join(ROOT, "archive.html")
 
 EXTRA_CSS = """
@@ -39,6 +40,12 @@ EXTRA_CSS = """
       .bn-src a { color: var(--accent); font-weight: 600; text-decoration: none; }
       .bn-related { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; margin: 18px 0; }
       .bn-related a { color: var(--accent); font-weight: 600; text-decoration: none; }
+      .bn-outcome { border: 1px solid var(--rule); border-left: 4px solid var(--accent);
+        background: var(--card); border-radius: 14px; padding: 16px 20px; margin: 24px 0; }
+      .bn-outcome h2 { font-family: "IBM Plex Mono", monospace; font-size: 12px;
+        letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; color: var(--accent); }
+      .bn-outcome p { margin: 0 0 10px; }
+      .bn-caveat { border: 1px dashed #FFC800; border-radius: 10px; padding: 11px 13px; }
 """
 
 BAND = """
@@ -56,7 +63,7 @@ def latest_briefing():
     return "../posts/" + os.path.basename(posts[-1]) if posts else "../archive.html"
 
 
-def build_post(shell, it):
+def build_post(shell, it, by_id):
     headline = it["headline"]
     desc = html.escape(it["summary"][:200], quote=True)
     url = "https://dtbrief.com/" + it["post"]
@@ -79,9 +86,10 @@ def build_post(shell, it):
         assert old in top, "shell anchor missing: %r" % old
         top = top.replace(old, new)
     top = TOPNAV.apply_to_html(top, "../", "breaking")
+    top = re.sub(r"/assets/v3\.(css|js)\?v=[^\"']+", r"/assets/v3.\1?v=" + ASSET_TOKEN, top)
     schema = {"@context": "https://schema.org", "@type": "NewsArticle",
               "headline": headline, "description": it["summary"],
-              "datePublished": it["date"], "dateModified": it["date"],
+              "datePublished": it["date"], "dateModified": it.get("outcome_checked", it["date"]),
               "author": {"@type": "Person", "name": "Francisco Medina"},
               "publisher": {"@type": "Organization",
                             "name": "Daily Tech Briefing",
@@ -102,6 +110,25 @@ def build_post(shell, it):
         '          <li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
         % (html.escape(ln["href"], quote=True), html.escape(ln["label"]))
         for ln in sources)
+    outcome = ""
+    if it.get("outcome"):
+        osrc = "".join(
+            '<li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
+            % (html.escape(ln["href"], quote=True), html.escape(ln["label"]))
+            for ln in it.get("outcome_links", []))
+        outcome = (
+            '        <section class="bn-outcome">\n'
+            '          <h2>Outcome · %s · %s</h2>\n'
+            '          <p>%s</p>\n'
+            '          <p class="bn-caveat">%s</p>\n'
+            '          <ul>%s</ul>\n'
+            '        </section>\n'
+            % (html.escape(it.get("status", "")), html.escape(it.get("category", "")),
+               html.escape(it["outcome"]), html.escape(it.get("caveat", "")), osrc))
+    related_links = "".join(
+        '<a href="%s">Related: %s &rarr;</a>'
+        % (by_id[rid]["post"].split("/")[-1], html.escape(by_id[rid]["headline"]))
+        for rid in it.get("related", []) if rid in by_id)
     article = f"""      <article>
         <div class="dateline-row">
           <span class="kicker" style="color:#FF5A3C;">Breaking News</span>
@@ -113,7 +140,7 @@ def build_post(shell, it):
           <span>{html.escape(when)}</span>
         </div>
 {paras}
-        <section class="bn-src">
+{outcome}        <section class="bn-src">
           <h2>Sources — read the original reporting</h2>
           <ul>
 {src_items}
@@ -121,7 +148,7 @@ def build_post(shell, it):
         </section>
         <div class="bn-related">
           <a href="{latest_briefing()}">Today's full briefing &rarr;</a>
-          <a href="index.html">Past breaking news &rarr;</a>
+          {related_links}
         </div>
 {BAND}      </article>
     </div>
@@ -132,6 +159,7 @@ def build_post(shell, it):
     tail = fmark + shell.split(fmark, 1)[1]
     tail = re.sub(r'href="(?!https?:|//|#|mailto:)([^"]+)"', r'href="../\1"', tail)
     tail = tail.replace('  <script src="search.js" defer></script>\n', "")
+    tail = re.sub(r"/assets/v3\.(css|js)\?v=[^\"']+", r"/assets/v3.\1?v=" + ASSET_TOKEN, tail)
     page = top + article + tail
     assert "cloudflareinsights" in page
     return page
@@ -147,7 +175,7 @@ def main():
             continue
         out = os.path.join(ROOT, it["post"])
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        open(out, "w", encoding="utf-8").write(build_post(shell, it))
+        open(out, "w", encoding="utf-8").write(build_post(shell, it, {x.get("id"): x for x in data["items"]}))
         n += 1
     print("breaking posts written: %d" % n)
 

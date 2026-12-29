@@ -15,11 +15,6 @@
         {
           "href": "https://www.wvlt.tv/2026/12/27/trump-says-he-wont-sign-chips-export-control-bill-it-can-become-law-without-him/",
           "label": "Associated Press report"
-        },
-        {
-          "href": "breaking/",
-          "label": "Past breaking news",
-          "site": true
         }
       ],
       "post": "breaking/2026-12-27-trump-will-not-sign-ai-chip-export.html",
@@ -27,6 +22,28 @@
         "President Donald Trump said Sunday he will not sign the Export Controls Modernization Act of 2026, the sweeping bill tightening exports of advanced AI chips to China, but will allow it to become law without his signature, Reuters and the Associated Press reported. \"I am not going to sign the Export Controls Modernization Act of 2026 because it is not necessary, and does serious damage to our relationship with China,\" Trump wrote on Truth Social, adding: \"I will allow this misguided Legislation to move forward, but will not sign it, because it is so bad and dangerous for our Country, and its National Security.\"",
         "In plain English, the law still happens — only the signature is gone. A bill the president neither signs nor vetoes within 10 days, excluding Sundays, becomes law while Congress remains able to receive a veto, and AP reported the new export controls will become law on January 1. The measure passed Congress unanimously, requires exported chips to include location verification technology or other safeguards against diversion, increases penalties for export-control violations, and presses U.S. allies to keep chipmaking equipment from countries of concern, AP reported.",
         "The announcement reverses what Trump said three days earlier, when he told NBC News he would sign the bill and would not veto it — the position DTBrief's December 25 briefing reported. Beijing had warned of retaliation over the bill, AP reported. What happens next is January 1, when the controls become law without the president's signature, and then Beijing's answer."
+      ],
+      "id": "trump-will-not-sign",
+      "category": "Chips and policy",
+      "status": "Developing",
+      "status_extra": "",
+      "outcome": "Update, Dec 28: China warned of “resolute countermeasures” if the bill is pushed into force; it had not yet become law and was still expected to take effect without Trump’s signature around Jan 1.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Still unverified: whether Trump signs or vetoes before the window closes, what form any Chinese countermeasure takes, and Commerce licensing guidance. Formal enactment may be recorded Jan 2, not Jan 1.",
+      "related": [
+        "trump-says-will-sign",
+        "senate-unanimously",
+        "closes-ai-chip-cloud"
+      ],
+      "outcome_links": [
+        {
+          "label": "USA Today, Dec 27",
+          "href": "https://www.usatoday.com/story/news/politics/2026/12/27/trump-ai-chip-export-bill-law-china/93373715007/"
+        },
+        {
+          "label": "NPR via KVCR, Dec 29",
+          "href": "https://kvcr.org/news/npr-top-stories/2026-12-29/china-us-export-control-response"
+        }
       ]
     },
     {
@@ -44,11 +61,6 @@
         {
           "href": "https://www.bu.edu/tech/2026/12/26/blackboard-is-down/",
           "label": "Boston University notice"
-        },
-        {
-          "href": "breaking/",
-          "label": "Past breaking news",
-          "site": true
         }
       ],
       "post": "breaking/2026-12-26-blackboard-takes-learning-platform-offline-worldwide.html",
@@ -56,6 +68,24 @@
         "Blackboard took its learning management system offline worldwide on Saturday as a precaution while it investigates a security incident, the company said in a status notice posted at 4:47 AM ET. \"We understand this disrupts teaching and learning, and our teams are working on this around the clock to bring systems back only when we are confident to do so,\" Blackboard said. The incident is listed against its global cloud service, Blackboard - SaaS - Global.",
         "In plain English, the system many universities use to post course materials, assignments and grades is down everywhere at once, not just at one school. Boston University told its users Blackboard is offline while the vendor investigates a security issue, and Belgian universities including KU Leuven reported courses unavailable during the study period before January exams, according to VRT and other local reporting. Blackboard says more than 980 institutions in over 70 countries use the platform.",
         "Updates at 11:59 AM and 1:54 PM ET said Blackboard had made progress investigating and remediating the security issue. At 4:24 PM ET the company said it is identifying impacted customers, which it believes to be an isolated subset of its LMS customers, but that out of an abundance of caution the LMS remains unavailable and bringing it back will take a minimum of an additional 24 hours. A 4:48 PM ET note said the regional components listed as affected had been affected since the start, a correction to the status page rather than a new or expanded outage. The company has not said what the incident involved or whether any student or staff data was accessed. What happens next is Blackboard's next substantive status update and, eventually, a statement on whether data was reached."
+      ],
+      "id": "blackboard-takes",
+      "category": "Outages",
+      "status": "Updated",
+      "status_extra": "",
+      "outcome": "Update, Dec 28: Blackboard restored the LMS for all customers except the limited number directly impacted by the security incident, which it said involved unauthorized access via a single sign-on configuration issue; investigation work continues.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Still unverified: how many institutions were directly impacted, what data was accessed, and when impacted customers get full service back. Blackboard listed the incident as Monitoring, not Resolved.",
+      "related": [],
+      "outcome_links": [
+        {
+          "label": "Blackboard outage updates (official)",
+          "href": "https://www.blackboard.com/outage-updates"
+        },
+        {
+          "label": "Blackboard status (official)",
+          "href": "https://status.blackboard.com"
+        }
       ]
     },
     {
@@ -73,11 +103,6 @@
         {
           "href": "https://www.cnn.com/2026/12/24/politics/trump-chip-bill?cid=external-feeds_iluminar_meta",
           "label": "CNN coverage"
-        },
-        {
-          "href": "breaking/",
-          "label": "Past breaking news",
-          "site": true
         }
       ],
       "post": "breaking/2026-12-24-trump-says-will-sign-sweeping-ai-chip-export.html",
@@ -85,6 +110,28 @@
         "President Donald Trump told NBC News on Thursday that he will sign the sweeping AI chip export-control bill Congress passed unanimously, Reuters and CNN reported. \"I think it's a bill that can cause lots of problems but I'm going to sign it,\" Trump said by phone. \"I'm not going to do a veto.\" He has not yet signed the bill, and the White House did not immediately say when he would.",
         "Once signed, the law will give Congress more power over advanced chip exports, require companies to track their chips to prevent smuggling, and press U.S. allies, including the Netherlands and Japan, to tighten restrictions on chipmaking equipment sold to China, Reuters reported. In plain English, Washington is writing the toughest AI chip controls into law, not leaving them as rules a president can quietly loosen.",
         "The decision comes a day after the United States and China agreed to extend their trade truce by six months; a senior Trump administration official told Reuters that extension is narrowly focused and does not cover export controls. Beijing has threatened to retaliate, and Reuters reported Wednesday that China is considering broad new restrictions on rare earth exports, including a possible outright ban, if the legislation becomes law. What happens next is the signing itself, then Beijing's answer."
+      ],
+      "id": "trump-says-will-sign",
+      "category": "Chips and policy",
+      "status": "Updated",
+      "status_extra": "Superseded Dec 27",
+      "outcome": "Update, Dec 27: Trump reversed himself, saying he will not sign the bill but will let it become law without his signature; China warned Dec 28 of “resolute countermeasures” if it is pushed into force.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "This entry is the earlier, superseded position — the pledge in the headline no longer stands.",
+      "related": [
+        "trump-will-not-sign",
+        "senate-unanimously",
+        "closes-ai-chip-cloud"
+      ],
+      "outcome_links": [
+        {
+          "label": "USA Today, Dec 27",
+          "href": "https://www.usatoday.com/story/news/politics/2026/12/27/trump-ai-chip-export-bill-law-china/93373715007/"
+        },
+        {
+          "label": "NPR via KVCR, Dec 29",
+          "href": "https://kvcr.org/news/npr-top-stories/2026-12-29/china-us-export-control-response"
+        }
       ]
     },
     {
@@ -102,11 +149,6 @@
         {
           "href": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
           "label": "TechCrunch coverage"
-        },
-        {
-          "href": "breaking/",
-          "label": "Past breaking news",
-          "site": true
         }
       ],
       "post": "breaking/2026-12-24-dutch-court-orders-meta-halt-smart-glasses.html",
@@ -114,6 +156,24 @@
         "An Amsterdam court ordered Meta on Thursday to immediately halt sales of its smart glasses in the Netherlands, ruling that the devices pose an unacceptable threat to privacy by enabling widespread covert filming, Reuters reported. The interim ruling is limited to the Netherlands, but Reuters describes it as one of the world's most far-reaching restrictions yet on camera-equipped smart glasses.",
         "The Amsterdam District Court also barred Meta from processing recordings of people living in the Netherlands or using them to train artificial intelligence models. Meta faces penalties of 100,000 euros per day, capped at 10 million euros, for non-compliance starting January 18. The court said the glasses' discreet design and an insufficiently reliable recording light make it easier to film people without their knowledge, and it rejected Meta's argument that users alone should bear responsibility for misuse.",
         "The case was brought by Dutch consumer association Consumentenbond and rights groups Offlimits and The Firewall. A Meta spokesperson told TechCrunch the ruling is based on an incorrect assessment and that the company will appeal. In plain English: a court has now said the product itself, not just the people misusing it, is the privacy problem — and that reasoning could encourage tougher enforcement of European privacy rules against Meta and its rivals."
+      ],
+      "id": "dutch-court",
+      "category": "Business",
+      "status": "Developing",
+      "status_extra": "",
+      "outcome": "Update, Dec 28: Dutch retailers Pearle and GrandOptical stopped selling Meta’s glasses and de Bijenkorf and Bol removed them, as the immediate sales ban took effect in stores; Meta says it will appeal, which does not by itself pause the order.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Still unverified: whether Meta has actually filed the appeal or sought a stay. Glasses already sold are not switched off, and the order is Netherlands-only. Compliance confirmation is due Jan 17, 2027.",
+      "related": [],
+      "outcome_links": [
+        {
+          "label": "RetailDetail, Dec 28",
+          "href": "https://www.retaildetail.eu/news/beauty-care/dutch-retailers-stop-selling-meta-camera-glasses/"
+        },
+        {
+          "label": "Wall Street Journal",
+          "href": "https://www.wsj.com/tech/meta-to-appeal-dutch-ban-on-smartglasses-sale-d8ea6c95"
+        }
       ]
     },
     {
@@ -131,11 +191,6 @@
         {
           "href": "https://foxbusiness.com/politics/senate-passes-bipartisan-ai-chip-export-controls-targeting-china-sends-package-house",
           "label": "Fox Business coverage"
-        },
-        {
-          "href": "breaking/",
-          "label": "Past breaking news",
-          "site": true
         }
       ],
       "post": "breaking/2026-12-20-senate-unanimously-passes-sweeping-ai-chip-export.html",
@@ -143,6 +198,29 @@
         "The U.S. Senate passed sweeping AI chip export-control legislation early Sunday, unanimously, in a package aimed at China and at Nvidia, Reuters reported. The bill would give Congress power over advanced chip exports, require businesses to track their chips to combat smuggling, and press U.S. allies to restrict more sales of chipmaking equipment to China, including ASML machines.",
         "The package combines versions of three bills: the AI Overwatch Act, the Chip Security Act and the Match Act. In plain English, Washington is moving from executive-branch export rules toward a law Congress controls, with tracking requirements meant to stop advanced chips from being diverted to China through third countries.",
         "The bill goes to the House on Monday and is not yet law. Nvidia did not immediately respond to a request for comment, Reuters reported. DTBrief will follow the House vote in the next briefing; the original reporting is linked below for more detail."
+      ],
+      "id": "senate-unanimously",
+      "category": "Chips and policy",
+      "status": "Updated",
+      "status_extra": "",
+      "outcome": "Update, Dec 21: The House passed the same bill 331–0 and sent it to Trump; on Dec 27 he said he will not sign it but will let it become law without his signature around Jan 1.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Still unverified: final enactment recording (Jan 1 vs Jan 2), any Chinese response, and Commerce implementation. No verified Nvidia statement on passage was found.",
+      "related": [
+        "trump-says-will-sign",
+        "trump-will-not-sign",
+        "closes-ai-chip-cloud",
+        "reinstates-jensen"
+      ],
+      "outcome_links": [
+        {
+          "label": "Engadget, updated Dec 22",
+          "href": "https://www.engadget.com/2352041/senate-unanimously-passes-bill-to-curb-ai-chip-exports-amid-china-concerns/"
+        },
+        {
+          "label": "Senate Banking Committee (official)",
+          "href": "https://www.banking.senate.gov/newsroom/majority/chairman-scott-applauds-passage-of-crucial-export-controls-to-safeguard-americas-ai-advantage/"
+        }
       ]
     },
     {
@@ -160,16 +238,33 @@
         {
           "href": "https://www.insurancejournal.com/news/national/2026/12/15/895995.htm",
           "label": "Insurance Journal coverage"
-        },
-        {
-          "href": "breaking/",
-          "label": "Past breaking news",
-          "site": true
         }
       ],
       "post": "breaking/2026-12-15-allstate-ai-driven-cyberattacks-caused-november-outage.html",
       "body": [
         "Allstate admitted in an SEC filing Tuesday that what it now believes were AI-driven cyberattacks, first spotted November 18, forced it to take applications offline and suspend access to other systems — the outage that locked customers and agents out around Thanksgiving with no cause given. The insurer says the full scope, nature and impact are still unknown, it is working with law enforcement and regulators, and it does not expect a material financial impact."
+      ],
+      "id": "allstate-ai-driven",
+      "category": "Security",
+      "status": "Developing",
+      "status_extra": "",
+      "outcome": "Update, Dec 17–18: Delaware’s insurance regulator pressed Allstate over delayed notification and conflicting containment claims, and a proposed class action was filed; Allstate still has not said whether customer data was accessed.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "The class action is an unproven allegation — Allstate has not confirmed any data was taken. No verified “fully restored” date was found as of Dec 29.",
+      "related": [
+        "allstate-s-tech-outage",
+        "ai-hacking-wave",
+        "doordash-breach"
+      ],
+      "outcome_links": [
+        {
+          "label": "Delaware Dept. of Insurance (official)",
+          "href": "https://news.delaware.gov/2026/12/17/consumer-alert-allstate-insurance-co-service-interruptions-and-claims-assistance/"
+        },
+        {
+          "label": "BleepingComputer, Dec 16–17",
+          "href": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/"
+        }
       ]
     },
     {
@@ -183,23 +278,37 @@
         {
           "href": "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/",
           "label": "Reuters report"
-        },
-        {
-          "href": "breaking/",
-          "label": "Past breaking news",
-          "site": true
         }
       ],
       "post": "breaking/2026-12-14-ai-hacking-wave-hits-nasa-energy-department.html",
       "body": [
         "An AI-powered hacking wave hit NASA, the Department of Energy, the Patent Office and nearly 80 other federal, state and local agencies through a recently disclosed Microsoft IIS vulnerability, Reuters reported, with victims including Oak Ridge National Laboratory and the Nevada National Security Site. Hackers' data shows NASA credentials and mailbox files were stolen; the severity of the breaches has not yet been ascertained."
+      ],
+      "id": "ai-hacking-wave",
+      "category": "Security",
+      "status": "Developing",
+      "status_extra": "",
+      "outcome": "Update, Dec 15: Microsoft described a self-spreading worm exploiting the same flaw as the patch deadline for federal agencies passed; the severity of the agency intrusions, including at NASA, remains unconfirmed.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Victim counts rest largely on the attackers’ own logs and are not independently verified; NASA did not confirm a breach. No verified post–Dec 15 agency-by-agency outcome was found as of Dec 29.",
+      "related": [
+        "state-department-payment",
+        "hackers-breach-us-air-force",
+        "fbi-probes-breach",
+        "allstate-ai-driven"
+      ],
+      "outcome_links": [
+        {
+          "label": "Security Affairs, Dec 14",
+          "href": "https://securityaffairs.com/205495/security/hackers-exploit-microsoft-iis-flaw-to-target-hundreds-of-government-agencies-including-nasa-and-energy-department.html"
+        }
       ]
     },
     {
       "date": "2026-12-07",
       "date_label": "Monday, December 7, 2026",
       "headline": "State Department payment system SHIFTS shut down after hack",
-      "summary": "The State Department confirmed hackers breached SHIFTS, the unclassified system that pays rents, schools and living costs for Americans at embassies worldwide, and it remained offline Tuesday with no restart date. Officials say the exploited flaw is patched and a workaround is keeping payments moving while cyber teams hunt for other weaknesses.",
+      "summary": "The State Department confirmed hackers breached SHIFTS, the unclassified system that pays rents, schools and living costs for Americans at embassies worldwide, and it remained offline Monday with no restart date. Officials say the exploited flaw is patched and a workaround is keeping payments moving while cyber teams hunt for other weaknesses.",
       "live": false,
       "links": [
         {
@@ -209,23 +318,36 @@
         {
           "href": "https://www.govexec.com/technology/2026/12/state-dept-probes-hack-unclassified-diplomat-payment-system/417633/",
           "label": "Government Executive report"
-        },
-        {
-          "href": "breaking/",
-          "label": "Past breaking news",
-          "site": true
         }
       ],
       "post": "breaking/2026-12-07-state-department-payment-system-shifts-shut-down.html",
       "body": [
-        "The State Department confirmed hackers breached SHIFTS, the unclassified system that pays rents, schools and living costs for Americans at embassies worldwide, and it remained offline Tuesday with no restart date. Officials say the exploited flaw is patched and a workaround is keeping payments moving while cyber teams hunt for other weaknesses."
+        "The State Department confirmed hackers breached SHIFTS, the unclassified system that pays rents, schools and living costs for Americans at embassies worldwide, and it remained offline Monday with no restart date. Officials say the exploited flaw is patched and a workaround is keeping payments moving while cyber teams hunt for other weaknesses."
+      ],
+      "id": "state-department-payment",
+      "category": "Security",
+      "status": "Developing",
+      "status_extra": "",
+      "outcome": "Update, Dec 7–8: SHIFTS was still offline with the exploited vulnerability patched and a payment workaround in place; no restoration date, attribution, or data/money-loss finding was publicly verified as of Dec 29.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Date fixed: Dec 7, 2026 was a Monday — the original text said “remained offline Tuesday.” Tuesday Dec 8 coverage confirmed it was still offline then; restoration after Dec 8 is unverified.",
+      "related": [
+        "hackers-breach-us-air-force",
+        "fbi-probes-breach",
+        "ai-hacking-wave"
+      ],
+      "outcome_links": [
+        {
+          "label": "Government Executive (original)",
+          "href": "https://www.govexec.com/technology/2026/12/state-dept-probes-hack-unclassified-diplomat-payment-system/417633/"
+        }
       ]
     },
     {
       "date": "2026-12-07",
       "date_label": "Monday, December 7, 2026",
-      "headline": "DoorDash breach leaks home addresses of 273 million users",
-      "summary": "A breach at DoorDash exposed the names, email addresses, phone numbers and home addresses of more than 273 million customers, breach tracker Have I Been Pwned reported Monday. Hackers stole the data in a November breach, using AI tools to break in, DoorDash says. The company shut the access down and notified users; it has not named the hackers.",
+      "headline": "DoorDash breach leaks home addresses tied to 273.9 million email addresses",
+      "summary": "A breach at DoorDash exposed names, email addresses, phone numbers and home addresses tied to 273.9 million unique email addresses in a leaked dataset, breach tracker Have I Been Pwned reported Monday. Hackers stole the data in a November breach, using AI tools to break in, DoorDash says. The company shut the access down and notified users; it has not named the hackers or confirmed a victim count.",
       "live": false,
       "links": [
         {
@@ -239,17 +361,34 @@
         {
           "href": "https://www.reuters.com/legal/government/doordash-linked-breach-involving-274-million-email-addresses-notification-2026-12-07/",
           "label": "Reuters coverage"
-        },
-        {
-          "href": "breaking/",
-          "label": "Past breaking news",
-          "site": true
         }
       ],
       "post": "breaking/2026-12-07-doordash-breach-leaks-home-addresses-273-million.html",
       "body": [
-        "A breach at DoorDash exposed the names, email addresses, phone numbers and home addresses of more than 273 million customers, breach tracker Have I Been Pwned reported Monday. Hackers stole the data in a November breach, using AI tools to break in, DoorDash says.",
+        "A breach at DoorDash exposed names, email addresses, phone numbers and home addresses tied to 273.9 million unique email addresses in a leaked dataset, breach tracker Have I Been Pwned reported Monday. Hackers stole the data in a November breach, using AI tools to break in, DoorDash says.",
         "The company shut the access down and notified users; it has not named the hackers."
+      ],
+      "id": "doordash-breach",
+      "category": "Security",
+      "status": "Updated",
+      "status_extra": "",
+      "outcome": "Update, Dec 8: A proposed class action was filed over the breach DoorDash disclosed Dec 3; DoorDash has still not confirmed a victim count, and the 273.9 million figure is unique email addresses in a leaked dataset, not confirmed users.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Wording fixed: “273 million users” overstated the verified figure. Attacker claim and identity remain unconfirmed by DoorDash.",
+      "related": [
+        "allstate-ai-driven",
+        "cyberattack-takes-uk",
+        "ai-hacking-wave"
+      ],
+      "outcome_links": [
+        {
+          "label": "Have I Been Pwned",
+          "href": "https://haveibeenpwned.com/Breach/DoorDash2026"
+        },
+        {
+          "label": "Class-action filing summary",
+          "href": "https://openclassactions.com/lawsuits/doordash-2026-ai-data-breach-class-action-lawsuit.php"
+        }
       ]
     },
     {
@@ -267,17 +406,30 @@
           "href": "posts/2026-12-07-nsa-ai-crypto-limits.html#story-4",
           "label": "Background: this morning’s briefing",
           "site": true
-        },
-        {
-          "href": "breaking/",
-          "label": "Past breaking news",
-          "site": true
         }
       ],
       "post": "breaking/2026-12-07-lg-energy-solution-halts-battery-production-worldwide.html",
       "body": [
         "LG Energy Solution halted production at all 15 of its battery plants worldwide after a suspected cyberattack early Sunday. The Tesla and GM supplier shut its network systems to stop the intrusion spreading, and seven plants were back online by Monday afternoon.",
         "It has not said who was behind the attack, what data was exposed, or when full production resumes."
+      ],
+      "id": "lg-energy",
+      "category": "Business",
+      "status": "Resolved",
+      "status_extra": "",
+      "outcome": "Update, Dec 9: All 15 LG Energy Solution plants had resumed production by 10 p.m. Korea time, about 87 hours after the Dec 6 shutdown; the company said malware had not been activated and a data breach was unlikely, with a police investigation under way.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Production is resolved; attacker identity, cost, and the investigation’s conclusion remain unverified as of Dec 29.",
+      "related": [
+        "blackboard-takes",
+        "allstate-s-tech-outage",
+        "cyberattack-takes-uk"
+      ],
+      "outcome_links": [
+        {
+          "label": "MoneyToday, Dec 9",
+          "href": "https://www.mt.co.kr/en/industry/2026/12/09/2026120922380929079"
+        }
       ]
     },
     {
@@ -305,13 +457,36 @@
       "body": [
         "Allstate’s technology outage has entered its second week. Customers can log in again, but the agent system used to quote and bind policies is still entirely down, and the insurer has not said what caused the failure.",
         "The outage began November 23, just before Thanksgiving, and Allstate has filed nothing with regulators about a cyberattack."
+      ],
+      "id": "allstate-s-tech-outage",
+      "category": "Outages",
+      "status": "Updated",
+      "status_extra": "",
+      "outcome": "Update, Dec 15: Allstate told the SEC the outage was its response to what it now believes were AI-driven cyberattacks first spotted Nov 18; the investigation remained open with scope, nature and impact still unknown.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Two dates, kept distinct: suspicious activity began Nov 18; the customer-visible outage began Nov 23. Whether customer data was accessed is still undisclosed.",
+      "related": [
+        "allstate-ai-driven",
+        "doordash-breach",
+        "cyberattack-takes-uk",
+        "blackboard-takes"
+      ],
+      "outcome_links": [
+        {
+          "label": "TechCrunch, Dec 15",
+          "href": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/"
+        },
+        {
+          "label": "Insurance Journal, Dec 15",
+          "href": "https://www.insurancejournal.com/news/national/2026/12/15/895995.htm"
+        }
       ]
     },
     {
       "date": "2026-11-29",
-      "date_label": "Sunday, November 29, 2026",
+      "date_label": "Sunday, November 29, 2026 · updated Monday, Nov 30",
       "headline": "Cyberattack takes UK benefits and pensions services offline",
-      "summary": "Britain's pensions department has put 600 extra staff on its helplines as benefits services stay offline on Monday, more than 48 hours after a cyberattack. Universal Credit, state pension and PIP portals are still down with no date for their return, while investigators work with GCHQ's cyber centre. Payments continue as normal, and officials say no customer data was compromised.",
+      "summary": "Britain's pensions department has put 600 extra staff on its helplines as benefits services stay offline on Monday, Nov 30, more than 48 hours after a cyberattack. Universal Credit, state pension and PIP portals are still down with no date for their return, while investigators work with GCHQ's cyber centre. Payments continue as normal, and officials say no customer data was compromised.",
       "live": false,
       "links": [
         {
@@ -334,8 +509,27 @@
       ],
       "post": "breaking/2026-11-29-cyberattack-takes-uk-benefits-pensions-services-offline.html",
       "body": [
-        "Britain's pensions department has put 600 extra staff on its helplines as benefits services stay offline on Monday, more than 48 hours after a cyberattack. Universal Credit, state pension and PIP portals are still down with no date for their return, while investigators work with GCHQ's cyber centre.",
+        "Britain's pensions department has put 600 extra staff on its helplines as benefits services stay offline on Monday, Nov 30, more than 48 hours after a cyberattack. Universal Credit, state pension and PIP portals are still down with no date for their return, while investigators work with GCHQ's cyber centre.",
         "Payments continue as normal, and officials say no customer data was compromised."
+      ],
+      "id": "cyberattack-takes-uk",
+      "category": "Outages",
+      "status": "Updated",
+      "status_extra": "",
+      "outcome": "Update, Dec 18: DWP said Tell Us Once was back and the vast majority of public-facing services had been restored after the Nov 26 AI-enabled attack, with no evidence customer data or passwords were accessed; the investigation remained active.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Date fixed: the original summary described Monday Nov 30 while the entry is dated Sunday Nov 29 — shown here as Nov 29, updated Nov 30. “Vast majority” restored is not all services, so this is Updated, not Resolved.",
+      "related": [
+        "allstate-s-tech-outage",
+        "allstate-ai-driven",
+        "doordash-breach",
+        "state-department-payment"
+      ],
+      "outcome_links": [
+        {
+          "label": "GOV.UK / DWP notice, updated Dec 18 (official)",
+          "href": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services"
+        }
       ]
     },
     {
@@ -358,6 +552,24 @@
       "body": [
         "Hackers breached Cloud One, the US Air Force's flagship cloud platform, reaching its control plane — the layer that manages the system. The intrusion, found during an upgrade in the past month, has paused app migrations and blocked software updates, and US Cyber Command is assessing the damage.",
         "Who did it and whether data was stolen is still unknown."
+      ],
+      "id": "hackers-breach-us-air-force",
+      "category": "Security",
+      "status": "Developing",
+      "status_extra": "",
+      "outcome": "Update, Nov 28–29: An AP source said the intrusion dated to early 2026, hit no mission-critical or classified systems, and had been mitigated; as of Dec 25 there was still no official Air Force confirmation of entry, scope, data taken, or attacker.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Reuters and AP accounts differ on timing and scale; neither is officially confirmed. Do not read “mitigated” as resolved.",
+      "related": [
+        "state-department-payment",
+        "fbi-probes-breach",
+        "ai-hacking-wave"
+      ],
+      "outcome_links": [
+        {
+          "label": "AP account, Nov 29",
+          "href": "https://techxplore.com/news/2026-11-hackers-air-cloud-critical-affected.pdf"
+        }
       ]
     },
     {
@@ -389,6 +601,29 @@
       "body": [
         "Nvidia's board unanimously reinstated Jensen Huang as president, CEO and board member, effective immediately — 11 days after he resigned amid an affair scandal and a foreign-spying investigation that continues. The stock jumped 31.5%, its best day since 2003, the Nasdaq surged 6.5%, and the rally spread across Asia on Tuesday.",
         "The SEC probe and a Senate hearing lie ahead."
+      ],
+      "id": "reinstates-jensen",
+      "category": "Business",
+      "status": "Developing",
+      "status_extra": "",
+      "outcome": "Update, Dec 17–29: Huang remained CEO through Dec 29, but the board investigation had published no findings and Senate Banking sought board testimony in January 2027 (requested Dec 17).",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Still unverified: board-investigation findings, a formal SEC enforcement outcome, and any hearing date. Huang testified Dec 3; the delayed 10-Q was filed Dec 9.",
+      "related": [
+        "jensen-huang-resigns",
+        "closes-ai-chip-cloud",
+        "senate-unanimously",
+        "trump-will-not-sign"
+      ],
+      "outcome_links": [
+        {
+          "label": "TechCrunch, Dec 17",
+          "href": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/"
+        },
+        {
+          "label": "Reuters, Nov 25",
+          "href": "https://www.reuters.com/technology/artificial-intelligence/jensen-is-back-whats-next-nvidia-2026-11-25/"
+        }
       ]
     },
     {
@@ -411,6 +646,24 @@
       "body": [
         "The FBI is investigating an apparent breach of its National Crime Information Center, the database police nationwide use to check warrants and run background checks, CNN first reported Friday. President Trump called the news “not good” on Saturday.",
         "The FBI has not confirmed the breach or said what was taken."
+      ],
+      "id": "fbi-probes-breach",
+      "category": "Security",
+      "status": "Developing",
+      "status_extra": "",
+      "outcome": "Update, Dec 10: The FBI still had not publicly disclosed the NCIC hack’s scope, and no Patel testimony date was verified by Dec 29.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Still unverified: scope, data taken, attribution, and any testimony date. A cover-up allegation by Rep. Raskin is disputed by the FBI.",
+      "related": [
+        "hackers-breach-us-air-force",
+        "state-department-payment",
+        "ai-hacking-wave"
+      ],
+      "outcome_links": [
+        {
+          "label": "TechCrunch, Dec 10",
+          "href": "https://techcrunch.com/2026/12/10/fbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says/"
+        }
       ]
     },
     {
@@ -438,6 +691,25 @@
       "body": [
         "The rule closing the AI chip cloud loophole takes effect when published in the Federal Register, scheduled for November 19. It requires licences for advanced chips sent to data centres in Singapore, Malaysia, Indonesia, Thailand and Brazil, and for remote access above roughly 750 Nvidia chips’ worth of compute.",
         "Existing data centres get 90 days to comply, days before Trump meets Xi Jinping in Shenzhen."
+      ],
+      "id": "closes-ai-chip-cloud",
+      "category": "Chips and policy",
+      "status": "Updated",
+      "status_extra": "",
+      "outcome": "Update, Nov 19: The interim final rule took effect; comments are due Jan 19, 2027, and pre-existing covered data-center arrangements have 90 days from Nov 19 to obtain a licence.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Still unverified: licence approvals or denials under the rule and compliance by named data centers. A separate reported draft rule is not in force.",
+      "related": [
+        "jensen-huang-resigns",
+        "reinstates-jensen",
+        "senate-unanimously",
+        "trump-will-not-sign"
+      ],
+      "outcome_links": [
+        {
+          "label": "Federal Register, Nov 19 (official)",
+          "href": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm"
+        }
       ]
     },
     {
@@ -460,6 +732,28 @@
       "body": [
         "The Federal Aviation Administration has grounded departing flights across the US after a communications failure hit the air-traffic control centers that guide planes between airports. More than 13,000 flights were delayed or canceled Friday evening, and the stop — the first nationwide ground stop since January 2023 — is still in effect.",
         "Officials say there is no sign of an attack."
+      ],
+      "id": "faa-grounds",
+      "category": "Outages",
+      "status": "Updated",
+      "status_extra": "",
+      "outcome": "Update, Nov 13–Dec 2: Air traffic resumed at 8:15 p.m. ET on Nov 13, but the root-cause and accountability inquiry was still being contested in early December.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Flights resumed the same evening — the ground stop is not still in effect. No final FAA/NTSB root-cause report was verified as of Dec 29; each party’s account is attributed, not settled.",
+      "related": [
+        "microsoft-365-blackout",
+        "allstate-s-tech-outage",
+        "blackboard-takes"
+      ],
+      "outcome_links": [
+        {
+          "label": "FAA Q&A (official)",
+          "href": "https://www.faa.gov/newsroom/nationwide-ground-stop-questions-and-answers"
+        },
+        {
+          "label": "Reuters, Dec 2",
+          "href": "https://www.reuters.com/business/autos-transportation/l3harris-refuses-turn-over-logs-november-ground-stop-issue-us-says-2026-12-02/"
+        }
       ]
     },
     {
@@ -487,6 +781,28 @@
       "body": [
         "A worldwide Microsoft 365 outage that began Thursday afternoon is still not fully fixed Friday morning. Outlook email for work and school accounts went down — about 130,000 problem reports at Thursday's peak.",
         "Microsoft is restoring service in phases, says there is no sign of a cyberattack, and has given no time for full recovery."
+      ],
+      "id": "microsoft-365-blackout",
+      "category": "Outages",
+      "status": "Resolved",
+      "status_extra": "",
+      "outcome": "Update, Nov 14–20: Microsoft declared the incident resolved Nov 14, and its final post-incident report followed Nov 20, blaming a latent gateway defect exposed by failover, reduced capacity and peak load — not a cyberattack.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Cause is per Microsoft’s final report via public summaries; the original report sits in the authenticated admin center. Tenant-by-tenant impact is unverified.",
+      "related": [
+        "faa-grounds",
+        "allstate-s-tech-outage",
+        "blackboard-takes"
+      ],
+      "outcome_links": [
+        {
+          "label": "Microsoft service status",
+          "href": "https://status.cloud.microsoft"
+        },
+        {
+          "label": "Final-report summary",
+          "href": "https://www.365fanatic.com/m365-outage-12-november-2026-final-report/"
+        }
       ]
     },
     {
@@ -514,6 +830,24 @@
       "body": [
         "Nvidia announced that Jensen Huang — its co-founder and chief executive for 33 years — had resigned as president, CEO and board member, effective immediately. CFO Colette Kress stepped in as interim CEO, and Harvey C.",
         "Jones became the board's first-ever chair. The shock exit followed a week of turmoil, including a board investigation, and Nvidia shares fell about 12% in premarket trading; Q3 earnings are still due November 17."
+      ],
+      "id": "jensen-huang-resigns",
+      "category": "Business",
+      "status": "Updated",
+      "status_extra": "Reversed Nov 23",
+      "outcome": "Update, Nov 23: The resignation was reversed when Nvidia’s board unanimously reinstated Huang as president, CEO and director.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Huang is not still out — read this with the Nov 23 entry, where the underlying investigations continue.",
+      "related": [
+        "reinstates-jensen",
+        "closes-ai-chip-cloud",
+        "senate-unanimously"
+      ],
+      "outcome_links": [
+        {
+          "label": "Nvidia announcement",
+          "href": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
+        }
       ]
     }
   ]

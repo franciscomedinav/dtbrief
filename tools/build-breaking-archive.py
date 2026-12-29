@@ -1,30 +1,81 @@
 #!/usr/bin/env python3
-"""Regenerate breaking/index.html (the Breaking News archive) from
-tools/breaking-news.json (Pepe, Nov 13, 2026).
+"""Regenerate breaking/index.html from tools/breaking-news.json.
 
-The page shell (head, styles, masthead, sticky nav, footer, analytics
-beacon) is inherited from archive.html — the same inherit-the-shell
-pattern build-lesson.py uses with the newest post. Local links are
-rewritten one level up (../) because the page lives in breaking/.
-
-Registry format (tools/breaking-news.json), newest first:
-{"items": [{"date": "2026-11-13", "date_label": "Friday, November 13, 2026",
-            "headline": "...", "summary": "...", "live": true,
-            "links": [{"label": "...", "href": "https://..."},
-                      {"label": "Background: ...", "href": "posts/...",
-                       "site": true}]}]}
-"site": true links are dtbrief-internal and render relative (../) with
-no target=_blank. At most one item should carry "live": true — the one
-currently on the homepage card.
+Dec 29, 2026 organized archive (Pepe approved preview): every story has
+a dated outcome, Developing/Updated/Resolved status, category, caveat,
+related-story links and outcome sources. Compact month-grouped rows open
+for the original report and sources; category/status/search filters run
+in-page. The builder validates the registry and warns when a Developing
+story's outcome check is more than two days old (the morning-run guard).
 """
+import datetime
 import html
 import json
 import os
 import re
 import sys
+from collections import Counter
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, "tools", "breaking-news.json")
+SHELL_SRC = os.path.join(ROOT, "archive.html")
+OUT = os.path.join(ROOT, "breaking", "index.html")
+ASSET_TOKEN = "20261229-3"
+CATEGORIES = ["Security", "Chips and policy", "Outages", "Business"]
+STATUSES = ["Developing", "Updated", "Resolved"]
+
+BAND = """
+        <div class="nl-band">
+          <div class="nl-h nl-h-sm">The Daily Tech Briefing, in your inbox by 7 AM</div>
+          <p class="nl-p">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p>
+          <form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p></form>
+          <div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a></div>
+        </div>
+"""
+
+PAGE_JS = """
+<script>
+(function(){
+var cat="All",status="All",query="";
+var rows=[].slice.call(document.querySelectorAll(".bn2-row"));
+var months=[].slice.call(document.querySelectorAll(".bn2-month-wrap"));
+function setOpen(row,on){row.classList.toggle("open",on);var t=row.querySelector(".bn2-toggle");t.setAttribute("aria-expanded",on);t.textContent=on?"Close \\u25b4":"Open \\u25be";}
+function render(){
+ var vis=0;
+ rows.forEach(function(r){
+  var show=(cat==="All"||r.dataset.cat===cat)&&(status==="All"||r.dataset.status===status)&&(!query||r.dataset.search.indexOf(query)>-1);
+  r.hidden=!show;if(show)vis++;
+ });
+ months.forEach(function(m){
+  var n=[].slice.call(m.querySelectorAll(".bn2-row")).filter(function(r){return !r.hidden}).length;
+  m.hidden=n===0;var c=m.querySelector(".bn2-month-count");if(c)c.textContent=n+(n===1?" story":" stories");
+ });
+ document.querySelectorAll("[data-filter-kind]").forEach(function(b){
+  var cur=b.dataset.filterKind==="cat"?cat:status;
+  b.setAttribute("aria-pressed",b.dataset.filterValue===cur);
+ });
+ document.getElementById("bn2-empty").classList.toggle("show",vis===0);
+ document.getElementById("bn2-showing").textContent="SHOWING "+vis+" OF "+rows.length+" STORIES"+(cat!=="All"?" \\u00b7 "+cat.toUpperCase():"")+(status!=="All"?" \\u00b7 "+status.toUpperCase():"")+(query?' \\u00b7 \\u201c'+query.toUpperCase()+'\\u201d':"");
+}
+function reset(){cat="All";status="All";query="";document.getElementById("bn2-q").value="";render();}
+document.querySelectorAll("[data-filter-kind]").forEach(function(b){b.onclick=function(){
+ if(b.dataset.filterKind==="cat")cat=b.dataset.filterValue;else status=b.dataset.filterValue;render();
+ if(b.classList.contains("bn2-stat"))document.querySelector(".bn2-controls").scrollIntoView({behavior:"smooth"});
+};});
+rows.forEach(function(r){r.querySelector(".bn2-toggle").onclick=function(){setOpen(r,!r.classList.contains("open"))};});
+document.querySelectorAll("[data-jump]").forEach(function(b){b.onclick=function(){
+ reset();var r=document.getElementById("row-"+b.dataset.jump);if(!r)return;
+ setOpen(r,true);r.scrollIntoView({behavior:"smooth",block:"start"});
+ r.classList.add("flash");setTimeout(function(){r.classList.remove("flash")},1800);
+};});
+document.getElementById("bn2-reset").onclick=reset;
+document.getElementById("bn2-empty-reset").onclick=reset;
+document.getElementById("bn2-q").addEventListener("input",function(e){query=e.target.value.trim().toLowerCase();render();});
+render();
+})();
+</script>
+"""
 
 
 def _load_topnav():
@@ -37,160 +88,206 @@ def _load_topnav():
 
 
 TOPNAV = _load_topnav()
-SHELL_SRC = os.path.join(ROOT, "archive.html")
-OUT_DIR = os.path.join(ROOT, "breaking")
-OUT = os.path.join(OUT_DIR, "index.html")
-
-EXTRA_CSS = """
-      .bn-item {
-        border: 1px solid var(--rule);
-        border-left: 4px solid #FF5A3C;
-        background: var(--card);
-        border-radius: 14px;
-        padding: 18px 20px;
-        margin: 0 0 16px;
-      }
-      .bn-meta {
-        display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-      }
-      .bn-kicker { color: #FF5A3C; font-weight: 600; }
-      .bn-date { color: var(--ink-faint); }
-      .bn-live {
-        background: #FF5A3C; color: #fff; padding: 2px 8px;
-        border-radius: 999px; letter-spacing: .08em; font-weight: 600;
-      }
-      .bn-item h2 {
-        font-family: "Sora", sans-serif; font-size: 24px;
-        line-height: 1.25; margin: 10px 0 8px;
-      }
-      .bn-item p { color: var(--ink-soft); line-height: 1.6; margin: 0 0 12px; }
-      .bn-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
-      .bn-links a { color: var(--accent); font-weight: 600; text-decoration: none; }
-"""
-
-BAND = """
-        <div class="nl-band">
-          <div class="nl-h nl-h-sm">The Daily Tech Briefing, in your inbox by 7 AM</div>
-          <p class="nl-p">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p>
-          <form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p></form>
-          <div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a></div>
-        </div>
-"""
 
 
-def up(href):
-    """Rewrite a root-relative local href for the breaking/ subfolder."""
-    return "../" + href
+def esc(value):
+    return html.escape(str(value or ""))
 
 
-def main():
-    data = json.load(open(REGISTRY, encoding="utf-8"))
-    items = data["items"]
-    shell = open(SHELL_SRC, encoding="utf-8").read()
+def validate(items):
+    ids = [it.get("id") for it in items]
+    assert len(ids) == len(set(ids)) and all(ids), "breaking ids must be unique"
+    for it in items:
+        for field in ("date", "date_label", "headline", "summary", "post",
+                      "category", "status", "outcome", "outcome_checked",
+                      "caveat", "related", "outcome_links", "links"):
+            assert it.get(field) not in (None, ""), "%s missing %s" % (it.get("id"), field)
+        assert it["category"] in CATEGORIES, it
+        assert it["status"] in STATUSES, it
+        assert all(r in ids for r in it["related"]), it["id"]
+        assert not any(ln.get("href") == "breaking/" or
+                       ln.get("label") == "Past breaking news"
+                       for ln in it["links"]), it["id"]
+    assert sum(1 for it in items if it.get("live")) <= 1
 
-    # --- top shell: everything through <div class="wrap"> ---
+
+def stale_developing(items):
+    today = datetime.datetime.now(ZoneInfo("America/New_York")).date()
+    stale = []
+    for it in items:
+        if it["status"] != "Developing":
+            continue
+        checked = datetime.date.fromisoformat(it["outcome_checked"])
+        if (today - checked).days > 2:
+            stale.append(it)
+    return stale
+
+
+def shell():
+    source = open(SHELL_SRC, encoding="utf-8").read()
     marker = '    <div class="wrap">'
-    assert marker in shell, "wrap marker not found in archive.html shell"
-    top = shell.split(marker, 1)[0] + marker + "\n"
-
-    # Breaking-specific head metadata (exact-string swaps; fail loudly).
+    assert marker in source
+    top = source.split(marker, 1)[0] + marker + "\n"
     swaps = [
         ("Archive — Daily Tech Briefing", "Breaking News — Daily Tech Briefing"),
         ('content="Every story from every Daily Tech Briefing, newest first — each linked to the original reporting."',
-         'content="Every story that earned the Breaking News card on dtbrief.com — newest first, with the original sources."'),
+         'content="Every DTBrief breaking story, newest first — with a dated outcome, status and original sources, so old stories do not read as live."'),
         ('content="https://dtbrief.com/archive.html"', 'content="https://dtbrief.com/breaking/"'),
         ('<link rel="canonical" href="https://dtbrief.com/archive.html" />',
          '<link rel="canonical" href="https://dtbrief.com/breaking/" />'),
         ("<strong>Archive</strong>", "<strong>Breaking News</strong>"),
-        ("Every story, newest first", "The stories that earned the red card"),
+        ("Every story, newest first", "Breaking, with outcomes"),
+        ('href="favicon.svg"', 'href="../favicon.svg"'),
     ]
     for old, new in swaps:
-        assert old in top, "shell anchor missing: %r" % old
+        assert old in top, old
         top = top.replace(old, new)
-
-    # Local links outside the header block: the head favicon. (The
-    # masthead brand lives inside the set-topnav block since the Dec 4,
-    # 2026 fix pass and is regenerated with this page's prefix by
-    # apply_to_html below.)
-    for old, new in (('href="favicon.svg"', 'href="../favicon.svg"'),):
-        assert old in top, "shell anchor missing: %s" % old
-        top = top.replace(old, new)
-
-    # Header: regenerate the set-topnav.py block for this depth, with
-    # Breaking as the active item (Pepe promoted Breaking into the menu
-    # Nov 14, 2026).
+    top = re.sub(r"/assets/v3\.(css|js)\?v=[^\"']+",
+                 r"/assets/v3.\1?v=" + ASSET_TOKEN, top)
     top = TOPNAV.apply_to_html(top, "../", "breaking")
-
-    # Page-specific styles, appended to the shell's style block.
-    assert "</style>" in top
-    top = top.replace("</style>", EXTRA_CSS + "    </style>", 1)
-
-    # --- entries ---
-    parts = [top]
-    parts.append('      <article>\n')
-    parts.append('        <div class="dateline-row">\n'
-                 '          <span class="kicker" style="color:#FF5A3C;">Breaking News</span>\n'
-                 '        </div>\n')
-    parts.append('        <h1>Breaking news, <span class="money">as it happened.</span></h1>\n')
-    parts.append('        <p class="deck">Every story that earned the red Breaking News card on the '
-                 'homepage &mdash; newest first, each with its original sources. A story stays on the '
-                 'homepage only while it is still developing; this page is its permanent record.</p>\n')
-    n = len(items)
-    parts.append('        <div class="byline">\n'
-                 '          <span class="who">Daily Tech Briefing</span>\n'
-                 '          <span class="dot" aria-hidden="true"></span>\n'
-                 '          <span>%d %s</span>\n'
-                 '        </div>\n' % (n, "story" if n == 1 else "stories"))
-    for it in items:
-        live = ' <span class="bn-live">Live now</span>' if it.get("live") else ""
-        links = []
-        for ln in it["links"]:
-            href = ln["href"]
-            if ln.get("site"):
-                links.append('<a href="%s">%s</a>' % (up(href), html.escape(ln["label"])))
-            else:
-                links.append('<a href="%s" target="_blank" rel="noopener">%s</a>'
-                             % (html.escape(href, quote=True), html.escape(ln["label"])))
-        post_file = it.get("post", "").split("/")[-1]
-        head = ('<a href="%s" style="color:inherit;text-decoration:none;">%s</a>'
-                % (post_file, html.escape(it["headline"]))) if post_file else html.escape(it["headline"])
-        read = ('<a href="%s">Read the DTBrief post &rarr;</a>' % post_file) if post_file else ""
-        parts.append(
-            '        <section class="bn-item">\n'
-            '          <div class="bn-meta"><span class="bn-kicker">Breaking News</span>'
-            '<span class="bn-date">%s</span>%s</div>\n'
-            '          <h2>%s</h2>\n'
-            '          <p>%s</p>\n'
-            '          <div class="bn-links">%s%s</div>\n'
-            '        </section>\n'
-            % (html.escape(it["date_label"]), live,
-               head, html.escape(it["summary"]),
-               read, "".join(links)))
-    parts.append(BAND)
-    parts.append('      </article>\n    </div>\n\n')
-
-    # --- footer + scripts + beacon, from the shell's tail ---
-    # The shared footer is the add-footer.py block (Nov 14, 2026); the old
-    # bare "    <footer>" marker and the "All posts" span are gone.
     fmark = "    <!-- site-footer -->"
-    assert fmark in shell, "site footer not found in archive.html shell"
-    tail = shell.split(fmark, 1)[1]
-    tail = fmark + tail
-    # Every local href in the footer block goes one level up.
-    tail = re.sub(r'href="(?!https?:|//|#|mailto:)([^"]+)"',
-                  r'href="../\1"', tail)
-    # The header carries search now; drop the archive page's search script.
+    assert fmark in source
+    tail = fmark + source.split(fmark, 1)[1]
+    tail = re.sub(r'href="(?!https?:|//|#|mailto:)([^"]+)"', r'href="../\1"', tail)
     tail = tail.replace('  <script src="search.js" defer></script>\n', "")
-    parts.append(tail)
+    tail = re.sub(r"/assets/v3\.(css|js)\?v=[^\"']+",
+                  r"/assets/v3.\1?v=" + ASSET_TOKEN, tail)
+    return top, tail
 
+
+def source_links(links):
+    out = []
+    for ln in links:
+        href = ln["href"]
+        if ln.get("site"):
+            href = "../" + href
+            out.append('<a href="%s">%s</a>' % (esc(href), esc(ln["label"])))
+        else:
+            out.append('<a href="%s" target="_blank" rel="noopener">%s ↗</a>'
+                       % (esc(href), esc(ln["label"])))
+    return "".join(out)
+
+
+def row_html(it, by_id):
+    date = datetime.date.fromisoformat(it["date"])
+    short = date.strftime("%b %-d, %Y")
+    extra = ('<span class="bn2-tag bn2-extra">%s</span>' % esc(it["status_extra"])
+             if it.get("status_extra") else "")
+    live = '<span class="bn2-tag bn2-extra">Live now</span>' if it.get("live") else ""
+    body = "".join("<p>%s</p>" % esc(p) for p in (it.get("body") or [it["summary"]]))
+    if it["related"]:
+        related = '<div class="bn2-related">' + "".join(
+            '<button type="button" class="bn2-relbtn" data-jump="%s">'
+            '<span>%s · %s · %s</span>%s</button>' % (
+                esc(rid),
+                datetime.date.fromisoformat(by_id[rid]["date"]).strftime("%b %-d"),
+                esc(by_id[rid]["status"]), esc(by_id[rid]["category"]),
+                esc(by_id[rid]["headline"]))
+            for rid in it["related"]) + "</div>"
+    else:
+        related = '<p class="bn2-none">No direct predecessor or sequel in the archive.</p>'
+    original_links = list(it["links"]) + [
+        {"label": "DTBrief story page", "href": it["post"].split("/")[-1], "site": False}]
+    # The story-page link is same-folder; render it without target=_blank.
+    original = source_links(it["links"]) + \
+        '<a href="%s">DTBrief story page</a>' % esc(it["post"].split("/")[-1])
+    search = esc((it["headline"] + " " + it["summary"] + " " + it["category"]).lower())
+    return f'''<article class="bn2-row" id="row-{esc(it['id'])}" data-id="{esc(it['id'])}" data-cat="{esc(it['category'])}" data-status="{esc(it['status'])}" data-search="{search}">
+<div class="bn2-rowhead"><div class="bn2-date"><b>{short}</b>{esc(it.get('time_label',''))}</div>
+<div><div class="bn2-tags"><span class="bn2-tag bn2-{esc(it['status'])}">{esc(it['status'])}</span><span class="bn2-tag">{esc(it['category'])}</span>{extra}{live}</div>
+<h3 class="bn2-headline">{esc(it['headline'])}</h3><p class="bn2-summary">{esc(it['summary'])}</p>
+<div class="bn2-outcome"><b>Outcome</b>{esc(it['outcome'])}</div></div>
+<button type="button" class="bn2-toggle" aria-expanded="false">Open ▾</button></div>
+<div class="bn2-detail"><h3>What is still unverified</h3><div class="bn2-caveat">{esc(it['caveat'])}</div>
+<h3>Original report · {esc(it['date_label'])}{' · ' + esc(it['time_label']) if it.get('time_label') else ''}</h3>{body}
+<h3>Original sources</h3><div class="bn2-srcs">{original}</div>
+<h3>Outcome sources</h3><div class="bn2-srcs">{source_links(it['outcome_links'])}</div>
+<h3>Related stories</h3>{related}</div></article>
+'''
+
+
+def main():
+    items = json.load(open(REGISTRY, encoding="utf-8"))["items"]
+    validate(items)
+    stale = stale_developing(items)
+    if stale:
+        print("WARNING stale Developing outcomes (>2 days): " +
+              ", ".join(it["id"] for it in stale), file=sys.stderr)
+    by_id = {it["id"]: it for it in items}
+    counts = Counter(it["status"] for it in items)
+    cat_counts = Counter(it["category"] for it in items)
+    checked = max(it["outcome_checked"] for it in items)
+    checked_label = datetime.date.fromisoformat(checked).strftime("%b %-d, %Y").upper()
+    dates = [datetime.date.fromisoformat(it["date"]) for it in items]
+    range_label = "%s – %s" % (min(dates).strftime("%b %-d").upper(),
+                               max(dates).strftime("%b %-d, %Y").upper())
+    top, tail = shell()
+    parts = [top, '<article class="bn2-page">\n']
+    parts.append(f'''<h1><span class="bn2-red">Breaking</span> archive,<br>organized.</h1>
+<p class="bn2-lede">Old stories no longer read as live. Every one of the <strong>{len(items)} breaking stories</strong> now carries a dated <strong>outcome line</strong> and a <strong>status tag</strong> — Developing, Updated, or Resolved — with related stories linked and the original sources kept.</p>
+<p class="bn2-checked">OUTCOMES CHECKED {checked_label} · {range_label} · NEWEST FIRST</p>
+<div class="bn2-stats" role="group" aria-label="Filter by status">
+<button class="bn2-stat bn2-all" type="button" data-filter-kind="status" data-filter-value="All" aria-pressed="true"><span class="bn2-n">{len(items)}</span><span class="bn2-l">stories in the archive</span></button>
+<button class="bn2-stat bn2-dev" type="button" data-filter-kind="status" data-filter-value="Developing" aria-pressed="false"><span class="bn2-n">{counts['Developing']}</span><span class="bn2-l">Developing — still open</span></button>
+<button class="bn2-stat bn2-upd" type="button" data-filter-kind="status" data-filter-value="Updated" aria-pressed="false"><span class="bn2-n">{counts['Updated']}</span><span class="bn2-l">Updated — moved on, not closed</span></button>
+<button class="bn2-stat bn2-res" type="button" data-filter-kind="status" data-filter-value="Resolved" aria-pressed="false"><span class="bn2-n">{counts['Resolved']}</span><span class="bn2-l">Resolved — outcome settled</span></button></div>
+<section class="bn2-controls" aria-label="Filters"><h2>Category</h2><div class="bn2-pills">''')
+    for cat in ["All"] + CATEGORIES:
+        n = len(items) if cat == "All" else cat_counts[cat]
+        parts.append('<button type="button" class="bn2-pill" data-filter-kind="cat" '
+                     'data-filter-value="%s" aria-pressed="%s">%s<span>%d</span></button>'
+                     % (esc(cat), str(cat == "All").lower(), esc(cat), n))
+    parts.append('</div><h2>Status</h2><div class="bn2-pills">')
+    for status in ["All"] + STATUSES:
+        n = len(items) if status == "All" else counts[status]
+        parts.append('<button type="button" class="bn2-pill bn2-status-pill" data-filter-kind="status" '
+                     'data-filter-value="%s" aria-pressed="%s">%s<span>%d</span></button>'
+                     % (esc(status), str(status == "All").lower(), esc(status), n))
+    parts.append(f'''</div><div class="bn2-searchrow">
+<input id="bn2-q" type="search" placeholder="Search headlines — try Allstate, Huang, chip…" aria-label="Search headlines">
+<button class="bn2-reset" id="bn2-reset" type="button">Reset filters</button></div>
+<p class="bn2-showing" id="bn2-showing" aria-live="polite"></p></section>
+<div id="bn2-list">''')
+    month = None
+    for it in items:
+        key = it["date"][:7]
+        if key != month:
+            if month is not None:
+                parts.append("</div></section>")
+            month = key
+            label = datetime.date.fromisoformat(it["date"]).strftime("%B %Y")
+            n = sum(1 for x in items if x["date"][:7] == key)
+            parts.append('<section class="bn2-month-wrap"><h2 class="bn2-month">%s'
+                         '<span class="bn2-month-count">%d %s</span></h2><div class="bn2-rows">'
+                         % (label, n, "story" if n == 1 else "stories"))
+        parts.append(row_html(it, by_id))
+    if month is not None:
+        parts.append("</div></section>")
+    developing = [it for it in items if it["status"] == "Developing"]
+    parts.append(f'''</div>
+<div class="bn2-empty" id="bn2-empty"><p><strong>No stories match those filters.</strong></p>
+<button class="bn2-reset" id="bn2-empty-reset" type="button">Show all {len(items)} stories</button></div>
+<div class="bn2-notes">
+<section class="bn2-note"><h2>How we keep this current</h2>
+<p>Any story still tagged <strong>Developing</strong> after a couple of days is flagged in the morning run for review, so its outcome line gets refreshed or its status changes. {len(developing)} {'story is' if len(developing)==1 else 'stories are'} Developing now.</p></section>
+<section class="bn2-note"><h2>Corrections in this archive</h2><ul>
+<li><strong>SHIFTS:</strong> Dec 7 was a Monday, not Tuesday — weekday fixed; Dec 8 still-offline confirmation added.</li>
+<li><strong>UK benefits:</strong> entry dated Sunday Nov 29 described Monday Nov 30 — now labeled “updated Nov 30.”</li>
+<li><strong>DoorDash:</strong> “273 million users” softened to 273.9 million email addresses in the leaked dataset.</li>
+<li>Anything that could not be verified is flagged inside the story, not filled in.</li></ul></section></div>
+{BAND}</article>
+</div>
+{PAGE_JS}
+''')
+    parts.append(tail)
     page = "".join(parts)
-    assert "cloudflareinsights" in page, "analytics beacon missing"
-    assert page.count('class="bn-item"') == n
-    os.makedirs(OUT_DIR, exist_ok=True)
+    assert "cloudflareinsights" in page
+    assert page.count('class="bn2-row"') == len(items)
+    assert "Past breaking news" not in page
+    assert "Preview — not live" not in page
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, "w", encoding="utf-8").write(page)
-    print("breaking/index.html written: %d items, %d bytes" % (n, len(page)))
+    print("breaking/index.html written: %d items, %d bytes" % (len(items), len(page)))
 
 
 if __name__ == "__main__":
