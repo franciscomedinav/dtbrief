@@ -202,6 +202,7 @@ def card_html(show, reg, friday=False):
       <div class="sh2-follow">
         <a href="{esc(reg['spotify_show_url'])}" target="_blank" rel="noopener">Follow on Spotify</a>
         <a href="{esc(reg['apple_url'])}" target="_blank" rel="noopener">Follow on Apple</a>
+        <a href="{esc(reg['amazon_url'])}" target="_blank" rel="noopener">Follow on Amazon</a>
       </div>
       <p class="sh2-follow-note">Following gets you both shows &mdash; they share one feed.</p>
 {_eps_html(show, friday)}        </section>
@@ -278,6 +279,7 @@ def index_page(reg):
           <div class="sh2-sub-btns">
             <a class="sh2-primary" href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Follow on Spotify</a>
             <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Follow on Apple</a>
+            <a href="https://music.amazon.com/podcasts/08af7052-6072-4ddc-be9c-0e9483bdd651" target="_blank" rel="noopener">Follow on Amazon</a>
             <a href="/subscribe/">Get the 4-minute email</a>
           </div>
         </section>
