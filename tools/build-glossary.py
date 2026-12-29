@@ -88,6 +88,64 @@ TITLE_DEFINITIONS = {
                        "to certain countries and buyers.",
 }
 
+# Preview v2 (Pepe, Dec 28, 2026): timeless definitions — news hooks
+# (Exa, Gemini minis, Ergo, Smith's warning) removed; definition-first
+# rewrites; duplicate Export licence/license merged (see normalize).
+DEFINITION_FIXES = {
+    "ARR": "Annualized recurring revenue \u2014 subscription income "
+           "projected to a full year, the standard way to size a "
+           "subscription business.",
+    "Subagent": "A specialized helper agent that works under a main "
+                "agent, handling a delegated subtask and reporting back.",
+    "Context window": "The most tokens a model can read at once \u2014 "
+                      "its working memory for a single conversation or "
+                      "task. Larger windows hold more documents, code, "
+                      "or history.",
+    "Mixture of Experts": "A model design split into specialized "
+                          "sub-networks (\u201cexperts\u201d), where a "
+                          "router activates only a fraction of the "
+                          "parameters for each token, cutting compute "
+                          "per answer.",
+    "Recursive self-improvement": "An AI system improving its own "
+                                  "capabilities automatically, without "
+                                  "human guidance, potentially in "
+                                  "compounding cycles.",
+    "Chip Bricking": "Remotely disabling a chip so it stops working "
+                     "\u2014 a proposed kill switch inside AI chips to "
+                     "neutralize smuggled or unauthorized hardware.",
+    "Model Distillation": "Training a smaller, cheaper model to "
+                          "imitate a larger one\u2019s behavior, "
+                          "keeping much of the quality at lower cost "
+                          "and latency.",
+    "Brain-Computer Interfaces": "Devices that read electrical "
+                                 "activity from the brain and turn it "
+                                 "into commands for a computer.",
+    "Small language model (SLM)": "A compact model, typically 1 to 4 "
+                                  "billion parameters, trained to do "
+                                  "everyday tasks well enough to run "
+                                  "on a phone.",
+    "Export license": "Government permission required before a "
+                      "controlled item can be shipped to a particular "
+                      "buyer or destination; delay or denial is itself "
+                      "a form of control. No license, no legal shipment.",
+}
+
+# Learning Center topic names (Cloud merged into Chips, Dec 28, 2026).
+TOPIC_MAP = {
+    "Chips & Hardware": "Chips & Infrastructure",
+    "Cloud & Infrastructure": "Chips & Infrastructure",
+}
+
+START10 = ["LLM", "Token", "Prompt", "Context window", "AI Inference",
+           "AI Agents", "MCP", "Embedding", "Mixture of Experts",
+           "Open-Weight AI Models"]
+
+RELATED_OVERRIDES = {
+    "Prefill": ["Decode", "KV cache", "AI Inference"],
+    "Decode": ["Prefill", "KV cache", "Time to first token (TTFT)"],
+    "KV cache": ["Prefill", "Decode", "Context window"],
+}
+
 
 def normalize(name):
     """Dedupe key: lowercase, punctuation-free, singularized.
@@ -95,7 +153,7 @@ def normalize(name):
     'Mixture of experts (MoE)' and 'Mixture of Experts' both become
     'mixture of expert'; 'Zero-Day Vulnerabilities' and 'Zero-day
     vulnerability' both become 'zero day vulnerability'."""
-    s = clean(name).lower()
+    s = clean(name).lower().replace("licence", "license")
     s = re.sub(r"\s*\([^)]*\)\s*$", "", s)
     s = re.sub(r"[^a-z0-9]+", " ", s).strip()
     words = []
@@ -125,7 +183,8 @@ def merged_terms(registry):
         entries[key] = {
             "name": name,
             "definition": definition,
-            "topic": clean(lesson.get("topic")) or "Learning Center",
+            "topic": TOPIC_MAP.get(clean(lesson.get("topic")),
+                            clean(lesson.get("topic"))) or "Learning Center",
             "date_long": clean(lesson.get("date_long")),
             "url": "../learn/%s.html" % lesson["slug"],
             "abs_url": "https://dtbrief.com/learn/%s.html"
@@ -146,6 +205,9 @@ def merged_terms(registry):
             display = HOMONYMS.get((norm, lesson["slug"]))
             key = ("homonym", norm, lesson["slug"]) if display else norm
             if key in entries:
+                if name != entries[key]["name"] and \
+                        name not in entries[key]["aliases"]:
+                    entries[key]["aliases"].append(name)
                 continue  # repeat: first lesson wins
             add(key, display or name, definition, lesson,
                 aliases=[name] if display else [])
@@ -159,7 +221,8 @@ def merged_terms(registry):
                 entry["aliases"].append(entry["name"])
             entry["name"] = name
             entry["letter"] = name[0].upper()
-            entry["topic"] = (clean(lesson.get("topic"))
+            entry["topic"] = (TOPIC_MAP.get(clean(lesson.get("topic")),
+                                            clean(lesson.get("topic")))
                               or "Learning Center")
             entry["date_long"] = clean(lesson.get("date_long"))
             entry["url"] = "../learn/%s.html" % lesson["slug"]
@@ -174,66 +237,176 @@ def merged_terms(registry):
                 TITLE_DEFINITIONS.get(name)
                 or clean(lesson.get("deck_short")), lesson)
     terms = [entries[k] for k in order]
+    for t in terms:
+        if t["name"] in DEFINITION_FIXES:
+            t["definition"] = DEFINITION_FIXES[t["name"]]
     terms.sort(key=lambda t: t["name"].lower())
     return terms
 
-GLOSSARY_CSS = """
-      /* Glossary (Dec 14, 2026): search + A-Z filter + term list */
-      .gloss-search { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); font-size: 15px; font-family: inherit; margin: 20px 0 12px; }
-      .gloss-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-      .gloss-letters { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
-      .gloss-letters button { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; border: 1px solid var(--rule); border-radius: 6px; padding: 4px 9px; background: transparent; color: var(--ink-faint); cursor: pointer; }
-      .gloss-letters button:hover { color: var(--accent); border-color: var(--accent); }
-      .gloss-letters button.on { color: var(--chip-ink); background: var(--accent); border-color: var(--accent); }
-      .gloss-count { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-faint); margin: 0 0 6px; }
-      .gloss-term { border-top: 1px solid var(--rule); padding: 16px 0 14px; }
-      .gloss-term .w-label { display: block; margin-bottom: 4px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-      .gloss-term h2 { font-family: "Sora", sans-serif; font-size: 20px; line-height: 1.3; margin: 0 0 5px; }
-      .gloss-term h2 a { color: var(--ink); text-decoration: none; }
-      .gloss-term h2 a:hover { text-decoration: underline; }
-      .gloss-term p { font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 8px; }
-      .gloss-term .read-lesson { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; }
-      .gloss-empty { color: var(--ink-soft); font-size: 15px; padding: 18px 0; }
-"""
+GLOSSARY_CSS = '''
+      /* Glossary v2 = preview glossary-organized (Pepe, Dec 28, 2026):
+         search, sticky A-Z, topic chips, Start-10, compact rows.
+         Signal Room exact, shared filter-bar design. */
+      article.gl-page{max-width:960px;margin:0 auto;padding:0 0 64px;
+        --gl-bg:#0A0F1E;--gl-panel:#101830;--gl-panel2:#0E1528;--gl-ink:#EDF1F8;
+        --gl-muted:#A9B4CC;--gl-faint:#6E7B99;--gl-line:rgba(0,194,255,.22);
+        --gl-line-soft:rgba(237,241,248,.09);--gl-signal:#00C2FF;--gl-btn:#00C2FF;
+        --gl-btn-ink:#0A0F1E;--gl-signal-bg:rgba(0,194,255,.10);--gl-volt:#FFC800;
+        --gl-volt-bg:rgba(255,200,0,.12);
+        --gl-shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+        font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.5;color:var(--gl-ink)}
+      :root[data-theme="light"] article.gl-page{
+        --gl-bg:#F5F5F7;--gl-panel:#FFFFFF;--gl-panel2:#F5F5F7;--gl-ink:#1D1D1F;
+        --gl-muted:#424245;--gl-faint:#6E6E73;--gl-line:rgba(29,29,31,.16);
+        --gl-line-soft:rgba(29,29,31,.09);--gl-signal:#0066CC;--gl-btn:#0071E3;
+        --gl-btn-ink:#FFFFFF;--gl-signal-bg:rgba(0,102,204,.08);--gl-volt:#7A5C00;
+        --gl-volt-bg:rgba(122,92,0,.10);
+        --gl-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 28px rgba(0,0,0,.06)}
+      .gl-page :focus-visible{outline:3px solid var(--gl-signal);outline-offset:2px;border-radius:8px}
+      .gl-intro{padding:30px 0 6px}
+      .gl-kick{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--gl-signal);display:flex;align-items:center;gap:8px}
+      .gl-kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gl-signal);
+        box-shadow:0 0 0 4px var(--gl-signal-bg)}
+      .gl-page h1{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(32px,5.4vw,46px);
+        line-height:1.06;letter-spacing:-.02em;margin:10px 0;color:var(--gl-ink)}
+      .gl-page h1 .gl-blue{color:var(--gl-signal)}
+      .gl-lede{color:var(--gl-muted);font-size:16.5px;max-width:64ch;margin:0}
+      .gl-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+      .gl-stat{background:var(--gl-panel);border:1px solid var(--gl-line);border-radius:99px;
+        padding:8px 14px;font-size:13.5px;color:var(--gl-muted)}
+      .gl-stat b{font-family:"Sora",sans-serif;font-size:15px;color:var(--gl-ink)}
+      .gl-sec{margin-top:34px}
+      .gl-sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 2px 12px}
+      .gl-sec-head h2{font-family:"Sora",sans-serif;font-size:21px;text-transform:none;letter-spacing:-.01em;margin:0;color:var(--gl-ink)}
+      .gl-sec-head span{color:var(--gl-muted);font-size:14px}
+      .gl-start{display:flex;flex-wrap:wrap;gap:8px}
+      .gl-start a{background:var(--gl-panel);border:1px solid var(--gl-line);border-radius:99px;
+        padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;gap:8px;
+        color:var(--gl-ink);font-weight:600;font-size:14px;text-decoration:none}
+      .gl-start a:hover{border-color:var(--gl-signal);color:var(--gl-signal)}
+      .gl-start .gl-n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--gl-volt);
+        background:var(--gl-volt-bg);border-radius:99px;padding:2px 8px}
+      .gl-bar{position:sticky;top:0;z-index:20;background:var(--gl-bg);
+        padding:14px 0 10px;margin-top:26px}
+      .gl-searchrow{display:flex;gap:8px;align-items:center}
+      .gl-search{flex:1;box-sizing:border-box;padding:13px 16px;border-radius:99px;
+        border:1px solid var(--gl-line);background:var(--gl-panel);color:var(--gl-ink);
+        font-size:15.5px;font-family:inherit;min-height:48px}
+      .gl-search:focus{outline:3px solid var(--gl-signal);outline-offset:1px}
+      .gl-clear{background:var(--gl-panel);color:var(--gl-muted);border:1px solid var(--gl-line);
+        border-radius:99px;padding:0 16px;min-height:48px;font-weight:600;font-size:14px;
+        cursor:pointer;font-family:inherit}
+      .gl-clear:hover{color:var(--gl-signal);border-color:var(--gl-signal)}
+      .gl-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+      .gl-chip{background:var(--gl-panel);color:var(--gl-muted);border:1px solid var(--gl-line);
+        border-radius:99px;padding:9px 16px;min-height:44px;font-weight:600;font-size:14px;
+        cursor:pointer;font-family:inherit}
+      .gl-chip[aria-pressed="true"]{background:var(--gl-btn);color:var(--gl-btn-ink);border-color:transparent}
+      .gl-az{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+      .gl-az a,.gl-az span{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;
+        border:1px solid var(--gl-line-soft);border-radius:8px;padding:6px 9px;min-width:30px;
+        text-align:center;color:var(--gl-muted);text-decoration:none;background:var(--gl-panel)}
+      .gl-az a:hover{color:var(--gl-signal);border-color:var(--gl-signal)}
+      .gl-az span{opacity:.35}
+      .gl-count{color:var(--gl-faint);font-size:13.5px;margin:10px 2px 0}
+      .gl-letter{margin-top:26px;scroll-margin-top:210px}
+      .gl-letter-head{display:flex;align-items:baseline;gap:12px;margin:0 2px 8px}
+      .gl-letter-head h2{font-family:"Sora",sans-serif;font-size:24px;margin:0;color:var(--gl-signal)}
+      .gl-letter-head span{color:var(--gl-faint);font-size:13px}
+      .gl-rows{background:var(--gl-panel);border:1px solid var(--gl-line);border-radius:14px;
+        box-shadow:var(--gl-shadow);overflow:hidden}
+      .gl-row{padding:14px 18px;scroll-margin-top:220px}
+      .gl-row+.gl-row{border-top:1px solid var(--gl-line-soft)}
+      .gl-row.gl-hit{background:var(--gl-signal-bg)}
+      .gl-row-top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+      .gl-row h3{font-family:"Sora",sans-serif;font-size:16.5px;letter-spacing:-.01em;margin:0;color:var(--gl-ink)}
+      .gl-row h3 a{color:var(--gl-ink);text-decoration:none}
+      .gl-row h3 a:hover{color:var(--gl-signal)}
+      .gl-topic{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;
+        letter-spacing:.08em;text-transform:uppercase;color:var(--gl-signal);
+        background:var(--gl-signal-bg);border-radius:99px;padding:3px 10px;white-space:nowrap}
+      .gl-lesson{margin-left:auto;color:var(--gl-signal);font-size:13.5px;font-weight:600;
+        text-decoration:none;white-space:nowrap;padding:4px 2px}
+      .gl-lesson:hover{text-decoration:underline}
+      .gl-row p{color:var(--gl-muted);font-size:14.5px;margin:4px 0 0;max-width:72ch}
+      .gl-related{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center}
+      .gl-related span{color:var(--gl-faint);font-size:12.5px}
+      .gl-related a{color:var(--gl-muted);border:1px solid var(--gl-line-soft);background:var(--gl-panel2);
+        border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:600;text-decoration:none}
+      .gl-related a:hover{color:var(--gl-signal);border-color:var(--gl-signal)}
+      .gl-empty{border:1px dashed var(--gl-line);background:var(--gl-panel);border-radius:14px;
+        padding:22px;text-align:center;color:var(--gl-muted);font-size:15px;margin-top:26px}
+      .gl-foot{margin-top:40px;border-top:1px solid var(--gl-line-soft);padding-top:16px;
+        color:var(--gl-faint);font-size:13px}
+      @media (max-width:720px){
+        article.gl-page{padding:0 0 56px}
+        .gl-row{padding:14px 16px}
+        .gl-lesson{margin-left:0}
+        .gl-letter{scroll-margin-top:250px}.gl-row{scroll-margin-top:260px}
+      }
+'''
 
 GLOSSARY_JS = """
     <script>
     (function () {
-      var input = document.getElementById('gloss-search');
-      var terms = Array.prototype.slice.call(
-        document.querySelectorAll('.gloss-term'));
-      var buttons = Array.prototype.slice.call(
-        document.querySelectorAll('.gloss-letters button'));
-      var count = document.getElementById('gloss-count');
-      var empty = document.getElementById('gloss-empty');
-      var letter = 'all';
+      var input = document.getElementById('gl-search');
+      var clear = document.getElementById('gl-clear');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('.gl-row'));
+      var letters = Array.prototype.slice.call(document.querySelectorAll('.gl-letter'));
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.gl-chip'));
+      var count = document.getElementById('gl-count');
+      var empty = document.getElementById('gl-empty');
+      var topic = 'all';
       function apply() {
         var q = input.value.trim().toLowerCase();
         var shown = 0;
-        terms.forEach(function (t) {
-          var okLetter = letter === 'all' ||
-            t.getAttribute('data-letter') === letter;
-          var okQuery = !q ||
-            t.getAttribute('data-search').indexOf(q) !== -1;
-          var show = okLetter && okQuery;
-          t.hidden = !show;
-          if (show) shown++;
+        rows.forEach(function (r) {
+          var ok = (topic === 'all' || r.getAttribute('data-topic') === topic) &&
+            (!q || r.getAttribute('data-search').indexOf(q) !== -1);
+          r.hidden = !ok;
+          if (ok) shown++;
         });
-        count.textContent = shown + (shown === 1 ? ' term' : ' terms');
+        letters.forEach(function (l) {
+          l.hidden = !l.querySelector('.gl-row:not([hidden])');
+        });
+        count.textContent = shown + ' of ' + rows.length + ' terms';
         empty.hidden = shown !== 0;
+        clear.hidden = !q && topic === 'all';
       }
       input.addEventListener('input', apply);
-      buttons.forEach(function (b) {
-        b.addEventListener('click', function () {
-          letter = b.getAttribute('data-letter');
-          buttons.forEach(function (x) {
-            x.classList.toggle('on', x === b);
-            x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      chips.forEach(function (c) {
+        c.addEventListener('click', function () {
+          topic = c.getAttribute('data-topic');
+          chips.forEach(function (x) {
+            x.setAttribute('aria-pressed', x === c ? 'true' : 'false');
           });
           apply();
         });
       });
-      apply();
+      clear.addEventListener('click', function () {
+        input.value = ''; topic = 'all';
+        chips.forEach(function (x) {
+          x.setAttribute('aria-pressed',
+            x.getAttribute('data-topic') === 'all' ? 'true' : 'false');
+        });
+        apply(); input.focus();
+      });
+      function jump() {
+        var id = decodeURIComponent(location.hash.slice(1));
+        if (!id) return;
+        var el = document.getElementById(id);
+        if (!el) return;
+        var row = el.classList.contains('gl-row') ? el : el.closest('.gl-row');
+        if (row && row.hidden) { clear.click(); }
+        rows.forEach(function (r) { r.classList.remove('gl-hit'); });
+        if (row) {
+          row.classList.add('gl-hit');
+          row.scrollIntoView({block: 'start'});
+        }
+      }
+      window.addEventListener('hashchange', jump);
+      apply(); jump();
     })();
     </script>
 """
@@ -365,6 +538,8 @@ def build_glossary(registry):
                  '</div>', "masthead meta")
 
     terms = merged_terms(registry)
+    h = re.sub(r"/assets/v3\.(css|js)\?v=[^\"]+",
+               r"/assets/v3.\1?v=20261228-6", h)
 
     schema = {
         "@context": "https://schema.org",
@@ -382,64 +557,162 @@ def build_glossary(registry):
         json.dumps(schema, ensure_ascii=False) + "\n    </script>",
         "json-ld")
 
-    letters = sorted(set(t["letter"] for t in terms))
-    article = ['      <article>',
-               '        <div class="dateline-row">',
-               '          <span class="kicker">Learning Center</span>',
+    # Enrich: anchors, related (same-lesson terms, trio override).
+    def anchor_of(name):
+        return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    by_norm = {}
+    for t in terms:
+        t["anchor"] = anchor_of(t["name"])
+        by_norm[normalize(t["name"])] = t
+        for a in t["aliases"]:
+            by_norm.setdefault(normalize(a), t)
+    lesson_terms = {}
+    for lesson in registry:
+        lesson_terms[lesson["slug"]] = [
+            clean(x.get("term")) for x in lesson.get("terms") or []]
+    for t in terms:
+        if t["name"] in RELATED_OVERRIDES:
+            rel = RELATED_OVERRIDES[t["name"]]
+        else:
+            slug = t["url"].split("/")[-1][:-5]
+            rel = sorted({x for x in lesson_terms.get(slug, [])
+                          if normalize(x) != normalize(t["name"])})
+        seen, related = set(), []
+        for name in rel:
+            target = by_norm.get(normalize(name))
+            if target and target["anchor"] != t["anchor"] \
+                    and target["anchor"] not in seen:
+                seen.add(target["anchor"])
+                related.append(target)
+            if len(related) == 3:
+                break
+        t["related"] = related
+
+    topics = []
+    for t in terms:
+        if t["topic"] not in topics:
+            topics.append(t["topic"])
+    topic_counts = {tp: sum(1 for t in terms if t["topic"] == tp)
+                    for tp in topics}
+    topics.sort(key=lambda tp: -topic_counts[tp])
+    letters_present = sorted(set(t["letter"] for t in terms))
+    start10 = [by_norm[normalize(n)] for n in START10
+               if normalize(n) in by_norm]
+
+    article = ['      <article class="gl-page">',
+               '        <div class="gl-intro">',
+               '          <div class="gl-kick">Learning Center</div>',
+               '          <h1>Glossary, <span class="gl-blue">plain '
+               'English</span></h1>',
+               '          <p class="gl-lede">Every technology from the '
+               'Daily Tech Briefing, defined in one plain-English '
+               'sentence. Search for one definition, fast &mdash; the '
+               'full lesson is one tap away, and new terms land with '
+               'every weekday lesson.</p>',
+               '          <div class="gl-stats">',
+               '            <span class="gl-stat"><b>%d</b> terms</span>'
+               % len(terms),
+               '            <span class="gl-stat"><b>%d</b> topics</span>'
+               % len(topics),
+               '            <span class="gl-stat"><b>10</b> to start '
+               'with</span>',
+               '          </div>',
                '        </div>',
                '',
-               '        <h1>Glossary</h1>',
-               '',
-               '        <p class="deck">Every technology from the Daily '
-               'Tech Briefing, defined in one plain-English sentence. '
-               'Tap a term for the full lesson &mdash; new terms land '
-               'with every weekday lesson.</p>',
-               '',
-               '        <input class="gloss-search" id="gloss-search" '
-               'type="search" placeholder="Search terms &mdash; try '
-               '&ldquo;neuralese&rdquo;" autocomplete="off" '
-               'aria-label="Search glossary terms" />',
-               '        <div class="gloss-letters" role="group" '
-               'aria-label="Filter by letter">',
-               '          <button type="button" class="on" '
-               'data-letter="all" aria-pressed="true">All</button>']
-    for letter in letters:
-        article.append('          <button type="button" data-letter="%s" '
-                       'aria-pressed="false">%s</button>'
-                       % (letter, letter))
-    article += ['        </div>',
-                '        <p class="gloss-count" id="gloss-count">%d terms</p>'
-                % len(terms),
+               '        <section class="gl-sec">',
+               '          <div class="gl-sec-head"><h2>Start with '
+               'these 10</h2><span>The foundations, in order</span>'
+               '</div>',
+               '          <div class="gl-start">']
+    for i, t in enumerate(start10, 1):
+        article.append(
+            '            <a href="#%s"><span class="gl-n">%d</span>%s</a>'
+            % (t["anchor"], i, esc(t["name"])))
+    article += ['          </div>',
+                '        </section>',
+                '',
+                '        <div class="gl-bar">',
+                '          <div class="gl-searchrow">',
+                '            <input class="gl-search" id="gl-search" '
+                'type="search" placeholder="Search terms &mdash; try '
+                '&ldquo;MCP&rdquo;" autocomplete="off" '
+                'aria-label="Search glossary terms" />',
+                '            <button type="button" class="gl-clear" '
+                'id="gl-clear" hidden>Clear</button>',
+                '          </div>',
+                '          <div class="gl-chips" role="group" '
+                'aria-label="Filter by topic">',
+                '            <button type="button" class="gl-chip" '
+                'data-topic="all" aria-pressed="true">All topics</button>']
+    for tp in topics:
+        article.append(
+            '            <button type="button" class="gl-chip" '
+            'data-topic="%s" aria-pressed="false">%s %d</button>'
+            % (esc(tp), esc(tp), topic_counts[tp]))
+    article += ['          </div>',
+                '          <nav class="gl-az" aria-label="Jump to '
+                'letter">']
+    import string as _string
+    for letter in _string.ascii_uppercase:
+        if letter in letters_present:
+            article.append('            <a href="#letter-%s">%s</a>'
+                           % (letter, letter))
+        else:
+            article.append('            <span aria-hidden="true">%s'
+                           '</span>' % letter)
+    article += ['          </nav>',
+                '          <p class="gl-count" id="gl-count">%d of %d '
+                'terms</p>' % (len(terms), len(terms)),
+                '        </div>',
                 '']
-    for t in terms:
-        search_text = ("%s %s %s %s" % (t["name"], t["topic"],
-                                        t["definition"],
-                                        " ".join(t["aliases"]))).lower()
-        article += [
-            '        <section class="gloss-term" id="term-%s" '
-            'data-letter="%s" data-search="%s">'
-            % (re.sub(r"[^a-z0-9]+", "-", t["name"].lower()).strip("-"),
-               t["letter"], esc(search_text)),
-            '          <span class="w-label">%s &middot; %s</span>'
-            % (esc(t["topic"]), esc(t["date_long"])),
-            '          <h2><a href="%s">%s</a></h2>'
-            % (t["url"], esc(t["name"])),
-            '          <p>%s</p>' % esc(t["definition"]),
-            '          <a class="read-lesson" href="%s">Read the '
-            'lesson &rarr;</a>' % t["url"],
-        ]
-        # "In the news" links removed Dec 28, 2026 (Claude audit #1):
-        # _recent_briefing matched a term mentioned in any of a post's
-        # 10 stories but labelled the link with the lead headline, so
-        # most links promised relevance they did not have. Do not
-        # re-add until matching is by topic/story headline.
-        article += [
-            '        </section>',
-            '']
-    article += ['        ' + SUBSCRIBE_BAND, '']
-    article += ['        <p class="gloss-empty" id="gloss-empty" hidden>'
+    for letter in letters_present:
+        group = [t for t in terms if t["letter"] == letter]
+        article += ['        <section class="gl-letter" '
+                    'id="letter-%s">' % letter,
+                    '          <div class="gl-letter-head"><h2>%s</h2>'
+                    '<span>%d terms</span></div>'
+                    % (letter, len(group)),
+                    '          <div class="gl-rows">']
+        for t in group:
+            search_text = ("%s %s %s %s" % (
+                t["name"], t["topic"], t["definition"],
+                " ".join(t["aliases"]))).lower()
+            article += [
+                '            <div class="gl-row" id="%s" '
+                'data-topic="%s" data-search="%s">'
+                % (t["anchor"], esc(t["topic"]), esc(search_text)),
+                '              <span id="term-%s"></span>' % t["anchor"],
+                '              <div class="gl-row-top">',
+                '                <h3><a href="#%s">%s</a></h3>'
+                % (t["anchor"], esc(t["name"])),
+                '                <span class="gl-topic">%s</span>'
+                % esc(t["topic"]),
+                '                <a class="gl-lesson" href="%s">'
+                'Lesson &rarr;</a>' % t["url"],
+                '              </div>',
+                '              <p>%s</p>' % esc(t["definition"]),
+            ]
+            if t["related"]:
+                article.append('              <div class="gl-related">'
+                               '<span>Related</span>')
+                for r in t["related"]:
+                    article.append(
+                        '                <a href="#%s">%s</a>'
+                        % (r["anchor"], esc(r["name"])))
+                article.append('              </div>')
+            article.append('            </div>')
+        article += ['          </div>', '        </section>', '']
+    article += ['        <p class="gl-empty" id="gl-empty" hidden>'
                 'No term matches that search yet &mdash; new lessons '
                 'land every weekday.</p>',
+                '',
+                '        ' + SUBSCRIBE_BAND,
+                '',
+                '        <div class="gl-foot"><p>Definitions are '
+                'timeless on purpose &mdash; the news example lives '
+                'in the lesson. Every term has its own link, like '
+                'dtbrief.com/glossary/#mcp, so lessons and briefings '
+                'can point straight to a definition.</p></div>',
                 '      </article>']
     h = sub_once(h, r"      <article>.*?</article>",
                  "\n".join(article), "glossary article")
