@@ -96,41 +96,138 @@ EXTRA_CSS = """
       .ev-body p { color: var(--ink-soft); line-height: 1.65; margin: 0 0 12px; }
       .ev-body ul { color: var(--ink-soft); line-height: 1.65; margin: 0 0 12px; padding-left: 20px; }
       .ev-verified { font-size: 13px; color: var(--ink-faint); margin-top: 22px; }
-      /* Scan-first index (Pepe, Dec 28, 2026): Next-up card, topic
-         filters, quarter timeline, TBA strip — Signal Room --sr-*
-         vars shared with From the Source v2 / Archive v2. */
-      .ev-next { border:1px solid var(--sr-line); background:var(--sr-panel);
-        border-radius:var(--sr-radius,14px); padding:22px; margin:0 0 26px; }
-      .ev-next .ev-kicker { color:var(--sr-signal); }
-      .ev-next h2 { font-family:"Sora",sans-serif; font-size:30px; margin:8px 0; }
-      .ev-next h2 a { color:var(--sr-air); text-decoration:none; }
-      .ev-next p { color:var(--sr-air-dim); line-height:1.6; margin:0 0 14px; }
-      .ev-count { font-family:"IBM Plex Mono",monospace; color:var(--sr-volt-text);
-        font-size:13px; letter-spacing:.1em; text-transform:uppercase; }
-      .ev-btn { display:inline-block; background:var(--sr-signal); color:var(--sr-on-signal);
-        font-weight:700; padding:10px 18px; border-radius:999px; text-decoration:none; margin-right:14px; }
-      .ev-filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px; }
-      .ev-fchip { border:1px solid var(--sr-line); background:transparent; color:var(--sr-air-dim);
-        border-radius:999px; padding:6px 14px; font-size:13px; cursor:pointer; }
-      .ev-fchip[aria-pressed="true"] { background:var(--sr-signal); color:var(--sr-on-signal); font-weight:700; }
-      .ev-q { font-family:"Sora",sans-serif; font-size:16px; color:var(--sr-signal); margin:22px 0 6px; }
-      .ev-row { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline;
-        padding:12px 4px; border-bottom:1px solid var(--sr-line-soft); }
-      .ev-row .ev-when { flex:0 0 128px; font-family:"IBM Plex Mono",monospace;
-        font-size:12px; color:var(--sr-air-faint); }
-      .ev-row .ev-main { flex:1 1 260px; min-width:0; }
-      .ev-row .ev-main a { color:var(--sr-air); font-weight:600; text-decoration:none; }
-      .ev-row .ev-main a:hover { text-decoration:underline; }
-      .ev-row .ev-short { display:block; color:var(--sr-air-dim); font-size:14px; line-height:1.5; }
-      .ev-tag { font-size:11px; letter-spacing:.08em; text-transform:uppercase;
-        color:var(--sr-signal); border:1px solid var(--sr-line); border-radius:999px; padding:2px 9px; }
-      .ev-row .ev-links { font-size:13px; }
-      .ev-tba { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px; }
-      .ev-tba a { border:1px dashed var(--sr-line); border-radius:999px; padding:7px 14px;
-        color:var(--sr-air-dim); text-decoration:none; font-size:14px; }
-      .ev-tba a b { color:var(--sr-air); font-weight:600; }
-      .ev-feed { font-size:14px; margin:6px 0 0; }
-      .ev-feed a { color:var(--sr-signal); font-weight:600; }
+/* Events index = preview events-organized transplanted 1:1
+         (Pepe, Dec 28, 2026: live must look same as preview). */
+      article.ev-page{max-width:960px;margin:0 auto;padding:0 0 64px;
+        --ev-bg:#0A0F1E;--ev-panel:#101830;--ev-panel2:#0E1528;--ev-ink:#EDF1F8;
+        --ev-muted:#A9B4CC;--ev-faint:#6E7B99;--ev-line:rgba(0,194,255,.22);
+        --ev-line-soft:rgba(237,241,248,.09);--ev-signal:#00C2FF;--ev-btn:#00C2FF;
+        --ev-btn-ink:#0A0F1E;--ev-signal-bg:rgba(0,194,255,.10);--ev-volt:#FFC800;
+        --ev-volt-bg:rgba(255,200,0,.12);
+        --ev-shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+        font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.5;color:var(--ev-ink)}
+      :root[data-theme="light"] article.ev-page{
+        --ev-bg:#F5F5F7;--ev-panel:#FFFFFF;--ev-panel2:#F5F5F7;--ev-ink:#1D1D1F;
+        --ev-muted:#424245;--ev-faint:#6E6E73;--ev-line:rgba(29,29,31,.16);
+        --ev-line-soft:rgba(29,29,31,.09);--ev-signal:#0066CC;--ev-btn:#0071E3;
+        --ev-btn-ink:#FFFFFF;--ev-signal-bg:rgba(0,102,204,.08);--ev-volt:#7A5C00;
+        --ev-volt-bg:rgba(122,92,0,.10);
+        --ev-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 28px rgba(0,0,0,.06)}
+      .ev-page :focus-visible{outline:3px solid var(--ev-signal);outline-offset:2px;border-radius:8px}
+      .ev-intro{padding:30px 0 6px}
+      .ev-kick{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--ev-signal);display:flex;align-items:center;gap:8px}
+      .ev-kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ev-signal);
+        box-shadow:0 0 0 4px var(--ev-signal-bg)}
+      .ev-page h1{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(32px,5.4vw,46px);
+        line-height:1.06;letter-spacing:-.02em;margin:10px 0;color:var(--ev-ink)}
+      .ev-page h1 .ev-blue{color:var(--ev-signal)}
+      .ev-lede{color:var(--ev-muted);font-size:16.5px;max-width:64ch;margin:0}
+      .ev-intro-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+      .ev-stats{display:flex;flex:1;flex-wrap:wrap;gap:8px}
+      .ev-stat{background:var(--ev-panel);border:1px solid var(--ev-line);border-radius:99px;
+        padding:8px 14px;font-size:13.5px;color:var(--ev-muted)}
+      .ev-stat b{font-family:"Sora",sans-serif;font-size:15px;color:var(--ev-ink)}
+      .ev-sec{margin-top:36px}
+      .ev-sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 2px 12px}
+      .ev-sec-head h2{font-family:"Sora",sans-serif;font-size:21px;text-transform:none;letter-spacing:-.01em;margin:0;color:var(--ev-ink)}
+      .ev-sec-head span{color:var(--ev-muted);font-size:14px}
+      .ev-card{background:var(--ev-panel);border:1px solid var(--ev-line);border-radius:14px;box-shadow:var(--ev-shadow)}
+      .ev-ces{border-top:4px solid var(--ev-signal);padding:24px}
+      .ev-ces-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:24px;align-items:start}
+      .ev-ces-top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+      .ev-badge{background:var(--ev-signal-bg);color:var(--ev-signal);font-family:"IBM Plex Mono",monospace;
+        font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:99px}
+      .ev-tag{background:var(--ev-panel2);border:1px solid var(--ev-line-soft);color:var(--ev-muted);
+        border-radius:99px;padding:3px 11px;font-size:12px;font-weight:600;white-space:nowrap}
+      .ev-ces h2{font-family:"Sora",sans-serif;font-size:clamp(28px,4.6vw,40px);line-height:1.05;
+        letter-spacing:-.02em;margin:0 0 6px;color:var(--ev-ink)}
+      .ev-ces-dates{font-family:"IBM Plex Mono",monospace;font-size:14.5px;font-weight:600;color:var(--ev-signal);margin:0 0 4px}
+      .ev-where{color:var(--ev-faint);font-size:14px;margin:0 0 12px}
+      .ev-expect{color:var(--ev-muted);font-size:16px;max-width:66ch;margin:0}
+      .ev-expect b{color:var(--ev-ink)}
+      .ev-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+      .ev-btn{display:inline-flex;align-items:center;min-height:48px;background:var(--ev-btn);color:var(--ev-btn-ink);
+        font-weight:700;font-size:15px;padding:12px 22px;border-radius:99px;text-decoration:none;border:1px solid transparent}
+      .ev-ghost{display:inline-flex;align-items:center;min-height:48px;background:var(--ev-panel);color:var(--ev-ink);
+        border:1px solid var(--ev-line);font-weight:600;font-size:14.5px;padding:11px 18px;border-radius:99px;text-decoration:none}
+      .ev-ghost:hover{border-color:var(--ev-signal)}
+      .ev-count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+      .ev-cell{background:var(--ev-panel2);border:1px solid var(--ev-line-soft);border-radius:14px;
+        padding:14px 6px;text-align:center}
+      .ev-num{font-family:"Sora",sans-serif;font-weight:800;font-size:30px;line-height:1;
+        font-variant-numeric:tabular-nums;color:var(--ev-ink)}
+      .ev-lab{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
+        text-transform:uppercase;color:var(--ev-faint);margin-top:6px}
+      .ev-count-note{color:var(--ev-faint);font-size:13px;margin:10px 2px 0}
+      .ev-chips{display:flex;flex-wrap:wrap;gap:8px}
+      .ev-chip2{background:var(--ev-panel);color:var(--ev-muted);border:1px solid var(--ev-line);
+        border-radius:99px;padding:9px 16px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
+      .ev-chip2[aria-pressed="true"]{background:var(--ev-btn);color:var(--ev-btn-ink);border-color:transparent}
+      .ev-filter-note{color:var(--ev-faint);font-size:13.5px;margin:10px 2px 0}
+      .ev-q{margin-top:22px}.ev-q:first-of-type{margin-top:6px}
+      .ev-q-head{display:flex;align-items:baseline;gap:12px;margin:0 2px 8px}
+      .ev-q-head h3{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+        letter-spacing:.12em;text-transform:uppercase;color:var(--ev-signal);margin:0}
+      .ev-q-head span{color:var(--ev-faint);font-size:13px}
+      .ev-rows{overflow:hidden}
+      .ev-row{display:grid;grid-template-columns:118px 1fr auto;gap:6px 16px;align-items:center;padding:14px 18px}
+      .ev-row+.ev-row{border-top:1px solid var(--ev-line-soft)}
+      .ev-when{font-family:"IBM Plex Mono",monospace;font-size:13.5px;font-weight:600;color:var(--ev-signal);white-space:nowrap}
+      .ev-when small{display:block;color:var(--ev-faint);font-weight:400;font-size:12px;margin-top:2px}
+      .ev-row h4,.ev-tba-row h4,.ev-cov h4{font-family:"Sora",sans-serif;font-size:16.5px;letter-spacing:-.01em;margin:0;color:var(--ev-ink)}
+      .ev-row h4 a{color:var(--ev-ink);text-decoration:none}
+      .ev-row h4 a:hover{text-decoration:underline}
+      .ev-row p{color:var(--ev-muted);font-size:14px;margin:2px 0 0;max-width:62ch}
+      .ev-meta2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+      .ev-place{color:var(--ev-faint);font-size:13px}
+      .ev-row-actions{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+      .ev-cal{background:var(--ev-panel2);color:var(--ev-ink);border:1px solid var(--ev-line);border-radius:99px;
+        padding:8px 14px;min-height:40px;font-weight:600;font-size:13.5px;white-space:nowrap;text-decoration:none;
+        display:inline-flex;align-items:center;justify-content:center}
+      .ev-cal:hover{border-color:var(--ev-signal);color:var(--ev-signal)}
+      .ev-off{color:var(--ev-signal);font-size:13.5px;font-weight:600;text-align:center;
+        padding:6px 8px;min-height:36px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+      .ev-off:hover{text-decoration:underline}
+      .ev-empty{border:1px dashed var(--ev-line);background:var(--ev-panel);border-radius:14px;
+        padding:22px;text-align:center;color:var(--ev-muted);font-size:15px}
+      .ev-feed{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:20px 22px}
+      .ev-feed-text{flex:1;min-width:240px}
+      .ev-feed h3{font-family:"Sora",sans-serif;font-size:17px;margin:0 0 4px;color:var(--ev-ink)}
+      .ev-feed p{color:var(--ev-muted);font-size:14.5px;max-width:60ch;margin:0}
+      .ev-tba-strip{overflow:hidden}
+      .ev-tba-row{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:12px 18px}
+      .ev-tba-row+.ev-tba-row{border-top:1px solid var(--ev-line-soft)}
+      .ev-tba-row h4{font-size:15.5px;display:inline}
+      .ev-tba-row h4 a{color:var(--ev-ink);text-decoration:none}
+      .ev-usual{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;color:var(--ev-volt);
+        background:var(--ev-volt-bg);border-radius:99px;padding:3px 10px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+      .ev-tba-row p{color:var(--ev-muted);font-size:13.5px;margin:2px 0 0}
+      .ev-none{color:var(--ev-faint);font-size:13px}
+      .ev-covered{overflow:hidden}
+      .ev-cov{padding:16px 18px}.ev-cov+.ev-cov{border-top:1px solid var(--ev-line-soft)}
+      .ev-cov-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+      .ev-cov-when{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--ev-faint)}
+      .ev-cov p{color:var(--ev-muted);font-size:14px;margin:4px 0 0;max-width:64ch}
+      .ev-cov ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:2px}
+      .ev-cov ul a{color:var(--ev-signal);font-size:14.5px;font-weight:600;min-height:40px;
+        padding:4px 2px;text-decoration:none;display:inline-flex;align-items:center}
+      .ev-cov ul a::before{content:"\2192";margin-right:8px}
+      .ev-cov .ev-nocov{color:var(--ev-faint);font-size:13.5px}
+      .ev-foot{margin-top:40px;border-top:1px solid var(--ev-line-soft);padding-top:16px;
+        color:var(--ev-faint);font-size:13px}
+      .ev-foot p{margin:0 0 6px;max-width:72ch}
+      @media (max-width:720px){
+        article.ev-page{padding:0 0 56px}
+        .ev-ces{padding:20px 18px}.ev-ces-grid{grid-template-columns:1fr;gap:18px}
+        .ev-num{font-size:25px}
+        .ev-row{grid-template-columns:1fr;gap:8px;padding:16px}
+        .ev-when small{display:inline;margin:0 0 0 8px}
+        .ev-row-actions{flex-direction:row;flex-wrap:wrap}
+        .ev-tba-row{grid-template-columns:1fr}
+        .ev-tba-row .ev-off{justify-content:flex-start;padding-left:0}
+        .ev-feed{padding:18px}
+      }
 """
 
 BAND = """
@@ -199,6 +296,42 @@ TOPICS = ["AI & cloud", "Consumer hardware", "Security", "Gaming",
 
 def topic(ev):
     return ev.get("topic") or "AI & cloud"
+
+
+# Preview multi-topic tags (events-organized): joint-topic events filter
+# under each of their topics.
+TOPICS_MULTI = {
+    "ces-2027": ["Consumer hardware", "AI & cloud"],
+    "computex-2027": ["Consumer hardware", "AI & cloud"],
+    "apple-wwdc-2027": ["Consumer hardware", "AI & cloud"],
+    "meta-connect-2027": ["Consumer hardware", "AI & cloud"],
+}
+
+
+def topics(ev):
+    return TOPICS_MULTI.get(ev["slug"], [topic(ev)])
+
+
+def _tags(ev):
+    return "".join('<span class="ev-tag">%s</span>' % esc(t) for t in topics(ev))
+
+
+def _short_when(ev):
+    """Preview date column: 'Mar 1–4' + year small; 'Dec 9' single day."""
+    start = parse(ev["start_utc"]).astimezone(ET)
+    end = parse(ev.get("end_utc")) or parse(ev["start_utc"])
+    end = end.astimezone(ET)
+    if start.date() == end.date():
+        label = start.strftime("%b %-d")
+    elif start.month == end.month:
+        label = "%s–%d" % (start.strftime("%b %-d"), end.day)
+    else:
+        label = "%s – %s" % (start.strftime("%b %-d"), end.strftime("%b %-d"))
+    return '%s<small>%d</small>' % (label, start.year)
+
+
+USUAL_SHORT = {"usually June": "usually Jun", "usually September": "usually Sep",
+               "usually December": "usually Dec"}
 
 
 def watch_label(ev):
@@ -301,20 +434,25 @@ def coverage_html(ev, prefix_up=True):
     return "".join(links)
 
 
-def _row(ev, links):
-    return ('        <div class="ev-row" data-topic="%s">\n'
-            '          <span class="ev-when">%s</span>\n'
-            '          <span class="ev-main"><a href="%s.html">%s</a>'
-            '<span class="ev-short">%s</span></span>\n'
-            '          <span class="ev-tag">%s</span>\n'
-            '          <span class="ev-links">%s</span>\n'
-            '        </div>\n'
-            % (esc(topic(ev)), esc(date_label(ev)), ev["slug"],
-               esc(ev["name"]), esc(ev["short"]), esc(topic(ev)),
-               "".join(links)))
+def _row(ev):
+    off = ""
+    if ev.get("official_url"):
+        off = ('<a class="ev-off" href="%s" target="_blank" rel="noopener">'
+               'Official site</a>' % html.escape(ev["official_url"], quote=True))
+    return ('          <div class="ev-row" data-topics="%s">\n'
+            '            <div class="ev-when">%s</div>\n'
+            '            <div><h4><a href="%s.html">%s</a></h4><p>%s</p>'
+            '<div class="ev-meta2">%s<span class="ev-place">%s</span></div></div>\n'
+            '            <div class="ev-row-actions">'
+            '<a class="ev-cal" href="%s.ics">＋ Add to calendar</a>%s</div>\n'
+            '          </div>\n'
+            % (esc("|".join(topics(ev))), _short_when(ev), ev["slug"],
+               esc(ev["name"]), esc(ev["short"]), _tags(ev),
+               esc(ev.get("city", "")), ev["slug"], off))
 
 
 def index_page(events):
+    """Preview events-organized transplanted 1:1 (Pepe, Dec 28, 2026)."""
     title = "Tech Events — Daily Tech Briefing"
     desc = ("The major tech events worth your time — dates, start times, "
             "what to expect and how to watch, in plain English.")
@@ -324,96 +462,220 @@ def index_page(events):
     upcoming = [e for e in dated if state(e)[0] in ("live", "upcoming")]
     past = [e for e in dated if state(e)[0] == "past"]
     expected = [e for e in events if not e.get("start_utc")]
-    parts = [top]
-    parts.append('      <article>\n')
-    parts.append('        <div class="dateline-row">\n'
-                 '          <span class="kicker" style="color:#0090C8;">Tech Events</span>\n'
-                 '        </div>\n')
-    parts.append('        <h1>Tech events, <span class="money">without the noise.</span></h1>\n')
-    parts.append('        <p class="deck">The handful of tech events each year that are '
-                 'actually worth your time — when they are, what to expect and how to '
-                 'watch, in plain English. Dates checked against the organizer.</p>\n')
-    # 1. Next up — large card, countdown, one main button. CES counts
-    # down to Media Days (media_start_utc) and its main button is the
-    # live hub, not the guide (Dec 28, 2026: hub is the main link).
-    if upcoming:
-        ev = upcoming[0]
-        start = parse(ev.get("media_start_utc") or ev["start_utc"])
-        days = (start.astimezone(ET).date() - NOW.astimezone(ET).date()).days
-        count = ("Live now" if state(ev)[0] == "live" or days <= 0 else
-                 "Tomorrow" if days == 1 else "In %d days" % days)
-        if ev["slug"] == "ces-2027":
-            main = '<a class="ev-btn" href="../ces-2027/">CES 2027 hub — live coverage</a>'
-        else:
-            main = '<a class="ev-btn" href="%s.html">Full guide</a>' % ev["slug"]
-        parts.append(
-            '        <section class="ev-next" data-topic="%s">\n'
-            '          <div class="ev-meta"><span class="ev-kicker">Next up</span>'
-            '<span class="ev-date">%s</span><span class="ev-count">%s</span></div>\n'
-            '          <h2><a href="%s.html">%s</a></h2>\n'
-            '          <p>%s</p>\n'
-            '          <div>%s<span class="ev-links">'
-            '<a href="%s.ics">Add to calendar</a></span></div>\n'
-            '        </section>\n'
-            % (esc(topic(ev)), esc(date_label(ev)), count, ev["slug"],
-               esc(ev["name"]), esc(ev["short"]), main, ev["slug"]))
-    # 2. Topic filters + calendar feed.
-    chips = ['<button type="button" class="ev-fchip" data-v="All" '
-             'aria-pressed="true">All</button>']
-    for t in TOPICS:
-        chips.append('<button type="button" class="ev-fchip" data-v="%s" '
-                     'aria-pressed="false">%s</button>' % (esc(t), esc(t)))
-    parts.append('        <div class="ev-filters">%s</div>\n' % "".join(chips))
-    parts.append('        <p class="ev-feed"><a href="events.ics">Subscribe to the '
-                 'calendar feed</a> — every dated event, updates as dates land.</p>\n')
-    # 3. Timeline by quarter — compact rows.
+    hero = upcoming[0] if upcoming else None
     rest = upcoming[1:] if upcoming else []
+    parts = [top, '      <article class="ev-page">\n']
+    parts.append(
+        '        <header class="ev-intro">\n'
+        '          <div class="ev-kick">Daily Tech Briefing · Events</div>\n'
+        '          <h1>The year in <span class="ev-blue">tech events</span></h1>\n'
+        "          <p class=\"ev-lede\">Every show worth your attention, in order — "
+        "what's next, what's coming each quarter, and what we already covered. "
+        'Filter by topic, or put the whole year on your calendar.</p>\n'
+        '          <div class="ev-intro-row"><div class="ev-stats">'
+        '<span class="ev-stat"><b>%d</b> dated ahead</span>'
+        '<span class="ev-stat"><b>%d</b> dates to be announced</span>'
+        '<span class="ev-stat"><b>%d</b> recently covered</span>'
+        '</div></div>\n        </header>\n'
+        % (len(upcoming), len(expected), len(past)))
+    if hero:
+        ev = hero
+        target = ("2027-01-04T14:00:00Z" if ev["slug"] == "ces-2027"
+                  else ev.get("media_start_utc") or ev["start_utc"])  # preview target: Media Days Jan 4, 9 AM ET
+        if ev["slug"] == "ces-2027":
+            dates = "Media Days Jan 4–5 · Show floor Jan 6–9"
+            expect = ("<b>What to expect:</b> the biggest tech show on Earth — "
+                      "the week the year's gadgets, cars and AI products make "
+                      "their debut. We cover it live from the hub, media days "
+                      "through the show floor.")
+            main = ('<a class="ev-btn" href="../ces-2027/">'
+                    'Open the CES 2027 hub →</a>')
+            note = ("Counting down to Media Days, Jan 4. The guide lives inside "
+                    "the hub now — one page for the whole show.")
+        else:
+            dates = date_label(ev)
+            expect = "<b>What to expect:</b> %s" % esc(ev["short"])
+            main = '<a class="ev-btn" href="%s.html">Full guide →</a>' % ev["slug"]
+            note = "Counting down to %s." % dates
+        off = ""
+        if ev.get("official_url"):
+            off = ('<a class="ev-ghost" href="%s" target="_blank" '
+                   'rel="noopener">Official site</a>'
+                   % html.escape(ev["official_url"], quote=True))
+        cells = "".join(
+            '<div class="ev-cell"><div class="ev-num" id="ev-cd-%s">–</div>'
+            '<div class="ev-lab">%s</div></div>' % (k, lab)
+            for k, lab in (("d", "Days"), ("h", "Hours"),
+                           ("m", "Mins"), ("s", "Secs")))
+        parts.append(
+            '        <section class="ev-sec">\n'
+            '          <div class="ev-sec-head"><h2>Next up</h2>'
+            '<span>The one that matters first</span></div>\n'
+            '          <div class="ev-card ev-ces"><div class="ev-ces-grid">\n'
+            '            <div><div class="ev-ces-top">'
+            '<span class="ev-badge">Next up</span>%s</div>\n'
+            '            <h2>%s</h2>\n'
+            '            <p class="ev-ces-dates">%s</p>\n'
+            '            <p class="ev-where">%s</p>\n'
+            '            <p class="ev-expect">%s</p>\n'
+            '            <div class="ev-actions">%s'
+            '<a class="ev-ghost" href="%s.ics">＋ Add to calendar</a>%s</div></div>\n'
+            '            <div><div class="ev-count" role="timer" '
+            'aria-label="Countdown to CES Media Days, January 4, 2027">%s</div>'
+            '<p class="ev-count-note">%s</p></div>\n'
+            '          </div></div>\n        </section>\n'
+            % (_tags(ev), esc(ev["name"]), esc(dates), esc(ev.get("city", "")),
+               expect, main, ev["slug"], off, cells, esc(note)))
+        parts.append(
+            '        <script>(function(){var t=new Date(%s).getTime();'
+            'function p(n){return (n<10?"0":"")+n;}'
+            'function tick(){var s=Math.max(0,Math.floor((t-Date.now())/1000));'
+            'document.getElementById("ev-cd-d").textContent=Math.floor(s/86400);'
+            'document.getElementById("ev-cd-h").textContent=p(Math.floor(s%%86400/3600));'
+            'document.getElementById("ev-cd-m").textContent=p(Math.floor(s%%3600/60));'
+            'document.getElementById("ev-cd-s").textContent=p(s%%60);}'
+            'tick();setInterval(tick,1000);})();</script>\n'
+            % json.dumps(target))
+    chips = ['<button type="button" class="ev-chip2" data-v="All topics" '
+             'aria-pressed="true">All topics</button>']
+    for t in TOPICS:
+        chips.append('<button type="button" class="ev-chip2" data-v="%s" '
+                     'aria-pressed="false">%s</button>' % (esc(t), esc(t)))
+    parts.append(
+        '        <section class="ev-sec">\n'
+        '          <div class="ev-sec-head"><h2>Browse by topic</h2>'
+        '<span>Filters the timeline and the undated strip</span></div>\n'
+        '          <div class="ev-chips" role="group" '
+        'aria-label="Filter events by topic">%s</div>\n'
+        '          <p class="ev-filter-note" id="ev-filter-note" aria-live="polite">'
+        'Showing all %d dated events after CES, plus %d undated.</p>\n'
+        '        </section>\n' % ("".join(chips), len(rest), len(expected)))
+    qnames = {1: "Jan – Mar", 2: "Apr – Jun", 3: "Jul – Sep", 4: "Oct – Dec"}
+    parts.append(
+        '        <section class="ev-sec" id="ev-timeline">\n'
+        '          <div class="ev-sec-head"><h2>Timeline by quarter</h2>'
+        '<span>2027, in order</span></div>\n')
     cur_q = None
     for ev in rest:
         s = parse(ev["start_utc"]).astimezone(ET)
         q = (s.year, (s.month - 1) // 3 + 1)
         if q != cur_q:
+            if cur_q is not None:
+                parts.append('          </div></div>\n')
             cur_q = q
-            parts.append('        <h2 class="ev-q ev-qhead" data-q="%d-Q%d">'
-                         'Q%d %d</h2>\n' % (q[0], q[1], q[1], q[0]))
-        links = ['<a href="%s.html">Guide</a>' % ev["slug"],
-                 '<a href="%s.ics">Add to calendar</a>' % ev["slug"]]
-        if ev.get("watch_url"):
-            links.append('<a href="%s" target="_blank" rel="noopener">%s</a>'
-                         % (html.escape(ev["watch_url"], quote=True),
-                            watch_label(ev)))
-        parts.append(_row(ev, links))
-    # 4. Date to be announced — one compact strip, usual month, said once.
-    if expected:
-        parts.append('        <h2 class="ev-sec">Date to be announced</h2>\n')
-        strip = []
-        for ev in expected:
-            usual = (" · " + esc(ev["usual_month"])) if ev.get("usual_month") else ""
-            strip.append('<a href="%s.html" data-topic="%s"><b>%s</b>%s</a>'
-                         % (ev["slug"], esc(topic(ev)), esc(ev["name"]), usual))
-        parts.append('        <div class="ev-tba">%s</div>\n' % "".join(strip))
-    # 5. Recently covered — coverage links under each event.
-    if past:
-        parts.append('        <h2 class="ev-sec">Recently covered</h2>\n')
-        for ev in reversed(past):
-            links = []
-            cov = coverage_html(ev)
-            if cov:
-                links.append(cov)
-            links.append('<a href="%s.html">Guide</a>' % ev["slug"])
-            parts.append(_row(ev, links))
+            parts.append(
+                '          <div class="ev-q" data-quarter="%d-Q%d">'
+                '<div class="ev-q-head"><h3>Q%d %d</h3><span>%s</span></div>'
+                '<div class="ev-card ev-rows">\n'
+                % (q[0], q[1], q[1], q[0], qnames[q[1]]))
+        parts.append(_row(ev))
+    if cur_q is not None:
+        parts.append('          </div></div>\n')
+    parts.append('          <div class="ev-empty" id="ev-timeline-empty" hidden>'
+                 'No dated events in this topic yet — check the undated strip '
+                 'below.</div>\n        </section>\n')
     parts.append(
-        '        <script>\n'
-        '        document.querySelectorAll(".ev-fchip").forEach(function(b){\n'
-        '          b.addEventListener("click",function(){\n'
-        '            document.querySelectorAll(".ev-fchip").forEach(function(x){'
-        'x.setAttribute("aria-pressed","false");});\n'
-        '            b.setAttribute("aria-pressed","true");\n'
-        '            var v=b.getAttribute("data-v");\n'
-        '            document.querySelectorAll("[data-topic]").forEach(function(el){\n'
-        '              el.style.display=(v==="All"||el.getAttribute("data-topic")===v)?"":"none";});\n'
-        '          });});\n'
-        '        </script>\n')
+        '        <section class="ev-sec"><div class="ev-card ev-feed">'
+        '<div class="ev-feed-text"><h3>Subscribe to the whole year</h3>'
+        '<p>One calendar feed with every dated event above — CES Media Days and '
+        'show floor included. Subscribe once and new dates update automatically '
+        'in Google, Apple or Outlook Calendar.</p></div>'
+        '<a class="ev-btn" href="events.ics">⬇ Subscribe to the feed (.ics)</a>'
+        '</div></section>\n')
+    if expected:
+        parts.append(
+            '        <section class="ev-sec" id="ev-tba">\n'
+            '          <div class="ev-sec-head"><h2>Date to be announced</h2>'
+            '<span>Five regulars, with their usual month</span></div>\n'
+            '          <div class="ev-card ev-tba-strip">\n')
+        for ev in expected:
+            usual = USUAL_SHORT.get(ev.get("usual_month", ""),
+                                    ev.get("usual_month", ""))
+            pill = ('<span class="ev-usual">%s</span>' % esc(usual)) if usual else ""
+            if ev.get("official_url"):
+                right = ('<a class="ev-off" href="%s" target="_blank" '
+                         'rel="noopener">Official site</a>'
+                         % html.escape(ev["official_url"], quote=True))
+            else:
+                right = '<span class="ev-none">No official page yet</span>'
+            parts.append(
+                '            <div class="ev-tba-row" data-topics="%s"><div>'
+                '<h4><a href="%s.html">%s</a></h4>%s<p>%s</p>'
+                '<div class="ev-meta2">%s</div></div>%s</div>\n'
+                % (esc("|".join(topics(ev))), ev["slug"], esc(ev["name"]),
+                   pill, esc(ev["short"]), _tags(ev), right))
+        parts.append('          </div>\n'
+                     '          <div class="ev-empty" id="ev-tba-empty" hidden>'
+                     'No undated events in this topic.</div>\n        </section>\n')
+    if past:
+        parts.append(
+            '        <section class="ev-sec">\n'
+            '          <div class="ev-sec-head"><h2>Recently covered</h2>'
+            '<span>What just happened, and our coverage</span></div>\n'
+            '          <div class="ev-card ev-covered">\n')
+        for ev in reversed(past):
+            cov = ev.get("coverage") or []
+            if cov:
+                items = "".join(
+                    '<li><a href="../%s">%s</a></li>' % (ln["href"], esc(ln["label"]))
+                    if ln.get("site") else
+                    '<li><a href="%s" target="_blank" rel="noopener">%s</a></li>'
+                    % (html.escape(ln["href"], quote=True), esc(ln["label"]))
+                    for ln in cov)
+                cov_html = "<ul>%s</ul>" % items
+            else:
+                watch = ""
+                if ev.get("watch_url"):
+                    watch = (' <a class="ev-off" href="%s" target="_blank" '
+                             'rel="noopener">%s</a>'
+                             % (html.escape(ev["watch_url"], quote=True),
+                                watch_label(ev)))
+                cov_html = ('<p class="ev-nocov">No briefing coverage linked '
+                            'yet.%s</p>' % watch)
+            s = parse(ev["start_utc"]).astimezone(ET)
+            e = (parse(ev.get("end_utc")) or parse(ev["start_utc"])).astimezone(ET)
+            when = (s.strftime("%b %-d, %Y") if s.date() == e.date() else
+                    "%s – %s, %d" % (s.strftime("%b %-d"), e.strftime("%b %-d"),
+                                     e.year))
+            parts.append(
+                '            <div class="ev-cov"><div class="ev-cov-head">'
+                '<span class="ev-cov-when">%s</span><h4>%s</h4>'
+                '<span class="ev-place">%s</span>%s</div><p>%s</p>%s</div>\n'
+                % (when, esc(ev["name"]), esc(ev.get("city", "")), _tags(ev),
+                   esc(ev["short"]), cov_html))
+        parts.append('          </div>\n        </section>\n')
+    parts.append(
+        "        <footer class=\"ev-foot\"><p>Dates checked Dec 28, 2026 against "
+        "each organizer's listing. Undated events show their usual month until "
+        'the organizer confirms.</p></footer>\n')
+    parts.append(
+        '        <script>(function(){'
+        'var note=document.getElementById("ev-filter-note");'
+        'document.querySelectorAll(".ev-chip2").forEach(function(b){'
+        'b.addEventListener("click",function(){'
+        'document.querySelectorAll(".ev-chip2").forEach(function(x){'
+        'x.setAttribute("aria-pressed","false");});'
+        'b.setAttribute("aria-pressed","true");'
+        'var v=b.getAttribute("data-v"),nd=0,nu=0;'
+        'document.querySelectorAll("#ev-timeline .ev-row").forEach(function(el){'
+        'var show=v==="All topics"||el.getAttribute("data-topics").split("|").indexOf(v)>-1;'
+        'el.style.display=show?"":"none";if(show)nd++;});'
+        'document.querySelectorAll("#ev-tba .ev-tba-row").forEach(function(el){'
+        'var show=v==="All topics"||el.getAttribute("data-topics").split("|").indexOf(v)>-1;'
+        'el.style.display=show?"":"none";if(show)nu++;});'
+        'document.querySelectorAll(".ev-q").forEach(function(q){'
+        'var any=false;q.querySelectorAll(".ev-row").forEach(function(r){'
+        'if(r.style.display!=="none")any=true;});'
+        'q.style.display=any?"":"none";});'
+        'var te=document.getElementById("ev-timeline-empty");'
+        'if(te)te.hidden=nd>0;'
+        'var ue=document.getElementById("ev-tba-empty");'
+        'if(ue)ue.hidden=nu>0;'
+        'note.textContent=v==="All topics"?'
+        '"Showing all %d dated events after CES, plus %d undated.":'
+        '"Showing "+nd+" dated and "+nu+" undated in "+v+'
+        '". CES stays up top — it\'s next either way.";'
+        '});});})();</script>\n' % (len(rest), len(expected)))
     parts.append(BAND)
     parts.append('      </article>\n    </div>\n\n')
     parts.append(tail)
