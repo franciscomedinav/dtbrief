@@ -20,7 +20,7 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
-    <meta property="article:published_time" content="2026-12-14" />
+    <meta property="article:published_time" content="2026-12-29" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Learning Paths — Learning Agentic AI, in Public", "url": "https://dtbrief.com/paths/", "description": "Learning Paths — Francisco Medina learning agentic AI in public: the free 16-week path to cloud consultant, episode by episode, with plan, study guide and progress.", "author": {"@type": "Person", "name": "Francisco Medina", "jobTitle": "Editor, Daily Tech Briefing", "url": "https://dtbrief.com/newsroom/"}}
@@ -373,28 +373,141 @@
         article { padding-top: 32px; }
       }
 
-      /* Learning Paths (Dec 14, 2026): progress + episode cards */
-      .path-progress { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; margin: 22px 0; background: var(--card); }
-      .path-progress .row { display: flex; justify-content: space-between; gap: 12px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 9px; }
-      .path-bar { height: 8px; background: var(--rule); border-radius: 99px; overflow: hidden; }
-      .path-bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
-      .path-ep { border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; margin: 0 0 14px; background: var(--card); }
-      .path-ep .w-label { display: block; margin-bottom: 5px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-      .path-ep h2 { font-family: "Sora", sans-serif; font-size: 20px; line-height: 1.3; margin: 0 0 6px; }
-      .path-ep p { font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 12px; }
-      .path-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-      .path-btn { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600; text-decoration: none; border-radius: 999px; padding: 7px 14px; border: 1px solid var(--accent); color: var(--accent); }
-      .path-btn.solid { background: var(--accent); color: var(--chip-ink); }
-      .path-phase { border-top: 1px solid var(--rule); padding: 13px 0; display: flex; gap: 14px; align-items: flex-start; }
-      .path-phase .num { font-family: "IBM Plex Mono", monospace; font-weight: 700; color: var(--accent); font-size: 16px; }
-      .path-phase b { display: block; font-size: 15.5px; margin-bottom: 2px; }
-      .path-phase .weeks { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
-      .path-phase p.path-weeklinks { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; line-height: 1.9; }
-      .path-phase p { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); margin: 4px 0 0; }
+      /* Learning Paths — paths-organized preview exactly (Dec 29, 2026).
+         Content 1080px; preview tokens mapped to site theme toggle. */
+      .wrap:has(> article.paths2-page) { max-width: 1120px; padding: 0 20px; }
+      article.paths2-page { max-width: 1080px; padding: 28px 0 64px;
+        --p-panel:#101830; --p-panel2:#0d1428; --p-ink:#edf1f8;
+        --p-muted:#a7b2c8; --p-line:#263256; --p-signal:#00c2ff;
+        --p-signal-soft:#0b2a3d; --p-volt:#ffc800; --p-volt-soft:#332a05;
+        --p-coral:#ff7a5c; --p-coral-soft:#3a1a12;
+        --p-shadow:0 18px 44px rgba(0,0,0,.38); --p-on-signal:#04121d;
+        font-family:"IBM Plex Sans",sans-serif; font-size:16.5px;
+        line-height:1.55; color:var(--p-ink); }
+      :root[data-theme="light"] article.paths2-page {
+        --p-panel:#ffffff; --p-panel2:#eef2f7; --p-ink:#1d1d1f;
+        --p-muted:#5f6672; --p-line:#d9dee7; --p-signal:#0077b6;
+        --p-signal-soft:#e3f2fb; --p-volt:#9a7400; --p-volt-soft:#fdf3d3;
+        --p-coral:#d63c1e; --p-coral-soft:#fdeae5;
+        --p-shadow:0 14px 38px rgba(20,30,55,.09); --p-on-signal:#ffffff; }
+      .paths2-page *, .paths2-page *::before, .paths2-page *::after { box-sizing:border-box; }
+      .paths2-page h1,.paths2-page h2,.paths2-page h3,.paths2-page h4 { font-family:"Sora",sans-serif; color:var(--p-ink); text-transform:none; letter-spacing:normal; }
+      .paths2-page p { color:var(--p-muted); }
+      .paths2-page a { color:var(--p-signal); }
+      .p2-hero { display:grid; grid-template-columns:1.55fr 1fr; gap:22px; align-items:stretch; }
+      .paths2-page .p2-kicker { font-family:"IBM Plex Mono",monospace; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--p-signal); margin:0 0 10px; }
+      .p2-hero h1 { font-size:clamp(34px,5.4vw,54px); font-weight:800; line-height:1.05; letter-spacing:-.02em; margin:0 0 14px; }
+      .p2-hero h1 .accent { color:var(--p-signal); }
+      .p2-intro { font-size:18.5px; max-width:36em; margin:0 0 22px; }
+      .p2-intro strong,.p2-progress-note strong,.p2-note strong { color:var(--p-ink); font-weight:600; }
+      .p2-ctas { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:24px; }
+      .p2-btn { display:inline-flex; align-items:center; min-height:48px; padding:12px 22px; border-radius:999px; font-family:"Sora",sans-serif; font-weight:700; font-size:15.5px; text-decoration:none; transition:transform .15s ease; }
+      .p2-btn:hover { transform:translateY(-1px); }
+      .p2-btn.primary { background:var(--p-signal); color:var(--p-on-signal); }
+      .p2-btn.ghost { border:1.5px solid var(--p-line); color:var(--p-ink); background:var(--p-panel); }
+      .p2-glance { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+      .p2-glance div { background:var(--p-panel); border:1px solid var(--p-line); border-radius:14px; padding:13px 15px; }
+      .p2-glance b { display:block; font-family:"Sora",sans-serif; font-size:19px; color:var(--p-ink); }
+      .p2-glance span { display:block; font-size:13px; line-height:1.35; color:var(--p-muted); margin-top:2px; }
+      .p2-progress { background:var(--p-panel); border:1px solid var(--p-line); border-radius:18px; padding:22px; box-shadow:var(--p-shadow); display:flex; flex-direction:column; }
+      .p2-progress h2 { font-size:18px; margin:0 0 4px; }
+      .p2-progress-sub { font-size:14.5px; margin:0 0 18px; }
+      .paths2-page .p2-here { font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--p-volt); margin:0 0 6px; }
+      .p2-segs { display:flex; gap:4px; margin-bottom:8px; }
+      .p2-seg { height:12px; border-radius:6px; background:var(--p-panel2); border:1px solid var(--p-line); overflow:hidden; }
+      .p2-seg i { display:block; height:100%; width:0; background:var(--p-signal); }
+      .p2-seg.current i { width:26%; }
+      .p2-seg-labels { display:flex; gap:4px; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--p-muted); text-align:center; }
+      .p2-seg-labels span b { display:block; color:var(--p-ink); font-weight:600; font-size:11.5px; }
+      .p2-progress-note { font-size:14.5px; margin:16px 0 0; }
+      .p2-following { margin-top:auto; padding-top:16px; }
+      .p2-following div { background:var(--p-signal-soft); border-radius:12px; padding:13px 15px; font-size:14.5px; color:var(--p-muted); }
+      .p2-following b { color:var(--p-ink); }
+      .p2-downloads { margin-top:22px; background:var(--p-panel); border:1px solid var(--p-line); border-radius:18px; padding:6px 22px; }
+      .p2-dl-row { display:flex; align-items:center; flex-wrap:wrap; gap:16px; padding:15px 0; border-bottom:1px solid var(--p-line); }
+      .p2-dl-row:last-child { border-bottom:0; }
+      .p2-tag { font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--p-signal); background:var(--p-signal-soft); padding:4px 10px; border-radius:999px; white-space:nowrap; }
+      .p2-dl-row p { flex:1; min-width:220px; margin:0; }
+      .p2-dl-row p b { display:block; font-family:"Sora",sans-serif; font-weight:600; color:var(--p-ink); }
+      .p2-dl-row p span { display:block; font-size:14.5px; color:var(--p-muted); }
+      .p2-dl-link,.p2-week-links a,.p2-episode a { font-weight:600; text-decoration:none; }
+      .p2-dl-link { display:inline-flex; align-items:center; min-height:40px; padding:6px 4px; white-space:nowrap; }
+      .p2-dl-link:hover,.p2-week-links a:hover,.p2-episode a:hover { text-decoration:underline; }
+      .p2-section-head { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:16px; margin:44px 0 6px; }
+      .p2-section-head h2 { font-size:clamp(25px,3.6vw,33px); letter-spacing:-.015em; margin:0; }
+      .p2-section-head p { margin:4px 0 0; }
+      .p2-expand { display:flex; gap:8px; }
+      .p2-expand button { min-height:40px; padding:8px 16px; border-radius:999px; border:1.5px solid var(--p-line); background:var(--p-panel); color:var(--p-ink); font:600 14px "IBM Plex Sans",sans-serif; cursor:pointer; }
+      .p2-expand button:hover { border-color:var(--p-signal); color:var(--p-signal); }
+      .p2-time-note { font-size:14px; margin:10px 0 18px; }
+      .p2-phase { background:var(--p-panel); border:1px solid var(--p-line); border-radius:18px; margin-bottom:14px; overflow:hidden; }
+      .p2-phase[open] { box-shadow:var(--p-shadow); }
+      .p2-phase summary { list-style:none; cursor:pointer; padding:20px 22px; display:grid; grid-template-columns:auto 1fr auto; gap:16px; align-items:center; min-height:44px; }
+      .p2-phase summary::-webkit-details-marker { display:none; }
+      .p2-phase-num { width:52px; height:52px; border-radius:15px; display:grid; place-items:center; font-family:"Sora",sans-serif; font-weight:800; font-size:22px; background:var(--p-panel2); border:1px solid var(--p-line); color:var(--p-muted); }
+      .p2-phase.current .p2-phase-num { background:var(--p-volt-soft); border-color:var(--p-volt); color:var(--p-volt); }
+      .p2-phase h3 { font-size:20px; line-height:1.25; margin:0; }
+      .p2-goal { font-size:14.5px; margin:3px 0 0; }
+      .p2-phase-meta { text-align:right; }
+      .p2-phase-meta .weeks { display:block; font-family:"IBM Plex Mono",monospace; font-size:12.5px; text-transform:uppercase; color:var(--p-muted); }
+      .p2-state { font-size:13px; font-weight:600; color:var(--p-muted); }
+      .p2-phase.current .p2-state { color:var(--p-volt); }
+      .p2-chev { display:inline-block; font-size:18px; color:var(--p-muted); transition:transform .2s ease; }
+      .p2-phase[open] .p2-chev { transform:rotate(180deg); }
+      .p2-weeks-list { border-top:1px solid var(--p-line); }
+      .p2-week { display:grid; grid-template-columns:118px 1fr 168px; gap:18px; padding:18px 22px; border-bottom:1px solid var(--p-line); }
+      .p2-week:last-child { border-bottom:0; }
+      .p2-week-label { font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--p-muted); padding-top:3px; }
+      .p2-week-label b { display:block; font-family:"Sora",sans-serif; font-size:16px; color:var(--p-ink); }
+      .p2-week h4 { font-size:17px; line-height:1.3; margin:0 0 5px; }
+      .p2-make { font-size:15px; margin:0; }
+      .p2-make b { color:var(--p-ink); font-weight:600; }
+      .p2-week-side { font-size:13.5px; color:var(--p-muted); }
+      .p2-status { display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:11.5px; font-weight:600; letter-spacing:.04em; padding:4px 10px; border-radius:999px; background:var(--p-panel2); border:1px solid var(--p-line); color:var(--p-muted); margin-bottom:7px; }
+      .p2-status.now { background:var(--p-volt-soft); border-color:var(--p-volt); color:var(--p-volt); }
+      .p2-time { display:block; margin-bottom:9px; }
+      .p2-week-links { display:flex; flex-wrap:wrap; gap:4px 14px; }
+      .p2-week-links a { display:inline-flex; align-items:center; min-height:36px; }
+      .p2-bottom { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:44px; }
+      .p2-card { background:var(--p-panel); border:1px solid var(--p-line); border-radius:18px; padding:22px; }
+      .p2-card h2 { font-size:20px; margin:0 0 14px; }
+      .p2-episode { display:flex; gap:15px; align-items:flex-start; }
+      .p2-play { flex:none; width:52px; height:52px; border-radius:50%; background:var(--p-coral-soft); color:var(--p-coral) !important; font-size:19px; display:grid; place-items:center; text-decoration:none !important; }
+      .p2-episode h3 { font-size:16.5px; margin:2px 0 3px; }
+      .p2-episode p { font-size:14.5px; margin:0; }
+      .p2-episode p + p { margin-top:8px; }
+      .p2-note { font-size:15px; margin:0 0 12px; }
+      .p2-note:last-child { margin-bottom:0; }
+      @media (max-width:860px) {
+        .p2-hero,.p2-bottom { grid-template-columns:1fr; }
+        .p2-glance { grid-template-columns:repeat(2,1fr); }
+      }
+      @media (max-width:640px) {
+        .wrap:has(> article.paths2-page) { padding:0 14px; }
+        article.paths2-page { padding:20px 0 52px; }
+        .p2-downloads { padding:2px 16px; }
+        .p2-phase summary { padding:16px; gap:12px; }
+        .p2-phase-num { width:44px; height:44px; font-size:19px; border-radius:12px; }
+        .p2-phase h3 { font-size:17.5px; }
+        .p2-phase-meta .weeks { display:none; }
+        .p2-week { grid-template-columns:1fr; gap:8px; padding:16px; }
+        .p2-week-label b { display:inline; font-size:14px; margin-right:8px; }
+        .p2-week-side { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; }
+        .p2-status,.p2-time { margin-bottom:0; }
+      }
+      @media (prefers-reduced-motion:reduce) {
+        .p2-btn,.p2-chev { transition:none; }
+      }
     </style>
   <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
     <link rel="stylesheet" href="/assets/v3.css?v=20261229-5" />
     <script src="/assets/v3.js?v=20261229-5" defer></script>
+    
+    
+    
+    
+      
+      
     
     
   </head>
@@ -456,7 +569,7 @@
           </div>
         </div>
       </div>
-      <nav class="dtb-nav" aria-label="Site"><a href="../index.html" class="dtb-navitem">Briefing</a><a href="../shows/" class="dtb-navitem">Shows</a><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn sr-active" aria-expanded="false" aria-haspopup="true">Learn <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../learn/" class="dtb-drop-link sr-active" aria-current="page">Learning Center</a><a href="../paths/" class="dtb-drop-link">Learning Paths</a><a href="../glossary/" class="dtb-drop-link">Glossary</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Editor&rsquo;s Take <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../takes/" class="dtb-drop-link">Editor&rsquo;s Take</a><a href="../leaders/" class="dtb-drop-link">The Leaders&rsquo; Desk</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Events <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../ces-2027/" class="dtb-drop-link">CES 2027</a><a href="../events/" class="dtb-drop-link">All events</a></span></span><a href="../newsroom/" class="dtb-navitem">Newsroom</a><button class="dtb-navitem sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><a class="dtb-subscribe" href="../subscribe/">Subscribe</a></nav>      <nav class="dtb-secondary" aria-label="More sections"><a href="../archive.html">Archive</a><a href="../from-the-source/">From the Source</a><a href="../breaking/">Breaking</a></nav>      <nav class="dtb-tabrow" aria-label="Main"><a href="../index.html" class="dtb-tab">Briefing</a><a href="../shows/" class="dtb-tab">Shows</a><a href="../learn/" class="dtb-tab sr-active" aria-current="page">Learn</a><a href="../takes/" class="dtb-tab">Takes</a></nav>      <div class="dtb-menu" id="dtb-menu" hidden><div class="dtb-menu-group"><h3>Read</h3><a href="../from-the-source/" class="dtb-menu-link">From the Source</a><a href="../archive.html" class="dtb-menu-link">Archive</a><a href="../leaders/" class="dtb-menu-link">The Leaders&rsquo; Desk</a><a href="../breaking/" class="dtb-menu-link">Breaking</a></div><div class="dtb-menu-group"><h3>Explore</h3><a href="../events/" class="dtb-menu-link">Events</a><a href="../ces-2027/" class="dtb-menu-link">CES 2027</a><a href="../glossary/" class="dtb-menu-link">Glossary</a><a href="../paths/" class="dtb-menu-link">Learning Paths</a></div><div class="dtb-menu-group"><h3>About</h3><a href="../newsroom/" class="dtb-menu-link">Newsroom</a><a href="../standards.html" class="dtb-menu-link">How we pick stories</a><a href="../ethics.html" class="dtb-menu-link">Editor&rsquo;s Code of Ethics</a></div><div class="dtb-menu-group"><h3>Listen</h3><a class="dtb-menu-link" href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><a class="dtb-menu-link" href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a></div><div class="dtb-menu-group dtb-menu-theme"><h3>Theme</h3><div class="sr-theme-toggle" role="group" aria-label="Color theme"><button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button><button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button></div></div><a class="dtb-subscribe dtb-menu-sub" href="../subscribe/">Subscribe</a></div>
+      <nav class="dtb-nav" aria-label="Site"><a href="../index.html" class="dtb-navitem">Briefing</a><a href="../shows/" class="dtb-navitem">Shows</a><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn sr-active" aria-expanded="false" aria-haspopup="true">Learn <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../learn/" class="dtb-drop-link">Learning Center</a><a href="../paths/" class="dtb-drop-link sr-active" aria-current="page">Learning Paths</a><a href="../glossary/" class="dtb-drop-link">Glossary</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Editor&rsquo;s Take <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../takes/" class="dtb-drop-link">Editor&rsquo;s Take</a><a href="../leaders/" class="dtb-drop-link">The Leaders&rsquo; Desk</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Events <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../ces-2027/" class="dtb-drop-link">CES 2027</a><a href="../events/" class="dtb-drop-link">All events</a></span></span><a href="../newsroom/" class="dtb-navitem">Newsroom</a><button class="dtb-navitem sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><a class="dtb-subscribe" href="../subscribe/">Subscribe</a></nav>      <nav class="dtb-secondary" aria-label="More sections"><a href="../archive.html">Archive</a><a href="../from-the-source/">From the Source</a><a href="../breaking/">Breaking</a></nav>      <nav class="dtb-tabrow" aria-label="Main"><a href="../index.html" class="dtb-tab">Briefing</a><a href="../shows/" class="dtb-tab">Shows</a><a href="../learn/" class="dtb-tab">Learn</a><a href="../takes/" class="dtb-tab">Takes</a></nav>      <div class="dtb-menu" id="dtb-menu" hidden><div class="dtb-menu-group"><h3>Read</h3><a href="../from-the-source/" class="dtb-menu-link">From the Source</a><a href="../archive.html" class="dtb-menu-link">Archive</a><a href="../leaders/" class="dtb-menu-link">The Leaders&rsquo; Desk</a><a href="../breaking/" class="dtb-menu-link">Breaking</a></div><div class="dtb-menu-group"><h3>Explore</h3><a href="../events/" class="dtb-menu-link">Events</a><a href="../ces-2027/" class="dtb-menu-link">CES 2027</a><a href="../glossary/" class="dtb-menu-link">Glossary</a><a href="../paths/" class="dtb-menu-link sr-active" aria-current="page">Learning Paths</a></div><div class="dtb-menu-group"><h3>About</h3><a href="../newsroom/" class="dtb-menu-link">Newsroom</a><a href="../standards.html" class="dtb-menu-link">How we pick stories</a><a href="../ethics.html" class="dtb-menu-link">Editor&rsquo;s Code of Ethics</a></div><div class="dtb-menu-group"><h3>Listen</h3><a class="dtb-menu-link" href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><a class="dtb-menu-link" href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a></div><div class="dtb-menu-group dtb-menu-theme"><h3>Theme</h3><div class="sr-theme-toggle" role="group" aria-label="Color theme"><button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button><button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button></div></div><a class="dtb-subscribe dtb-menu-sub" href="../subscribe/">Subscribe</a></div>
       <div class="sr-searchrow sitehdr-searchrow" id="sitehdr-searchrow" hidden>
         <div class="sr-searchinner">
           <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search everything &mdash; try &ldquo;packaging&rdquo; or &ldquo;Anthropic&rdquo;" autocomplete="off" aria-label="Search the briefing" />
@@ -552,58 +665,198 @@
 <!-- /site-topnav -->
 
     <div class="wrap">
-      <article>
-        <div class="dateline-row">
-          <span class="kicker">Learning Paths</span>
-        </div>
-
-        <h1>Learning Agentic AI, in Public</h1>
-
-        <p class="deck">I&rsquo;m Francisco Medina, editor of the Daily Tech Briefing. I&rsquo;m learning to become a cloud consultant in agentic AI &mdash; and publishing the whole path: the plan, the study guides, the videos, and my progress. Free resources only, about 1 to 1.5 hours a day alongside a job. Follow along or steal the map.</p>
-
-        <div class="path-progress">
-          <div class="row"><span>16-week path</span><span>Week 1 of 16</span></div>
-          <div class="path-bar" role="progressbar" aria-valuenow="1" aria-valuemin="0" aria-valuemax="16" aria-label="Week 1 of 16"><i style="width:6%"></i></div>
-        </div>
-
-        <section class="path-ep">
-          <span class="w-label">Episode 1 &middot; November 19, 2026 &middot; Video 7:56</span>
-          <h2>How to Become a Cloud Consultant in Agentic AI &mdash; The Free 16-Week Path</h2>
-          <p>The complete map: AWS foundations, GenAI fundamentals, the agentic core, production skills, then the consulting layer. Sixteen weeks, five phases, a real project built every week, and $0 spent on courses.</p>
-          <div class="path-btns">
-            <a class="path-btn solid" href="https://youtu.be/m-LMvVGS-IA" target="_blank" rel="noopener">Watch episode</a>
-            <a class="path-btn" href="https://dtbrief.com/plans/agentic-ai-cloud-consultant.pdf" target="_blank" rel="noopener">Plan PDF</a>
-            <a class="path-btn" href="https://dtbrief.com/plans/agentic-ai-cloud-consultant-study-guide.pdf" target="_blank" rel="noopener">Study guide</a>
-            <a class="path-btn" href="../plans/agentic-ai-cloud-consultant.html">Plan page</a>
+      <article class="paths2-page">
+        <div class="p2-hero">
+          <div>
+            <p class="p2-kicker">Learning Paths &middot; Daily Tech Briefing</p>
+            <h1>Learning Agentic AI, <span class="accent">in public.</span></h1>
+            <p class="p2-intro">I&rsquo;m <strong>Francisco Medina</strong>, editor of the Daily Tech Briefing. This is my 16-week path from cloud foundations to working as a <strong>cloud consultant in agentic AI</strong> &mdash; every week ends with something built, not just studied.</p>
+            <div class="p2-ctas"><a class="p2-btn primary" href="week-1/">Start Week 1 &rarr;</a><a class="p2-btn ghost" href="../plans/agentic-ai-cloud-consultant.pdf">Download the plan</a></div>
+            <div class="p2-glance">
+              <div><b>16 weeks</b><span>Five phases, week by week</span></div>
+              <div><b>1&ndash;1.5 hrs/day</b><span>About 7&ndash;10 hours a week</span></div>
+              <div><b>Free</b><span>Plan, lessons and videos</span></div>
+              <div><b>AWS first</b><span>Cloud before agents</span></div>
+            </div>
           </div>
-        </section>
-
-        <h2><span class="num">5</span> The five phases</h2>
-
-        <div class="path-phase">
-          <span class="num">1</span>
-          <div><b>Cloud foundations</b> <span class="weeks">Weeks 1&ndash;4</span><p>Compute, storage, networking, identity and access management (IAM), and billing on one cloud &mdash; AWS first. Ends with a mini-project live in a free-tier account, billing alert set on day one.</p><p class="path-weeklinks"><a href="week-1/">Week 1: Cloud Concepts</a> &middot; <a href="week-2/">Week 2: Core Services</a> &middot; <a href="week-3/">Week 3: Identity, Security, Billing</a> &middot; <a href="week-4/">Week 4: Deploy Something</a></p></div>
-        </div>
-        <div class="path-phase">
-          <span class="num">2</span>
-          <div><b>Generative AI fundamentals</b> <span class="weeks">Weeks 5&ndash;7</span><p>How large language models actually work: tokens, context windows, embeddings, retrieval-augmented generation (RAG), and why models hallucinate. First API calls and a tiny RAG notebook over your own documents.</p><p class="path-weeklinks"><a href="week-5/">Week 5: How GenAI Works</a> &middot; <a href="week-6/">Week 6: Prompting and APIs</a> &middot; <a href="week-7/">Week 7: Embeddings and RAG</a></p></div>
-        </div>
-        <div class="path-phase">
-          <span class="num">3</span>
-          <div><b>Agentic AI, the core</b> <span class="weeks">Weeks 8&ndash;12</span><p>Build agents, not just prompts &mdash; an agent plans, calls tools, observes results, and loops until a task is done. Four projects, from a tool-using agent to a multi-agent workflow.</p><p class="path-weeklinks"><a href="week-8/">Week 8: Agents Course — Units 1–2</a> &middot; <a href="week-9/">Week 9: Project 1: Tool-Using Single Agent</a> &middot; <a href="week-10/">Week 10: Project 2: RAG Agent Over Real Documents</a> &middot; <a href="week-11/">Week 11: Project 3: Multi-Agent Workflow (+ Tiny MCP Server)</a> &middot; <a href="week-12/">Week 12: Project 4: Same Agent, Second Framework</a></p></div>
-        </div>
-        <div class="path-phase">
-          <span class="num">4</span>
-          <div><b>Production &amp; consulting-grade skills</b> <span class="weeks">Weeks 13&ndash;14</span><p>The things clients actually pay consultants for: security, evaluation and observability, deployment patterns, and cost and latency control.</p><p class="path-weeklinks"><a href="week-13/">Week 13: Security Audit (OWASP) + Cloud Agent Platforms</a> &middot; <a href="week-14/">Week 14: Evaluation Set + Cost Note</a></p></div>
-        </div>
-        <div class="path-phase">
-          <span class="num">5</span>
-          <div><b>Become a consultant</b> <span class="weeks">Weeks 15&ndash;16</span><p>Turn skills into a credible first offer: a GitHub portfolio, two demos aimed at one starter niche, and a one-page scoped pilot offer.</p><p class="path-weeklinks"><a href="week-15/">Week 15: Portfolio + Two Niche Demos</a> &middot; <a href="week-16/">Week 16: One-Page Pilot Offer + Build-in-Public Summary</a></p></div>
+          <aside class="p2-progress" aria-label="Francisco's progress">
+            <h2>Where I am</h2>
+            <p class="p2-progress-sub">Francisco&rsquo;s progress on this path &mdash; updated as I report it.</p>
+            <p class="p2-here">&#9660; WEEK 1 OF 16 &middot; RESTARTING IN JANUARY</p>
+            <div class="p2-segs" role="img" aria-label="Progress bar: at Week 1 of 16, in Phase 1 of 5. No weeks marked done yet.">
+              <span class="p2-seg current" style="flex:4"><i></i></span>
+              <span class="p2-seg" style="flex:3"><i></i></span>
+              <span class="p2-seg" style="flex:5"><i></i></span>
+              <span class="p2-seg" style="flex:2"><i></i></span>
+              <span class="p2-seg" style="flex:2"><i></i></span>
+            </div>
+            <div class="p2-seg-labels">
+              <span style="flex:4"><b>Ph. 1</b>Wks 1&ndash;4</span>
+              <span style="flex:3"><b>Ph. 2</b>Wks 5&ndash;7</span>
+              <span style="flex:5"><b>Ph. 3</b>Wks 8&ndash;12</span>
+              <span style="flex:2"><b>Ph. 4</b>Wks 13&ndash;14</span>
+              <span style="flex:2"><b>Ph. 5</b>Wks 15&ndash;16</span>
+            </div>
+            <p class="p2-progress-note"><strong>Honest status:</strong> Episode 1 went out November 19, and I&rsquo;m still at Week 1. January is a preparation month &mdash; I restart Week 1 then. No weeks are marked done yet.</p>
+            <div class="p2-following"><div><b>Following along?</b> Go at your own pace. The weeks below are the full course &mdash; they don&rsquo;t wait for my episodes.</div></div>
+          </aside>
         </div>
 
-        <p style="margin-top:20px;">New episodes land here as I work through the weeks. The daily lessons in the <a href="../learn/">Learning Center</a> are the short version; this is the long road.</p>
+        <div class="p2-downloads">
+          <div class="p2-dl-row"><span class="p2-tag">PDF</span><p><b>The plan</b><span>The full 16-week plan &mdash; phases, weekly goals and projects.</span></p><a class="p2-dl-link" href="../plans/agentic-ai-cloud-consultant.pdf">Download &darr;</a></div>
+          <div class="p2-dl-row"><span class="p2-tag">PDF</span><p><b>Study guide</b><span>The companion guide for working through each week.</span></p><a class="p2-dl-link" href="../plans/agentic-ai-cloud-consultant-study-guide.pdf">Download &darr;</a></div>
+          <div class="p2-dl-row"><span class="p2-tag">Web</span><p><b>Plan page</b><span>Read the same plan in your browser, no download needed.</span></p><a class="p2-dl-link" href="../plans/agentic-ai-cloud-consultant.html">Read &rarr;</a></div>
+        </div>
 
-        <div class="newsletter-band nl-band"><div class="nl-h">The Daily Tech Briefing, in your inbox by 7 AM</div><p class="nl-p">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p><form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p></form><div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a></div></div>
+        <div class="p2-section-head">
+          <div><h2>The five phases</h2><p>Open a phase to see what each week produces.</p></div>
+          <div class="p2-expand"><button type="button" id="p2-expand-all">Expand all</button><button type="button" id="p2-collapse-all">Collapse</button></div>
+        </div>
+        <p class="p2-time-note">Time is the plan&rsquo;s pace &mdash; about 7&ndash;10 hours a week at 1&ndash;1.5 hours a day &mdash; not a measured average. Status is Francisco&rsquo;s; yours is your own.</p>
+        <details class="p2-phase current" open>
+          <summary>
+            <span class="p2-phase-num">1</span>
+            <span><h3>Phase 1 &middot; Cloud foundations</h3><p class="p2-goal">Understand the cloud, know the core services, secure the account, deploy something live.</p></span>
+            <span class="p2-phase-meta"><span class="weeks">Weeks 1&ndash;4</span><span class="p2-state">You are here</span> <span class="p2-chev" aria-hidden="true">&#9662;</span></span>
+          </summary>
+          <div class="p2-weeks-list">
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 1</b>of 16</div>
+              <div><h4>Cloud Concepts</h4><p class="p2-make"><b>You&rsquo;ll make:</b> an explanation of the cloud and its building blocks, without notes.</p></div>
+              <div class="p2-week-side"><span class="p2-status now">Current &middot; restarting Jan</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-1/">Lesson plan</a><a href="https://youtu.be/m-LMvVGS-IA" target="_blank" rel="noopener">Video &middot; Ep. 1</a></span></div>
+            </article>
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 2</b>of 16</div>
+              <div><h4>Core Services</h4><p class="p2-make"><b>You&rsquo;ll make:</b> one clear sentence for each core service &mdash; what it is and when you&rsquo;d use it.</p></div>
+              <div class="p2-week-side"><span class="p2-status">Not started</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-2/">Lesson plan</a></span></div>
+            </article>
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 3</b>of 16</div>
+              <div><h4>Identity, Security, Billing</h4><p class="p2-make"><b>You&rsquo;ll make:</b> a safe, guarded account with a billing alert watching the spend.</p></div>
+              <div class="p2-week-side"><span class="p2-status">Not started</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-3/">Lesson plan</a></span></div>
+            </article>
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 4</b>of 16</div>
+              <div><h4>Deploy Something</h4><p class="p2-make"><b>You&rsquo;ll make:</b> a live deployed link, plus a write-up of how it got there.</p></div>
+              <div class="p2-week-side"><span class="p2-status">Not started</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-4/">Lesson plan</a></span></div>
+            </article>
+          </div>
+        </details>
+        <details class="p2-phase">
+          <summary>
+            <span class="p2-phase-num">2</span>
+            <span><h3>Phase 2 &middot; GenAI fundamentals</h3><p class="p2-goal">Understand how the models work, call them from code, and ground them in your own documents.</p></span>
+            <span class="p2-phase-meta"><span class="weeks">Weeks 5&ndash;7</span><span class="p2-state">Not started</span> <span class="p2-chev" aria-hidden="true">&#9662;</span></span>
+          </summary>
+          <div class="p2-weeks-list">
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 5</b>of 16</div>
+              <div><h4>How GenAI Works</h4><p class="p2-make"><b>You&rsquo;ll make:</b> a plain-English explainer of what GenAI can and cannot do.</p></div>
+              <div class="p2-week-side"><span class="p2-status">Not started</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-5/">Lesson plan</a><a href="../learn/2026-12-04-ai-inference-explained.html">AI Inference, explained</a></span></div>
+            </article>
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 6</b>of 16</div>
+              <div><h4>Prompting and APIs</h4><p class="p2-make"><b>You&rsquo;ll make:</b> your first API calls, and a set of reusable prompting patterns.</p></div>
+              <div class="p2-week-side"><span class="p2-status">Not started</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-6/">Lesson plan</a></span></div>
+            </article>
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 7</b>of 16</div>
+              <div><h4>Embeddings and RAG</h4><p class="p2-make"><b>You&rsquo;ll make:</b> a Q&amp;A system over your own documents, answering with sources.</p></div>
+              <div class="p2-week-side"><span class="p2-status">Not started</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-7/">Lesson plan</a></span></div>
+            </article>
+          </div>
+        </details>
+        <details class="p2-phase">
+          <summary>
+            <span class="p2-phase-num">3</span>
+            <span><h3>Phase 3 &middot; Agentic core</h3><p class="p2-goal">Build agents that use tools, stay grounded, work together &mdash; and prove the skills travel between frameworks.</p></span>
+            <span class="p2-phase-meta"><span class="weeks">Weeks 8&ndash;12</span><span class="p2-state">Not started</span> <span class="p2-chev" aria-hidden="true">&#9662;</span></span>
+          </summary>
+          <div class="p2-weeks-list">
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 8</b>of 16</div>
+              <div><h4>Agents Course, Units 1&ndash;2</h4><p class="p2-make"><b>You&rsquo;ll make:</b> the agent fundamentals, with Project 1 underway.</p></div>
+              <div class="p2-week-side"><span class="p2-status">Not started</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-8/">Lesson plan</a><a href="../learn/2026-11-10-ai-agents-explained.html">AI Agents, explained</a></span></div>
+            </article>
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 9</b>of 16</div>
+              <div><h4>Tool-Using Single Agent</h4><p class="p2-make"><b>You&rsquo;ll make:</b> an agent that calls a tool and uses the result, documented in a GitHub README.</p></div>
+              <div class="p2-week-side"><span class="p2-status">Not started</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-9/">Lesson plan</a></span></div>
+            </article>
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 10</b>of 16</div>
+              <div><h4>RAG Agent</h4><p class="p2-make"><b>You&rsquo;ll make:</b> a grounded agent, checked against 10 test questions.</p></div>
+              <div class="p2-week-side"><span class="p2-status">Not started</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-10/">Lesson plan</a></span></div>
+            </article>
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 11</b>of 16</div>
+              <div><h4>Multi-Agent Workflow + Tiny MCP Server</h4><p class="p2-make"><b>You&rsquo;ll make:</b> an orchestrated multi-agent workflow with a human in the loop.</p></div>
+              <div class="p2-week-side"><span class="p2-status">Not started</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-11/">Lesson plan</a></span></div>
+            </article>
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 12</b>of 16</div>
+              <div><h4>Same Agent, Second Framework</h4><p class="p2-make"><b>You&rsquo;ll make:</b> the same agent rebuilt in a second framework &mdash; proof you&rsquo;re not locked to one vendor.</p></div>
+              <div class="p2-week-side"><span class="p2-status">Not started</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-12/">Lesson plan</a></span></div>
+            </article>
+          </div>
+        </details>
+        <details class="p2-phase">
+          <summary>
+            <span class="p2-phase-num">4</span>
+            <span><h3>Phase 4 &middot; Production</h3><p class="p2-goal">Make it safe, ship it, measure it, and know what each run costs.</p></span>
+            <span class="p2-phase-meta"><span class="weeks">Weeks 13&ndash;14</span><span class="p2-state">Not started</span> <span class="p2-chev" aria-hidden="true">&#9662;</span></span>
+          </summary>
+          <div class="p2-weeks-list">
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 13</b>of 16</div>
+              <div><h4>Security Audit (OWASP) + Cloud Agent Platforms</h4><p class="p2-make"><b>You&rsquo;ll make:</b> audit fixes committed and an agent deployed on a cloud platform.</p></div>
+              <div class="p2-week-side"><span class="p2-status">Not started</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-13/">Lesson plan</a></span></div>
+            </article>
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 14</b>of 16</div>
+              <div><h4>Evaluation Set + Cost Note</h4><p class="p2-make"><b>You&rsquo;ll make:</b> a scored test set and a cost-per-run note you can quote.</p></div>
+              <div class="p2-week-side"><span class="p2-status">Not started</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-14/">Lesson plan</a></span></div>
+            </article>
+          </div>
+        </details>
+        <details class="p2-phase">
+          <summary>
+            <span class="p2-phase-num">5</span>
+            <span><h3>Phase 5 &middot; Consultant</h3><p class="p2-goal">Turn sixteen weeks of built things into work a client can say yes to.</p></span>
+            <span class="p2-phase-meta"><span class="weeks">Weeks 15&ndash;16</span><span class="p2-state">Not started</span> <span class="p2-chev" aria-hidden="true">&#9662;</span></span>
+          </summary>
+          <div class="p2-weeks-list">
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 15</b>of 16</div>
+              <div><h4>Portfolio + Two Niche Demos</h4><p class="p2-make"><b>You&rsquo;ll make:</b> a portfolio of the path&rsquo;s projects and two demos aimed at a niche.</p></div>
+              <div class="p2-week-side"><span class="p2-status">Not started</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-15/">Lesson plan</a></span></div>
+            </article>
+            <article class="p2-week">
+              <div class="p2-week-label"><b>Week 16</b>of 16</div>
+              <div><h4>One-Page Pilot Offer</h4><p class="p2-make"><b>You&rsquo;ll make:</b> a one-page pilot offer, and a summary of the whole path.</p></div>
+              <div class="p2-week-side"><span class="p2-status">Not started</span><span class="p2-time">About 7&ndash;10 hrs &middot; plan pace</span><span class="p2-week-links"><a href="week-16/">Lesson plan</a></span></div>
+            </article>
+          </div>
+        </details>
+
+        <div class="p2-bottom">
+          <section class="p2-card">
+            <h2>Episodes</h2>
+            <div class="p2-episode">
+              <a class="p2-play" href="https://youtu.be/m-LMvVGS-IA" target="_blank" rel="noopener" aria-label="Watch Episode 1 on YouTube">&#9654;</a>
+              <div><h3>Episode 1 &mdash; the path begins</h3>
+              <p>November 19, 2026 &middot; 7:56 &middot; <a href="https://youtu.be/m-LMvVGS-IA" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></p>
+              <p>The first episode of learning agentic AI in public. New episodes follow as the weeks get done &mdash; not before.</p></div>
+            </div>
+          </section>
+          <section class="p2-card">
+            <h2>Progress notes</h2>
+            <p class="p2-note"><strong>December 29, 2026 &mdash; still Week 1.</strong> The plan is published and Episode 1 is out, but the studying hasn&rsquo;t moved past Week 1 yet. I&rsquo;d rather say that plainly than let the page imply progress that hasn&rsquo;t happened.</p>
+            <p class="p2-note"><strong>January is preparation month.</strong> I restart Week 1 in January and build the knowledge base first; consulting work starts when I&rsquo;m actually ready, not on a date I picked for the page.</p>
+            <p class="p2-note">This section gets a new note each time a week is finished &mdash; with the thing that week produced linked right here.</p>
+          </section>
+        </div>
+        <script>(function(){function setAll(open){document.querySelectorAll('.p2-phase').forEach(function(d){d.open=open;});}var e=document.getElementById('p2-expand-all'),c=document.getElementById('p2-collapse-all');if(e)e.addEventListener('click',function(){setAll(true);});if(c)c.addEventListener('click',function(){setAll(false);});})();</script>
       </article>
     </div>
 
