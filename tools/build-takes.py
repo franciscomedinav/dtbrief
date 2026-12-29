@@ -6,9 +6,11 @@ Format: a notable letter, essay or report — and the editor's answer to
 it, in the editor's own first-person voice. Pages inherit the
 archive.html shell — the same inherit-the-shell pattern build-events.py
 uses — with local links rewritten one level up (../) because the pages
-live in takes/. The homepage module is NOT built here:
-build-homepage-v3.py reads tools/takes.json directly and surfaces the
-newest take, so the daily homepage rebuild keeps it automatically.
+live in takes/. Homepage guard (V16, Dec 28, 2026): after writing the takes, this
+builder rebuilds the homepage from the latest per-day homepage JSON
+so a newly published take surfaces on the front page immediately —
+the Dec 28 take initially lagged the homepage. Pass --no-homepage
+to skip (e.g. when the caller rebuilds the homepage itself).
 
 Registry format: see the "note" field in tools/takes.json. Body
 paragraphs are plain text; bare URLs are linkified on render.
@@ -17,6 +19,8 @@ import html
 import json
 import os
 import re
+import glob
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -463,7 +467,43 @@ def main():
         _add_byline(out)
         _add_breadcrumbs(out)
         print("takes/%s.html written: %d bytes" % (tk["slug"], len(p)))
+    if "--no-homepage" not in sys.argv:
+        _rebuild_homepage(takes[0] if takes else None)
     return 0
+
+
+def _rebuild_homepage(newest):
+    """Rebuild index.html so the newest take reaches the homepage in
+    the same publish step. Uses the latest homepage JSON; warns
+    (never silently skips) when none exists or the rebuild fails,
+    and verifies the newest take slug actually landed."""
+    pattern = os.path.expanduser(
+        "~/workspace/techbriefing/????-??-??-homepage.json")
+    candidates = sorted(glob.glob(pattern))
+    if not candidates:
+        print("WARNING: no homepage JSON found; homepage NOT rebuilt — "
+              "newest take will not surface until the daily run",
+              file=sys.stderr)
+        return
+    latest = candidates[-1]
+    result = subprocess.run(
+        [sys.executable, os.path.join(ROOT, "tools",
+                                      "build-homepage-v3.py"), latest],
+        capture_output=True, text=True)
+    if result.returncode != 0:
+        print("WARNING: homepage rebuild failed (%s): %s"
+              % (latest, result.stderr.strip()[-500:]), file=sys.stderr)
+        return
+    print(result.stdout.strip())
+    if newest:
+        home = open(os.path.join(ROOT, "index.html"),
+                    encoding="utf-8").read()
+        if ("takes/%s.html" % newest["slug"]) in home:
+            print("homepage rebuilt: newest take %s is on the front page"
+                  % newest["slug"])
+        else:
+            print("WARNING: homepage rebuilt but newest take %s not "
+                  "found on it" % newest["slug"], file=sys.stderr)
 
 
 if __name__ == "__main__":

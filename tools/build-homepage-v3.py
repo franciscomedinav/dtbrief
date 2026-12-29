@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Build the dtbrief.com homepage in the approved "Signal Room" design
+"""Build the dtbrief.com homepage — V16 order (Pepe, Dec 28, 2026 late
+evening: "lets make it live, and lets call the new version: V16") in the
+approved "Signal Room" design
 (Dec 4, 2026 fidelity pass — Pepe reported the first v3 build did not
 match the approved mock-up `dtbrief-signal-room-homepage-mock-up`).
 
@@ -45,6 +47,8 @@ import json
 import os
 import re
 import sys
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -124,6 +128,24 @@ def breaking_strip():
     else:
         attrs = ' target="_blank" rel="noopener"'
     when = item.get("time_label") or item.get("date_label") or ""
+    # V16 (Dec 28, 2026): dated label ("Sun 8:30 PM ET", never a bare
+    # time that reads as tonight) + 12-hour auto-expiry, so a stale
+    # live:true item cannot render on a later rebuild.
+    try:
+        day = datetime.strptime(item.get("date") or "", "%Y-%m-%d").date()
+        if when and not re.match(r"(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b", when):
+            when = day.strftime("%a ") + when
+        m = re.search(r"(\d{1,2}):(\d{2})\s*([AP]M)", when or "", re.I)
+        if m:
+            hour = int(m.group(1)) % 12 + (12 if m.group(3).upper() == "PM" else 0)
+            stamp = datetime(day.year, day.month, day.day, hour,
+                             int(m.group(2)), tzinfo=ZoneInfo("America/New_York"))
+            if datetime.now(ZoneInfo("America/New_York")) > stamp + timedelta(hours=12):
+                print("breaking strip expired (>12h): %s" % item["headline"],
+                      file=sys.stderr)
+                return ""
+    except (ValueError, TypeError):
+        pass
     when_html = ""
     if when:
         when_html = (f'\n        <span class="sr-sep" aria-hidden="true">'
@@ -140,30 +162,70 @@ def breaking_strip():
     </div>"""
 
 
-def previous_cards(current_home):
-    """Carry the Previous briefings post-cards over from the current
-    homepage (only cards that link to posts/ — the old layout's lesson
-    card also used .post-card and must not be carried). The old layout's
-    Reader favorites rail repeated some browse-list cards, so dedupe by
-    href, keeping the first occurrence."""
+def _post_card(path):
+    """Synthesize a Previous-briefings card from a post file (V16 fix:
+    Ep. 65 was dropped from the carried-over cards and could never
+    return; posts/ is the source of truth, keyed by episode number)."""
+    text = open(path, encoding="utf-8", errors="ignore").read()
+    m = re.search(r"Episode (\d+) of the Daily Tech Briefing", text)
+    if not m:
+        m = re.search(r"Episode (\d+) on Spotify", text)
+    if not m:
+        return None
+    ep = int(m.group(1))
+    slug = os.path.basename(path)
+    dm = re.match(r"(\d{4})-(\d{2})-(\d{2})-", slug)
+    if not dm:
+        return None
+    day = datetime(int(dm.group(1)), int(dm.group(2)), int(dm.group(3)))
+    title_m = re.search(r"<h1[^>]*>(.*?)</h1>", text, re.S)
+    desc_m = re.search(r'<meta name="description" content="([^"]*)"', text)
+    read_m = re.search(r"(\d+) min read", text)
+    title = re.sub(r"<[^>]+>", "", title_m.group(1)).strip() if title_m else slug
+    desc = desc_m.group(1).strip() if desc_m else ""
+    kicker = ("Friday Discussion" if "weekly-discussion" in slug
+              or "weekly-recap" in slug else "Top Story")
+    meta = day.strftime("%B %-d, %Y")
+    if read_m:
+        meta += " &middot; %s min read" % read_m.group(1)
+    meta += " &middot; Episode %d" % ep
+    card = ('<a class="post-card" href="posts/%s"><span class="kicker">%s</span>'
+            "<h3>%s</h3><p>%s</p>"
+            '<span class="meta">%s</span></a>'
+            % (slug, kicker, title, desc, meta))
+    return ep, card
+
+
+def previous_cards(current_home, current_ep=None):
+    """Previous briefings: the seven episodes before the current one,
+    by episode number (V16, Dec 28, 2026). Carried-over homepage cards
+    keep their hand-written copy; any episode missing from them (the
+    Ep. 65 Friday discussion was skipped while Ep. 71 was included)
+    is synthesized from its post file, so the list can never silently
+    skip an episode again."""
     cards = re.findall(r'<a class="post-card"[^>]*>.*?</a>',
                        current_home, re.S)
-    seen, out = set(), []
+    by_ep = {}
     for c in cards:
-        m = re.search(r'href="(posts/[^"]+)"', c[:160])
-        if not m or m.group(1) in seen:
+        m = re.search(r'href="(posts/[^"]+)"', c[:200])
+        e = re.search(r"Episode (\d+)", c)
+        if not m or not e:
             continue
-        seen.add(m.group(1))
-        # Thumbnails removed Dec 13, 2026 at Pepe's order (kept in assets/thumbs/ for a possible return).
-        c = re.sub(r'<img class="post-thumb"[^>]*>', '', c)
-        out.append(c)
-    # Pepe's order, Dec 7, 2026: show only the previous seven briefings.
-    # Sort by the date in the post slug (the carried-over order in the
-    # old homepage is not chronological) and keep the newest seven.
-    # The full archive stays one tap away via the top-nav Archive link.
-    out.sort(key=lambda c: re.search(r'posts/(\d{4}-\d{2}-\d{2})', c).group(1),
-             reverse=True)
-    return out[:7]
+        ep = int(e.group(1))
+        if ep in by_ep:
+            continue
+        by_ep[ep] = re.sub(r'<img class="post-thumb"[^>]*>', '', c)
+    posts_dir = os.path.join(ROOT, "posts")
+    for name in sorted(os.listdir(posts_dir)):
+        if not name.endswith(".html"):
+            continue
+        got = _post_card(os.path.join(posts_dir, name))
+        if got and got[0] not in by_ep:
+            by_ep[got[0]] = got[1]
+    eps = sorted(by_ep, reverse=True)
+    if current_ep:
+        eps = [e for e in eps if e < current_ep]
+    return [by_ep[e] for e in eps[:7]]
 
 
 def head(data):
@@ -342,7 +404,7 @@ def shows_strip():
         </div>
         <div class="sr-shows-show">
           <div class="sr-shows-when">Weekdays &middot; by 7 AM ET</div>
-          <p><b>Melody briefs you in 11 minutes</b> &mdash; the top tech stories, plain English, before your coffee cools.</p>
+          <p><b>Melody briefs you in about 12 minutes</b> &mdash; the top tech stories, plain English, before your coffee cools.</p>
         </div>
         <div class="sr-shows-show sr-shows-fri">
           <div class="sr-shows-when">Fridays &middot; 12 PM ET</div>
@@ -778,7 +840,7 @@ def main():
         return 2
     data = json.load(open(sys.argv[1], encoding="utf-8"))
     current = open(HOME, encoding="utf-8").read()
-    cards = previous_cards(current)
+    cards = previous_cards(current, data["episode"].get("no"))
     assert cards, "no previous-briefing cards found in current index.html"
     breaking = breaking_strip()
     events_mod = _load("build_events", "build-events.py")
@@ -801,20 +863,25 @@ def main():
     ces = ces_strip(data)
     if ces:
         page_parts.append(ces)
+    # V16 order (Pepe, Dec 28, 2026): episode + top story first
+    # (title-first hero), then the CES signup, then the stories,
+    # Learn, Editor's Take, Previous briefings; Shows / Markets /
+    # How it's made / Newsroom counts lower. Player and every
+    # element unchanged from V15 — order and fixes only.
     page_parts += [
-        newsband(top=True),
         "    <main>",
         hero(data),
-        shows_strip(),
-        pipeline(data),
+        newsband(top=True),
         story_grid(data),
-        markets_section(data),
         learning(data),
         takes_section(),
+        previous(cards),
         events_section(events_mod),
+        shows_strip(),
+        markets_section(data),
+        pipeline(data),
         "    </main>",
         newsroom(data),
-        previous(cards),
         "  </div>",
         footer,
         "    " + CLOUDFLARE_BEACON,
