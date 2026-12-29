@@ -1,6 +1,48 @@
 {
   "items": [
     {
+      "date": "2026-12-29",
+      "date_label": "Tuesday, December 29, 2026",
+      "time_label": "9:00 AM ET",
+      "headline": "Google says a hacker stole code from two Gemini AI models over Christmas",
+      "summary": "Google said Tuesday a hacker broke into a cloud testing environment hosting its Gemini models on December 24 and 25 and stole copies of code from two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon, Reuters reported. Google says there are no signs of model tampering or access to customer, user or training data, and it is working with law enforcement to identify the attacker.",
+      "live": true,
+      "links": [
+        {
+          "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "label": "Google's disclosure"
+        },
+        {
+          "href": "https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/",
+          "label": "Reuters report"
+        }
+      ],
+      "post": "breaking/2026-12-29-google-says-hacker-stole-code-two-gemini.html",
+      "body": [
+        "Google said Tuesday that a hacker broke into a standalone cloud testing environment hosting its Gemini models on December 24 and 25 and stole copies of code from two of its widely available AI models, Gemini 4 Hydrogen and Gemini 4 Carbon, Reuters reported. In its own disclosure, Google said the attacker exploited a vulnerability involving an employee credential to get in, and that its security teams have since blocked the attacker's access to the testing environment.",
+        "In plain English, someone copied part of how two of Google's flagship AI models are built — but Google says the break-in hit a test system set apart from its products, not the services people use. The company said there are no signs of model tampering, insider involvement, or unauthorized access to customer, user or training data, and no indication the attacker reached its other models, including unreleased next-generation ones. Its products and operations continue to operate normally, Google said. Reuters described it as one of the first disclosed thefts of AI technology from a major Silicon Valley firm.",
+        "Google has not said how much code was taken, what it contained, or who was behind the attack, and it is working with law enforcement to investigate and identify the attacker. The disclosure comes two days after French AI company Mistral said a security incident affected its testing environments, Reuters reported. What happens next is the investigation: who did this, and whether the stolen code surfaces anywhere."
+      ],
+      "id": "google-gemini-code-stolen",
+      "category": "Security",
+      "status": "Developing",
+      "status_extra": "",
+      "outcome": "Disclosed Dec 29: Google said code from Gemini 4 Hydrogen and Gemini 4 Carbon was copied from a standalone testing environment on Dec 24-25; access blocked, law enforcement involved, no signs of customer, user or training data access.",
+      "outcome_checked": "2026-12-29",
+      "caveat": "Still unverified: who the attacker is, how much code was taken and what it contained, and how the employee credential was exploited. Google's account is the primary source so far.",
+      "related": [],
+      "outcome_links": [
+        {
+          "label": "Google's disclosure",
+          "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+        },
+        {
+          "label": "Reuters report",
+          "href": "https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/"
+        }
+      ]
+    },
+    {
       "date": "2026-12-27",
       "date_label": "Sunday, December 27, 2026",
       "time_label": "8:30 PM ET",

@@ -20,6 +20,16 @@
     "type": "Lesson"
   },
   {
+    "title": "Google says a hacker stole code from two Gemini AI models over Christmas",
+    "excerpt": "Google said Tuesday a hacker broke into a cloud testing environment hosting its Gemini models on December 24 and 25 and stole copies of code from two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon, Reuters reported. Google says there are no signs of model tampering or access to customer, user or training data, and it is working with law enforcement to identify the attacker.",
+    "date": "December 29, 2026",
+    "date_iso": "2026-12-29",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-12-29-google-says-hacker-stole-code-two-gemini.html",
+    "type": "Breaking"
+  },
+  {
     "title": "Trump Reverses Course and Says He Will Not Sign the Chip Export Bill, but Will Let It Become Law.",
     "excerpt": "Three days after saying he would sign the chip bill, the president says he will not — and will not veto it either. The restrictions on China’s access to advanced American AI chips are still set to become law, now over his stated opposition.",
     "date": "December 28, 2026",
