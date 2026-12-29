@@ -1,26 +1,26 @@
 {
  "apple_url": "https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922",
  "daily": {
-  "badge": "Weekdays · ~11 min",
+  "badge": "Weekdays \u00b7 ~11 min",
   "cover": "/assets/logo-512.png",
   "cover_alt": "Daily Tech Briefing cover",
-  "description": "The top 8–10 tech stories overnight, explained in plain English by 7 AM ET. One story, one lesson, no noise — the briefing that started DTBrief.",
+  "description": "The top 8\u201310 tech stories overnight, explained in plain English by 7 AM ET. One story, one lesson, no noise \u2014 the briefing that started DTBrief.",
   "hosts": "Melody",
   "latest": {
-   "date_label": "Dec 28, 2026",
-   "episode": 72,
-   "note": "Plus Lesson 35: Social Engineering, Explained.",
-   "post_url": "/posts/2026-12-28-trump-wont-sign-chip-bill.html",
-   "spotify_url": "https://open.spotify.com/episode/7LVX18vH2u35ib0ezoQO9d",
-   "title": "Trump won't sign the chip bill, Gemini fenced off from encryption & China's draft AI law"
+   "date_label": "Dec 29, 2026",
+   "episode": 73,
+   "note": "Plus Lesson 36: AI Sandboxes, Explained.",
+   "post_url": "/posts/2026-12-29-ai-safety-court-declarations.html",
+   "spotify_url": "https://open.spotify.com/episode/3qEvlM613baalZcb87JMS6",
+   "title": "Safety bars lowered under oath, Claude's hidden check & Mistral's breached sandboxes"
   },
   "name": "Daily Tech Briefing"
  },
  "friday": {
-  "badge": "Fridays · ~17 min",
+  "badge": "Fridays \u00b7 ~17 min",
   "cover": "/assets/shows/melody-ted-cover-b.png?v=20261218-2",
-  "cover_alt": "The Week in Tech, Discussed cover — two speech bubbles, Melody and Ted",
-  "description": "Melody brings the week's stories. Ted pushes back. A Friday argument over what actually mattered — and at least two honest disagreements, every week.",
+  "cover_alt": "The Week in Tech, Discussed cover \u2014 two speech bubbles, Melody and Ted",
+  "description": "Melody brings the week's stories. Ted pushes back. A Friday argument over what actually mattered \u2014 and at least two honest disagreements, every week.",
   "hosts": "Melody & Ted",
   "latest": {
    "date_label": "Dec 25, 2026",

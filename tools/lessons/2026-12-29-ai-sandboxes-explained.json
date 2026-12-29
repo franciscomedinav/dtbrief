@@ -1,0 +1,133 @@
+{
+ "briefing": {
+  "episode": 73,
+  "label": "Safety bars lowered under oath \u2014 Daily Tech Briefing",
+  "summary": "Researchers tell a court the labs lowered safety bars, Anthropic removes a hidden device check, and Mistral confirms intruders reached customer sandboxes.",
+  "url": "../posts/2026-12-29-ai-safety-court-declarations.html"
+ },
+ "date": "2026-12-29",
+ "date_long": "December 29, 2026",
+ "deck": "When an AI agent writes code, runs commands and opens files, where does it do that work? Inside a sandbox: a temporary, isolated room built for one session, with walls that decide what the agent can touch. This week, someone got into the room.",
+ "deck_short": "The temporary, isolated room where an AI agent does its work \u2014 and what happens when someone gets inside.",
+ "hero": {
+  "alt": "A small robot agent working at a desk inside a glowing glass-walled room, a golden key on the desk, with a few connection lines passing through one locked gate in the wall",
+  "caption": "A sandbox is a glass workshop: the agent works inside, the walls decide what it can reach, and one controlled gate connects it to the outside. The key on the desk is the part that outlives the room.",
+  "index_alt": "A robot agent inside a glass-walled room with a key on its desk",
+  "index_caption": "Today&rsquo;s lesson: AI sandboxes &mdash; the safe room agents work in.",
+  "src": "assets/ai-sandboxes-hero.webp?v=20261229-1"
+ },
+ "key_ideas": [
+  {
+   "fig": "1 session",
+   "lbl": "Each Vibe Code Web session gets its own isolated sandbox, deleted when the session ends (Mistral docs)"
+  },
+  {
+   "fig": "Nov 3\u20134",
+   "lbl": "The Mistral sandboxes intruders reached were created on these two days in 2026"
+  },
+  {
+   "fig": "0",
+   "lbl": "Access a sandbox has to your local machine, by design"
+  }
+ ],
+ "lesson_no": 36,
+ "meta_description": "AI sandboxes explained in plain English \u2014 the isolated workspace where an agent runs code, what the walls do, and the Mistral breach.",
+ "og_description": "The safe room an AI agent works in, explained in plain English.",
+ "og_title": "AI Sandboxes, Explained \u2014 Daily Tech Briefing",
+ "read_time": "4 min read",
+ "sections": [
+  {
+   "num": 1,
+   "title": "What it is",
+   "paras": [
+    "A sandbox is <strong>a restricted, controlled place for software to run</strong>, separated from everything else. The name comes from a child's sandbox: you can build and make a mess inside the box, and the sand stays in the box. In computing, the walls are enforced by the operating system, virtualization, or policy controls &mdash; they limit which files the program can read, which network connections it can open, and how much memory and processing it can use.",
+    "For an AI agent, the sandbox is its workshop. Mistral's documentation describes each Vibe Code Web session running in an <strong>isolated cloud sandbox provisioned for that run</strong>: single-tenant for the session, no data shared with other sessions or users, deleted when the session ends, and unable to reach your local machine. The agent works from a copy of your repository, a standard set of developer tools, and outbound network calls."
+   ]
+  },
+  {
+   "num": 2,
+   "title": "How it works",
+   "loop_after": 1,
+   "loop": {
+    "steps": [
+     {
+      "t": "Provision",
+      "d": "A fresh, isolated environment is created for one session, with the tools and files the task needs."
+     },
+     {
+      "t": "Grant narrowly",
+      "d": "The agent gets specific access: selected repositories, a token scoped to them, managed network egress."
+     },
+     {
+      "t": "Work inside",
+      "d": "Commands run in the sandbox, not on your machine or the provider's core systems. Mistakes stay inside the walls."
+     },
+     {
+      "t": "Delete",
+      "d": "When the session ends, the sandbox is destroyed. What persists is only what was deliberately saved or pushed."
+     }
+    ]
+   },
+   "paras": [
+    "The walls do two jobs at once: <strong>restriction</strong> limits what the workload can do, and <strong>isolation</strong> separates it from the host, other applications and other users. Mistral's sandbox, for example, holds a GitHub access token for the repositories you selected, has outbound internet access managed by Mistral so the agent can install dependencies, and has no access to repositories you did not authorize or to other users' sessions.",
+    "Notice what the design assumes: <strong>the code inside might do something wrong</strong> &mdash; delete the wrong file, run a bad command, follow a malicious instruction hidden in a document. The sandbox exists so that it does not matter much if it does."
+   ]
+  },
+  {
+   "num": 3,
+   "title": "How it differs from the nearest familiar thing",
+   "pull": "A container packages software. A sandbox is a security boundary.",
+   "paras": [
+    "The nearest familiar things are <strong>containers and virtual machines</strong>, and the difference is purpose. A container is a way to package software with its dependencies so it runs the same everywhere; a virtual machine emulates a whole computer. A sandbox is defined by its boundary: the enforced limits on files, network, memory and credentials, whatever technology builds them. A container can be part of a sandbox, but packaging alone is not protection.",
+    "It also differs from simply <strong>running the agent on your own laptop</strong>. There, the agent inherits your access: your files, your saved keys, your browser sessions. A sandbox starts from the opposite end &mdash; nothing is reachable unless it was deliberately put inside or granted through the gate."
+   ]
+  },
+  {
+   "num": 4,
+   "title": "Why everyone's building them now",
+   "paras": [
+    "Agents changed the risk. A chatbot only produces text; an agent <strong>executes</strong> &mdash; it runs shell commands, installs packages, edits repositories and calls APIs. Every company shipping agents now needs a place where that execution can happen safely, at scale, for thousands of users at once. Amazon's new managed agent service makes the split explicit: the model and session live on Amazon's side, while commands run in an execution environment the customer controls.",
+    "Today's briefing shows the other side. Mistral confirmed that an unidentified third party reached a limited number of Vibe sandboxes created on <strong>November 3 and 4, 2026</strong>. Depending on the task, those workspaces may have held source code from linked GitHub repositories, uploaded files, session history and stored secrets. Mistral says access was contained within hours, stolen system credentials were revoked and affected sandboxes shut down &mdash; and it told customers to replace any secrets that had been inside."
+   ]
+  },
+  {
+   "num": 5,
+   "title": "The honest part",
+   "paras": [
+    "A sandbox limits damage; it does not make the contents safe. <strong>Whatever you put inside is inside</strong>: if a session holds your source code and a working key, anyone who reaches that session reaches both. Deleting the room afterward does not uncopy a key &mdash; a password or API key stays valid until the service that issued it revokes it. That is why Mistral's own documentation warns: treat the sandbox like a CI job, use test or least-privileged credentials only, and do not expose production secrets to it.",
+    "There are also open questions no wall answers. Mistral has not said how the intruder got in, how many customers were affected, or what was copied &mdash; it told customers it cannot confirm precisely what was in each sandbox. And the walls themselves are software, built and operated by the provider; a flaw in the boundary is a flaw in every room it protects. The practical rule stays simple: give an agent the narrowest access that lets it work, keep production secrets out of its room, and rotate anything that was inside when something goes wrong."
+   ]
+  }
+ ],
+ "slug": "2026-12-29-ai-sandboxes-explained",
+ "sources": "Mistral documentation, 'Sandbox environment' (isolated cloud sandbox per Vibe Code Web session; single-tenant; deleted at session end; no local-machine access; GitHub App token; managed outbound internet; least-privileged credentials warning); Reuters, December 27, 2026, via Euronext (Mistral security incident, containment within hours, stolen credentials revoked, sandboxes decommissioned, customers notified); The Hacker News and French reporting of Mistral's December 24 customer email (sandboxes created November 3-4, 2026; code, files, session history and secrets possibly exposed; what was copied unconfirmed); AWS, Amazon Bedrock Managed Agents for OpenAI product page (inference and sessions on Bedrock, tool execution in customer-controlled environment).",
+ "terms": [
+  {
+   "term": "Sandbox",
+   "def": "A restricted, controlled environment where software runs separated from the host and other workloads, with enforced limits on files, network and resources."
+  },
+  {
+   "term": "Isolation",
+   "def": "Separating a workload from the host machine, other applications and other users, so failures or attacks inside do not spread."
+  },
+  {
+   "term": "Least privilege",
+   "def": "Giving a program or agent only the minimum access it needs for its task, and nothing more."
+  },
+  {
+   "term": "Token",
+   "def": "A digital credential a program presents to prove it may act, for example to read or push to a code repository."
+  },
+  {
+   "term": "Egress",
+   "def": "Outbound network traffic from an environment; controlling egress means deciding which outside addresses a sandbox may contact."
+  },
+  {
+   "term": "Credential rotation",
+   "def": "Revoking an exposed password or key and replacing it with a new one, so copies of the old secret stop working."
+  }
+ ],
+ "title": "AI Sandboxes, Explained: The Safe Room an Agent Works In",
+ "title_short": "AI Sandboxes, Explained",
+ "topic": "Building with AI"
+}

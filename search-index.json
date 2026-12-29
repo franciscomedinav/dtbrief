@@ -1,5 +1,25 @@
 [
   {
+    "title": "Former OpenAI and Anthropic Researchers Tell a Court the Labs Lowered Their Own Safety Bars.",
+    "excerpt": "Seven current and former AI researchers have filed sworn declarations alleging the biggest labs waived safety reviews and backtracked on commitments. Four state attorneys general are asking a court to pause more advanced models until independent safety checks exist.",
+    "date": "December 29, 2026",
+    "date_iso": "2026-12-29",
+    "episode": 73,
+    "spotify": null,
+    "url": "posts/2026-12-29-ai-safety-court-declarations.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "AI Sandboxes, Explained: The Safe Room an Agent Works In",
+    "excerpt": "When an AI agent writes code, runs commands and opens files, where does it do that work? Inside a sandbox: a temporary, isolated room built for one session, with walls that decide what the agent can touch. This week, someone got into the room.",
+    "date": "December 29, 2026",
+    "date_iso": "2026-12-29",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-29-ai-sandboxes-explained.html",
+    "type": "Lesson"
+  },
+  {
     "title": "Trump Reverses Course and Says He Will Not Sign the Chip Export Bill, but Will Let It Become Law.",
     "excerpt": "Three days after saying he would sign the chip bill, the president says he will not — and will not veto it either. The restrictions on China’s access to advanced American AI chips are still set to become law, now over his stated opposition.",
     "date": "December 28, 2026",
@@ -1710,6 +1730,16 @@
     "type": "Glossary"
   },
   {
+    "title": "AI Sandboxes",
+    "excerpt": "The temporary, isolated room where an AI agent does its work — and what happens when someone gets inside.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "AI Scientists",
     "excerpt": "AI systems that run the discovery loop themselves — forming hypotheses, testing them, and reviewing results, with humans setting the questions.",
     "date": "",
@@ -1741,7 +1771,7 @@
   },
   {
     "title": "ARR",
-    "excerpt": "Annualized recurring revenue — subscription income projected to a full year; Exa recently passed $100 million.",
+    "excerpt": "Annualized recurring revenue — subscription income projected to a full year, the standard way to size a subscription business.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -1811,7 +1841,7 @@
   },
   {
     "title": "Brain-Computer Interfaces",
-    "excerpt": "Brain-Computer Interface: a device that reads electrical activity from the brain and turns it into commands for a computer.",
+    "excerpt": "Devices that read electrical activity from the brain and turn it into commands for a computer.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -1851,7 +1881,7 @@
   },
   {
     "title": "Chip Bricking",
-    "excerpt": "The kill switch Washington wants inside AI chips, so a smuggled chip stops working.",
+    "excerpt": "Remotely disabling a chip so it stops working — a proposed kill switch inside AI chips to neutralize smuggled or unauthorized hardware.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -1921,7 +1951,7 @@
   },
   {
     "title": "Context window",
-    "excerpt": "The most tokens a model can read at once. Ergo's (Amazon's open-weight model) is one million tokens — roughly 750,000 words, or several whole books.",
+    "excerpt": "The most tokens a model can read at once — its working memory for a single conversation or task. Larger windows hold more documents, code, or history.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -1962,6 +1992,16 @@
   {
     "title": "CoWoS",
     "excerpt": "TSMC's Chip-on-Wafer-on-Substrate packaging: dies bonded on an interposer, then mounted on a substrate.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Credential rotation",
+    "excerpt": "Revoking an exposed password or key and replacing it with a new one, so copies of the old secret stop working.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -2110,6 +2150,16 @@
     "type": "Glossary"
   },
   {
+    "title": "Egress",
+    "excerpt": "Outbound network traffic from an environment; controlling egress means deciding which outside addresses a sandbox may contact.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "Electrode",
     "excerpt": "A tiny sensor that records the electrical spikes of nearby neurons. Neuralink's N1 has 1,024 of them.",
     "date": "",
@@ -2210,18 +2260,8 @@
     "type": "Glossary"
   },
   {
-    "title": "Export licence",
-    "excerpt": "Government permission required before a controlled material can be shipped abroad; delay or denial is itself a form of control.",
-    "date": "",
-    "date_iso": "",
-    "episode": null,
-    "spotify": null,
-    "url": "glossary/",
-    "type": "Glossary"
-  },
-  {
     "title": "Export license",
-    "excerpt": "Government permission to ship a controlled item to a particular buyer or destination. No license, no legal shipment.",
+    "excerpt": "Government permission required before a controlled item can be shipped to a particular buyer or destination; delay or denial is itself a form of control. No license, no legal shipment.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -2500,6 +2540,16 @@
     "type": "Glossary"
   },
   {
+    "title": "Isolation",
+    "excerpt": "Separating a workload from the host machine, other applications and other users, so failures or attacks inside do not spread.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "Kernel (operating system)",
     "excerpt": "The core of the operating system, between applications and hardware. It schedules work, moves packets, and hands out files and memory.",
     "date": "",
@@ -2582,6 +2632,16 @@
   {
     "title": "Learning With Errors (LWE)",
     "excerpt": "A problem built from equations with a small random error added to every answer. Without the noise it is easy algebra; with it, recovering the secret is infeasible even for a quantum computer.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Least privilege",
+    "excerpt": "Giving a program or agent only the minimum access it needs for its task, and nothing more.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -2701,7 +2761,7 @@
   },
   {
     "title": "Mixture of Experts",
-    "excerpt": "A model design where only a fraction of the parameters — the “active” ones — work on each token. Ergo has 1.1 trillion parameters but only 55 billion active per token.",
+    "excerpt": "A model design split into specialized sub-networks (“experts”), where a router activates only a fraction of the parameters for each token, cutting compute per answer.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -2741,7 +2801,7 @@
   },
   {
     "title": "Model Distillation",
-    "excerpt": "How a small AI learns from a big one, copying its behavior into a cheaper, faster model.",
+    "excerpt": "Training a smaller, cheaper model to imitate a larger one’s behavior, keeping much of the quality at lower cost and latency.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -3121,7 +3181,7 @@
   },
   {
     "title": "Recursive self-improvement",
-    "excerpt": "An AI system improving itself automatically, without human guidance — one of the trends Smith's warning sits alongside.",
+    "excerpt": "An AI system improving its own capabilities automatically, without human guidance, potentially in compounding cycles.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -3221,7 +3281,7 @@
   },
   {
     "title": "Small language model (SLM)",
-    "excerpt": "A small language model, typically 1 to 4 billion parameters, trained to do everyday tasks well enough to run on a phone.",
+    "excerpt": "A compact model, typically 1 to 4 billion parameters, trained to do everyday tasks well enough to run on a phone.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -3291,7 +3351,7 @@
   },
   {
     "title": "Subagent",
-    "excerpt": "A specialized helper agent working under a main agent — like Google's new Gemini minis inside Workspace.",
+    "excerpt": "A specialized helper agent that works under a main agent, handling a delegated subtask and reporting back.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -3840,8 +3900,8 @@
     "type": "Shows"
   },
   {
-    "title": "Tech events, without the noise.",
-    "excerpt": "The handful of tech events each year that are actually worth your time — when they are, what they are, what to expect and how to watch, in plain English. Dates are checked against the organizer every week.",
+    "title": "The year in tech events",
+    "excerpt": "The major tech events worth your time — dates, start times, what to expect and how to watch, in plain English.",
     "date": "",
     "date_iso": "",
     "episode": null,
