@@ -33,8 +33,8 @@ STYLE = """<style>
   .site-footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
   .site-footer-links a { color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14px; padding: 8px 2px; display: inline-flex; align-items: center; }
   .site-footer-links a:hover { color: var(--sr-signal, #00C2FF); }
-  .site-footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 32px; }
-  @media (max-width: 860px) { .site-footer-cols { grid-template-columns: 1fr 1fr; } }
+  .site-footer-cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 30px; margin-top: 32px; }
+  @media (max-width: 980px) { .site-footer-cols { grid-template-columns: repeat(3, 1fr); } } @media (max-width: 620px) { .site-footer-cols { grid-template-columns: 1fr 1fr; } } .site-footer-subscribe { margin-left:auto; background:var(--sr-signal,#00C2FF); color:#0A0F1E; font-weight:700; padding:10px 18px; border-radius:999px; text-decoration:none; font-size:14px; } .site-footer-social { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; } .site-footer-bottom a { color:inherit; }
   .site-footer h4 { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); margin: 0 0 13px; }
   .site-footer-cols a { display: block; color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14.5px; line-height: 1.5; margin-bottom: 9px; }
   .site-footer-cols a:hover { color: var(--sr-signal, #00C2FF); }
@@ -65,63 +65,18 @@ def footer_html(prefix):
               <span class="site-footer-tag">Your daily dose of tech news &mdash; signal, not noise.</span>
             </span>
           </a>
-          <nav class="site-footer-links" aria-label="Footer">
-            <a href="{p}index.html">Briefing</a>
-            <a href="{p}shows/">Shows</a>
-            <a href="{p}learn/">Learning Center</a>
-            <a href="{p}newsroom/">Newsroom</a>
-            <a href="{p}from-the-source/">From the Source</a>
-            <a href="{p}leaders/">The Leaders&rsquo; Desk</a>
-            <a href="{p}ces-2027/">CES 2027</a>
-            <a href="{p}events/">Events</a>
-            <a href="{p}glossary/">Glossary</a>
-            <a href="{p}archive.html">Archive</a>
-            <a href="mailto:info@dtbrief.com">info@dtbrief.com</a>
-          </nav>
+          <a class="site-footer-subscribe" href="{p}subscribe/">Subscribe</a>
         </div>
         <div class="site-footer-cols">
-          <div>
-            <h4>Sections</h4>
-            <a href="{p}sections/ai.html">AI</a>
-            <a href="{p}sections/chips.html">Chips &amp; Hardware</a>
-            <a href="{p}sections/big-tech.html">Big Tech</a>
-            <a href="{p}sections/business.html">Business &amp; Markets</a>
-            <a href="{p}sections/security.html">Security &amp; Privacy</a>
-          </div>
-          <div>
-            <h4>Site</h4>
-            <a href="{p}archive.html">Archive</a>
-            <a href="{p}breaking/">Breaking News archive</a>
-            <a href="{p}learn/">Learning Center</a>
-            <a href="{p}glossary/">Glossary</a>
-            <a href="{p}paths/">Learning Paths</a>
-            <a href="{p}standards.html">How we pick stories</a>
-            <a href="{p}ethics.html">Editor&rsquo;s Code of Ethics</a>
-          </div>
-          <div>
-            <h4>Listen</h4>
-            <a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a>
-            <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
-          </div>
-          <div>
-            <h4>More</h4>
-            <a href="{p}advertise.html">Advertise</a>
-            <a href="{p}contact.html">Contact</a>
-            <a href="{p}contact.html#suggest">Suggest a story or lesson</a>
-            <a href="{p}privacy.html">Privacy Policy</a>
-            <a href="{p}terms.html">Terms of Use</a>
-          </div>
+          <div><h4>Read</h4><a href="{p}index.html">Briefing</a><a href="{p}takes/">Editor&rsquo;s Take</a><a href="{p}from-the-source/">From the Source</a><a href="{p}breaking/">Breaking</a><a href="{p}archive.html">Archive</a></div>
+          <div><h4>Learn</h4><a href="{p}learn/">Learning Center</a><a href="{p}glossary/">Glossary</a><a href="{p}paths/">Learning Paths</a><a href="{p}events/">Events</a><a href="{p}ces-2027/">CES 2027</a></div>
+          <div><h4>Topics</h4><a href="{p}sections/ai.html">AI</a><a href="{p}sections/chips.html">Chips</a><a href="{p}sections/big-tech.html">Big Tech</a><a href="{p}sections/business.html">Business</a><a href="{p}sections/security.html">Security</a></div>
+          <div><h4>Listen and follow</h4><a href="{p}shows/">Shows</a><a href="{p}subscribe/">Subscribe</a><a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a>
+            <span class="site-footer-social"><a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)">{X_SVG}<span>X &middot; @dtbrief</span></a><a class="social-btn" href="https://whatsapp.com/channel/0029VbEElQg59PwPjHt18P2r" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on WhatsApp"><span>WhatsApp</span></a><a class="social-btn" href="https://www.facebook.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Facebook">{FB_SVG}<span>Facebook</span></a><a class="social-btn" href="https://www.instagram.com/dtbrief/" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Instagram (@dtbrief)">{IG_SVG}<span>Instagram &middot; @dtbrief</span></a></span></div>
+          <div><h4>About</h4><a href="{p}newsroom/">Newsroom</a><a href="{p}leaders/">The Leaders&rsquo; Desk</a><a href="{p}standards.html">Standards</a><a href="{p}ethics.html">Ethics</a><a href="{p}standards.html#corrections">Corrections</a><a href="{p}contact.html">Contact</a><a href="{p}advertise.html">Advertise</a><a href="{p}contact.html#suggest">Suggest a story</a><a href="mailto:info@dtbrief.com">info@dtbrief.com</a></div>
         </div>
-        <div class="site-footer-bottom">
-          <span>&copy; 2026 DTBrief &middot; Daily Tech Briefing</span>
-          <span>AI-assisted and human-directed.</span>
-          <span class="site-footer-social">
-            <a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)">{X_SVG}<span>@dtbrief</span></a>
-            <a class="social-btn" href="https://whatsapp.com/channel/0029VbEElQg59PwPjHt18P2r" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on WhatsApp"><span>WhatsApp</span></a>
-            <a class="social-btn" href="https://www.facebook.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Facebook">{FB_SVG}<span>Facebook</span></a>
-            <a class="social-btn" href="https://www.instagram.com/dtbrief/" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Instagram (@dtbrief)">{IG_SVG}<span>@dtbrief</span></a>
-          </span>
-        </div>
+        <div class="site-footer-bottom"><span><a href="{p}privacy.html">Privacy</a> &middot; <a href="{p}terms.html">Terms</a> &middot; &copy; <span class="site-footer-year">2026</span> DTBrief &middot; Daily Tech Briefing &middot; AI-assisted and human-directed.</span></div>
+        <script>(function(){{var y=new Date().getFullYear();document.querySelectorAll('.site-footer-year').forEach(function(e){{e.textContent=y>2026?'2026-'+y:'2026';}});}})();</script>
       </div>
     </footer>
 <!-- /site-footer -->"""
