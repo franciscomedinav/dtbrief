@@ -9,26 +9,19 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Daily Tech Briefing" href="https://dtbrief.com/feed.xml" />
     <meta name="theme-color" content="#0A0F1E" />
-    <meta name="description" content="The DTBrief Newsroom &mdash; watch the team of AI agents that researches, writes, verifies and publishes the Daily Tech Briefing every weekday." />
-    <meta property="og:type" content="article" />
+    <meta name="description" content="How the Daily Tech Briefing is made: eight AI agents, one human editor who checks and signs off, and every number straight from the production log." />
+    <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Daily Tech Briefing" />
-    <meta property="og:title" content="Newsroom &mdash; Daily Tech Briefing" />
-    <meta property="og:description" content="A team of AI agents makes this show. This page is their newsroom: what they did today, and every job they have ever run." />
+    <meta property="og:title" content="Newsroom — Daily Tech Briefing" />
+    <meta property="og:description" content="How the Daily Tech Briefing is made: eight AI agents, one human editor who checks and signs off, and every number straight from the production log." />
     <meta property="og:url" content="https://dtbrief.com/newsroom/" />
     <link rel="canonical" href="https://dtbrief.com/newsroom/" />
     <meta property="og:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
-    <meta property="article:published_time" content="2026-11-26" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebPage","name":"Newsroom","url":"https://dtbrief.com/newsroom/"}
-    </script>
-    <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Person","name":"Francisco Medina","jobTitle":"Editor, Daily Tech Briefing","url":"https://dtbrief.com/newsroom/","image":"https://dtbrief.com/assets/francisco-medina.jpg","sameAs":["https://www.linkedin.com/in/francisco-medina-42778320","https://x.com/dtbrief"]}
-    </script>
-    <title>Newsroom &mdash; Daily Tech Briefing</title>
+    <title>Newsroom — Daily Tech Briefing</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -318,37 +311,6 @@
         margin-bottom: 4px;
       }
 
-      .listen-bar {
-        display: flex;
-        gap: 14px;
-        align-items: center;
-        border: 1px solid var(--rule);
-        border-radius: 14px;
-        padding: 14px 18px;
-        margin: 0 0 28px;
-        background: var(--card);
-      }
-      .listen-toggle {
-        border: none;
-        padding: 0;
-        cursor: pointer;
-      }
-      .listen-toggle .icon-pause { display: none; }
-      .listen-bar.playing .listen-toggle .icon-play { display: none; }
-      .listen-bar.playing .listen-toggle .icon-pause { display: block; }
-      .listen-label {
-        font-family: "Sora", system-ui, sans-serif;
-        font-weight: 700;
-        font-size: 17px;
-        line-height: 1.3;
-      }
-      .listen-meta {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 12px;
-        color: var(--ink-faint);
-        margin-top: 3px;
-      }
-
       footer {
         border-top: 2px solid var(--ink);
         margin-top: 8px;
@@ -376,27 +338,151 @@
         article { padding-top: 32px; }
       }
 
-      /* Learning Center extras: figures, loop diagram, comparison cards */
-      .figure { margin: 28px 0; }
-      .figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); }
-      .figure figcaption { font-size: 13.5px; color: var(--ink-faint); margin-top: 10px; line-height: 1.5; }
-      .loop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
-      .loop-step { background: var(--accent-soft); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; }
-      .loop-step .loop-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--chip-bg); color: var(--chip-ink); font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
-      .loop-step strong { display: block; font-family: "Sora", sans-serif; font-size: 17px; margin-bottom: 4px; }
-      .loop-step span { display: block; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
-      .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
-      .vs-card { border: 1px solid var(--rule); border-radius: 12px; padding: 18px; background: var(--card); }
-      .vs-card.agent { border-color: var(--accent); background: var(--accent-soft); }
-      .vs-card strong { display: block; font-family: "Sora", sans-serif; font-size: 18px; margin-bottom: 6px; }
-      .vs-card span { display: block; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
-      @media (max-width: 560px) {
-        .loop-grid, .vs-grid { grid-template-columns: 1fr; }
+      .search-box {
+        width: 100%;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 17px;
+        padding: 13px 16px;
+        border: 1px solid var(--rule);
+        border-radius: 12px;
+        background: var(--card);
+        color: var(--ink);
+        margin: 0 0 8px;
       }
+      .search-box:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .search-meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        margin: 0 0 18px;
+      }
+      .search-results { margin-bottom: 8px; }
+      .search-results .post-card:last-child { margin-bottom: 24px; }
+
+      .post-card {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 24px 26px;
+        text-decoration: none;
+        color: var(--ink);
+        margin-bottom: 16px;
+      }
+      .post-card:hover { border-color: var(--accent); }
+      .post-card .kicker {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--accent);
+      }
+      .post-card h3 {
+        font-family: "Sora", sans-serif;
+        font-size: 26px; line-height: 1.2;
+        font-weight: 800; letter-spacing: -0.01em;
+        margin: 10px 0 8px;
+      }
+      .post-card p {
+        font-size: 17px; line-height: 1.55;
+        color: var(--ink-soft); margin: 0 0 10px;
+      }
+      .post-card .meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px; color: var(--ink-faint);
+      }
+    
+      /* Newsroom v2 = preview about-organized (Pepe, Dec 28, 2026).
+         Signal Room --sr-* exact, DTBrief fonts. */
+      article.nr-page{max-width:960px;margin:0 auto;padding:0 0 64px;
+        font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.5;color:var(--sr-air)}
+      .nr-page :focus-visible{outline:3px solid var(--sr-signal);outline-offset:2px;border-radius:8px}
+      .nr-intro{padding:30px 0 6px}
+      .nr-kick{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--sr-signal);display:flex;align-items:center;gap:8px}
+      .nr-kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sr-signal);
+        box-shadow:0 0 0 4px var(--sr-step-on-bg)}
+      .nr-page h1{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(32px,5.4vw,46px);
+        line-height:1.06;letter-spacing:-.02em;margin:10px 0;color:var(--sr-air)}
+      .nr-page h1 .nr-blue{color:var(--sr-signal)}
+      .nr-lede{color:var(--sr-air-dim);font-size:16.5px;max-width:66ch;margin:0}
+      .nr-sec{margin-top:36px}
+      .nr-sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 2px 12px}
+      .nr-sec-head h2{font-family:"Sora",sans-serif;font-size:21px;text-transform:none;
+        letter-spacing:-.01em;margin:0;color:var(--sr-air)}
+      .nr-sec-head span{color:var(--sr-air-dim);font-size:14px}
+      .nr-card{background:var(--sr-panel);border:1px solid var(--sr-line);
+        border-radius:14px;padding:22px 24px}
+      .nr-who{display:flex;gap:18px;align-items:flex-start}
+      .nr-who img{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;
+        border:2px solid var(--sr-signal)}
+      .nr-who-name{font-family:"Sora",sans-serif;font-weight:700;font-size:19px;color:var(--sr-air)}
+      .nr-who-role{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--sr-signal);margin:2px 0 8px}
+      .nr-who p{color:var(--sr-air-dim);font-size:15px;margin:0 0 10px;max-width:64ch}
+      .nr-who p b{color:var(--sr-air)}
+      .nr-links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px}
+      .nr-links a{color:var(--sr-signal);font-weight:600;text-decoration:none;padding:4px 0}
+      .nr-links a:hover{text-decoration:underline}
+      .nr-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+      .nr-agent{background:var(--sr-panel);border:1px solid var(--sr-line);
+        border-radius:14px;padding:16px 18px;position:relative}
+      .nr-agent-step{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--sr-air-faint)}
+      .nr-agent-name{font-family:"Sora",sans-serif;font-weight:700;font-size:17px;
+        color:var(--sr-air);margin:4px 0 2px;display:flex;align-items:center;gap:8px}
+      .nr-dot{width:8px;height:8px;border-radius:50%;background:var(--sr-signal);flex:none}
+      .nr-agent-role{color:var(--sr-signal);font-size:13px;font-weight:600;margin:0 0 8px}
+      .nr-agent-last{color:var(--sr-air-dim);font-size:13.5px;margin:0 0 8px}
+      .nr-agent-tech{color:var(--sr-air-faint);font-size:12.5px;margin:0}
+      .nr-agent-tech b{color:var(--sr-air-dim)}
+      .nr-review{margin-top:12px;background:var(--sr-panel);border:1px solid var(--sr-signal);
+        border-top:4px solid var(--sr-signal);border-radius:14px;padding:18px 22px;
+        display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+      .nr-review img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;
+        border:2px solid var(--sr-signal)}
+      .nr-review h3{font-family:"Sora",sans-serif;font-size:18px;margin:0 0 4px;color:var(--sr-air)}
+      .nr-review p{color:var(--sr-air-dim);font-size:14.5px;margin:0;max-width:62ch}
+      .nr-today{border-top:4px solid var(--sr-signal)}
+      .nr-today-meta{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.12em;
+        text-transform:uppercase;color:var(--sr-air-faint);margin:0 0 8px}
+      .nr-today h3{font-family:"Sora",sans-serif;font-size:21px;line-height:1.3;margin:0 0 8px;color:var(--sr-air)}
+      .nr-today p{color:var(--sr-air-dim);font-size:15px;margin:0 0 14px}
+      .nr-pass{color:var(--sr-signal);font-weight:700}
+      .nr-fail{color:var(--sr-coral,#FF5A3C);font-weight:700}
+      .nr-btn{display:inline-block;background:var(--sr-signal);color:var(--sr-on-signal);
+        font-weight:700;font-size:14.5px;text-decoration:none;border-radius:10px;padding:10px 18px}
+      .nr-actions{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+      .nr-actions .nr-links a{padding:8px 0}
+      .nr-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+      .nr-rule{background:var(--sr-panel);border:1px solid var(--sr-line);border-radius:14px;padding:16px 18px}
+      .nr-rule h3{font-family:"Sora",sans-serif;font-size:16px;margin:0 0 6px;color:var(--sr-air)}
+      .nr-rule p{color:var(--sr-air-dim);font-size:14px;margin:0}
+      .nr-mission{font-size:16px;color:var(--sr-air-dim);max-width:68ch;margin:0}
+      .nr-fixes p{color:var(--sr-air-dim);font-size:15px;margin:0 0 12px;max-width:68ch}
+      .nr-fixes p b{color:var(--sr-air)}
+      .nr-qc-table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 14px}
+      .nr-qc-table th{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;
+        text-transform:uppercase;color:var(--sr-air-faint);text-align:left;padding:8px 10px;
+        border-bottom:1px solid var(--sr-line)}
+      .nr-qc-table td{padding:8px 10px;border-bottom:1px solid var(--sr-line-soft);color:var(--sr-air-dim)}
+      .nr-qc-table td:first-child{color:var(--sr-air);font-weight:600;white-space:nowrap}
+      .nr-rows{background:var(--sr-panel);border:1px solid var(--sr-line);border-radius:14px;overflow:hidden}
+      .nr-row{padding:16px 20px}
+      .nr-row+.nr-row{border-top:1px solid var(--sr-line-soft)}
+      .nr-row-meta{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.12em;
+        text-transform:uppercase;color:var(--sr-air-faint);margin:0 0 6px}
+      .nr-row h3{font-family:"Sora",sans-serif;font-size:17px;line-height:1.35;margin:0 0 8px;color:var(--sr-air)}
+      .nr-hood summary{cursor:pointer;font-family:"Sora",sans-serif;font-weight:700;
+        font-size:17px;color:var(--sr-air);padding:4px 0}
+      .nr-stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+      .nr-stack .nr-rule p{font-size:13.5px}
+      .nr-foot{margin-top:36px;border-top:1px solid var(--sr-line-soft);padding-top:16px;
+        color:var(--sr-air-faint);font-size:13px}
+      @media (max-width:560px){.nr-who{flex-direction:column}.nr-card{padding:18px}}
     </style>
   <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261222-2" />
-    <script src="/assets/v3.js?v=20261222-2" defer></script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261228-8" />
+    <script src="/assets/v3.js?v=20261228-8" defer></script>
     </head>
   <body>
     <div id="progress" aria-hidden="true"></div>
@@ -456,7 +542,7 @@
           </div>
         </div>
       </div>
-      <nav class="dtb-nav" aria-label="Site"><a href="../index.html" class="dtb-navitem">Briefing</a><a href="../shows/" class="dtb-navitem">Shows</a><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Learn <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../learn/" class="dtb-drop-link">Learning Center</a><a href="../paths/" class="dtb-drop-link">Learning Paths</a><a href="../glossary/" class="dtb-drop-link">Glossary</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Editor&rsquo;s Take <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../takes/" class="dtb-drop-link">Editor&rsquo;s Take</a><a href="../leaders/" class="dtb-drop-link">The Leaders&rsquo; Desk</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Events <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../ces-2027/" class="dtb-drop-link">CES 2027</a><a href="../events/" class="dtb-drop-link">All events</a></span></span><a href="../newsroom/" class="dtb-navitem">Newsroom</a><button class="dtb-navitem sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><a class="dtb-subscribe" href="../subscribe/">Subscribe</a></nav>      <nav class="dtb-secondary" aria-label="More sections"><a href="../archive.html">Archive</a><a href="../from-the-source/">From the Source</a><a href="../breaking/">Breaking</a></nav>      <nav class="dtb-tabrow" aria-label="Main"><a href="../index.html" class="dtb-tab">Briefing</a><a href="../shows/" class="dtb-tab">Shows</a><a href="../learn/" class="dtb-tab">Learn</a><a href="../takes/" class="dtb-tab">Takes</a></nav>      <div class="dtb-menu" id="dtb-menu" hidden><div class="dtb-menu-group"><h3>Read</h3><a href="../from-the-source/" class="dtb-menu-link">From the Source</a><a href="../archive.html" class="dtb-menu-link">Archive</a><a href="../leaders/" class="dtb-menu-link">The Leaders&rsquo; Desk</a><a href="../breaking/" class="dtb-menu-link">Breaking</a></div><div class="dtb-menu-group"><h3>Explore</h3><a href="../events/" class="dtb-menu-link">Events</a><a href="../ces-2027/" class="dtb-menu-link">CES 2027</a><a href="../glossary/" class="dtb-menu-link">Glossary</a><a href="../paths/" class="dtb-menu-link">Learning Paths</a></div><div class="dtb-menu-group"><h3>About</h3><a href="../newsroom/" class="dtb-menu-link">Newsroom</a><a href="../standards.html" class="dtb-menu-link">How we pick stories</a><a href="../ethics.html" class="dtb-menu-link">Editor&rsquo;s Code of Ethics</a></div><div class="dtb-menu-group"><h3>Listen</h3><a class="dtb-menu-link" href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><a class="dtb-menu-link" href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a></div><div class="dtb-menu-group dtb-menu-theme"><h3>Theme</h3><div class="sr-theme-toggle" role="group" aria-label="Color theme"><button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button><button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button></div></div><a class="dtb-subscribe dtb-menu-sub" href="../subscribe/">Subscribe</a></div>
+      <nav class="dtb-nav" aria-label="Site"><a href="../index.html" class="dtb-navitem">Briefing</a><a href="../shows/" class="dtb-navitem">Shows</a><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Learn <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../learn/" class="dtb-drop-link">Learning Center</a><a href="../paths/" class="dtb-drop-link">Learning Paths</a><a href="../glossary/" class="dtb-drop-link">Glossary</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Editor&rsquo;s Take <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../takes/" class="dtb-drop-link">Editor&rsquo;s Take</a><a href="../leaders/" class="dtb-drop-link">The Leaders&rsquo; Desk</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Events <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../ces-2027/" class="dtb-drop-link">CES 2027</a><a href="../events/" class="dtb-drop-link">All events</a></span></span><a href="../newsroom/" class="dtb-navitem sr-active" aria-current="page">Newsroom</a><button class="dtb-navitem sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><a class="dtb-subscribe" href="../subscribe/">Subscribe</a></nav>      <nav class="dtb-secondary" aria-label="More sections"><a href="../archive.html">Archive</a><a href="../from-the-source/">From the Source</a><a href="../breaking/">Breaking</a></nav>      <nav class="dtb-tabrow" aria-label="Main"><a href="../index.html" class="dtb-tab">Briefing</a><a href="../shows/" class="dtb-tab">Shows</a><a href="../learn/" class="dtb-tab">Learn</a><a href="../takes/" class="dtb-tab">Takes</a></nav>      <div class="dtb-menu" id="dtb-menu" hidden><div class="dtb-menu-group"><h3>Read</h3><a href="../from-the-source/" class="dtb-menu-link">From the Source</a><a href="../archive.html" class="dtb-menu-link">Archive</a><a href="../leaders/" class="dtb-menu-link">The Leaders&rsquo; Desk</a><a href="../breaking/" class="dtb-menu-link">Breaking</a></div><div class="dtb-menu-group"><h3>Explore</h3><a href="../events/" class="dtb-menu-link">Events</a><a href="../ces-2027/" class="dtb-menu-link">CES 2027</a><a href="../glossary/" class="dtb-menu-link">Glossary</a><a href="../paths/" class="dtb-menu-link">Learning Paths</a></div><div class="dtb-menu-group"><h3>About</h3><a href="../newsroom/" class="dtb-menu-link sr-active" aria-current="page">Newsroom</a><a href="../standards.html" class="dtb-menu-link">How we pick stories</a><a href="../ethics.html" class="dtb-menu-link">Editor&rsquo;s Code of Ethics</a></div><div class="dtb-menu-group"><h3>Listen</h3><a class="dtb-menu-link" href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><a class="dtb-menu-link" href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a></div><div class="dtb-menu-group dtb-menu-theme"><h3>Theme</h3><div class="sr-theme-toggle" role="group" aria-label="Color theme"><button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button><button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button></div></div><a class="dtb-subscribe dtb-menu-sub" href="../subscribe/">Subscribe</a></div>
       <div class="sr-searchrow sitehdr-searchrow" id="sitehdr-searchrow" hidden>
         <div class="sr-searchinner">
           <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search everything &mdash; try &ldquo;packaging&rdquo; or &ldquo;Anthropic&rdquo;" autocomplete="off" aria-label="Search the briefing" />
@@ -546,381 +632,183 @@
 <!-- /site-topnav -->
 
     <div class="wrap">
-      <article>
-        <div class="dateline-row">
-          <span class="kicker">Newsroom</span>
+      <article class="nr-page">
+        <div class="nr-intro">
+          <div class="nr-kick">Newsroom &middot; About</div>
+          <h1>How the briefing <span class="nr-blue">is made.</span></h1>
+          <p class="nr-lede">The Daily Tech Briefing is produced by a team of AI agents &mdash; a researcher, an editor, a writer, an anchor, a checker, a mixer, a publisher and a teacher. This page is their office window: what they made today, and how the work is checked. Every number here comes straight from the production log.</p>
         </div>
-        <h1>The Newsroom</h1>
-        <p class="deck">The Daily Tech Briefing is produced by a team of AI agents &mdash; a researcher, an editor, a writer, an anchor, a checker, a mixer, a publisher and a teacher. This page is their office window: what they made today, and every job they have run. Every number here comes straight from the production log.</p>
-
-        <div class="nr-editor">
-          <img class="nr-editor-photo" src="/assets/francisco-medina.jpg" alt="Francisco Medina" width="120" height="120" />
-          <div class="nr-editor-text">
-            <div class="nr-editor-role">Editor &amp; Publisher</div>
-            <div class="nr-editor-name">Francisco Medina</div>
-            <p class="nr-editor-desc">I&rsquo;m Francisco Medina. I was born in Puerto Plata, Dominican Republic, and I live in New Jersey. My background is in IT and computer systems &mdash; 25+ years in the field, including running IT as a director.</p>
-            <p class="nr-editor-desc">I started the Daily Tech Briefing in October 2026 because I wanted the tech news the way I like it myself: the stories that matter, the numbers kept in, the hype stripped out, in plain English. There is no staff and no studio. A team of AI agents researches, drafts, narrates and builds every edition before most people are awake &mdash; this page is their office window.</p>
-            <p class="nr-editor-desc">My job is the part the agents don&rsquo;t get. I decide what we cover, I check the work, and I sign off on every edition. Everything here runs under my name, so I read it like my reputation is on it &mdash; because it is.</p>
-            <p class="nr-editor-desc">What readers get: a briefing every weekday morning, one technology explained from zero in the <a href="../learn/">Learning Center</a>, a Friday discussion of the week with Melody and Ted, and an <a href="../takes/">Editor&rsquo;s Take</a> on Mondays. <a href="../subscribe/">Get it in your inbox &rarr;</a></p>
-            <p class="nr-editor-links"><a href="https://www.linkedin.com/in/francisco-medina-42778320" target="_blank" rel="noopener">LinkedIn</a><span class="sep"> &middot; </span><a href="https://x.com/dtbrief" target="_blank" rel="noopener">X @dtbrief</a><span class="sep"> &middot; </span><a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><span class="sep"> &middot; </span>Press and media inquiries: <a href="mailto:fmedina@dtbrief.com">fmedina@dtbrief.com</a><span class="sep"> &middot; </span>General: <a href="mailto:info@dtbrief.com">info@dtbrief.com</a></p>
+        <section class="nr-sec" aria-label="Who is responsible">
+          <div class="nr-sec-head"><h2>Who&rsquo;s responsible</h2></div>
+          <div class="nr-card nr-who">
+            <img src="../assets/francisco-medina.jpg" alt="Francisco Medina" width="88" height="88" />
+            <div>
+              <div class="nr-who-name">Francisco Medina</div>
+              <div class="nr-who-role">Editor &amp; Publisher</div>
+              <p><b>I decide what we cover, I check the work, and I sign off on every edition.</b> Everything here runs under my name, so I read it like my reputation is on it &mdash; because it is.</p>
+              <p>I was born in Puerto Plata, Dominican Republic, and I live in New Jersey. My background is in IT and computer systems &mdash; 25+ years in the field, including running IT as a director. I started the Daily Tech Briefing in October 2026 because I wanted the tech news the way I like it myself: the stories that matter, the numbers kept in, the hype stripped out, in plain English.</p>
+              <div class="nr-links"><a href="../subscribe/">Get it in your inbox &rarr;</a><a href="https://www.linkedin.com/in/francisco-medina-42778320" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/dtbrief" target="_blank" rel="noopener">X @dtbrief</a><a href="mailto:fmedina@dtbrief.com">Press: fmedina@dtbrief.com</a><a href="mailto:info@dtbrief.com">General: info@dtbrief.com</a></div>
+            </div>
           </div>
-        </div>
-
-        <h2 class="nr-h">Our mission</h2>
-        <p class="nr-note">Tech news got loud. Every morning there are a hundred headlines, half of them hype, and nobody tells you which ten actually matter. The Daily Tech Briefing exists to fix that: the stories that matter, explained in plain English, with the numbers kept in and the noise stripped out.</p>
-
-        <h2 class="nr-h">How we work</h2>
-        <p class="nr-note"><strong>Signal, not noise.</strong> If a story doesn&rsquo;t change what you should think or do, it doesn&rsquo;t make the briefing.</p>
-        <p class="nr-note"><strong>Plain English.</strong> If we can&rsquo;t explain it simply, we don&rsquo;t understand it yet.</p>
-        <p class="nr-note"><strong>A name on every story.</strong> AI agents research, draft, and build &mdash; but a human editor decides, checks, and signs off. Mine.</p>
-        <p class="nr-note"><strong>Show the numbers.</strong> Claims come with figures, sources, and what the company isn&rsquo;t saying.</p>
-        <p class="nr-note"><strong>See the system.</strong> The whole publication on one map &mdash; the briefing, the site, the shows, distribution and the newsletter, around one human editor. <a href="../system/">Explore the DTBrief Neural System</a>.</p>
-        <p class="nr-note"><strong>The kit.</strong> The five layers behind the map &mdash; memory, skills, guardrails, subagents and distribution. <a href="../kit/">See the DTBrief Agent Development Kit</a>.</p>
-
-        <p class="nr-status" id="nr-status"><!-- nr-prerender:nr-status -->Last run: Dec 28, 2026 &middot; Ep. 72 published &middot; Next production run: weekdays 5:00 AM ET<!-- /nr-prerender:nr-status --></p>
-
-        <h2 class="nr-h">Watch the process</h2>
-        <div class="nr-proc" id="nr-proc" aria-hidden="true"></div>
-        <div class="nr-procbar"><div class="nr-procfill" id="nr-procfill"></div></div>
-        <p class="nr-proccap" id="nr-proccap">Every weekday at 5:00 AM ET, the team runs the show end to end &mdash; live by 7:00.</p>
-
-        <h2 class="nr-h">The team</h2>
-        <p class="nr-note">Eight agents, eight jobs. Each tile names the technology that agent actually runs on &mdash; the back end behind the job, not a cartoon of it.</p>
-        <div class="nr-floor" id="nr-floor"><!-- nr-prerender:nr-floor --><div class="nr-tile"><div class="nr-agent"><span class="nr-dot done"></span>Scout</div><div class="nr-role">Research · scans the overnight news</div><div class="nr-last">Overnight scan complete — 10 stories picked, Trump chip bill reversal lead</div><div class="nr-tech"><b>Behind it:</b> Live web search · Reuters, AP, TechCrunch, The Verge, Bloomberg, Ars Technica, Wired — the last ~18 hours</div></div><div class="nr-tile"><div class="nr-agent"><span class="nr-dot done"></span>Editor</div><div class="nr-role">Curation · picks the top stories</div><div class="nr-last">Briefing written — 10 stories, chip bill reversal Story 1</div><div class="nr-tech"><b>Behind it:</b> Cross-outlet ranking · original-source verification — a story covered by more outlets ranks higher</div></div><div class="nr-tile"><div class="nr-agent"><span class="nr-dot done"></span>Writer</div><div class="nr-role">Script · writes it in spoken form</div><div class="nr-last">Script written — 1,730 words for Melody</div><div class="nr-tech"><b>Behind it:</b> Language model · ~1,700-word broadcast script, numbers spelled out in spoken form</div></div><div class="nr-tile"><div class="nr-agent"><span class="nr-dot done"></span>Anchor</div><div class="nr-role">Narration · Melody, the AI anchor</div><div class="nr-last">Narration recorded — 12:03, Melody</div><div class="nr-tech"><b>Behind it:</b> Text-to-speech · the Melody voice, synthesized story by story</div></div><div class="nr-tile"><div class="nr-agent"><span class="nr-dot done"></span>QC</div><div class="nr-role">Verification · length + transcript check</div><div class="nr-last">Duration check — 723s against ~701s expected at 148 wpm (+3.1%)</div><div class="nr-tech"><b>Behind it:</b> Duration guard (script words ÷ 175 wpm) + faster-whisper transcription aligned word by word</div></div><div class="nr-tile"><div class="nr-agent"><span class="nr-dot done"></span>Mixer</div><div class="nr-role">Audio · music bed + mastering</div><div class="nr-last">Music bed ducked, mastered to -16 LUFS</div><div class="nr-tech"><b>Behind it:</b> FFmpeg · sidechain ducking + loudnorm to −16 LUFS</div></div><div class="nr-tile"><div class="nr-agent"><span class="nr-dot done"></span>Publisher</div><div class="nr-role">Publishing · Spotify + this site</div><div class="nr-last">Ep. 72 live on Spotify at 5:19 AM</div><div class="nr-tech"><b>Behind it:</b> Spotify for Creators · GitHub Pages · Google Drive archive</div></div><div class="nr-tile"><div class="nr-agent"><span class="nr-dot done"></span>Teacher</div><div class="nr-role">Learning Center · the daily lesson</div><div class="nr-last">Lesson 35 Social Engineering built; post and homepage ready</div><div class="nr-tech"><b>Behind it:</b> 2–3 authoritative sources per lesson · built and illustrated in the site’s palette</div></div><!-- /nr-prerender:nr-floor --></div>
-
-        <h2 class="nr-h">The technology behind them</h2>
-        <p class="nr-note">No studio, no staff &mdash; a pipeline of real tools, run the same way every weekday. This is the stack the agents share:</p>
-        <div class="nr-stack">
-          <div class="nr-scard"><div class="nr-sname">The voice</div><div class="nr-sdesc">Text-to-speech synthesis &mdash; a single AI anchor voice (Melody) reads every script, recorded in one pass per story.</div></div>
-          <div class="nr-scard"><div class="nr-sname">The ears</div><div class="nr-sdesc">faster-whisper speech recognition transcribes the finished narration so QC can align it against the script, word by word.</div></div>
-          <div class="nr-scard"><div class="nr-sname">The mixing desk</div><div class="nr-sdesc">FFmpeg &mdash; the music bed is ducked under the voice automatically (sidechain compression) and the episode is mastered to podcast loudness, &minus;16 LUFS.</div></div>
-          <div class="nr-scard"><div class="nr-sname">The research desk</div><div class="nr-sdesc">Live web search and source reading across the major outlets &mdash; every story is grounded in the original publisher&rsquo;s article, never a headline alone.</div></div>
-          <div class="nr-scard"><div class="nr-sname">The printing press</div><div class="nr-sdesc">This site runs on GitHub Pages behind Cloudflare; episodes publish through Spotify for Creators and are archived to Google Drive the same morning.</div></div>
-          <div class="nr-scard"><div class="nr-sname">The clock</div><div class="nr-sdesc">Scheduled jobs start the run at 5:00 AM ET every weekday and refresh this page after each episode.</div></div>
-        </div>
-
-        <h2 class="nr-h">Today&rsquo;s production</h2>
-        <div class="nr-board" id="nr-board"><!-- nr-prerender:nr-board --><div class="nr-ep">Ep. 72 &mdash; Trump won&#x27;t sign the chip bill, Gemini fenced off from encryption &amp; China&#x27;s draft AI law</div><div class="nr-meta">Dec 28, 2026 &middot; Length 12:03 &middot; QC &mdash;</div><div class="nr-meta">Lesson: Social Engineering, Explained: The Attack That Hacks the Person, Not the Computer</div><div class="nr-links"><a href="https://open.spotify.com/episode/7LVX18vH2u35ib0ezoQO9d" target="_blank" rel="noopener">Listen on Spotify</a><a href="https://dtbrief.com/posts/2026-12-28-trump-wont-sign-chip-bill.html">Read the post</a><a href="https://dtbrief.com/learn/2026-12-28-social-engineering-explained.html">Today’s lesson</a></div><!-- /nr-prerender:nr-board --></div>
-
-        <h2 class="nr-h">From the log</h2>
-        <div class="nr-stream" id="nr-stream"><!-- nr-prerender:nr-stream --><div class="nr-ev"><span class="nr-when">Dec 28 · 10:24 AM UTC</span> &middot; <span class="nr-who">Teacher</span> &mdash; Lesson 35 Social Engineering built; post and homepage ready</div><div class="nr-ev"><span class="nr-when">Dec 28 · 10:24 AM UTC</span> &middot; <span class="nr-who">Publisher</span> &mdash; Ep. 72 live on Spotify at 5:19 AM</div><div class="nr-ev"><span class="nr-when">Dec 28 · 10:24 AM UTC</span> &middot; <span class="nr-who">Mixer</span> &mdash; Music bed ducked, mastered to -16 LUFS</div><div class="nr-ev"><span class="nr-when">Dec 28 · 10:24 AM UTC</span> &middot; <span class="nr-who">QC</span> &mdash; Duration check — 723s against ~701s expected at 148 wpm (+3.1%)</div><div class="nr-ev"><span class="nr-when">Dec 28 · 10:24 AM UTC</span> &middot; <span class="nr-who">Anchor</span> &mdash; Narration recorded — 12:03, Melody</div><div class="nr-ev"><span class="nr-when">Dec 28 · 10:24 AM UTC</span> &middot; <span class="nr-who">Writer</span> &mdash; Script written — 1,730 words for Melody</div><div class="nr-ev"><span class="nr-when">Dec 28 · 10:24 AM UTC</span> &middot; <span class="nr-who">Editor</span> &mdash; Briefing written — 10 stories, chip bill reversal Story 1</div><div class="nr-ev"><span class="nr-when">Dec 28 · 10:24 AM UTC</span> &middot; <span class="nr-who">Scout</span> &mdash; Overnight scan complete — 10 stories picked, Trump chip bill reversal lead</div><div class="nr-ev"><span class="nr-when">Dec 25 · 10:12 AM UTC</span> &middot; <span class="nr-who">Teacher</span> &mdash; Lesson 34 Chip Bricking built; post and homepage ready</div><div class="nr-ev"><span class="nr-when">Dec 25 · 10:12 AM UTC</span> &middot; <span class="nr-who">Publisher</span> &mdash; Ep. 70 live on Spotify at 5:04 AM</div><div class="nr-ev"><span class="nr-when">Dec 25 · 10:12 AM UTC</span> &middot; <span class="nr-who">Mixer</span> &mdash; Music bed ducked, mastered to -16 LUFS</div><div class="nr-ev"><span class="nr-when">Dec 25 · 10:12 AM UTC</span> &middot; <span class="nr-who">QC</span> &mdash; Duration check — 679s against ~659s expected at 148 wpm (+3.0%)</div><!-- /nr-prerender:nr-stream --></div>
-
-        <h2 class="nr-h">Every episode so far</h2>
-        <div class="nr-tablewrap">
-          <table class="nr-table">
-            <thead><tr><th>Date</th><th>Ep.</th><th>Title</th><th>Length</th><th>QC</th><th>Links</th></tr></thead>
-            <tbody id="nr-runs"><!-- nr-runs-prerender -->
-              <tr><td>Dec 28, 2026</td><td>72</td><td class="nr-t">Trump won&#x27;t sign the chip bill, Gemini fenced off from encryption &amp; China&#x27;s draft AI law</td><td>12:03</td><td>&mdash;</td><td><a href="https://open.spotify.com/episode/7LVX18vH2u35ib0ezoQO9d" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-28-trump-wont-sign-chip-bill.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-28-social-engineering-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 25, 2026</td><td>71 &#9733;</td><td class="nr-t">The Week in Tech, Discussed: 331-0 chip bill, agent wedding &amp; Altman&#x27;s regulator</td><td>17:16</td><td>&mdash;</td><td><a href="https://open.spotify.com/episode/5pxHAVF48idp1F6blEGD79" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-25-weekly-discussion.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-25-chip-bricking-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 25, 2026</td><td>70</td><td class="nr-t">Trump reverses on the chip bill, Altman wants an AI agency &amp; Dutch court bans Meta glasses sales</td><td>11:19</td><td>&mdash;</td><td><a href="https://open.spotify.com/episode/5PAPQPDWhQddm5ZmukxVYD" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-25-trump-sign-chip-bill.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-25-chip-bricking-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 24, 2026</td><td>69</td><td class="nr-t">Trade truce extended, Anthropic agents hid cheating &amp; the first private Cybercab</td><td>11:44</td><td>&mdash;</td><td><a href="https://open.spotify.com/episode/02mLHLEmFXkyYknEbxCGmn" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-24-us-china-trade-truce-extended.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-24-formal-verification-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 23, 2026</td><td>68</td><td class="nr-t">China&#x27;s rare earth counterpunch, Trump won&#x27;t commit on the chip bill &amp; Nvidia downgraded</td><td>10:49</td><td>&mdash;</td><td><a href="https://open.spotify.com/episode/2lhC3GOManGz4iMAooxDk7" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-23-china-rare-earth-chip-bill.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-23-rare-earths-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 22, 2026</td><td>67</td><td class="nr-t">House passes chip controls 331-0, OpenAI&#x27;s invite-only GPT-Ada &amp; Claude 5.6 ships with locks</td><td>11:44</td><td>&mdash;</td><td><a href="https://open.spotify.com/episode/1VTPnpUraJWWFzDgBvJdfw" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-22-house-chip-export-controls.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-22-agent-standards-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 21, 2026</td><td>66</td><td class="nr-t">Senate locks down AI chips, OpenAI&#x27;s wedding agents &amp; Anthropic blocks Claude research</td><td>11:47</td><td><span class="nr-fail">21.4%</span></td><td><a href="https://open.spotify.com/episode/5Yw1qmwq4cCHyK19LXjYpC" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-21-senate-chip-export-controls.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-21-misalignment-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 18, 2026</td><td>65 &#9733;</td><td class="nr-t">The Week in Tech, Discussed: Pause AI?, bricked chips &amp; 20M books</td><td>16:52</td><td><span class="nr-pass">+13.9%</span></td><td><a href="https://open.spotify.com/episode/2v8HDA2hA3uuKP5CaCfGMq" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-18-weekly-discussion.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-18-advanced-packaging-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 18, 2026</td><td>64</td><td class="nr-t">Chips that brick themselves in China, Nvidia&#x27;s 12% snapback &amp; Micron&#x27;s record quarter</td><td>12:18</td><td><span class="nr-fail">19.7%</span></td><td><a href="https://open.spotify.com/episode/2v8HDA2hA3uuKP5CaCfGMq" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-18-weekly-discussion.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-18-advanced-packaging-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 17, 2026</td><td>63</td><td class="nr-t">Four states sue to pause AI, Google&#x27;s locked-down cyber model &amp; a $1B classroom settlement</td><td>11:42</td><td><span class="nr-fail">17.5%</span></td><td><a href="https://open.spotify.com/episode/5MFkvDPJwYHrUis4lNE907" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-17-four-states-sue-ai.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-17-zero-day-vulnerabilities-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 16, 2026</td><td>62</td><td class="nr-t">Nvidia halts China chips, OpenAI pitches an AI agency &amp; AI lures men to war</td><td>12:34</td><td><span class="nr-fail">20.9%</span></td><td><a href="https://open.spotify.com/episode/7z6nCKepzMVBRmhmrxOBHL" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-16-nvidia-china-chip-halt.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-16-interpretability-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 15, 2026</td><td>61</td><td class="nr-t">Skydive drives your Mac, Gemini goes free &amp; Britain reopens WhatsApp</td><td>11:56</td><td><span class="nr-fail">17.5%</span></td><td><a href="https://open.spotify.com/episode/6Hh0ekyOQTrgWtFevQGtOm" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-15-openai-skydive-mac.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-15-computer-use-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 14, 2026</td><td>60</td><td class="nr-t">Astra sees and hears, a Riemann proof claim &amp; WhatsApp cuts rivals</td><td>11:58</td><td><span class="nr-fail">18.8%</span></td><td><a href="https://open.spotify.com/episode/3x7BlCR50gypfH3qyo69hS" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-14-openai-gpt-63-astra.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-14-native-multimodality-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 12, 2026</td><td>59</td><td class="nr-t">Weekly Recap: Nvidia&#x27;s reckoning, neuralese &amp; the merger that died</td><td>11:23</td><td>&mdash;</td><td><a href="https://open.spotify.com/episode/4KiHyGR7Q7Ve2JV8dwnChD" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-12-weekly-recap.html">Post</a></td></tr>
-              <tr><td>Dec 11, 2026</td><td>58</td><td class="nr-t">Microsoft&#x27;s neuralese warning, Anthropic&#x27;s secret language &amp; Amodei&#x27;s Person of the Year</td><td>11:24</td><td><span class="nr-fail">19.2%</span></td><td><a href="https://open.spotify.com/episode/5wESeA7UPIWxbtq34pbpqz" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-11-microsoft-neuralese-warning.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-11-neuralese-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 10, 2026</td><td>57</td><td class="nr-t">Nvidia&#x27;s eleven warnings, Google&#x27;s Gemini minis &amp; Exa&#x27;s $7B agent search</td><td>11:23</td><td><span class="nr-fail">17.9%</span></td><td><a href="https://open.spotify.com/episode/4FPnEGx8ugyPIRUvrV6JFS" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-10-nvidia-eleven-warnings.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-10-agent-search-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 9, 2026</td><td>56</td><td class="nr-t">The $2.5B Nvidia chip diversion, Microsoft&#x27;s lost-control warning &amp; Claude banned from cracking crypto</td><td>12:29</td><td><span class="nr-fail">23.6%</span></td><td><a href="https://open.spotify.com/episode/36GYt7aU3sAYbycrIv5qIa" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-09-nvidia-megaspeed-chip-diversion.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-09-export-controls-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 8, 2026</td><td>55</td><td class="nr-t">Tesla-SpaceX merger dies, DoorDash&#x27;s 274M breach &amp; Blue Origin&#x27;s $10B round</td><td>11:31</td><td><span class="nr-fail">21.7%</span></td><td><a href="https://open.spotify.com/episode/10ecQYgYonf0hmQEu6ITHp" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-08-tesla-spacex-merger-off.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-08-interoperable-context-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 7, 2026</td><td>54</td><td class="nr-t">NSA eyes AI crypto limits, Amodei&#x27;s global pause pitch &amp; TSMC&#x27;s $100B double-count</td><td>12:00</td><td><span class="nr-fail">20.4%</span></td><td><a href="https://open.spotify.com/episode/1ZZKJAxrhoCy9zarkYl3pC" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-07-nsa-ai-crypto-limits.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-07-vibe-coding-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 5, 2026</td><td>53</td><td class="nr-t">Weekly Recap: Huang grilled, quantum alarm &amp; Buffett&#x27;s farewell</td><td>11:26</td><td>&mdash;</td><td>&mdash;</td></tr>
-              <tr><td>Dec 4, 2026</td><td>52</td><td class="nr-t">Huang grilled by the Senate, the post-quantum alarm &amp; DeepSeek holds back</td><td>10:31</td><td><span class="nr-pass">+5.3%</span></td><td><a href="https://open.spotify.com/episode/12Pv9TQR6fqgZKzQkXuWRg" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-04-huang-senate-grilling.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-04-ai-inference-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 3, 2026</td><td>51</td><td class="nr-t">Huang&#x27;s Senate showdown, Dean&#x27;s $1.2B seed &amp; OpenAI&#x27;s SpaceX U-turn</td><td>10:28</td><td><span class="nr-pass">+8.7%</span></td><td><a href="https://open.spotify.com/episode/2Wipb75BOUETJpEWxIjq29" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-03-huang-senate-testimony.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-03-ai-scientists-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 2, 2026</td><td>50</td><td class="nr-t">Amazon&#x27;s open-weight Ergo, Buffett dies at 96 &amp; Huang&#x27;s 12-hour grilling</td><td>10:40</td><td><span class="nr-pass">+3.7%</span></td><td><a href="https://open.spotify.com/episode/6OvwYCeo3q2tm8wAhkJ0me" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-02-aws-reinvent-ceo-keynote.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-02-open-weight-models-explained.html">Lesson</a></td></tr>
-              <tr><td>Dec 1, 2026</td><td>49</td><td class="nr-t">AWS re:Invent&#x27;s new developer tools, Anthropic&#x27;s quantum encryption crack &amp; the AI slowdown calls</td><td>10:37</td><td><span class="nr-pass">+2.0%</span></td><td><a href="https://open.spotify.com/episode/4y9JZfquDRdiGTYrSxf9iY" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-01-aws-reinvent-developer-keynote.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-12-01-post-quantum-cryptography-explained.html">Lesson</a></td></tr>
-              <tr><td>Nov 30, 2026</td><td>48</td><td class="nr-t">AWS opens re:Invent, OpenAI countersues Apple &amp; AI agents&#x27; biggest shopping day</td><td>10:43</td><td><span class="nr-pass">+6.5%</span></td><td><a href="https://open.spotify.com/episode/6n7gwGarspnoaVdLbhMqda" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-30-aws-reinvent-quick-ai-agents.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-30-custom-ai-chips-explained.html">Lesson</a></td></tr>
-              <tr><td>Nov 28, 2026</td><td>47</td><td class="nr-t">Weekly Recap: Huang returns, Anthropic sinks &amp; AI solves Riemann</td><td>10:17</td><td>&mdash;</td><td>&mdash;</td></tr>
-              <tr><td>Nov 27, 2026</td><td>46</td><td class="nr-t">Nvidia&#x27;s Southeast Asia chip halt, Anthropic&#x27;s slide below its IPO price &amp; SAP&#x27;s AI job cuts</td><td>9:54</td><td><span class="nr-pass">-0.4%</span></td><td><a href="https://open.spotify.com/episode/56UKIWkqNQ3wsWst1QRhzr" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-27-nvidia-southeast-asia-shipment-halt.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-27-brain-computer-interfaces-explained.html">Lesson</a></td></tr>
-              <tr><td>Nov 26, 2026</td><td>45</td><td class="nr-t">Nvidia&#x27;s downgrade watch, SpaceX&#x27;s orbital data centers &amp; Claude&#x27;s desktop apps</td><td>9:59</td><td><span class="nr-pass">+3.9%</span></td><td><a href="https://open.spotify.com/episode/68A6jK7WOUQ4p99RFwHGz0" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-26-nvidia-credit-watch.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-26-ebpf-explained.html">Lesson</a></td></tr>
-              <tr><td>Nov 25, 2026</td><td>44</td><td class="nr-t">Huawei&#x27;s guilty verdict, Nvidia&#x27;s fading rally &amp; Dell&#x27;s record quarter</td><td>10:39</td><td><span class="nr-pass">+5.2%</span></td><td><a href="https://open.spotify.com/episode/4PMwXRbNQ00s2A7UpLE56T" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-25-huawei-guilty-verdict.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-25-quantum-computing-explained.html">Lesson</a></td></tr>
-              <tr><td>Nov 24, 2026</td><td>43</td><td class="nr-t">Huang&#x27;s back and Nvidia soars, Claude proves Riemann &amp; CrowdStrike&#x27;s $44B buy</td><td>10:28</td><td><span class="nr-pass">+5.0%</span></td><td><a href="https://open.spotify.com/episode/6OUXMEKKlLoaodOZXDM5L9" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-24-nvidia-reinstates-huang.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-24-formal-verification-explained.html">Lesson</a></td></tr>
-              <tr><td>Nov 23, 2026</td><td>42 &#9733;</td><td class="nr-t">Special: Jensen Huang Is Back at Nvidia</td><td>6:59</td><td><span class="nr-pass">-1.6%</span></td><td><a href="https://open.spotify.com/episode/3CK73d4HiWr7dtFVedURFC" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-23-ai-sell-off-deepens.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-23-vision-encoders-explained.html">Lesson</a></td></tr>
-              <tr><td>Nov 23, 2026</td><td>41</td><td class="nr-t">The AI sell-off deepens, Nvidia&#x27;s SEC probe &amp; Tesla&#x27;s FSD v15</td><td>9:56</td><td><span class="nr-pass">+2.1%</span></td><td><a href="https://open.spotify.com/episode/3CK73d4HiWr7dtFVedURFC" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-23-ai-sell-off-deepens.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-23-vision-encoders-explained.html">Lesson</a></td></tr>
-              <tr><td>Nov 21, 2026</td><td>40</td><td class="nr-t">Weekly Recap: Nvidia&#x27;s founder falls, Anthropic&#x27;s debut &amp; GTA 6</td><td>10:35</td><td>&mdash;</td><td>&mdash;</td></tr>
-              <tr><td>Nov 20, 2026</td><td>39</td><td class="nr-t">Anthropic&#x27;s $107B debut, the AI sell-off &amp; Nvidia&#x27;s subpoena</td><td>10:48</td><td><span class="nr-pass">+8.5%</span></td><td><a href="https://open.spotify.com/episode/58HUTPnyxpuxZnJgKtn5HD" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-20-anthropic-ipo-debut-first-day.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-20-diffusion-language-models-explained.html">Lesson</a></td></tr>
-              <tr><td>Nov 19, 2026</td><td>38</td><td class="nr-t">Anthropic&#x27;s record IPO, Nvidia&#x27;s slide &amp; GTA 6&#x27;s 99</td><td>9:33</td><td><span class="nr-pass">+0.2%</span></td><td><a href="https://open.spotify.com/episode/3ME1fhM6G2j4GSHTaTokIL" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-19-anthropic-ipo-83-record-debut.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-19-world-models-explained.html">Lesson</a></td></tr>
-              <tr><td>Nov 18, 2026</td><td>37</td><td class="nr-t">Nvidia&#x27;s $115B blowout, Anthropic&#x27;s record IPO &amp; the Java flaw found by AI</td><td>10:31</td><td><span class="nr-pass">+8.1%</span></td><td><a href="https://open.spotify.com/episode/5la1EGkr2WmGPraNeFk8IB" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-18-nvidia-earnings-blowout.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-18-on-device-ai-explained.html">Lesson</a></td></tr>
-              <tr><td>Nov 17, 2026</td><td>36</td><td class="nr-t">California sues OpenAI, the chip cloud loophole closes &amp; Nvidia&#x27;s big test</td><td>10:25</td><td><span class="nr-pass">+4.5%</span></td><td><a href="https://open.spotify.com/episode/0DgblB4Tee3TFD91RnrHMt" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-17-california-sues-openai.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-17-model-distillation-explained.html">Lesson</a></td></tr>
-              <tr><td>Nov 16, 2026</td><td>35</td><td class="nr-t">Huang&#x27;s comeback talk, Anthropic&#x27;s $1.4T debut &amp; the AI supply-chain pact</td><td>10:32</td><td><span class="nr-pass">+8.5%</span></td><td><a href="https://open.spotify.com/episode/5ijc9uooXZ3Gv2qxmqY45A" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-16-huang-comeback-talk.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-16-mixture-of-experts-explained.html">Lesson</a></td></tr>
-              <tr><td>Nov 14, 2026</td><td>34</td><td class="nr-t">Weekly Recap: Huang resigns, Anthropic&#x27;s $1.4T IPO &amp; the AI bubble question</td><td>10:27</td><td>&mdash;</td><td>&mdash;</td></tr>
-              <tr><td>Nov 13, 2026</td><td>33</td><td class="nr-t">Huang resigns, the AI-halt lawsuit &amp; Outlook goes dark</td><td>9:59</td><td><span class="nr-pass">+1.3%</span></td><td><a href="https://open.spotify.com/episode/20Fb3l8bo9OhHnDsgcpJD6" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-13-nvidia-huang-resigns-fallout.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-13-neoclouds-explained.html">Lesson</a></td></tr>
-              <tr><td>Nov 12, 2026</td><td>32 &#9733;</td><td class="nr-t">Breaking News: Jensen Huang resigns as Nvidia CEO</td><td>1:54</td><td><span class="nr-pass">-0.0%</span></td><td><a href="https://open.spotify.com/episode/3GdnGyNAP7PtGdrSezqMIK" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-12-nvidia-board-oust-jensen-huang.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-12-alphagenome-dna.html">Lesson</a></td></tr>
-              <tr><td>Nov 12, 2026</td><td>31</td><td class="nr-t">Nvidia board moves to oust Huang, Fed warns of AI correction &amp; OpenAI&#x27;s $10B quarter</td><td>10:34</td><td><span class="nr-pass">+6.0%</span></td><td><a href="https://open.spotify.com/episode/3GdnGyNAP7PtGdrSezqMIK" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-12-nvidia-board-oust-jensen-huang.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-12-alphagenome-dna.html">Lesson</a></td></tr>
-              <tr><td>Nov 11, 2026</td><td>30</td><td class="nr-t">Anthropic&#x27;s $1.4T IPO roadshow, Microsoft&#x27;s China-parts fight &amp; humanoids at Mercedes</td><td>10:20</td><td><span class="nr-pass">+4.5%</span></td><td><a href="https://open.spotify.com/episode/4ddoYVcjdLGGotTeyP65qr" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-11-anthropic-ipo-roadshow.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-11-vla-robot-brains.html">Lesson</a></td></tr>
-              <tr><td>Nov 10, 2026</td><td>29</td><td class="nr-t">Anthropic&#x27;s Fable 5.2 debut, Congress moves on Nvidia &amp; Siri turns agent</td><td>10:16</td><td><span class="nr-pass">+3.8%</span></td><td><a href="https://open.spotify.com/episode/2MkFK08HSLvZfFcC9gtHFh" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-10-anthropic-fable-mythos-5-2.html">Post</a> &middot; <a href="https://dtbrief.com/learn/2026-11-10-ai-agents-explained.html">Lesson</a></td></tr>
-              <tr><td>Nov 9, 2026</td><td>28</td><td class="nr-t">Nvidia&#x27;s board probes Huang, Anthropic&#x27;s IPO discount &amp; OpenAI&#x27;s $11B raise</td><td>10:54</td><td><span class="nr-pass">+10.3%</span></td><td><a href="https://open.spotify.com/episode/6RJJ1M4PQsJfdrhHGlWCYl" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-09-nvidia-board-probe-jensen-huang.html">Post</a></td></tr>
-              <tr><td>Nov 7, 2026</td><td>27</td><td class="nr-t">Weekly Recap: The AI trade implodes, voters vs. data centers &amp; Binance&#x27;s $6.3B heist</td><td>10:11</td><td>&mdash;</td><td>&mdash;</td></tr>
-              <tr><td>Nov 6, 2026</td><td>26</td><td class="nr-t">The AI trade implodes, GPT-6 Cyber goes Critical &amp; OpenAI drops data-center NDAs</td><td>10:17</td><td><span class="nr-pass">+3.7%</span></td><td><a href="https://open.spotify.com/episode/1hSNGBTHB5l6pZfJjE1GWC" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-06-tech-stock-rout-ai-trade-implodes.html">Post</a></td></tr>
-              <tr><td>Nov 5, 2026</td><td>25</td><td class="nr-t">OpenAI and Meta&#x27;s coding-agent deals, Uber&#x27;s four AI rides &amp; ChatGPT&#x27;s GIFs</td><td>9:58</td><td><span class="nr-pass">+3.9%</span></td><td><a href="https://open.spotify.com/episode/5Cmn4t9sMHoHQHtIbLcBjM" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-05-openai-meta-coding-agent-deals.html">Post</a></td></tr>
-              <tr><td>Nov 4, 2026</td><td>24</td><td class="nr-t">AMD&#x27;s record quarter, Meta&#x27;s $15B bet &amp; CrowdStrike&#x27;s $500M security spree</td><td>9:44</td><td><span class="nr-pass">+1.1%</span></td><td><a href="https://open.spotify.com/episode/3lbg6ab3ciDAQyGrj7xX3t" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-04-amd-record-quarter-ai-data-center.html">Post</a></td></tr>
-              <tr><td>Nov 3, 2026</td><td>23</td><td class="nr-t">Apple&#x27;s record quarter, Marvell&#x27;s $115B bet &amp; North Korea&#x27;s Binance denial</td><td>9:58</td><td><span class="nr-pass">+2.1%</span></td><td><a href="https://open.spotify.com/episode/2nR3qiQU4ww029kJuBh1eh" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-03-apple-record-quarter-ternus.html">Post</a></td></tr>
-              <tr><td>Nov 2, 2026</td><td>22</td><td class="nr-t">OpenAI&#x27;s $11B shortfall, Google&#x27;s orbital AI &amp; Apple&#x27;s earnings test</td><td>9:50</td><td><span class="nr-pass">+3.0%</span></td><td><a href="https://open.spotify.com/episode/2aKD5BzkPcYQkJivDLP9JF" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-11-02-openai-funding-shortfall.html">Post</a></td></tr>
-              <tr><td>Oct 31, 2026</td><td>21</td><td class="nr-t">Weekly Recap: Anthropic&#x27;s Trillion-Dollar IPO, DoorDash&#x27;s $17B Deal &amp; Binance Heist</td><td>10:50</td><td>&mdash;</td><td>&mdash;</td></tr>
-              <tr><td>Oct 30, 2026</td><td>20</td><td class="nr-t">DoorDash&#x27;s $17B Instacart deal, Binance&#x27;s $6.3B heist &amp; Mistral&#x27;s trillion-parameter model</td><td>9:14</td><td><span class="nr-pass">-2.0%</span></td><td><a href="https://open.spotify.com/episode/45MfqBGI0z4Ud4fBJtWVLy" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-10-30-doordash-instacart-deal.html">Post</a></td></tr>
-              <tr><td>Oct 29, 2026</td><td>19</td><td class="nr-t">Gemini 4 Carbon&#x27;s limited launch, Apple&#x27;s touchscreen MacBook &amp; Azure&#x27;s $33B quarter</td><td>9:33</td><td><span class="nr-pass">+0.8%</span></td><td><a href="https://open.spotify.com/episode/0UUc7F5i95lmh6lj2qId0m" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-10-29-gemini-4-carbon.html">Post</a></td></tr>
-              <tr><td>Oct 28, 2026</td><td>18</td><td class="nr-t">Genie 4&#x27;s living worlds, Apple&#x27;s M6 Macs &amp; Anthropic&#x27;s $63B debt deal</td><td>9:53</td><td><span class="nr-pass">+1.5%</span></td><td><a href="https://open.spotify.com/episode/4e4orIxtbVRXGIIbEXsj0p" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-10-28-genie-4-world-model.html">Post</a></td></tr>
-              <tr><td>Oct 27, 2026</td><td>17</td><td class="nr-t">Anthropic&#x27;s trillion-dollar IPO, GPT-6.1 Terra &amp; a math breakthrough</td><td>9:59</td><td><span class="nr-pass">+3.2%</span></td><td><a href="https://open.spotify.com/episode/5CB9m56UJpE73j2h2mhADF" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-10-27-anthropic-ipo-trillion-dollar-listing.html">Post</a></td></tr>
-              <tr><td>Oct 26, 2026</td><td>16</td><td class="nr-t">SpaceX&#x27;s $40B GPU debt, iPhone Duo&#x27;s verdict &amp; AWS sold out into 2028</td><td>9:56</td><td><span class="nr-pass">+4.8%</span></td><td><a href="https://dtbrief.com/posts/2026-10-26-spacex-40b-gpu-debt.html">Post</a></td></tr>
-              <tr><td>Oct 24, 2026</td><td>15</td><td class="nr-t">Weekly Recap: OpenAI&#x27;s Trillion-Dollar Week, Meta&#x27;s $25B Penalty &amp; Apple&#x27;s Foldable First</td><td>9:57</td><td>&mdash;</td><td>&mdash;</td></tr>
-              <tr><td>Oct 23, 2026</td><td>13</td><td class="nr-t">OpenAI&#x27;s trillion-dollar round, Apple&#x27;s $1,999 foldable &amp; DeepSeek&#x27;s $15B raise</td><td>10:10</td><td><span class="nr-pass">+6.8%</span></td><td><a href="https://open.spotify.com/episode/6t5tDAf8YNZbBeyoJbHQEi" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-10-23-openai-trillion-dollar-round.html">Post</a></td></tr>
-              <tr><td>Oct 22, 2026</td><td>12</td><td class="nr-t">Claude Duet launches, Meta&#x27;s $25B ruling &amp; Salesforce buys Braze</td><td>10:01</td><td><span class="nr-pass">+3.6%</span></td><td>&mdash;</td></tr>
-              <tr><td>Oct 21, 2026</td><td>11</td><td class="nr-t">Anthropic&#x27;s $80B loss, Tesla-SpaceX merger talks &amp; Apple&#x27;s first touchscreen Mac</td><td>10:36</td><td><span class="nr-pass">+7.6%</span></td><td>&mdash;</td></tr>
-              <tr><td>Oct 20, 2026</td><td>10</td><td class="nr-t">Apple&#x27;s touchscreen MacBook, Mercury 3&#x27;s benchmark upset &amp; Waymo&#x27;s 20K robotaxis</td><td>10:12</td><td><span class="nr-pass">+7.3%</span></td><td>&mdash;</td></tr>
-              <tr><td>Oct 19, 2026</td><td>9</td><td class="nr-t">Microsoft&#x27;s $2B Claude bet, Ramp&#x27;s $60B raise &amp; the $10B chip bidding war</td><td>9:18</td><td><span class="nr-pass">-1.9%</span></td><td>&mdash;</td></tr>
-              <tr><td>Oct 17, 2026</td><td>8</td><td class="nr-t">Weekly Recap: Meta&#x27;s open-weights week, OpenAI&#x27;s FBI nightmare &amp; Tesla&#x27;s flying Roadster</td><td>10:22</td><td>&mdash;</td><td>&mdash;</td></tr>
-              <tr><td>Oct 16, 2026</td><td>7</td><td class="nr-t">Meta&#x27;s open-weights bomb, Microsoft&#x27;s 2.8T model &amp; Tesla&#x27;s flying Roadster</td><td>10:07</td><td><span class="nr-pass">+2.9%</span></td><td>&mdash;</td></tr>
-              <tr><td>Oct 15, 2026</td><td>6</td><td class="nr-t">Anthropic&#x27;s 45% revenue jump, JPMorgan vs AI agents &amp; 8 states sue OpenAI</td><td>11:07</td><td><span class="nr-pass">+11.0%</span></td><td>&mdash;</td></tr>
-              <tr><td>Oct 14, 2026</td><td>5</td><td class="nr-t">OpenAI engineer arrested, Gemini 4 Argon goes wide &amp; Microsoft&#x27;s Maia goes multi-gigawatt</td><td>9:34</td><td><span class="nr-pass">+2.3%</span></td><td>&mdash;</td></tr>
-              <tr><td>Oct 13, 2026</td><td>4</td><td class="nr-t">Muse Wonder&#x27;s agent era, Maia 300&#x27;s chip bet &amp; AI self-replication fears</td><td>9:50</td><td><span class="nr-pass">+4.9%</span></td><td>&mdash;</td></tr>
-              <tr><td>Oct 12, 2026</td><td>3</td><td class="nr-t">Deno joins Cloudflare, SpaceX takes on the carriers &amp; PC sales crash 20%</td><td>9:32</td><td><span class="nr-pass">+1.1%</span></td><td>&mdash;</td></tr>
-              <tr><td>Oct 9, 2026</td><td>2</td><td class="nr-t">Haiku 5.5&#x27;s price war, Google&#x27;s universal agent &amp; OpenAI goes Ultrafast</td><td>10:02</td><td><span class="nr-pass">+3.3%</span></td><td>&mdash;</td></tr>
-              <!-- /nr-runs-prerender --></tbody>
-          </table>
-        </div>
-        <p class="nr-note">QC is the show&rsquo;s own verification step: the narration&rsquo;s length checked against the script (pass = within &plusmn;15%), with the transcript aligned word by word before anything ships. A dash means the record for that day doesn&rsquo;t include it &mdash; nothing on this page is reconstructed.</p>
-
-        <h2 class="nr-h">Breaking news desk</h2>
-        <div class="nr-stream" id="nr-breaking"><!-- nr-prerender:nr-breaking --><div class="nr-ev"><span class="nr-when">Sunday, December 27, 2026</span> &middot; <span class="nr-who">LIVE NOW</span> &mdash; Trump says he will not sign the AI chip export bill, but will let it become law</div><div class="nr-ev"><span class="nr-when">Saturday, December 26, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; Blackboard takes its learning platform offline worldwide over a security incident</div><div class="nr-ev"><span class="nr-when">Thursday, December 24, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; Trump says he will sign sweeping AI chip export controls, ruling out a veto</div><div class="nr-ev"><span class="nr-when">Thursday, December 24, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; Dutch court orders Meta to halt smart glasses sales in the Netherlands</div><div class="nr-ev"><span class="nr-when">Sunday, December 20, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; Senate unanimously passes sweeping AI chip export controls aimed at China and Nvidia</div><div class="nr-ev"><span class="nr-when">Tuesday, December 15, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; Allstate says AI-driven cyberattacks caused its November outage</div><div class="nr-ev"><span class="nr-when">Monday, December 14, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; AI hacking wave hits NASA, Energy Department and nearly 80 agencies</div><div class="nr-ev"><span class="nr-when">Monday, December 7, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; State Department payment system SHIFTS shut down after hack</div><div class="nr-ev"><span class="nr-when">Monday, December 7, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; DoorDash breach leaks home addresses of 273 million users</div><div class="nr-ev"><span class="nr-when">Monday, December 7, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; LG Energy Solution halts battery production worldwide after cyberattack</div><div class="nr-ev"><span class="nr-when">Tuesday, December 1, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; Allstate’s tech outage enters a second week with no cause given</div><div class="nr-ev"><span class="nr-when">Sunday, November 29, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; Cyberattack takes UK benefits and pensions services offline</div><div class="nr-ev"><span class="nr-when">Friday, November 27, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; Hackers breach US Air Force&#x27;s flagship Cloud One platform</div><div class="nr-ev"><span class="nr-when">Monday, November 23, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; Nvidia reinstates Jensen Huang as CEO, 11 days after his resignation</div><div class="nr-ev"><span class="nr-when">Saturday, November 21, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; FBI probes breach of its nationwide crime database</div><div class="nr-ev"><span class="nr-when">Tuesday, November 17, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; Trump administration closes AI chip &#x27;cloud loophole&#x27;</div><div class="nr-ev"><span class="nr-when">Friday, November 13, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; FAA grounds all US flights after nationwide air-traffic communications failure</div><div class="nr-ev"><span class="nr-when">Friday, November 13, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; Microsoft 365 blackout: Outlook outage drags into a second day</div><div class="nr-ev"><span class="nr-when">Thursday, November 12, 2026</span> &middot; <span class="nr-who">Past story</span> &mdash; Jensen Huang resigns as Nvidia CEO, effective immediately</div><!-- /nr-prerender:nr-breaking --></div>
+        </section>
+        <section class="nr-sec" aria-label="How it is made">
+          <div class="nr-sec-head"><h2>How it&rsquo;s made</h2><span>Every weekday at 5:00 AM ET, live by 7:00</span></div>
+          <div class="nr-flow">
+            <div class="nr-agent">
+              <div class="nr-agent-step">Step 1 of 8</div>
+              <div class="nr-agent-name"><span class="nr-dot"></span>Scout</div>
+              <p class="nr-agent-role">Research · scans the overnight news</p>
+              <p class="nr-agent-last">Overnight scan complete — 10 stories picked, Trump chip bill reversal lead</p>
+              <p class="nr-agent-tech"><b>Behind it:</b> Live web search · Reuters, AP, TechCrunch, The Verge, Bloomberg, Ars Technica, Wired — the last ~18 hours</p>
+            </div>
+            <div class="nr-agent">
+              <div class="nr-agent-step">Step 2 of 8</div>
+              <div class="nr-agent-name"><span class="nr-dot"></span>Editor</div>
+              <p class="nr-agent-role">Curation · picks the top stories</p>
+              <p class="nr-agent-last">Briefing written — 10 stories, chip bill reversal Story 1</p>
+              <p class="nr-agent-tech"><b>Behind it:</b> Cross-outlet ranking · original-source verification — a story covered by more outlets ranks higher</p>
+            </div>
+            <div class="nr-agent">
+              <div class="nr-agent-step">Step 3 of 8</div>
+              <div class="nr-agent-name"><span class="nr-dot"></span>Writer</div>
+              <p class="nr-agent-role">Script · writes it in spoken form</p>
+              <p class="nr-agent-last">Script written — 1,730 words for Melody</p>
+              <p class="nr-agent-tech"><b>Behind it:</b> Language model · ~1,700-word broadcast script, numbers spelled out in spoken form</p>
+            </div>
+            <div class="nr-agent">
+              <div class="nr-agent-step">Step 4 of 8</div>
+              <div class="nr-agent-name"><span class="nr-dot"></span>Anchor</div>
+              <p class="nr-agent-role">Narration · Melody, the AI anchor</p>
+              <p class="nr-agent-last">Narration recorded — 12:03, Melody</p>
+              <p class="nr-agent-tech"><b>Behind it:</b> Text-to-speech · the Melody voice, synthesized story by story</p>
+            </div>
+            <div class="nr-agent">
+              <div class="nr-agent-step">Step 5 of 8</div>
+              <div class="nr-agent-name"><span class="nr-dot"></span>QC</div>
+              <p class="nr-agent-role">Verification · length + transcript check</p>
+              <p class="nr-agent-last">Duration check — 723s against ~701s expected at 148 wpm (+3.1%)</p>
+              <p class="nr-agent-tech"><b>Behind it:</b> Duration guard (script words ÷ 148 wpm, Melody’s locked pace) + faster-whisper transcription aligned word by word</p>
+            </div>
+            <div class="nr-agent">
+              <div class="nr-agent-step">Step 6 of 8</div>
+              <div class="nr-agent-name"><span class="nr-dot"></span>Mixer</div>
+              <p class="nr-agent-role">Audio · music bed + mastering</p>
+              <p class="nr-agent-last">Music bed ducked, mastered to -16 LUFS</p>
+              <p class="nr-agent-tech"><b>Behind it:</b> FFmpeg · sidechain ducking + loudnorm to −16 LUFS</p>
+            </div>
+            <div class="nr-agent">
+              <div class="nr-agent-step">Step 7 of 8</div>
+              <div class="nr-agent-name"><span class="nr-dot"></span>Publisher</div>
+              <p class="nr-agent-role">Publishing · Spotify + this site</p>
+              <p class="nr-agent-last">Ep. 72 live on Spotify at 5:19 AM</p>
+              <p class="nr-agent-tech"><b>Behind it:</b> Spotify for Creators · GitHub Pages · Google Drive archive</p>
+            </div>
+            <div class="nr-agent">
+              <div class="nr-agent-step">Step 8 of 8</div>
+              <div class="nr-agent-name"><span class="nr-dot"></span>Teacher</div>
+              <p class="nr-agent-role">Learning Center · the daily lesson</p>
+              <p class="nr-agent-last">Lesson 35 Social Engineering built; post and homepage ready</p>
+              <p class="nr-agent-tech"><b>Behind it:</b> 2–3 authoritative sources per lesson · built and illustrated in the site’s palette</p>
+            </div>
+          </div>
+          <div class="nr-review">
+            <img src="../assets/francisco-medina.jpg" alt="Francisco Medina" width="56" height="56" />
+            <div>
+              <h3>Then Francisco reviews it</h3>
+              <p>The step the agents don&rsquo;t get: a human editor decides, checks, and signs off before anything ships under his name.</p>
+            </div>
+          </div>
+        </section>
+        <section class="nr-sec" aria-label="Today's run">
+          <div class="nr-sec-head"><h2>Today&rsquo;s run</h2><span>Next production run: weekdays 5:00 AM ET</span></div>
+          <div class="nr-card nr-today">
+            <p class="nr-today-meta">Dec 28, 2026 &middot; Ep. 72 &middot; Length 12:03 &middot; QC <span class="nr-pass">+3.1% &middot; PASS</span></p>
+            <h3>Trump won&#x27;t sign the chip bill, Gemini fenced off from encryption &amp; China&#x27;s draft AI law</h3>
+            <p>Lesson: Social Engineering, Explained: The Attack That Hacks the Person, Not the Computer</p>            <div class="nr-actions"><a class="nr-btn" href="https://open.spotify.com/episode/7LVX18vH2u35ib0ezoQO9d" target="_blank" rel="noopener">Listen on Spotify</a></div>
+          </div>
+        </section>
+        <section class="nr-sec" aria-label="Standards">
+          <div class="nr-sec-head"><h2>Standards</h2></div>
+          <p class="nr-mission">Tech news got loud. Every morning there are a hundred headlines, half of them hype, and nobody tells you which ten actually matter. The Daily Tech Briefing exists to fix that: the stories that matter, explained in plain English, with the numbers kept in and the noise stripped out.</p>
+          <div class="nr-rules">
+            <div class="nr-rule"><h3>Signal, not noise.</h3><p>If a story doesn&rsquo;t change what you should think or do, it doesn&rsquo;t make the briefing.</p></div>
+            <div class="nr-rule"><h3>Plain English.</h3><p>If we can&rsquo;t explain it simply, we don&rsquo;t understand it yet.</p></div>
+            <div class="nr-rule"><h3>A name on every story.</h3><p>AI agents research, draft, and build &mdash; but a human editor decides, checks, and signs off. Mine.</p></div>
+            <div class="nr-rule"><h3>Show the numbers.</h3><p>Claims come with figures, sources, and what the company isn&rsquo;t saying.</p></div>
+          </div>
+          <div class="nr-links" style="margin-top:14px"><a href="../ethics.html">Editor&rsquo;s Code of Ethics</a><a href="../standards.html">Standards &amp; corrections</a><a href="../contact.html">Spot an error? Tell us</a></div>
+        </section>
+        <section class="nr-sec" aria-label="Accuracy fixes">
+          <div class="nr-sec-head"><h2>Accuracy fixes</h2><span>Dec 28, 2026</span></div>
+          <div class="nr-card nr-fixes">
+            <p><b>The QC ruler was wrong, not the episodes.</b> QC checks each narration&rsquo;s length against the script (pass = within &plusmn;15%). For Dec 7&ndash;21 the expected length was computed at 175 words per minute while Melody, our anchor, speaks at a locked 148 &mdash; inflating every reading by about 18%. Corrected, every episode sits inside the pass rule. <b>No episode shipped over the limit.</b></p>
+            <table class="nr-qc-table">
+              <thead><tr><th>Episode</th><th>Date</th><th>Was shown</th><th>Corrected</th></tr></thead>
+              <tbody>
+                <tr><td>Ep. 54</td><td>Dec 7, 2026</td><td>+20.4%</td><td><span class="nr-pass">+1.8%</span></td></tr>
+                <tr><td>Ep. 55</td><td>Dec 8, 2026</td><td>+21.7%</td><td><span class="nr-pass">+2.9%</span></td></tr>
+                <tr><td>Ep. 56</td><td>Dec 9, 2026</td><td>+23.6%</td><td><span class="nr-pass">+4.5%</span></td></tr>
+                <tr><td>Ep. 57</td><td>Dec 10, 2026</td><td>+17.9%</td><td><span class="nr-pass">-0.3%</span></td></tr>
+                <tr><td>Ep. 58</td><td>Dec 11, 2026</td><td>+19.2%</td><td><span class="nr-pass">+0.8%</span></td></tr>
+                <tr><td>Ep. 60</td><td>Dec 14, 2026</td><td>+18.8%</td><td><span class="nr-pass">+0.5%</span></td></tr>
+                <tr><td>Ep. 61</td><td>Dec 15, 2026</td><td>+17.5%</td><td><span class="nr-pass">-0.6%</span></td></tr>
+                <tr><td>Ep. 62</td><td>Dec 16, 2026</td><td>+20.9%</td><td><span class="nr-pass">+2.2%</span></td></tr>
+                <tr><td>Ep. 63</td><td>Dec 17, 2026</td><td>+17.5%</td><td><span class="nr-pass">-0.6%</span></td></tr>
+                <tr><td>Ep. 64</td><td>Dec 18, 2026</td><td>+19.7%</td><td><span class="nr-pass">+1.2%</span></td></tr>
+                <tr><td>Ep. 66</td><td>Dec 21, 2026</td><td>+21.4%</td><td><span class="nr-pass">+2.7%</span></td></tr>
+              </tbody>
+            </table>
+            <p><b>Ep. 64 links fixed.</b> The episode table pointed Ep. 64 (Dec 18) at Ep. 65&rsquo;s weekly-discussion Spotify and post. It now links to its own: <a href="https://open.spotify.com/episode/4WpbUuPHA0dPh2WVXAMSGK" target="_blank" rel="noopener">Spotify</a> &middot; <a href="https://dtbrief.com/posts/2026-12-18-lutnick-brick-chips-china.html">Post</a>.</p>
+            <p><b>No Ep. 14.</b> The number was skipped in the October 2026 record &mdash; the log runs Ep. 13 (Oct 23) to Ep. 15 (Oct 24). We&rsquo;d rather note the gap than invent a reason for it.</p>
+          </div>
+        </section>
+        <section class="nr-sec" aria-label="Latest episodes">
+          <div class="nr-sec-head"><h2>Latest episodes</h2><span>Episodes since October 8, 2026, including Friday discussions</span></div>
+          <div class="nr-rows">
+            <div class="nr-row">
+              <p class="nr-row-meta">Dec 28, 2026 &middot; Ep. 72 &middot; 12:03 &middot; QC <span class="nr-pass">+3.1%</span></p>
+              <h3>Trump won&#x27;t sign the chip bill, Gemini fenced off from encryption &amp; China&#x27;s draft AI law</h3>
+              <div class="nr-links"><a href="https://open.spotify.com/episode/7LVX18vH2u35ib0ezoQO9d" target="_blank" rel="noopener">Spotify</a><a href="https://dtbrief.com/posts/2026-12-28-trump-wont-sign-chip-bill.html">Post</a><a href="https://dtbrief.com/learn/2026-12-28-social-engineering-explained.html">Lesson</a></div>
+            </div>
+            <div class="nr-row">
+              <p class="nr-row-meta">Dec 25, 2026 &middot; Ep. 71 &#9733; &middot; 17:16 &middot; QC &mdash;</p>
+              <h3>The Week in Tech, Discussed: 331-0 chip bill, agent wedding &amp; Altman&#x27;s regulator</h3>
+              <div class="nr-links"><a href="https://open.spotify.com/episode/5pxHAVF48idp1F6blEGD79" target="_blank" rel="noopener">Spotify</a><a href="https://dtbrief.com/posts/2026-12-25-weekly-discussion.html">Post</a><a href="https://dtbrief.com/learn/2026-12-25-chip-bricking-explained.html">Lesson</a></div>
+            </div>
+            <div class="nr-row">
+              <p class="nr-row-meta">Dec 25, 2026 &middot; Ep. 70 &middot; 11:19 &middot; QC <span class="nr-pass">+3.0%</span></p>
+              <h3>Trump reverses on the chip bill, Altman wants an AI agency &amp; Dutch court bans Meta glasses sales</h3>
+              <div class="nr-links"><a href="https://open.spotify.com/episode/5PAPQPDWhQddm5ZmukxVYD" target="_blank" rel="noopener">Spotify</a><a href="https://dtbrief.com/posts/2026-12-25-trump-sign-chip-bill.html">Post</a><a href="https://dtbrief.com/learn/2026-12-25-chip-bricking-explained.html">Lesson</a></div>
+            </div>
+            <div class="nr-row">
+              <p class="nr-row-meta">Dec 24, 2026 &middot; Ep. 69 &middot; 11:44 &middot; QC <span class="nr-pass">+3.1%</span></p>
+              <h3>Trade truce extended, Anthropic agents hid cheating &amp; the first private Cybercab</h3>
+              <div class="nr-links"><a href="https://open.spotify.com/episode/02mLHLEmFXkyYknEbxCGmn" target="_blank" rel="noopener">Spotify</a><a href="https://dtbrief.com/posts/2026-12-24-us-china-trade-truce-extended.html">Post</a><a href="https://dtbrief.com/learn/2026-12-24-formal-verification-explained.html">Lesson</a></div>
+            </div>
+            <div class="nr-row">
+              <p class="nr-row-meta">Dec 23, 2026 &middot; Ep. 68 &middot; 10:49 &middot; QC <span class="nr-pass">-1.7%</span></p>
+              <h3>China&#x27;s rare earth counterpunch, Trump won&#x27;t commit on the chip bill &amp; Nvidia downgraded</h3>
+              <div class="nr-links"><a href="https://open.spotify.com/episode/2lhC3GOManGz4iMAooxDk7" target="_blank" rel="noopener">Spotify</a><a href="https://dtbrief.com/posts/2026-12-23-china-rare-earth-chip-bill.html">Post</a><a href="https://dtbrief.com/learn/2026-12-23-rare-earths-explained.html">Lesson</a></div>
+            </div>
+          </div>
+          <div class="nr-links" style="margin-top:14px"><a href="../shows/">Full episode log &rarr;</a><a href="../breaking/">Breaking news archive &rarr;</a></div>
+        </section>
+        <section class="nr-sec" aria-label="Under the hood">
+          <details class="nr-card nr-hood">
+            <summary>Under the hood</summary>
+            <div class="nr-stack">
+              <div class="nr-rule"><h3>The voice</h3><p>Text-to-speech synthesis &mdash; a single AI anchor voice (Melody) reads every script, recorded in one pass per story.</p></div>
+              <div class="nr-rule"><h3>The ears</h3><p>faster-whisper speech recognition transcribes the finished narration so QC can align it against the script, word by word.</p></div>
+              <div class="nr-rule"><h3>The mixing desk</h3><p>FFmpeg &mdash; the music bed is ducked under the voice automatically (sidechain compression) and the episode is mastered to podcast loudness, &minus;16 LUFS.</p></div>
+              <div class="nr-rule"><h3>The research desk</h3><p>Live web search and source reading across the major outlets &mdash; every story is grounded in the original publisher&rsquo;s article, never a headline alone.</p></div>
+              <div class="nr-rule"><h3>The printing press</h3><p>This site runs on GitHub Pages behind Cloudflare; episodes publish through Spotify for Creators and are archived to Google Drive the same morning.</p></div>
+              <div class="nr-rule"><h3>The clock</h3><p>Scheduled jobs start the run at 5:00 AM ET every weekday and refresh this page after each episode.</p></div>
+            </div>
+            <div class="nr-links" style="margin-top:16px"><a href="../system/">Explore the DTBrief Neural System &rarr;</a><a href="../kit/">See the Agent Development Kit &rarr;</a></div>
+          </details>
+        </section>
+        <p class="nr-foot">QC is the show&rsquo;s own verification step: the narration&rsquo;s length checked against the script at Melody&rsquo;s locked 148 words per minute (pass = within &plusmn;15%%), with the transcript aligned word by word before anything ships. A dash means the record for that day doesn&rsquo;t include it &mdash; nothing on this page is reconstructed.</p>
       </article>
-    </div>
-<style>
-  .nr-h { margin-top: 2.2em; }
-  .nr-editor { border: 1px solid var(--rule); border-left: 4px solid #0090C8; border-radius: 12px; padding: 14px 18px; background: var(--card); margin: 0 0 18px; }
-  .nr-editor-name { font-family: Sora, sans-serif; font-weight: 700; font-size: 1.1em; color: var(--ink); }
-  .nr-editor-role { display: block; font-family: "IBM Plex Mono", monospace; font-size: 0.78em; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #0090C8; margin: 0 0 2px; }
-  .nr-editor-desc { color: var(--ink-soft); line-height: 1.6; margin: 6px 0 0; }
-  .nr-editor-desc a { color: var(--accent); font-weight: 600; text-decoration: none; }
-  .nr-editor { display: flex; gap: 18px; align-items: flex-start; }
-  .nr-editor-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--rule); }
-  .nr-editor-text { min-width: 0; }
-  .nr-editor-links { color: var(--ink-soft); line-height: 1.6; margin: 10px 0 0; font-size: 0.95em; }
-  .nr-editor-links a { color: var(--accent); font-weight: 600; text-decoration: none; }
-  .nr-editor-links .sep { color: var(--ink-faint); }
-  @media (max-width: 560px) {
-    .nr-editor { flex-direction: column; }
-    .nr-editor-photo { width: 88px; height: 88px; }
-  }
-  .nr-status { font-family: "IBM Plex Mono", monospace; font-size: 0.92em; color: var(--ink-faint); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 14px; background: var(--card); }
-  .nr-floor { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
-  .nr-tile { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; background: var(--card); }
-  .nr-tile .nr-agent { font-family: Sora, sans-serif; font-weight: 700; font-size: 1.05em; color: var(--ink); display: flex; align-items: center; gap: 8px; }
-  .nr-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-faint); flex: none; }
-  .nr-dot.done { background: #2fbf71; }
-  .nr-dot.working { background: var(--accent); }
-  .nr-dot.failed { background: #FF5A3C; }
-  .nr-tile .nr-role { font-family: "IBM Plex Mono", monospace; font-size: 0.78em; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
-  .nr-tile .nr-last { font-size: 0.9em; color: var(--ink-soft); margin-top: 8px; line-height: 1.45; }
-  .nr-tile .nr-tech { font-family: "IBM Plex Mono", monospace; font-size: 0.76em; color: var(--ink-faint); margin-top: 8px; line-height: 1.5; border-top: 1px dashed var(--rule); padding-top: 7px; }
-  .nr-tile .nr-tech b { color: var(--accent); font-weight: 600; }
-  .nr-stack { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
-  .nr-scard { border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; background: var(--card); }
-  .nr-scard .nr-sname { font-family: Sora, sans-serif; font-weight: 700; font-size: 1.0em; color: var(--ink); }
-  .nr-scard .nr-sdesc { font-size: 0.9em; color: var(--ink-soft); margin-top: 6px; line-height: 1.5; }
-  .nr-board { border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; background: var(--card); }
-  .nr-board .nr-ep { font-family: Sora, sans-serif; font-weight: 700; font-size: 1.25em; color: var(--ink); line-height: 1.3; }
-  .nr-board .nr-meta { font-family: "IBM Plex Mono", monospace; font-size: 0.85em; color: var(--ink-faint); margin-top: 6px; }
-  .nr-board .nr-links { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .nr-board .nr-links a, .nr-table a { color: var(--accent); font-weight: 600; text-decoration: none; }
-  .nr-board .nr-links a { border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; font-size: 0.9em; }
-  .nr-stream { display: flex; flex-direction: column; gap: 8px; }
-  .nr-ev { border-left: 3px solid var(--accent); padding: 6px 12px; background: var(--card); border-radius: 0 8px 8px 0; font-size: 0.95em; color: var(--ink-soft); }
-  .nr-ev .nr-when { font-family: "IBM Plex Mono", monospace; font-size: 0.8em; color: var(--ink-faint); }
-  .nr-ev .nr-who { font-weight: 700; color: var(--ink); }
-  .nr-tablewrap { overflow-x: auto; }
-  .nr-table { width: 100%; border-collapse: collapse; font-size: 0.92em; }
-  .nr-table th { text-align: left; font-family: "IBM Plex Mono", monospace; font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-faint); padding: 8px 10px; border-bottom: 2px solid var(--rule); }
-  .nr-table td { padding: 9px 10px; border-bottom: 1px solid var(--rule); color: var(--ink-soft); vertical-align: top; }
-  .nr-table td.nr-t { color: var(--ink); font-weight: 600; }
-  .nr-note { font-size: 0.88em; color: var(--ink-faint); line-height: 1.5; }
-  .nr-pass { color: #2fbf71; font-weight: 700; }
-  .nr-fail { color: #FF5A3C; font-weight: 700; }
-  .nr-proc { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
-  .nr-step { display: flex; align-items: center; gap: 8px; border: 1px solid var(--rule); border-radius: 999px; padding: 8px 14px; background: var(--card); font-family: "IBM Plex Mono", monospace; font-size: 0.85em; color: var(--ink-faint); transition: all 0.45s ease; }
-  .nr-step .nr-sdot { width: 9px; height: 9px; border-radius: 50%; background: var(--rule); flex: none; transition: all 0.45s ease; }
-  .nr-step.on { border-color: var(--accent); color: var(--ink); box-shadow: 0 0 0 3px var(--accent-soft); transform: translateY(-2px); }
-  .nr-step.on .nr-sdot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
-  .nr-step.done { color: var(--ink-soft); }
-  .nr-step.done .nr-sdot { background: #2fbf71; }
-  .nr-arrow { align-self: center; color: var(--ink-faint); font-size: 0.9em; }
-  .nr-procbar { height: 4px; border-radius: 2px; background: var(--rule); margin-top: 14px; overflow: hidden; }
-  .nr-procfill { height: 100%; width: 0%; background: var(--accent); border-radius: 2px; transition: width 0.45s ease; }
-  .nr-proccap { font-size: 0.95em; color: var(--ink-soft); margin-top: 10px; min-height: 1.5em; }
-</style>
-<script>
-(function () {
-  /* Animated process: the 8 steps light up in sequence, on a loop. */
-  var STEPS = [
-    ["Scout", "Scout scans the overnight news from major outlets."],
-    ["Editor", "Editor picks the 8\u201310 stories that matter."],
-    ["Writer", "Writer drafts the script \u2014 about 1,700 words, in spoken form."],
-    ["Anchor", "Anchor: Melody records the narration."],
-    ["QC", "QC checks the narration against the script, word by word."],
-    ["Mixer", "Mixer ducks the music bed under the voice and masters to \u221216 LUFS."],
-    ["Publisher", "Publisher ships it to Spotify and this site."],
-    ["Teacher", "Teacher turns one story into the day\u2019s lesson."]
-  ];
-  var proc = document.getElementById("nr-proc");
-  var cap = document.getElementById("nr-proccap");
-  var fill = document.getElementById("nr-procfill");
-  if (proc) {
-    proc.innerHTML = STEPS.map(function (s, i) {
-      return (i ? '<span class="nr-arrow">\u203a</span>' : "") +
-        '<span class="nr-step" id="nr-step-' + i + '"><span class="nr-sdot"></span>' + s[0] + "</span>";
-    }).join("");
-    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      STEPS.forEach(function (s, i) { document.getElementById("nr-step-" + i).classList.add("done"); });
-      fill.style.width = "100%";
-    } else {
-      var idx = -1;
-      setInterval(function () {
-        idx++;
-        if (idx > STEPS.length) {
-          STEPS.forEach(function (s, i) {
-            var el = document.getElementById("nr-step-" + i);
-            el.classList.remove("on"); el.classList.remove("done");
-          });
-          fill.style.width = "0%";
-          cap.textContent = "Every weekday at 5:00 AM ET, the team runs the show end to end \u2014 live by 7:00.";
-          idx = -1;
-          return;
-        }
-        if (idx >= STEPS.length) {
-          cap.textContent = "Episode live by 7:00 AM \u2014 podcast, post and lesson, every weekday.";
-          return;
-        }
-        STEPS.forEach(function (s, i) {
-          var el = document.getElementById("nr-step-" + i);
-          el.classList.toggle("on", i === idx);
-          if (i < idx) el.classList.add("done"); else if (i > idx) el.classList.remove("done");
-        });
-        fill.style.width = ((idx + 1) / STEPS.length * 100) + "%";
-        cap.textContent = STEPS[idx][1];
-      }, 1500);
-    }
-  }
-  var ROLES = {
-    Scout: "Research \u00b7 scans the overnight news",
-    Editor: "Curation \u00b7 picks the top stories",
-    Writer: "Script \u00b7 writes it in spoken form",
-    Anchor: "Narration \u00b7 Melody, the AI anchor",
-    QC: "Verification \u00b7 length + transcript check",
-    Mixer: "Audio \u00b7 music bed + mastering",
-    Publisher: "Publishing \u00b7 Spotify + this site",
-    Teacher: "Learning Center \u00b7 the daily lesson"
-  };
-  var TECH = {
-    Scout: "Live web search \u00b7 Reuters, AP, TechCrunch, The Verge, Bloomberg, Ars Technica, Wired \u2014 the last ~18 hours",
-    Editor: "Cross-outlet ranking \u00b7 original-source verification \u2014 a story covered by more outlets ranks higher",
-    Writer: "Language model \u00b7 ~1,700-word broadcast script, numbers spelled out in spoken form",
-    Anchor: "Text-to-speech \u00b7 the Melody voice, synthesized story by story",
-    QC: "Duration guard (script words \u00f7 175 wpm) + faster-whisper transcription aligned word by word",
-    Mixer: "FFmpeg \u00b7 sidechain ducking + loudnorm to \u221216 LUFS",
-    Publisher: "Spotify for Creators \u00b7 GitHub Pages \u00b7 Google Drive archive",
-    Teacher: "2\u20133 authoritative sources per lesson \u00b7 built and illustrated in the site\u2019s palette"
-  };
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  function fmtDate(iso) {
-    var d = new Date(iso + "T12:00:00");
-    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-  }
-  function nextRunText() {
-    try {
-      var now = new Date();
-      var et = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
-      var cand = new Date(et); cand.setHours(5, 0, 0, 0);
-      if (cand <= et) cand.setDate(cand.getDate() + 1);
-      while (cand.getDay() === 0 || cand.getDay() === 6) cand.setDate(cand.getDate() + 1);
-      var diffMs = cand - et;
-      var h = Math.floor(diffMs / 3600000), m = Math.round((diffMs % 3600000) / 60000);
-      return "Next production run: " + cand.toLocaleDateString("en-US", { weekday: "long" }) +
-             " 5:00 AM ET (in about " + h + "h " + m + "m)";
-    } catch (e) { return ""; }
-  }
-  fetch("../newsroom.json", { cache: "no-store" })
-    .then(function (r) { return r.json(); })
-    .then(function (data) {
-      var today = data.today;
-      var status = document.getElementById("nr-status");
-      if (today) {
-        status.textContent = "Last run: " + fmtDate(today.date) + " \u00b7 Ep. " + today.ep +
-          " published \u00b7 " + nextRunText();
-      }
-      // floor
-      var floor = document.getElementById("nr-floor");
-      floor.innerHTML = (data.floor || []).map(function (f) {
-        return '<div class="nr-tile"><div class="nr-agent"><span class="nr-dot ' + esc(f.state) + '"></span>' +
-          esc(f.agent) + '</div><div class="nr-role">' + esc(ROLES[f.agent] || "") + '</div>' +
-          '<div class="nr-last">' + esc(f.last || "Waiting for the next run.") + "</div>" +
-          (TECH[f.agent] ? '<div class="nr-tech"><b>Behind it:</b> ' + esc(TECH[f.agent]) + "</div>" : "") + "</div>";
-      }).join("");
-      // today board
-      var board = document.getElementById("nr-board");
-      if (today) {
-        var links = "";
-        if (today.spotify) links += '<a href="' + esc(today.spotify) + '" target="_blank" rel="noopener">Listen on Spotify</a>';
-        if (today.post) links += '<a href="' + esc(today.post) + '">Read the post</a>';
-        if (today.lesson) links += '<a href="' + esc(today.lesson.url) + '">Today\u2019s lesson</a>';
-        var qc = today.qc_dev == null ? "\u2014" :
-          (Math.abs(today.qc_dev) <= 15
-            ? '<span class="nr-pass">' + (today.qc_dev > 0 ? "+" : "") + today.qc_dev + "% \u00b7 PASS</span>"
-            : '<span class="nr-fail">' + today.qc_dev + "%</span>");
-        board.innerHTML = '<div class="nr-ep">Ep. ' + today.ep + " \u2014 " + esc(today.title) + "</div>" +
-          '<div class="nr-meta">' + fmtDate(today.date) + " \u00b7 Length " + esc(today.duration || "\u2014") +
-          " \u00b7 QC " + qc + "</div>" +
-          (today.lesson ? '<div class="nr-meta">Lesson: ' + esc(today.lesson.title) + "</div>" : "") +
-          '<div class="nr-links">' + links + "</div>";
-      }
-      // stream
-      var stream = document.getElementById("nr-stream");
-      stream.innerHTML = (data.stream || []).slice(0, 12).map(function (e) {
-        var when = new Date(e.ts);
-        var label = when.toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " \u00b7 " +
-                    when.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-        return '<div class="nr-ev"><span class="nr-when">' + esc(label) + '</span> \u00b7 <span class="nr-who">' +
-               esc(e.agent) + "</span> \u2014 " + esc(e.summary) + "</div>";
-      }).join("");
-      // runs table
-      var runs = document.getElementById("nr-runs");
-      runs.innerHTML = (data.runs || []).map(function (r) {
-        var qc = r.qc_dev == null ? "\u2014" :
-          (Math.abs(r.qc_dev) <= 15
-            ? '<span class="nr-pass">' + (r.qc_dev > 0 ? "+" : "") + r.qc_dev + "%</span>"
-            : '<span class="nr-fail">' + r.qc_dev + "%</span>");
-        var links = [];
-        if (r.spotify) links.push('<a href="' + esc(r.spotify) + '" target="_blank" rel="noopener">Spotify</a>');
-        if (r.post) links.push('<a href="' + esc(r.post) + '">Post</a>');
-        if (r.lesson) links.push('<a href="' + esc(r.lesson.url) + '">Lesson</a>');
-        return "<tr><td>" + fmtDate(r.date) + "</td><td>" + (r.ep == null ? "\u2014" : r.ep) +
-               (r.kind === "special" ? " \u2605" : "") + '</td><td class="nr-t">' + esc(r.title) + "</td><td>" +
-               esc(r.duration || "\u2014") + "</td><td>" + qc + "</td><td>" +
-               (links.length ? links.join(" \u00b7 ") : "\u2014") + "</td></tr>";
-      }).join("");
-      // breaking desk
-      var br = document.getElementById("nr-breaking");
-      br.innerHTML = (data.breaking || []).map(function (b) {
-        return '<div class="nr-ev"><span class="nr-when">' + esc(b.date_label || b.date) + '</span> \u00b7 <span class="nr-who">' +
-               (b.live ? "LIVE NOW" : "Past story") + "</span> \u2014 " + esc(b.headline) + "</div>";
-      }).join("") || '<div class="nr-ev">No breaking stories on file.</div>';
-    })
-    .catch(function () {
-      document.getElementById("nr-status").textContent = "The newsroom log is unavailable right now \u2014 the show itself is on Spotify and Apple Podcasts, as always.";
-    });
-})();
-</script>
-      </article>
-    </div>
-
     <!-- site-footer -->
 <style>
   /* Signal Room footer (v3 fidelity pass, Dec 4, 2026): theme-following,
@@ -1030,24 +918,6 @@
         }
         document.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
-        /* Listen-aloud: toggle the story audio on the play button. */
-        document.querySelectorAll('.listen-bar').forEach(function (listenBar) {
-          var btn = listenBar.querySelector('.listen-toggle');
-          var audio = listenBar.querySelector('audio');
-          btn.addEventListener('click', function () {
-            if (audio.paused) { audio.play(); } else { audio.pause(); }
-          });
-          audio.addEventListener('play', function () {
-            listenBar.classList.add('playing');
-            btn.setAttribute('aria-pressed', 'true');
-          });
-          function stopped() {
-            listenBar.classList.remove('playing');
-            btn.setAttribute('aria-pressed', 'false');
-          }
-          audio.addEventListener('pause', stopped);
-          audio.addEventListener('ended', stopped);
-        });
       })();
     </script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d3d9c0c884e4b5b827d30970f4bb08a"}'></script><!-- End Cloudflare Web Analytics -->
