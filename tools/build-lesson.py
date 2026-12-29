@@ -72,19 +72,28 @@ INDEX_CSS = """
       .wrap article { max-width: 960px; }
       .lc-how { color: var(--sr-air-dim, #A9B4CC); font-size: 16.5px; line-height: 1.6; margin: 10px 0 26px; max-width: 760px; }
       .lc-label { font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sr-signal, #00C2FF); }
-      .lc-today { border: 1px solid var(--sr-signal, #00C2FF); border-top: 4px solid var(--sr-signal, #00C2FF); border-radius: 14px; background: var(--sr-panel, #101830); padding: 22px 24px; margin: 0 0 34px; }
+      .lc-today { border: 1px solid var(--sr-signal, #00C2FF); border-top: 4px solid var(--sr-signal, #00C2FF); border-radius: 14px; background: var(--sr-panel, #101830); padding: 0; margin: 0 0 34px; display: grid; grid-template-columns: minmax(240px, 40%) 1fr; overflow: hidden; align-items: stretch; }
+      .lc-today-img { display: block; height: 100%; }
+      .lc-today-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .lc-today-body { padding: 22px 24px; align-self: center; }
       .lc-today h2 { font-family: "Sora", sans-serif; font-size: 26px; text-transform: none; letter-spacing: normal; line-height: 1.25; margin: 8px 0; }
       .lc-today h2 a { color: var(--sr-air, #EDF1F8); text-decoration: none; }
       .lc-today h2 a:hover { color: var(--sr-signal, #00C2FF); }
       .lc-today p { color: var(--sr-air-dim, #A9B4CC); font-size: 16px; line-height: 1.6; margin: 0 0 12px; }
-      .lc-today .figure { margin: 16px 0 4px; }
+      @media (max-width: 640px) { .lc-today { grid-template-columns: 34% 1fr; } .lc-today-body { padding: 14px; } .lc-today h2 { font-size: 19px; } .lc-today p { font-size: 14px; line-height: 1.5; } .lc-today .lc-label { font-size: 10.5px; } .lc-today .lc-btn { font-size: 13.5px; padding: 8px 14px; } }
       .lc-btn { display: inline-block; background: var(--sr-signal, #00C2FF); color: var(--sr-on-signal, #0A0F1E); font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 999px; text-decoration: none; }
       .lc-sec { font-family: "Sora", sans-serif; font-size: 24px; text-transform: none; letter-spacing: normal; margin: 36px 0 6px; color: var(--sr-air, #EDF1F8); }
       .lc-sub { color: var(--sr-air-dim, #A9B4CC); font-size: 15.5px; line-height: 1.55; margin: 0 0 18px; }
-      .lc-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-      .lc-step { border: 1px solid var(--sr-line, rgba(0,194,255,.22)); border-radius: 14px; background: var(--sr-panel, #101830); padding: 16px; text-decoration: none; display: block; }
+      .lc-start { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      @media (max-width: 900px) { .lc-start { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 620px) { .lc-start { grid-template-columns: 1fr; } }
+      .lc-thumb { position: relative; flex: 0 0 96px; width: 96px; height: 72px; border-radius: 10px; overflow: hidden; display: block; }
+      .lc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      @media (max-width: 400px) { .lc-thumb { flex-basis: 72px; width: 72px; height: 54px; } }
+      .lc-step { border: 1px solid var(--sr-line, rgba(0,194,255,.22)); border-radius: 14px; background: var(--sr-panel, #101830); padding: 14px; text-decoration: none; display: flex; gap: 12px; align-items: flex-start; }
+      .lc-step-body { flex: 1; min-width: 0; }
       .lc-step:hover { border-color: var(--sr-signal, #00C2FF); }
-      .lc-step .n { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: var(--sr-volt, #FFC800); color: var(--sr-on-volt, #0A0F1E); font-family: "IBM Plex Mono", monospace; font-weight: 700; align-items: center; justify-content: center; margin-bottom: 10px; }
+      .lc-step .n, .lc-lessons .rank { position: absolute; top: 4px; left: 4px; display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--sr-volt, #FFC800); color: var(--sr-on-volt, #0A0F1E); font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 700; align-items: center; justify-content: center; }
       .lc-step strong { display: block; font-family: "Sora", sans-serif; font-size: 16.5px; line-height: 1.3; color: var(--sr-air, #EDF1F8); margin-bottom: 6px; }
       .lc-step span { display: block; font-size: 14px; line-height: 1.5; color: var(--sr-air-dim, #A9B4CC); }
       .lc-filterbar { position: sticky; top: 0; z-index: 20; background: var(--sr-ink, #0A0F1E); padding: 14px 0 10px; margin-top: 30px; }
@@ -100,8 +109,8 @@ INDEX_CSS = """
       .lc-topic h3 { font-family: "Sora", sans-serif; font-size: 19px; margin: 0 0 4px; color: var(--sr-air, #EDF1F8); }
       .lc-topic .lc-tcount { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sr-air-faint, #6E7B99); text-transform: uppercase; letter-spacing: .08em; }
       .lc-lessons { list-style: none; margin: 14px 0 0; padding: 0; }
-      .lc-lessons li { padding: 11px 0; border-top: 1px solid var(--sr-line-soft, rgba(237,241,248,.09)); }
-      .lc-lessons .rank { font-family: "IBM Plex Mono", monospace; color: var(--sr-signal, #00C2FF); font-weight: 700; margin-right: 8px; }
+      .lc-lessons li { padding: 11px 0; border-top: 1px solid var(--sr-line-soft, rgba(237,241,248,.09)); display: flex; gap: 12px; align-items: flex-start; }
+      .lc-lesson-body { flex: 1; min-width: 0; }
       .lc-lessons a.lc-title { color: var(--sr-air, #EDF1F8); font-weight: 600; font-size: 15.5px; line-height: 1.4; text-decoration: none; }
       .lc-lessons a.lc-title:hover { color: var(--sr-signal, #00C2FF); }
       .lc-date { display: block; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sr-air-faint, #6E7B99); margin-top: 3px; }
@@ -528,8 +537,8 @@ def build_index(registry):
     h = re.sub(r"[ ]*<!-- seo-go-deeper -->.*?<!-- /seo-go-deeper -->\n?", "", h, flags=re.S)
     h = re.sub(r"[ ]*<!-- today-lesson -->.*?<!-- /today-lesson -->\n?", "", h, flags=re.S)
     # Fresh asset token, never fetched pre-deploy (cache trap rule).
-    h = h.replace("/assets/v3.css?v=20261222-2", "/assets/v3.css?v=20261228-4")
-    h = h.replace("/assets/v3.js?v=20261222-2", "/assets/v3.js?v=20261228-4")
+    h = h.replace("/assets/v3.css?v=20261222-2", "/assets/v3.css?v=20261228-5")
+    h = h.replace("/assets/v3.js?v=20261222-2", "/assets/v3.js?v=20261228-5")
     latest = registry[0]
     h = sub_once(h, r'    </style>', EXTRA_CSS + INDEX_CSS + '    </style>', "idx extra css")
     h = sub_once(h, r'<meta name="description" content="[^"]*" />',
@@ -587,6 +596,15 @@ def build_index(registry):
         href = "../glossary/#" + slug if slug in gloss_ids else "../glossary/"
         return '<a href="%s">%s</a>' % (href, t["term"])
 
+    def thumb_html(e, badge=""):
+        hero = e.get("hero") or {}
+        if not hero.get("src"):
+            return '<span class="lc-thumb">%s</span>' % badge
+        alt = html_mod.escape(hero.get("index_alt", hero.get("alt", "")), quote=True)
+        return ('<span class="lc-thumb"><img src="%s" alt="%s" width="96" '
+                'height="72" loading="lazy" decoding="async" />%s</span>'
+                % (hero["src"], alt, badge))
+
     def lesson_li(e, rank, extra):
         title = DISPLAY_TITLE.get(e["slug"], e["title"])
         search = html_mod.escape((title + " " + e["deck_short"] + " " +
@@ -601,11 +619,12 @@ def build_index(registry):
             part = ' &middot; <a href="2026-12-24-formal-verification-explained.html">Part 2: Checking code</a>'
         if e["slug"] == "2026-12-24-formal-verification-explained":
             part = ' &middot; <a href="2026-11-24-formal-verification-explained.html">Part 1: Checking proofs</a>'
-        return ('<li class="lc-lesson%s" data-search="%s">'
-                '<span class="rank">%d</span>'
+        return ('<li class="lc-lesson%s" data-search="%s">%s'
+                '<div class="lc-lesson-body">'
                 '<a class="lc-title" href="%s.html">%s</a>%s'
-                '<span class="lc-date">%s &middot; %s%s</span>%s</li>'
-                % (" lc-extra lc-hidden" if extra else "", search, rank,
+                '<span class="lc-date">%s &middot; %s%s</span>%s</div></li>'
+                % (" lc-extra lc-hidden" if extra else "", search,
+                   thumb_html(e, '<span class="rank">%d</span>' % rank),
                    e["slug"], title, new, e["date_long"], e["read_time"],
                    part, terms))
 
@@ -617,22 +636,20 @@ def build_index(registry):
          'how it works, and why it matters. New here? Start with the five '
          'foundations below.</p>']
     # Today's lesson
-    a += ['        <section class="lc-today" aria-label="Today&rsquo;s lesson">',
+    a += ['        <section class="lc-today" aria-label="Today&rsquo;s lesson">']
+    hero = latest.get("hero")
+    if hero:
+        alt = html_mod.escape(hero.get("index_alt", hero.get("alt", "")), quote=True)
+        a.append('          <a class="lc-today-img" href="%s.html">'
+                 '<img src="%s" alt="%s" width="800" height="600" '
+                 'fetchpriority="high" /></a>' % (latest["slug"], hero["src"], alt))
+    a += ['          <div class="lc-today-body">',
           '          <span class="lc-label">Today&rsquo;s lesson &middot; %s &middot; %s</span>'
           % (latest["date_long"], latest["read_time"]),
           '          <h2><a href="%s.html">%s</a></h2>' % (latest["slug"], latest["title"]),
-          '          <p>%s</p>' % latest["deck_short"]]
-    hero = latest.get("hero")
-    if hero:
-        hero = dict(hero)
-        hero["alt"] = hero.get("index_alt", hero["alt"])
-        hero["caption"] = hero.get("index_caption", hero["caption"])
-        fig = figure_html(hero)
-        fig = fig.replace('<figure class="figure">',
-                          '<figure class="figure">\n          <a href="%s.html">' % latest["slug"], 1)
-        fig = fig.replace('</figcaption>', '</figcaption>\n          </a>', 1)
-        a.append(fig)
-    a += ['          <a class="lc-btn" href="%s.html">Read today&rsquo;s lesson &rarr;</a>' % latest["slug"],
+          '          <p>%s</p>' % latest["deck_short"],
+          '          <a class="lc-btn" href="%s.html">Read today&rsquo;s lesson &rarr;</a>' % latest["slug"],
+          '          </div>',
           '        </section>']
     # Start here
     a += ['        <h2 class="lc-sec">Start here</h2>',
@@ -641,9 +658,12 @@ def build_index(registry):
           '        <div class="lc-start">']
     for i, (slug, name, why) in enumerate(START_HERE, 1):
         if slug in by_slug:
-            a.append('          <a class="lc-step" href="%s.html">'
-                     '<span class="n">%d</span><strong>%s</strong>'
-                     '<span>%s</span></a>' % (slug, i, name, why))
+            a.append('          <a class="lc-step" href="%s.html">%s'
+                     '<span class="lc-step-body"><strong>%s</strong>'
+                     '<span>%s</span></span></a>'
+                     % (slug, thumb_html(by_slug[slug],
+                                         '<span class="n">%d</span>' % i),
+                        name, why))
     a.append('        </div>')
     # Filter bar
     a += ['        <div class="lc-filterbar">',
