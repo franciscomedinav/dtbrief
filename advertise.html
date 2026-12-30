@@ -9,11 +9,11 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Daily Tech Briefing" href="https://dtbrief.com/feed.xml" />
     <meta name="theme-color" content="#0A0F1E" />
-    <meta name="description" content="Sponsor the Daily Tech Briefing: a weekday tech briefing site, morning podcast and newsletter read by people who start their day with tech news." />
+    <meta name="description" content="Sponsor the Daily Tech Briefing: reach professionals, students and small-business owners who want tech news in plain English. Honest founding-stage numbers, labeled placements, no say in coverage." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Daily Tech Briefing" />
     <meta property="og:title" content="Advertise — Daily Tech Briefing" />
-    <meta property="og:description" content="Sponsor the Daily Tech Briefing: a weekday tech briefing site, morning podcast and newsletter read by people who start their day with tech news." />
+    <meta property="og:description" content="Sponsor the Daily Tech Briefing: reach professionals, students and small-business owners who want tech news in plain English. Honest founding-stage numbers, labeled placements, no say in coverage." />
     <meta property="og:url" content="https://dtbrief.com/advertise.html" />
     <link rel="canonical" href="https://dtbrief.com/advertise.html" />
     <meta property="og:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
@@ -29,368 +29,110 @@
       rel="stylesheet"
     />
     <style>
-      :root, :root[data-theme="dark"] {
-        --paper: #0A0F1E;
-        --ink: #EDF1F8;
-        --ink-soft: #C7D3E8;
-        --ink-faint: #93A0B8;
-        --rule: #263350;
-        --accent: #00C2FF;
-        --accent-soft: rgba(0, 194, 255, 0.12);
-        --card: #101A30;
-        --chip-bg: #EDF1F8;
-        --chip-ink: #0A0F1E;
-      }
-      :root[data-theme="light"] {
-        --paper: #F5F5F7;
-        --ink: #1D1D1F;
-        --ink-soft: #424245;
-        --ink-faint: #6E6E73;
-        --rule: #D2D2D7;
-        --accent: #0066CC;
-        --accent-soft: rgba(0, 113, 227, 0.08);
-        --card: #ffffff;
-        --chip-bg: #1D1D1F;
-        --chip-ink: #F5F5F7;
-      }
-      
+/* Standards preview Dec 30, 2026 — scoped .std-* */
+.std{--bg:#0a0e14;--bg-raise:#101623;--panel:#121a2a;--ink:#eef2f8;--ink-2:#b7c2d4;--ink-3:#7e8ca3;--line:#22304a;--line-soft:#1a2539;--accent:#4da3ff;--accent-ink:#0a0e14;--red:#ff5147;--amber:#ffb340;--green:#3ddc84;--chip:#182238;--shadow:0 18px 50px rgba(0,0,0,.45);
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.65;color:var(--ink);max-width:1080px;margin:0 auto;padding:0 24px}
+:root[data-theme="light"] .std{--bg:#f5f5f7;--bg-raise:#ffffff;--panel:#ffffff;--ink:#1d1d1f;--ink-2:#424245;--ink-3:#6e6e73;--line:#d2d2d7;--line-soft:#e8e8ed;--accent:#0066cc;--accent-ink:#ffffff;--red:#d70015;--amber:#b25e00;--green:#0a7d3b;--chip:#ececf0;--shadow:0 14px 40px rgba(0,0,0,.08)}
+.std *{box-sizing:border-box}
+.std ::selection{background:var(--accent);color:var(--accent-ink)}
+.std a{color:var(--accent);text-decoration:none}
+.std a:hover{text-decoration:underline}
+.std-head{padding-top:56px}
+.std-brandline{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px}
+.std-brandline .dot{color:var(--red)}
+.std h1{font-size:clamp(44px,7vw,72px);font-weight:800;line-height:1.02;letter-spacing:-0.03em;margin:0 0 16px;color:var(--ink)}
+.std-lede{font-size:clamp(18px,2.4vw,21px);color:var(--ink-2);max-width:42em;margin:0 0 14px}
+.std-updated{font-size:14px;color:var(--ink-3);margin:0}
+.std-updated time{color:var(--ink-2);font-weight:600}
+.std-summary{margin-top:36px;border-top:2px solid var(--ink)}
+.std-summary ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr}
+.std-summary li{display:flex;gap:18px;padding:22px 28px 22px 4px;border-bottom:1px solid var(--line-soft);font-size:clamp(19px,2.6vw,24px);font-weight:700;letter-spacing:-0.015em;line-height:1.3;color:var(--ink)}
+.std-summary li:nth-child(odd){border-right:1px solid var(--line-soft)}
+.std-summary li:nth-child(even){padding-left:28px}
+.std-summary .n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:600;color:var(--red);letter-spacing:.08em;padding-top:6px}
+.std-jump{position:sticky;top:0;z-index:20;margin:28px -24px 0;padding:12px 24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft);display:flex;flex-wrap:wrap;gap:8px}
+.std-jump a{display:inline-flex;align-items:center;min-height:38px;padding:7px 16px;border-radius:999px;background:var(--chip);color:var(--ink);font-size:14.5px;font-weight:600}
+.std-jump a:hover{background:var(--accent);color:var(--accent-ink);text-decoration:none}
+.std section{padding:52px 0 6px;scroll-margin-top:76px}
+.std-sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.std-sec-num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+.std h2{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-0.025em;line-height:1.12;margin:0;color:var(--ink)}
+.std section p{color:var(--ink-2);max-width:46em;margin:14px 0}
+.std section p strong,.std li strong{color:var(--ink)}
+.std-sub{font-size:15px;color:var(--ink-3)}
+.std-donts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.std-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:18px;padding:24px 24px 20px}
+.std-x{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:1.5px solid var(--red);border-radius:50%;color:var(--red);font-size:15px;font-weight:700;margin-bottom:14px}
+.std-card h3{font-size:19px;letter-spacing:-0.01em;margin:0 0 8px;color:var(--ink)}
+.std-card p{font-size:15.5px;margin:0}
+.std-outlets{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px;padding:0}
+.std-outlets li{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;font-weight:600;color:var(--ink-2);background:var(--bg-raise)}
+.std-rules{list-style:none;max-width:52em;margin:20px 0 0;padding:0}
+.std-rules li{position:relative;padding:16px 0 16px 34px;border-top:1px solid var(--line-soft);color:var(--ink-2)}
+.std-rules li::before{content:"";position:absolute;left:4px;top:27px;width:14px;height:2px;background:var(--accent)}
+.std-demo{margin-top:24px;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.std-demo-bar{background:var(--red);color:#fff;padding:9px 18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.std-demo-bar .b{font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.std-demo-bar .v{font-weight:600;letter-spacing:.02em;opacity:.92;font-size:14px}
+.std-demo-body{background:var(--panel);padding:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.std-demo-body .lbl{font-size:13.5px;color:var(--ink-3)}
+.std-tag{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:1px solid}
+.std-tag.dev{color:var(--amber);border-color:var(--amber)}
+.std-tag.upd{color:var(--accent);border-color:var(--accent)}
+.std-tag.res{color:var(--green);border-color:var(--green)}
+.std-pull{margin-top:28px;padding-left:22px;border-left:3px solid var(--red);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-0.015em;line-height:1.35;color:var(--ink)!important;max-width:34em}
+.std-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.std-split .std-card{padding:24px}
+.std-split h3{font-size:18px}
+.std-who{font-size:13px;color:var(--ink-3);margin:0 0 6px}
+.std-split ul{list-style:none;margin:0;padding:0}
+.std-split li{position:relative;font-size:15.5px;color:var(--ink-2);padding:10px 0 10px 26px;border-top:1px solid var(--line-soft)}
+.std-split li:first-child{border-top:none}
+.std-split li::before{content:"\2192";position:absolute;left:2px;color:var(--accent)}
+.std-voices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.std-voice{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--bg-raise);display:flex;gap:18px}
+.std-wave{display:flex;align-items:center;gap:3px;height:34px;flex:none;margin-top:4px}
+.std-wave i{display:block;width:3.5px;border-radius:2px;background:var(--accent)}
+.std-voice h3{font-size:20px;margin:0 0 6px;color:var(--ink)}
+.std-ai-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;background:var(--accent);color:var(--accent-ink);padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:3px}
+.std-voice p{font-size:15px;margin:0}
+.std-model{margin-top:22px;padding:20px 24px;border-radius:18px;background:var(--chip);color:var(--ink-2);font-size:16px;max-width:none!important}
+.std-model strong{color:var(--ink)}
+.std-log{margin-top:28px;border-top:2px solid var(--ink)}
+.std-log-entry{display:grid;grid-template-columns:170px 1fr;gap:28px;padding:24px 0;border-bottom:1px solid var(--line-soft)}
+.std-log-date{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;font-weight:700;color:var(--red);letter-spacing:.04em}
+.std-log-entry h3{font-size:18.5px;letter-spacing:-0.01em;margin:0 0 8px;color:var(--ink)}
+.std-log-entry p{font-size:15.5px;max-width:48em;margin:0}
+.std-editor{display:grid;grid-template-columns:1.2fr 0.8fr;gap:16px;margin-top:24px}
+.std-editor .std-card{padding:26px;display:flex;flex-direction:column}
+.std-editor h3{font-size:20px;margin-bottom:10px}
+.std-editor p{font-size:15.5px;margin:0 0 12px}
+.std-btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:42px;padding:9px 20px;border-radius:999px;background:var(--accent);color:var(--accent-ink)!important;font-weight:700;font-size:15px}
+.std-btn:hover{opacity:.88;text-decoration:none}
+.std-foot{margin-top:72px;border-top:1px solid var(--line-soft);padding:28px 0 36px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--ink-3)}
+.std-foot .nm{color:var(--ink-2);font-weight:700}
+@media (max-width:720px){
+.std{padding:0 18px}
+.std-head{padding-top:40px}
+.std-summary ol,.std-donts,.std-split,.std-voices,.std-editor{grid-template-columns:1fr}
+.std-summary li{padding:18px 4px}
+.std-summary li:nth-child(odd){border-right:none}
+.std-summary li:nth-child(even){padding-left:4px}
+.std-jump{margin:28px -18px 0;padding:12px 18px}
+.std section{padding-top:44px}
+.std-log-entry{grid-template-columns:1fr;gap:8px}
+}
 
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: "IBM Plex Sans", system-ui, sans-serif;
-        -webkit-font-smoothing: antialiased;
-      }
-      .sans { font-family: "IBM Plex Sans", system-ui, sans-serif; }
-
-      #progress {
-        position: fixed;
-        top: 0; left: 0;
-        height: 3px;
-        width: 0%;
-        background: #00C2FF;
-        z-index: 50;
-      }
-
-      /* ---------- Masthead ---------- */
-      .masthead { border-bottom: 3px solid var(--ink); }
-      .masthead-inner {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 26px 24px 16px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 10px;
-      }
-      .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); }
-      .brand-mark { width: 46px; height: 46px; flex: none; display: grid; place-items: center; }
-      .brand-mark svg { width: 46px; height: 46px; }
-      .brand-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 31px; letter-spacing: -0.015em; line-height: 1.02; display: block; text-align: left; }
-      .brand-dot { color: var(--accent); }
-      .brand-tag { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12.5px; color: var(--ink-faint); margin-top: 3px; display: block; text-align: left; }
-      .masthead-meta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint); text-align: center; line-height: 1.5; }
-      .masthead-meta strong { color: var(--ink); font-weight: 600; }
-
-      /* ---------- Layout ---------- */
-      .wrap {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-      article {
-        max-width: 700px;
-        margin: 0 auto;
-        padding: 44px 0 8px;
-      }
-
-      .dateline-row {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-bottom: 22px;
-      }
-      .kicker {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--accent);
-      }
-      .sample-chip {
-        font-family: "IBM Plex Sans", system-ui, sans-serif;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        background: var(--chip-bg);
-        color: var(--chip-ink);
-        padding: 4px 9px;
-        border-radius: 999px;
-      }
-
-      h1 {
-        font-family: "Sora", sans-serif;
-        font-size: clamp(34px, 5.4vw, 54px);
-        line-height: 1.04;
-        font-weight: 800;
-        letter-spacing: -0.015em;
-        margin: 0 0 18px;
-      }
-      h1 .money { color: var(--accent); }
-      .deck {
-        font-size: clamp(19px, 2.6vw, 22px);
-        line-height: 1.45;
-        font-style: italic;
-        color: var(--ink-soft);
-        margin: 0 0 26px;
-      }
-      .byline {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        flex-wrap: wrap;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 13px;
-        color: var(--ink-faint);
-        border-top: 1px solid var(--rule);
-        border-bottom: 1px solid var(--rule);
-        padding: 12px 0;
-        margin-bottom: 34px;
-      }
-      .byline .who { color: var(--ink); font-weight: 600; }
-      .byline .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-faint); }
-
-      /* ---------- Key numbers ---------- */
-      .keynums {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        background: var(--card);
-        border: 1px solid var(--rule);
-        border-radius: 14px;
-        overflow: hidden;
-        margin-bottom: 40px;
-      }
-      .keynum {
-        padding: 20px 20px 16px;
-      }
-      .keynum + .keynum { border-left: 1px solid var(--rule); }
-      .keynum .fig {
-        font-family: "Sora", sans-serif;
-        font-size: clamp(24px, 3.4vw, 32px);
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        line-height: 1;
-      }
-      .keynum .fig em { font-style: normal; color: var(--accent); }
-      .keynum .lbl {
-        font-family: "IBM Plex Sans", system-ui, sans-serif;
-        font-size: 12px;
-        line-height: 1.45;
-        color: var(--ink-faint);
-        margin-top: 8px;
-      }
-
-      /* ---------- Body copy ---------- */
-      section { margin-bottom: 38px; }
-      h2 {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        margin: 0 0 16px;
-        display: flex;
-        align-items: baseline;
-        gap: 10px;
-      }
-      h2 .num {
-        font-family: "Sora", sans-serif;
-        font-size: 26px;
-        font-weight: 800;
-        letter-spacing: 0;
-        color: var(--accent);
-        line-height: 1;
-      }
-      p {
-        font-size: 19px;
-        line-height: 1.68;
-        color: var(--ink-soft);
-        margin: 0 0 18px;
-      }
-      p strong { color: var(--ink); font-weight: 700; }
-      p a, .source-card a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-      .inline-icon { width: 16px; height: 16px; vertical-align: -2px; }
-
-      .pull {
-        border-left: 3px solid var(--accent);
-        padding: 4px 0 4px 20px;
-        margin: 28px 0;
-        font-size: 22px;
-        line-height: 1.4;
-        font-weight: 500;
-        font-style: italic;
-        color: var(--ink);
-      }
-
-      ul.watch {
-        list-style: none;
-        margin: 0 0 18px;
-        padding: 0;
-      }
-      ul.watch li {
-        font-size: 19px;
-        line-height: 1.6;
-        color: var(--ink-soft);
-        padding: 12px 0 12px 0;
-        border-top: 1px solid var(--rule);
-        display: grid;
-        grid-template-columns: 132px 1fr;
-        gap: 14px;
-      }
-      ul.watch li:first-child { border-top: none; padding-top: 2px; }
-      ul.watch .w-label {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 12.5px;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: var(--ink);
-        padding-top: 5px;
-      }
-
-      /* ---------- Source + episode ---------- */
-      .source-card {
-        background: var(--accent-soft);
-        border-radius: 14px;
-        padding: 22px 24px;
-        margin: 44px 0 18px;
-      }
-      .source-card .sc-label {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 11.5px;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 8px;
-      }
-      .source-card p { font-size: 17px; margin: 0; line-height: 1.55; }
-
-      .episode-note {
-        display: flex;
-        gap: 14px;
-        align-items: flex-start;
-        border: 1px solid var(--rule);
-        border-radius: 14px;
-        padding: 18px 20px;
-        margin-bottom: 48px;
-        background: var(--card);
-      }
-      .play-btn {
-        width: 42px; height: 42px;
-        flex: none;
-        border-radius: 50%;
-        background: #00C2FF;
-        display: grid;
-        place-items: center;
-      }
-      .episode-note p { font-size: 16.5px; margin: 0; line-height: 1.55; }
-      .episode-note .ep-label {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 11.5px;
-        font-weight: 600;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--ink-faint);
-        margin-bottom: 4px;
-      }
-
-      footer {
-        border-top: 2px solid var(--ink);
-        margin-top: 8px;
-      }
-      .footer-inner {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 20px 24px 34px;
-        display: flex;
-        justify-content: space-between;
-        gap: 14px;
-        flex-wrap: wrap;
-        font-family: "IBM Plex Sans", system-ui, sans-serif;
-        font-size: 12.5px;
-        color: var(--ink-faint);
-        line-height: 1.6;
-      }
-
-      @media (max-width: 620px) {
-        .keynums { grid-template-columns: 1fr; }
-        .keynum + .keynum { border-left: none; border-top: 1px solid var(--rule); }
-        ul.watch li { grid-template-columns: 1fr; gap: 2px; }
-        ul.watch .w-label { padding-top: 0; }
-        .masthead-meta { text-align: left; }
-        article { padding-top: 32px; }
-      }
-
-      .search-box {
-        width: 100%;
-        font-family: "IBM Plex Sans", system-ui, sans-serif;
-        font-size: 17px;
-        padding: 13px 16px;
-        border: 1px solid var(--rule);
-        border-radius: 12px;
-        background: var(--card);
-        color: var(--ink);
-        margin: 0 0 8px;
-      }
-      .search-box:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-      .search-meta {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 12.5px;
-        color: var(--ink-faint);
-        margin: 0 0 18px;
-      }
-      .search-results { margin-bottom: 8px; }
-      .search-results .post-card:last-child { margin-bottom: 24px; }
-
-      .post-card {
-        display: block;
-        background: var(--card);
-        border: 1px solid var(--rule);
-        border-radius: 14px;
-        padding: 24px 26px;
-        text-decoration: none;
-        color: var(--ink);
-        margin-bottom: 16px;
-      }
-      .post-card:hover { border-color: var(--accent); }
-      .post-card .kicker {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 12px; font-weight: 600;
-        letter-spacing: 0.14em; text-transform: uppercase;
-        color: var(--accent);
-      }
-      .post-card h3 {
-        font-family: "Sora", sans-serif;
-        font-size: 26px; line-height: 1.2;
-        font-weight: 800; letter-spacing: -0.01em;
-        margin: 10px 0 8px;
-      }
-      .post-card p {
-        font-size: 17px; line-height: 1.55;
-        color: var(--ink-soft); margin: 0 0 10px;
-      }
-      .post-card .meta {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 12.5px; color: var(--ink-faint);
-      }
-    </style>
+/* Advertise additions Dec 30, 2026 */
+.std-cta{margin:26px 0 0;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.std-cta .std-btn{margin-top:0}
+.std-cta .std-sub{margin:0}
+.adv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:24px}
+.adv-stat{background:var(--panel);border:1px solid var(--line-soft);border-radius:18px;padding:22px 22px 18px}
+.adv-stat .big{font-size:clamp(26px,3.4vw,34px);font-weight:800;letter-spacing:-0.02em;color:var(--ink);line-height:1.1}
+.adv-stat .lbl{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+.adv-stat p{font-size:15px;margin:8px 0 0;color:var(--ink-2)}
+</style>
   <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
     <link rel="stylesheet" href="/assets/v3.css?v=20261229-5" />
     <script src="/assets/v3.js?v=20261229-5" defer></script>
@@ -446,7 +188,7 @@
         </a>
         <span class="dtb-mobile-actions"><button class="dtb-iconbtn sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="dtb-iconbtn dtb-burger" type="button" aria-expanded="false" aria-controls="dtb-menu" aria-label="Menu"><span aria-hidden="true">&#9776;</span></button></span>
         <div class="sr-mast-right">
-          <div class="sr-mast-date"><strong>Advertise</strong><span>Sponsorships for a growing audience</span></div>
+          <div class="sr-mast-date"><strong>Standards</strong><span>Sourcing, verification, corrections</span></div>
           <div class="sr-theme-toggle" role="group" aria-label="Color theme">
             <button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button>
             <button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button>
@@ -548,58 +290,85 @@
 </div>
 <!-- /site-topnav -->
 
-    <div class="wrap">
-      <article>
-        <div class="dateline-row">
-          <span class="kicker">Advertise</span>
-        </div>
+    <!-- advertise-content -->
+<div class="std">
+  <div class="std-head">
+    <p class="std-brandline">Daily Tech Briefing <span class="dot">&#9679;</span> dtbrief.com</p>
+    <h1>Sponsor the Daily Tech Briefing</h1>
+    <p class="std-lede">Reach professionals, students and small-business owners who want tech news in plain English.</p>
+    <p class="std-updated">Numbers as of <time datetime="2026-12-30">December 2026</time> &middot; Edited by Francisco Medina</p>
+    <p class="std-cta"><a class="std-btn" href="mailto:editor@dtbrief.com">Email us about sponsorship</a><span class="std-sub">editor@dtbrief.com</span></p>
+  </div>
 
-        <h1>Advertise with the Daily Tech Briefing</h1>
+  <div class="std-summary" aria-label="Sponsorship in four lines">
+    <ol>
+      <li><span class="n">01</span><span>One labeled slot, where readers already are.</span></li>
+      <li><span class="n">02</span><span>Real numbers, published below.</span></li>
+      <li><span class="n">03</span><span>Founding pilot, priced for our size.</span></li>
+      <li><span class="n">04</span><span>Sponsors never buy coverage.</span></li>
+    </ol>
+  </div>
 
-        <p class="deck">Reach people who start their weekday with tech news — explained in plain English.</p>
+  <nav class="std-jump" aria-label="On this page">
+    <a href="#where">Where you appear</a><a href="#numbers">The numbers</a><a href="#founding">Founding sponsors</a><a href="#rule">Our rule</a><a href="#how">How it works</a>
+  </nav>
 
-        <div class="byline">
-          <span class="who">Daily Tech Briefing</span>
-          <span class="dot" aria-hidden="true"></span>
-          <span>Sponsorships &amp; partnerships</span>
-        </div>
-
-        <section>
-          <h2>The property</h2>
-          <p>Daily Tech Briefing is a weekday tech-news property with four parts that reinforce each other: <strong>this site</strong>, updated every weekday morning; a <strong>podcast</strong> of about ten minutes on Spotify and Apple Podcasts; an <strong>email newsletter</strong> that lands in inboxes the same morning; and the <strong>Learning Center</strong>, a daily plain-English explainer on one technology from the day&rsquo;s news.</p>
-        </section>
-
-        <section>
-          <h2>The audience</h2>
-          <p>Tech-curious readers and listeners who want the day&rsquo;s stories without jargon or hype. They show up on weekday mornings as a habit, not a scroll-by. The plain-English positioning reaches well beyond the usual tech-press bubble: professionals, students and small-business owners who need to keep up with AI and technology because it affects their work.</p>
-        </section>
-
-        <section>
-          <h2>Sponsorship formats</h2>
-          <p><strong>Site sponsorship</strong> — a clearly labeled sponsor placement alongside the daily briefing and in a section of the site.</p>
-          <p><strong>Newsletter sponsorship</strong> — a dedicated, labeled slot in the morning email.</p>
-          <p><strong>Podcast sponsorship</strong> — a sponsor read inside the daily episode.</p>
-          <p>Sponsorships are always labeled as sponsorships. We do not sell coverage, and sponsors do not influence what we cover — see <a href="standards.html">how we pick stories</a>.</p>
-        </section>
-
-        <section>
-          <h2>Founding sponsors</h2>
-          <p>Sponsorship is opening with a small number of <strong>founding sponsors</strong>: early partners who get in while the audience is compounding, with preferred rates locked as it grows.</p>
-        </section>
-
-        <section>
-          <h2>The honest numbers</h2>
-          <p>This is a young publication and the audience grows every week. We don&rsquo;t publish inflated figures: current traffic, listener and subscriber numbers — straight from our analytics — are available on request.</p>
-        </section>
-
-        <section>
-          <h2>Start a conversation</h2>
-          <p>Write to <a href="mailto:info@dtbrief.com">info@dtbrief.com</a> with &ldquo;Advertising&rdquo; in the subject line, or use the business route on our <a href="contact.html">Contact page</a>. Tell us what you&rsquo;re launching and who you want to reach, and we&rsquo;ll send the current numbers and rates.</p>
-        </section>
-
-        <div class="newsletter-band nl-band"><div class="nl-h">The Daily Tech Briefing, in your inbox by 7 AM</div><p class="nl-p">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p><form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p></form><div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a></div></div>
-      </article>
+  <section id="where">
+    <div class="std-sec-head"><span class="std-sec-num">&sect;1</span><h2>Where you appear</h2></div>
+    <p>DTBrief is a weekday tech-news property with four parts that reinforce each other: this site, a morning podcast, an email newsletter, and the Learning Center &mdash; a daily plain-English explainer on one technology from the day&rsquo;s news. Every placement is labeled as sponsorship, plainly, where the reader sees it.</p>
+    <div class="std-split">
+      <div class="std-card"><h3>Newsletter</h3><p>One labeled slot in the weekday email &mdash; the 8&ndash;10 stories that matter, in plain English, in inboxes by 7 AM.</p></div>
+      <div class="std-card"><h3>Podcast</h3><p>One sponsor read in the daily episode, about 11 minutes, on Spotify, Apple Podcasts and Amazon Music.</p></div>
+      <div class="std-card"><h3>Site</h3><p>One labeled placement beside the briefing on dtbrief.com, updated every weekday morning.</p></div>
+      <div class="std-card"><h3>Learning Center</h3><p>One labeled sponsor on a week of lessons &mdash; offered as a founding add-on while the library builds.</p></div>
     </div>
+  </section>
+
+  <section id="numbers">
+    <div class="std-sec-head"><span class="std-sec-num">&sect;2</span><h2>The numbers, as of December 2026</h2></div>
+    <p>We are small, early, and priced accordingly. These are our real numbers &mdash; we don&rsquo;t publish inflated figures, and we&rsquo;d rather you know exactly what you&rsquo;re buying.</p>
+    <div class="adv-stats">
+      <div class="adv-stat"><p class="lbl">Site</p><div class="big">&gt;1,400</div><p>visits in December, and &gt;3,000 page views.</p></div>
+      <div class="adv-stat"><p class="lbl">Newsletter</p><div class="big">3</div><p>active subscribers on the founding list; our first outside subscriber joined December 23.</p></div>
+      <div class="adv-stat"><p class="lbl">Podcast</p><div class="big">4&ndash;8</div><p>plays per episode; 358 plays all time as of December 12.</p></div>
+      <div class="adv-stat"><p class="lbl">YouTube</p><div class="big">79</div><p>lesson videos published; 9 subscribers on the Learning Center channel.</p></div>
+      <div class="adv-stat"><p class="lbl">Social</p><div class="big">7 + 2</div><p>followers on Instagram and Facebook as of December 29.</p></div>
+    </div>
+    <p class="std-model"><strong>Why publish numbers this small?</strong> Because a founding sponsor is buying early position at an early price &mdash; and because honesty about audience size is the same honesty we apply to the news.</p>
+  </section>
+
+  <section id="founding">
+    <div class="std-sec-head"><span class="std-sec-num">&sect;3</span><h2>Founding sponsors</h2></div>
+    <p>A limited number of founding spots are open. Start with a short pilot across the newsletter, podcast and site, see the results report, and decide from real data. Rates are shared by email &mdash; tell us your goal and we&rsquo;ll send numbers and a rate.</p>
+    <p class="std-pull">Founding sponsors lock their rate: it stays fixed for six months.</p>
+  </section>
+
+  <section id="rule">
+    <div class="std-sec-head"><span class="std-sec-num">&sect;4</span><h2>Our rule</h2></div>
+    <p><strong>Sponsors are always labeled and have no say in coverage.</strong> A sponsor does not approve editorial copy, choose headlines, or kill a story. That rule is written down in our <a href="https://dtbrief.com/ethics.html">Code of Ethics</a> and our <a href="https://dtbrief.com/standards.html">Standards</a> &mdash; the same pages our readers hold us to.</p>
+  </section>
+
+  <section id="how">
+    <div class="std-sec-head"><span class="std-sec-num">&sect;5</span><h2>How it works</h2></div>
+    <div class="std-split">
+      <div class="std-card"><h3>1. Tell us your goal</h3><p>Email <a href="mailto:editor@dtbrief.com">editor@dtbrief.com</a> with what you&rsquo;re promoting and who you want to reach.</p></div>
+      <div class="std-card"><h3>2. We send numbers and a rate</h3><p>Current audience numbers straight from our analytics, and a founding pilot rate to match.</p></div>
+      <div class="std-card"><h3>3. You approve the wording</h3><p>Nothing runs until you&rsquo;ve seen and approved the exact sponsor copy.</p></div>
+      <div class="std-card"><h3>4. You get a results report</h3><p>After the pilot: what ran, where, and what it delivered &mdash; so the next decision is based on data.</p></div>
+    </div>
+    <div class="std-editor">
+      <div class="std-card"><h3>Francisco Medina</h3><p>DTBrief has one human editor. Sponsorship questions go to Francisco directly &mdash; no agency, no rate-card games.</p><p><strong>No noise, just signal.</strong></p></div>
+      <div class="std-card"><h3>Start a pilot</h3><p>Tell us your goal and we&rsquo;ll reply with numbers and a founding rate.</p><a class="std-btn" href="mailto:editor@dtbrief.com">Email us about sponsorship</a></div>
+    </div>
+  </section>
+
+  <div class="std-foot"><span><span class="nm">Advertise</span> &middot; Daily Tech Briefing</span><span>Numbers as of December 2026</span></div>
+</div>
+<!-- /advertise-content -->
+      <article>
+
+        <div class="newsletter-band nl-band"><div class="nl-h">The Daily Tech Briefing, in your inbox by 7 AM</div><p class="nl-p">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted (both AI voices) discuss the week. Free, no spam, unsubscribe anytime.</p><form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p></form><div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a></div></div>
+      </article>
 
     <!-- site-footer -->
 <style>
