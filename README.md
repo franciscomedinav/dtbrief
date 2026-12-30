@@ -5,7 +5,7 @@ day's top story further: what happened, why it matters, and what to watch
 next — with a link to the original reporting and to that day's episode.
 
 Live at: https://franciscomedinav.github.io/dtbrief/
-Custom domain (when registered): https://dtbrief.com
+Custom domain: https://dtbrief.com
 
 ## How to add a post
 
