@@ -6,7 +6,7 @@
       "time_label": "9:00 AM ET",
       "headline": "Google says a hacker stole code from two Gemini AI models over Christmas",
       "summary": "Google said Tuesday a hacker broke into a cloud testing environment hosting its Gemini models on December 24 and 25 and stole copies of code from two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon, Reuters reported. Google says there are no signs of model tampering or access to customer, user or training data, and it is working with law enforcement to identify the attacker.",
-      "live": true,
+      "live": false,
       "links": [
         {
           "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",

@@ -40,6 +40,16 @@
     "type": "Lesson"
   },
   {
+    "title": "Coinbase: Coinbase puts its Christmas Day Solana deposit exploit loss at $87.5 million in corporate funds",
+    "excerpt": "Coinbase said an attacker exploited a flaw in how it processes Solana deposits on December 25, between 07:45 and 08:19 UTC, getting the exchange to credit deposits it never received by changing a token account's ownership within a single transaction. The attacker attempted 298 fake deposits across 54 accounts and withdrew about $87.5 million; Coinbase says it stopped crediting fraudulent deposits ",
+    "date": "December 29, 2026",
+    "date_iso": "2026-12-29",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
     "title": "Google says a hacker stole code from two Gemini AI models over Christmas",
     "excerpt": "Google said Tuesday a hacker broke into a cloud testing environment hosting its Gemini models on December 24 and 25 and stole copies of code from two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon, Reuters reported. Google says there are no signs of model tampering or access to customer, user or training data, and it is working with law enforcement to identify the attacker.",
     "date": "December 29, 2026",
