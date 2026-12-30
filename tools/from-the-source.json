@@ -56,6 +56,17 @@
   ],
   "entries": [
     {
+      "date": "2026-12-29",
+      "company": "Coinbase",
+      "headline": "Coinbase puts its Christmas Day Solana deposit exploit loss at $87.5 million in corporate funds",
+      "summary": "Coinbase said an attacker exploited a flaw in how it processes Solana deposits on December 25, between 07:45 and 08:19 UTC, getting the exchange to credit deposits it never received by changing a token account's ownership within a single transaction. The attacker attempted 298 fake deposits across 54 accounts and withdrew about $87.5 million; Coinbase says it stopped crediting fraudulent deposits within 34 minutes, prevented 42 fake deposits worth $16.2 million, reversed roughly $11 million in credits, and deployed a fix at 09:09 UTC. No customer funds were affected, Coinbase says, and there was no unauthorized access to its systems.",
+      "key_number": "About $87.5 million lost, roughly 1% of the $8.6 billion in cash and cash equivalents Coinbase reported as of September 30, 2026.",
+      "not_saying": "Coinbase says it recovered a portion of the funds before they left and is tracing the rest, but does not say how much has been recovered or whether it expects to get the remainder back; it also notes the attacker had been testing the technique since May 2025, with the earliest Coinbase-involved tests in June 2026.",
+      "source_url": "https://www.coinbase.com/blog/update-on-our-december-25-2026-incident",
+      "briefing_url": null,
+      "type": "money"
+    },
+    {
       "date": "2026-12-23",
       "company": "SpaceX",
       "headline": "SpaceX confirms it capped Starlink speeds in Ukraine at 80 mph over drone use, then lifted the cap in government-controlled areas",
