@@ -94,6 +94,187 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+# New Year's Eve festive front page (Pepe approved Dec 30, 2026):
+# SAME layout and size, festive COLOR only, "Happy New Year".
+# Homepage only, date-gated on data["date"] == 2026-12-31
+# (America/New_York build date carried in the homepage JSON).
+# The Jan 1, 2027 rebuild automatically renders normal Signal Room
+# — removal is the default. Inline <style> scoped to body.sr-nye so
+# no sitewide CSS changes and nothing else can be stranded festive.
+# Asset token: Dec 31 and Jan 1 builds each get a fresh never-fetched
+# token (20261231-nye2 / 20270101-1) so no phone caches festive
+# assets into Jan 1 or vice versa; other dates keep 20261229-6.
+# Plus (Pepe, Dec 30): full-screen fireworks splash on first open
+# Dec 31 only — ~3.2s, tap to skip, once per visitor that day,
+# reduced-motion safe. Same date gate; Jan 1 has zero splash code.
+NYE_DATE = "2026-12-31"
+ASSET_TOKENS = {"2026-12-31": "20261231-nye2",
+                "2027-01-01": "20270101-1"}
+DEFAULT_ASSET_TOKEN = "20261229-6"
+
+
+def is_nye(data):
+    return (data.get("date") or "") == NYE_DATE
+
+
+def asset_token(data):
+    return ASSET_TOKENS.get(data.get("date") or "",
+                            DEFAULT_ASSET_TOKEN)
+
+
+NYE_STYLE = """    <style>
+    /* NYE festive — color only, same layout/size (Dec 31, 2026) */
+    body.sr-nye {
+      --sr-signal: #E8C15A; --sr-signal-deep: #C9A227;
+      --sr-volt: #F2D98C; --sr-volt-text: #F2D98C;
+      --sr-coral: #FF8A6B;
+      --sr-line: rgba(232, 193, 90, .38);
+      --sr-grid-line: rgba(232, 193, 90, .035);
+      --sr-hover-tint: rgba(232, 193, 90, .07);
+      --sr-active-tint: rgba(232, 193, 90, .10);
+      --sr-step-on-bg: rgba(232, 193, 90, .12);
+      --sr-lesson-wash: rgba(232, 193, 90, .15);
+      --sr-volt-line: rgba(232, 193, 90, .55);
+      --sr-toggle-active-bg: #E8C15A;
+      --sr-toggle-active-text: #0A0F1E;
+    }
+    :root[data-theme="light"] body.sr-nye {
+      --sr-signal: #9A7B14; --sr-signal-deep: #7A5C00;
+      --sr-volt: #C9A227; --sr-volt-text: #7A5C00;
+      --sr-coral: #C7431F;
+      --sr-line: rgba(154, 123, 20, .42);
+      --sr-grid-line: rgba(154, 123, 20, .045);
+      --sr-hover-tint: rgba(154, 123, 20, .07);
+      --sr-active-tint: rgba(154, 123, 20, .10);
+      --sr-step-on-bg: rgba(154, 123, 20, .10);
+      --sr-lesson-wash: rgba(154, 123, 20, .12);
+      --sr-volt-line: rgba(154, 123, 20, .6);
+      --sr-toggle-active-bg: #9A7B14;
+      --sr-toggle-active-text: #FFFFFF;
+    }
+    body.sr-nye .sr-hero-card {
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(242,217,140,.9) 50%, transparent 51%),
+        radial-gradient(1.6px 1.6px at 84% 12%, rgba(237,241,248,.85) 50%, transparent 51%),
+        radial-gradient(1.8px 1.8px at 68% 30%, rgba(0,194,255,.8) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 30% 8%, rgba(255,138,107,.8) 50%, transparent 51%),
+        radial-gradient(2px 2px at 93% 42%, rgba(242,217,140,.8) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 5% 55%, rgba(196,181,253,.75) 50%, transparent 51%);
+    }
+    .sr-nye-ribbon {
+      display: flex; align-items: center; gap: .6rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--sr-volt-text); margin: 0 0 .9rem;
+    }
+    .sr-nye-ribbon::before, .sr-nye-ribbon::after {
+      content: ""; height: 1px; flex: 1;
+      background: linear-gradient(90deg, transparent, var(--sr-volt-line), transparent);
+    }
+    .sr-nye-ribbon strong {
+      font-family: "Sora", sans-serif; font-size: 1.05rem;
+      letter-spacing: .04em; text-transform: none;
+      background: linear-gradient(90deg, #C9A227, #F2D98C, #C9A227);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: #C9A227;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body.sr-nye .sr-hero-card { animation: sr-nye-twinkle 3.2s ease-in-out infinite alternate; }
+      @keyframes sr-nye-twinkle { from { background-position: 0 0; } to { background-position: 0 3px; } }
+    }
+    </style>"""
+
+NYE_SPLASH = """  <div id="sr-nye-splash" role="presentation" aria-hidden="true">
+    <canvas id="sr-nye-canvas"></canvas>
+    <div class="sr-nye-splash-msg">
+      <div class="sr-nye-splash-kicker">Daily Tech Briefing</div>
+      <div class="sr-nye-splash-title">Happy New Year</div>
+      <div class="sr-nye-splash-year">2027</div>
+      <div class="sr-nye-splash-sub">No noise. Just signal. See you in the new year.</div>
+    </div>
+  </div>
+  <style>
+    #sr-nye-splash{position:fixed;inset:0;z-index:99999;background:#0B1020;
+      display:flex;align-items:center;justify-content:center;overflow:hidden;
+      opacity:1;transition:opacity .6s ease;cursor:pointer}
+    #sr-nye-splash.sr-nye-hide{opacity:0;pointer-events:none}
+    #sr-nye-canvas{position:absolute;inset:0;width:100%;height:100%}
+    .sr-nye-splash-msg{position:relative;z-index:2;text-align:center;
+      padding:0 20px;font-family:"Sora",system-ui,-apple-system,sans-serif;
+      animation:sr-nye-in .7s ease both}
+    .sr-nye-splash-kicker{letter-spacing:.35em;font-size:11px;color:#E8C15A;
+      text-transform:uppercase}
+    .sr-nye-splash-title{margin:14px 0 4px;font-size:clamp(34px,8vw,58px);
+      font-weight:800;line-height:1.05;
+      background:linear-gradient(90deg,#F6D365,#E8C15A,#FFF3C4,#E8C15A);
+      -webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;color:#E8C15A}
+    .sr-nye-splash-year{font-size:clamp(64px,16vw,120px);font-weight:800;
+      line-height:1;color:#FFFFFF;text-shadow:0 0 34px rgba(232,193,90,.65)}
+    .sr-nye-splash-sub{color:#D7DCEA;font-size:15px;margin-top:14px}
+    @keyframes sr-nye-in{from{opacity:0;transform:translateY(12px) scale(.98)}
+      to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){
+      .sr-nye-splash-msg{animation:none}
+      #sr-nye-splash{transition:opacity .3s ease}}
+  </style>
+  <script>
+  (function(){
+    var KEY='sr-nye-splash-2026-12-31',el=document.getElementById('sr-nye-splash');
+    if(!el)return;
+    try{
+      if(localStorage.getItem(KEY)||sessionStorage.getItem(KEY)){el.remove();return;}
+      localStorage.setItem(KEY,'1');sessionStorage.setItem(KEY,'1');
+    }catch(e){}
+    var done=false;
+    function dismiss(){
+      if(done)return;done=true;
+      el.classList.add('sr-nye-hide');
+      setTimeout(function(){el.remove();},650);
+    }
+    el.addEventListener('click',dismiss);
+    el.addEventListener('touchstart',dismiss,{passive:true});
+    document.addEventListener('keydown',dismiss);
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced){setTimeout(dismiss,1200);return;}
+    setTimeout(dismiss,3200);
+    var cv=document.getElementById('sr-nye-canvas'),ctx=cv.getContext('2d');
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    function size(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;}
+    size();addEventListener('resize',size);
+    var parts=[],shots=0,start=performance.now();
+    var cols=['#E8C15A','#FFF3C4','#EDF1F8','#7DD3FC','#F9A8D4','#A7F3D0'];
+    function burst(x,y){
+      for(var i=0;i<80;i++){
+        var a=Math.random()*Math.PI*2,s=(Math.random()*3.2+0.8)*dpr;
+        parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-dpr,
+          g:0.04*dpr,life:1,c:cols[i%cols.length],
+          r:(Math.random()*1.9+0.9)*dpr});
+      }
+    }
+    function frame(t){
+      if(done&&!parts.length)return;
+      ctx.clearRect(0,0,cv.width,cv.height);
+      var el2=t-start;
+      if(shots<7&&el2>shots*400){
+        burst(cv.width*(0.12+Math.random()*0.76),
+              cv.height*(0.10+Math.random()*0.45));
+        shots++;
+      }
+      parts=parts.filter(function(p){return p.life>0;});
+      for(var i=0;i<parts.length;i++){
+        var p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.life-=0.011;
+        ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.c;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      if(el2<3800||parts.length)requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+  </script>"""
+
+
 def _load(name, fname):
     spec = importlib.util.spec_from_file_location(
         name, os.path.join(HERE, fname))
@@ -217,9 +398,9 @@ def head(data):
       rel="stylesheet"
     />
   <script>(function(){{try{{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(e){{}}}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261229-6" />
-    <script src="/assets/v3.js?v=20261229-6" defer></script>
-  </head>"""
+    <link rel="stylesheet" href="/assets/v3.css?v={asset_token(data)}" />
+    <script src="/assets/v3.js?v={asset_token(data)}" defer></script>
+{NYE_STYLE if is_nye(data) else ""}  </head>"""
 
 
 def statusbar(data):
@@ -287,9 +468,13 @@ def hero(data):
     # above the player inside the same card, compact chapters below
     # the player. Balanced integrated sizing kept (compressed player,
     # reduced title/excerpt, CSS .sr-hero-card). All else unchanged.
+    nye_ribbon = ('        <p class="sr-nye-ribbon"><span>Dec 31</span>'
+                  '<strong>Happy New Year</strong>'
+                  '<span>See you in 2027</span></p>\n'
+                  if is_nye(data) else "")
     return f"""      <section class="sr-hero" aria-label="Today's episode">
        <div class="sr-hero-card">
-        <div class="sr-hero-meta">
+{nye_ribbon}        <div class="sr-hero-meta">
           <span class="sr-chip">Episode {ep['no']}</span>
           <span class="sr-chip sr-volt">{len(chapters)} stories</span>
           <span>{esc(data['date_mono'])}</span>
@@ -797,7 +982,12 @@ def main():
     home_popup_mod = _load("home_popup", "home_popup.py")
     page_parts = [
         head(data),
-        '  <body class="sr-home">',
+        '  <body class="sr-home sr-nye">' if is_nye(data)
+        else '  <body class="sr-home">',
+    ]
+    if is_nye(data):
+        page_parts.append(NYE_SPLASH)
+    page_parts += [
         statusbar(data),
         '  <div class="sr-wrap">',
         masthead(data),
