@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-29T10:04:33+00:00",
- "latest_run": "2026-12-29-daily",
+ "generated_at": "2026-12-30T10:05:00+00:00",
+ "latest_run": "2026-12-30-daily",
  "today": {
-  "date": "2026-12-29",
-  "ep": 73,
+  "date": "2026-12-30",
+  "ep": 74,
   "kind": "daily",
-  "title": "Safety bars lowered under oath, Claude's hidden check & Mistral's breached sandboxes",
-  "duration": "11:04",
-  "qc_dev": 0.9,
-  "spotify": "https://open.spotify.com/episode/3qEvlM613baalZcb87JMS6",
-  "post": "https://dtbrief.com/posts/2026-12-29-ai-safety-court-declarations.html",
+  "title": "Gemini code stolen over Christmas, Nvidia's grip loosens & Oracle's $16B chip loan",
+  "duration": "11:57",
+  "qc_dev": 4.1,
+  "spotify": "https://open.spotify.com/episode/1mTpKyXzGyeFAUFonWeof0",
+  "post": "https://dtbrief.com/posts/2026-12-30-google-gemini-code-stolen.html",
   "lesson": {
-   "title": "AI Sandboxes, Explained: The Safe Room an Agent Works In",
-   "url": "https://dtbrief.com/learn/2026-12-29-ai-sandboxes-explained.html"
+   "title": "Model Weights, Explained: The Billions of Numbers That Are the Model",
+   "url": "https://dtbrief.com/learn/2026-12-30-model-weights-explained.html"
   }
  },
  "floor": [
@@ -385,6 +385,20 @@
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-30",
+   "ep": 74,
+   "kind": "daily",
+   "title": "Gemini code stolen over Christmas, Nvidia's grip loosens & Oracle's $16B chip loan",
+   "duration": "11:57",
+   "qc_dev": 4.1,
+   "spotify": "https://open.spotify.com/episode/1mTpKyXzGyeFAUFonWeof0",
+   "post": "https://dtbrief.com/posts/2026-12-30-google-gemini-code-stolen.html",
+   "lesson": {
+    "title": "Model Weights, Explained: The Billions of Numbers That Are the Model",
+    "url": "https://dtbrief.com/learn/2026-12-30-model-weights-explained.html"
+   }
+  },
   {
    "date": "2026-12-29",
    "ep": 73,

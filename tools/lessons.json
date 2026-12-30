@@ -1,5 +1,47 @@
 [
   {
+    "date": "2026-12-30",
+    "date_long": "December 30, 2026",
+    "slug": "2026-12-30-model-weights-explained",
+    "title": "Model Weights, Explained: The Billions of Numbers That Are the Model",
+    "deck_short": "The billions of learned numbers that are the model &mdash; and why copying them is not like copying code.",
+    "read_time": "4 min read",
+    "hero": {
+      "src": "assets/model-weights-hero.webp?v=20261230-1",
+      "alt": "A giant mixing board with thousands of glowing dials and sliders in neat grids, a few highlighted in yellow, light trails flowing through it",
+      "caption": "Think of a model as a mixing board with billions of dials. The architecture is the board. The weights are where every dial ended up after training.",
+      "index_alt": "A mixing board of thousands of glowing dials",
+      "index_caption": "Today&rsquo;s lesson: model weights &mdash; the numbers that are the model."
+    },
+    "topic": "AI Models",
+    "terms": [
+      {
+        "term": "Weight",
+        "def": "One learned number on one connection in a neural network, setting how strongly that signal counts."
+      },
+      {
+        "term": "Parameter",
+        "def": "Any learned number in a model; weights are most of them, biases are the rest. Parameter count is model size."
+      },
+      {
+        "term": "Bias",
+        "def": "A small learned number added at each neuron, shifting its output up or down regardless of input."
+      },
+      {
+        "term": "Training",
+        "def": "The loop that sets the weights: guess, measure the error, nudge the numbers, repeat at scale."
+      },
+      {
+        "term": "Open-weight",
+        "def": "A model whose creators publish the weight files, so anyone can download and run it."
+      },
+      {
+        "term": "Inference",
+        "def": "Running a trained model to answer questions, with the weights frozen."
+      }
+    ]
+  },
+  {
     "date": "2026-12-29",
     "date_long": "December 29, 2026",
     "slug": "2026-12-29-ai-sandboxes-explained",

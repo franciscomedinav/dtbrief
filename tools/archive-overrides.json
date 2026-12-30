@@ -143,7 +143,9 @@
   "chipdispatch.com": "Chip Dispatch",
   "aws.amazon.com:443": "AWS",
   "aws.amazon.com": "AWS",
-  "freshsynapse.com": "FreshSynapse"
+  "freshsynapse.com": "FreshSynapse",
+  "trendforce.com": "TrendForce",
+  "cen.acs.org": "Chemical & Engineering News"
  },
  "url_replacements": {
   "2026-11-06": {

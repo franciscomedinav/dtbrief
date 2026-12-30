@@ -1,5 +1,25 @@
 [
   {
+    "title": "Google Says a Hacker Stole Code From Two Gemini AI Models Over Christmas.",
+    "excerpt": "An attacker used a weakness involving an employee credential to enter a Google testing system on December 24 and 25 and copy code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google has not said how much was taken — or whether model weights were included.",
+    "date": "December 30, 2026",
+    "date_iso": "2026-12-30",
+    "episode": 74,
+    "spotify": "1mTpKyXzGyeFAUFonWeof0",
+    "url": "posts/2026-12-30-google-gemini-code-stolen.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Model Weights, Explained",
+    "excerpt": "After this lesson you will know what people mean by model weights, and why stealing them is different from stealing code.",
+    "date": "December 30, 2026",
+    "date_iso": "2026-12-30",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2026-12-30-model-weights-explained.html",
+    "type": "Lesson"
+  },
+  {
     "title": "Former OpenAI and Anthropic Researchers Tell a Court the Labs Lowered Their Own Safety Bars.",
     "excerpt": "Seven current and former AI researchers have filed sworn declarations alleging the biggest labs waived safety reviews and backtracked on commitments. Four state attorneys general are asking a court to pause more advanced models until independent safety checks exist.",
     "date": "December 29, 2026",
@@ -1820,6 +1840,16 @@
     "type": "Glossary"
   },
   {
+    "title": "Bias",
+    "excerpt": "A small learned number added at each neuron, shifting its output up or down regardless of input.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "Bidirectional attention",
     "excerpt": "Attention that lets every position see the whole sentence, past and future, so a word can be revised after seeing what follows it.",
     "date": "",
@@ -2820,6 +2850,16 @@
     "type": "Glossary"
   },
   {
+    "title": "Model Weights",
+    "excerpt": "The billions of learned numbers that are the model — and why copying them is not like copying code.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "Motor cortex",
     "excerpt": "The strip of brain that plans and sends movement commands to the muscles. Most implants listen here.",
     "date": "",
@@ -2920,6 +2960,16 @@
     "type": "Glossary"
   },
   {
+    "title": "Open-weight",
+    "excerpt": "A model whose creators publish the weight files, so anyone can download and run it.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
     "title": "Open-Weight AI Models",
     "excerpt": "A model whose trained weights are published for download under a license, while the training data and code usually stay private.",
     "date": "",
@@ -2932,6 +2982,16 @@
   {
     "title": "OSWorld",
     "excerpt": "The standard benchmark of real desktop tasks used to measure computer-use agents.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Parameter",
+    "excerpt": "Any learned number in a model; weights are most of them, biases are the rest. Parameter count is model size.",
     "date": "",
     "date_iso": "",
     "episode": null,
@@ -3502,6 +3562,16 @@
   {
     "title": "TOPS",
     "excerpt": "Trillions of operations per second — the headline speed number for an NPU. Microsoft requires 40+ TOPS for a Copilot+ PC.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/",
+    "type": "Glossary"
+  },
+  {
+    "title": "Training",
+    "excerpt": "The loop that sets the weights: guess, measure the error, nudge the numbers, repeat at scale.",
     "date": "",
     "date_iso": "",
     "episode": null,

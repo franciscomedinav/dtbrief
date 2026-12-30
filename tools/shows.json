@@ -8,17 +8,24 @@
   "description": "8\u201310 stories and one lesson, no noise. The morning's top tech stories, what they mean, and one concept explained plainly \u2014 in about eleven minutes.",
   "hosts": "Melody",
   "latest": {
-   "date_label": "Dec 29, 2026",
-   "episode": 73,
-   "note": "Plus Lesson 36: AI Sandboxes, Explained.",
-   "post_url": "/posts/2026-12-29-ai-safety-court-declarations.html",
-   "spotify_url": "https://open.spotify.com/episode/3qEvlM613baalZcb87JMS6",
-   "title": "Safety bars lowered under oath, Claude's hidden check & Mistral's breached sandboxes",
-   "audio_url": "/audio/2026-12-29-ai-safety-court-declarations-episode.mp3",
-   "duration": "11:04"
+   "episode": 74,
+   "date_label": "December 30, 2026",
+   "title": "Ep. 74 \u2014 Gemini code stolen over Christmas, Nvidia's grip loosens & Oracle's $16B chip loan",
+   "post_url": "/posts/2026-12-30-google-gemini-code-stolen.html",
+   "spotify_url": "https://open.spotify.com/episode/1mTpKyXzGyeFAUFonWeof0",
+   "audio_url": "/audio/2026-12-30-google-gemini-code-stolen-episode.mp3",
+   "duration": "11:57",
+   "note": "Plus Lesson 37: Model Weights, Explained: The Billions of Numbers That Are the Model."
   },
   "name": "Daily Tech Briefing",
   "episodes": [
+   {
+    "episode": 74,
+    "title": "Ep. 74 \u2014 Gemini code stolen over Christmas, Nvidia's grip loosens & Oracle's $16B chip loan",
+    "date_label": "December 30, 2026",
+    "duration": "11:57",
+    "post_url": "/posts/2026-12-30-google-gemini-code-stolen.html"
+   },
    {
     "episode": 73,
     "title": "Safety bars lowered under oath, Claude's hidden check & Mistral's breached sandboxes",
@@ -46,13 +53,6 @@
     "date_label": "Dec 24, 2026",
     "duration": "11:44",
     "post_url": "/posts/2026-12-24-us-china-trade-truce-extended.html"
-   },
-   {
-    "episode": 68,
-    "title": "China's rare earth counterpunch, Trump won't commit on the chip bill & Nvidia downgraded",
-    "date_label": "Dec 23, 2026",
-    "duration": "10:49",
-    "post_url": "/posts/2026-12-23-china-rare-earth-chip-bill.html"
    }
   ]
  },
