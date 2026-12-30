@@ -1,6 +1,53 @@
 {
   "items": [
     {
+      "date": "2026-12-30",
+      "date_label": "Wednesday, December 30, 2026",
+      "time_label": "Dec 30",
+      "headline": "Snap settles with 38 state attorneys general and accepts a 90-minute daily limit for teens on Snapchat",
+      "summary": "Snap has agreed to pay $337 million — up to $500 million if all eligible states and territories join — to settle claims by 38 attorneys general that Snapchat was designed to hook young users and misled the public about its dangers, the attorneys general announced Wednesday. The deal also caps teens at 90 minutes a day outside messaging and blocks content feeds from midnight to 6 a.m., making Snap the second social media company to accept sweeping state limits after Meta.",
+      "live": true,
+      "links": [
+        {
+          "href": "https://www.michigan.gov/ag/news/press-releases/2026/12/30/ag-nessel-joins-bipartisan-national-settlement-with-snapchat",
+          "label": "Attorneys general announcement"
+        },
+        {
+          "href": "https://www.reuters.com/business/snapchat-parent-settles-with-states-over-claims-harm-teen-mental-health-2026-12-30/",
+          "label": "Reuters report"
+        },
+        {
+          "href": "breaking/index.html",
+          "label": "All breaking news",
+          "site": true
+        }
+      ],
+      "post": "breaking/2026-12-30-snap-settles-state-attorneys-general-teen-limit.html",
+      "body": [
+        "Snap has agreed to pay $337 million to settle claims by a bipartisan coalition of 38 attorneys general that Snapchat was designed to entice and ensnare young users and misled the public about the platform's dangers, the attorneys general announced Wednesday. The payment rises to as much as $500 million if all eligible states and territories ultimately join, according to Michigan Attorney General Dana Nessel's office. Reuters reported Snap is the second social media company to reach a sweeping settlement with state attorneys general over young users, after Meta's settlement in August worth up to $18 billion.",
+        "In plain English, the money is only half the story — the product itself changes for teenagers. Snapchat must cap users under 18 at 90 minutes a day outside messaging, with a mandatory pause at 60 minutes, block content feeds from midnight to 6 a.m., silence push notifications during school hours, and let teens and parents disable Snapstreaks, the attorneys general said. Chats will be kept for seven days by default instead of disappearing, and Snap must build systems to identify and blur photos potentially containing nudity. If TikTok and YouTube adopt comparable terms, the daily limit on each platform drops to 60 minutes.",
+        "The settlement resolves state claims, not the thousands of lawsuits from school districts and individuals still moving through the courts, and the terms still need court approval in the settling states. What happens next is the rollout of the teen limits — and whether TikTok and YouTube, now the two major platforms without a state settlement, are next."
+      ],
+      "id": "snap-settles-attorneys-general",
+      "category": "Business",
+      "status": "Developing",
+      "status_extra": "",
+      "outcome": "Announced Dec 30: Snap agreed to pay $337 million (up to $500 million if all eligible states and territories join) and accept a 90-minute daily teen limit, nighttime feed blocks and other safety terms in a settlement with 38 attorneys general; court approval still pending.",
+      "outcome_checked": "2026-12-30",
+      "caveat": "Still unverified: court approval in each settling state and the exact rollout dates for each product change. Snap has not admitted liability.",
+      "related": [],
+      "outcome_links": [
+        {
+          "label": "Attorneys general announcement",
+          "href": "https://www.michigan.gov/ag/news/press-releases/2026/12/30/ag-nessel-joins-bipartisan-national-settlement-with-snapchat"
+        },
+        {
+          "label": "Reuters report",
+          "href": "https://www.reuters.com/business/snapchat-parent-settles-with-states-over-claims-harm-teen-mental-health-2026-12-30/"
+        }
+      ]
+    },
+    {
       "date": "2026-12-29",
       "date_label": "Tuesday, December 29, 2026",
       "time_label": "9:00 AM ET",
