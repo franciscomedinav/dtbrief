@@ -108,8 +108,9 @@ CONTENT = """<!-- press-content -->
 
   <section id="downloads">
     <div class="std-sec-head"><span class="std-sec-num">06</span><h2>Downloads</h2></div>
-    <p>Logo, editor photo and podcast cover art, free for editorial use with credit to Daily Tech Briefing.</p>
+    <p>Media kit, logo, editor photo and podcast cover art, free for editorial use with credit to Daily Tech Briefing.</p>
     <div class="press-dl">
+      <div class="std-card"><h3>Media kit</h3><p>One page: audience, honest numbers, placements, founding pilot. PDF.</p><a class="std-btn" href="/press/dtbrief-media-kit.pdf" download>Media kit (PDF)</a></div>
       <div class="std-card"><img src="/assets/logo-512.png" alt="Daily Tech Briefing logo" width="512" height="512" loading="lazy"><h3>Logo</h3><p>PNG, 512&times;512.</p><a class="std-btn" href="/assets/logo-512.png" download>Download logo</a></div>
       <div class="std-card"><img src="/assets/francisco-medina.jpg" alt="Francisco Medina, editor of the Daily Tech Briefing" width="256" height="256" loading="lazy"><h3>Editor photo</h3><p>Francisco Medina. JPG, 256&times;256.</p><a class="std-btn" href="/assets/francisco-medina.jpg" download>Download photo</a></div>
       <div class="std-card"><img src="/assets/shows/melody-ted-cover-b.png" alt="Daily Tech Briefing podcast cover art — Melody and Ted" width="3000" height="3000" loading="lazy"><h3>Cover art</h3><p>Podcast cover. PNG, 3000&times;3000.</p><a class="std-btn" href="/assets/shows/melody-ted-cover-b.png" download>Download cover art</a></div>
