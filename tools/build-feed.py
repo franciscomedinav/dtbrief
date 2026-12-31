@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Regenerate feed.xml (RSS 2.0): briefing posts + Learning Center lessons.
+"""Regenerate feed.xml (RSS 2.0): briefing posts, lessons, Breaking
+News and Editor's Take (Breaking/Take added Dec 31, 2026 — they never
+reached RSS subscribers before).
 
 Posts come from search-index.json; lessons from tools/lessons.json (title,
 date, slug) with the description read from each lesson page's meta
@@ -16,16 +18,30 @@ import json
 import os
 import re
 from email.utils import format_datetime
-from datetime import datetime, timezone
+from datetime import datetime, time, timezone
+from zoneinfo import ZoneInfo
 from xml.sax.saxutils import escape
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://dtbrief.com"
 idx = json.load(open(os.path.join(ROOT, "search-index.json"), encoding="utf-8"))
 
 
-def rfc822(iso):
-    dt = datetime.fromisoformat(iso).replace(hour=12, tzinfo=timezone.utc)
-    return format_datetime(dt)
+# Nominal ET publish slots (Dec 31, 2026 fix): pubDate used to be
+# 12:00 UTC = 7:00 AM ET, claiming items ~2h after they existed.
+# Briefing publishes ~5:00 AM ET; lessons with the morning run;
+# Editor's Take Mondays 9:00 AM ET; Breaking during the day.
+SLOTS = {"Briefing": time(5, 0), "Lesson": time(5, 10),
+         "Editor's Take": time(9, 0), "Breaking": time(12, 0)}
+ET = ZoneInfo("America/New_York")
+
+
+def pub_dt(iso, kind="Briefing"):
+    d = datetime.fromisoformat(iso).date()
+    return datetime.combine(d, SLOTS.get(kind, time(5, 0)), tzinfo=ET)
+
+
+def rfc822(iso, kind="Briefing"):
+    return format_datetime(pub_dt(iso, kind).astimezone(timezone.utc))
 
 
 def lesson_items():
@@ -42,8 +58,8 @@ def lesson_items():
                           open(page, encoding="utf-8").read())
             if m:
                 desc = html.unescape(m.group(1))
-        items.append({"date_iso": e["date"], "kind": 1, "title": e["title"],
-                      "url": url, "description": desc})
+        items.append({"date_iso": e["date"], "kind": "Lesson",
+                      "title": e["title"], "url": url, "description": desc})
     return items
 
 
@@ -89,11 +105,15 @@ def long_desc(desc, body):
     return out
 
 
-entries = [{"date_iso": e["date_iso"], "kind": 0, "title": e["title"],
+entries = [{"date_iso": e["date_iso"], "kind": e.get("type", "Briefing"),
+            "title": e["title"],
             "url": BASE + "/" + e["url"].lstrip("/"),
-            "description": e["excerpt"]} for e in idx if e.get("type", "Briefing") == "Briefing"]
+            "description": e["excerpt"]}
+           for e in idx
+           if e.get("type", "Briefing") in ("Briefing", "Breaking",
+                                            "Editor's Take")]
 entries += lesson_items()
-entries.sort(key=lambda e: (e["date_iso"], -e["kind"]), reverse=True)
+entries.sort(key=lambda e: pub_dt(e["date_iso"], e["kind"]), reverse=True)
 
 items = []
 for e in entries:
@@ -104,27 +124,31 @@ for e in entries:
         local = os.path.join(ROOT, img.replace(BASE + "/", ""))
         size = os.path.getsize(local) if os.path.exists(local) else 0
         enc = '<enclosure url="%s" length="%d" type="image/jpeg"/>' % (img, size)
-    cat = "Artificial Intelligence" if "/learn/" in e["url"] else "Technology"
+    cat = {"Lesson": "Artificial Intelligence", "Breaking": "Breaking News",
+           "Editor's Take": "Editor's Take"}.get(e["kind"], "Technology")
     items.append(
         "    <item><title>%s</title><link>%s</link><guid isPermaLink=\"true\">%s</guid>"
         "<pubDate>%s</pubDate><dc:creator>Francisco Medina</dc:creator>"
         "<category>%s</category><description>%s</description>%s</item>"
-        % (escape(e["title"]), e["url"], e["url"], rfc822(e["date_iso"]),
-           cat, escape(desc), enc))
-newest = entries[0]["date_iso"] if entries else "2026-11-12"
+        % (escape(e["title"]), e["url"], e["url"],
+           rfc822(e["date_iso"], e["kind"]), cat, escape(desc), enc))
+newest = entries[0] if entries else {"date_iso": "2026-11-12",
+                                     "kind": "Briefing"}
 feed = """<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Daily Tech Briefing</title>
     <link>%s/</link>
     <atom:link href="%s/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>The day's top tech story in plain English — what happened, why it matters, and what to watch next. From dtbrief.com.</description>
+    <description>Weekday tech briefing in plain English: the top 8-10 stories, what happened and why it matters, plus a daily Learning Center lesson, Breaking News and the Editor's Take. Audio anchored by Melody, our AI host, edited by a human. From dtbrief.com.</description>
     <language>en-us</language>
     <lastBuildDate>%s</lastBuildDate>
 %s
   </channel>
 </rss>
-""" % (BASE, BASE, rfc822(newest), "\n".join(items))
+""" % (BASE, BASE, rfc822(newest["date_iso"], newest["kind"]),
+       "\n".join(items))
 open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8").write(feed)
-print("feed.xml:", len(items), "items (%d posts, %d lessons)"
-      % (len(entries), len(items) - len(entries)))
+from collections import Counter
+print("feed.xml:", len(items), "items", dict(Counter(
+    e["kind"] for e in entries)))

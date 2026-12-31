@@ -7,8 +7,19 @@
         <news:name>Daily Tech Briefing</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-31</news:publication_date>
-      <news:title>SpaceX Engineers Secretly Used Anthropic Claude to Train Grok, Report Says</news:title>
+      <news:publication_date>2026-12-31T05:00:00-05:00</news:publication_date>
+      <news:title>SpaceX Engineers Secretly Used Anthropic’s Claude to Train Grok, Report Says</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://dtbrief.com/breaking/2026-12-30-snap-settles-state-attorneys-general-teen-limit.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Daily Tech Briefing</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T12:00:00-05:00</news:publication_date>
+      <news:title>Snap settles with 38 state attorneys general and accepts a 90-minute daily limit for teens on Snapchat</news:title>
     </news:news>
   </url>
   <url>
@@ -18,19 +29,19 @@
         <news:name>Daily Tech Briefing</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-30</news:publication_date>
+      <news:publication_date>2026-12-30T05:00:00-05:00</news:publication_date>
       <news:title>Google Says a Hacker Stole Code From Two Gemini AI Models Over Christmas</news:title>
     </news:news>
   </url>
   <url>
-    <loc>https://dtbrief.com/posts/2026-12-29-ai-safety-court-declarations.html</loc>
+    <loc>https://dtbrief.com/breaking/2026-12-29-google-says-hacker-stole-code-two-gemini.html</loc>
     <news:news>
       <news:publication>
         <news:name>Daily Tech Briefing</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-29</news:publication_date>
-      <news:title>Former OpenAI and Anthropic Researchers Tell a Court the Labs Lowered Their Own Safety Bars</news:title>
+      <news:publication_date>2026-12-29T12:00:00-05:00</news:publication_date>
+      <news:title>Google says a hacker stole code from two Gemini AI models over Christmas</news:title>
     </news:news>
   </url>
 </urlset>
