@@ -9,7 +9,7 @@ prefix for the file's depth (root: "", one level down: "../").
 Run after adding a page; include changed files in the push.
 Pass --refresh to replace the footer block in pages that already carry one
 (e.g. after editing the template above)."""
-import glob, os, re, sys
+import datetime, glob, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -33,8 +33,8 @@ STYLE = """<style>
   .site-footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
   .site-footer-links a { color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14px; padding: 8px 2px; display: inline-flex; align-items: center; }
   .site-footer-links a:hover { color: var(--sr-signal, #00C2FF); }
-  .site-footer-cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 30px; margin-top: 32px; }
-  @media (max-width: 980px) { .site-footer-cols { grid-template-columns: repeat(3, 1fr); } } @media (max-width: 620px) { .site-footer-cols { grid-template-columns: 1fr 1fr; } } .site-footer-subscribe { margin-left:auto; background:var(--sr-signal,#00C2FF); color:#0A0F1E; font-weight:700; padding:10px 18px; border-radius:999px; text-decoration:none; font-size:14px; } .site-footer-social { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; } .site-footer-bottom a { color:inherit; }
+  .site-footer-cols { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-top: 32px; }
+  @media (max-width: 980px) { .site-footer-cols { grid-template-columns: repeat(3, 1fr); } } @media (max-width: 620px) { .site-footer-cols { grid-template-columns: 1fr 1fr; } } .site-footer-subscribe { margin-left:auto; background:var(--sr-signal,#00C2FF); color:#0A0F1E; font-weight:700; padding:10px 18px; border-radius:999px; text-decoration:none; font-size:14px; } .site-footer-break { display:block; border-top:1px solid var(--sr-line-soft, rgba(237,241,248,.14)); margin:14px 0 2px; } .site-footer-social { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; } .site-footer-bottom a { color:inherit; }
   .site-footer h4 { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); margin: 0 0 13px; }
   .site-footer-cols a { display: block; color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14.5px; line-height: 1.5; margin-bottom: 9px; }
   .site-footer-cols a:hover { color: var(--sr-signal, #00C2FF); }
@@ -53,6 +53,12 @@ IG_SVG = """<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204
 
 def footer_html(prefix):
     p = prefix
+    today = datetime.date.today()
+    # CES 2027 footer link self-removes after Jan 9, 2027 (Pepe, Dec 31, 2026).
+    ces_link = f'<a href="{p}ces-2027/">CES 2027</a>' if today <= datetime.date(2027, 1, 9) else ""
+    # Copyright range computed at build time; 2026-2027 from Dec 31, 2026 on.
+    end_year = max(today.year, 2027)
+    year_range = f"2026\u2013{end_year}" 
     return f"""{MARKER}
 {STYLE}
     <footer class="site-footer">
@@ -68,15 +74,16 @@ def footer_html(prefix):
           <a class="site-footer-subscribe" href="{p}subscribe/">Subscribe</a>
         </div>
         <div class="site-footer-cols">
-          <div><h4>Read</h4><a href="{p}index.html">Briefing</a><a href="{p}takes/">Editor&rsquo;s Take</a><a href="{p}from-the-source/">From the Source</a><a href="{p}breaking/">Breaking</a><a href="{p}archive.html">Archive</a></div>
-          <div><h4>Learn</h4><a href="{p}learn/">Learning Center</a><a href="{p}glossary/">Glossary</a><a href="{p}paths/">Learning Paths</a><a href="{p}learn/python-ai/">Python for AI</a><a href="{p}atlas/">60-Second AI Atlas</a><a href="{p}events/">Events</a><a href="{p}ces-2027/">CES 2027</a></div>
+          <div><h4>Read</h4><a href="{p}index.html">Briefing</a><a href="{p}takes/">Editor&rsquo;s Take</a><a href="{p}leaders/">The Leaders&rsquo; Desk</a><a href="{p}from-the-source/">From the Source</a><a href="{p}breaking/">Breaking</a><a href="{p}archive.html">Archive</a><a href="{p}events/">Events</a>{ces_link}</div>
+          <div><h4>Learn</h4><a href="{p}learn/">Learning Center</a><a href="{p}glossary/">Glossary</a><a href="{p}paths/">Learning Paths</a><a href="{p}learn/python-ai/">Python for AI</a><a href="{p}atlas/">60-Second AI Atlas</a></div>
           <div><h4>Topics</h4><a href="{p}sections/ai.html">AI</a><a href="{p}sections/chips.html">Chips</a><a href="{p}sections/big-tech.html">Big Tech</a><a href="{p}sections/business.html">Business</a><a href="{p}sections/security.html">Security</a></div>
-          <div><h4>Listen and follow</h4><a href="{p}shows/">Shows</a><a href="{p}subscribe/">Subscribe</a><a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a><a href="https://music.amazon.com/podcasts/08af7052-6072-4ddc-be9c-0e9483bdd651" target="_blank" rel="noopener">Amazon Music</a>
+          <div><h4>Listen and follow</h4><a href="{p}shows/">Shows</a><a href="{p}subscribe/">Subscribe</a><a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a><a href="https://music.amazon.com/podcasts/08af7052-6072-4ddc-be9c-0e9483bdd651" target="_blank" rel="noopener">Amazon Music</a><span class="site-footer-break" aria-hidden="true"></span>
             <span class="site-footer-social"><a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)">{X_SVG}<span>X &middot; @dtbrief</span></a><a class="social-btn" href="https://whatsapp.com/channel/0029VbEElQg59PwPjHt18P2r" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on WhatsApp"><span>WhatsApp</span></a><a class="social-btn" href="https://www.facebook.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Facebook">{FB_SVG}<span>Facebook</span></a><a class="social-btn" href="https://www.instagram.com/dtbrief/" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Instagram (@dtbrief)">{IG_SVG}<span>Instagram &middot; @dtbrief</span></a></span></div>
-          <div><h4>About</h4><a href="{p}newsroom/">Newsroom</a><a href="{p}leaders/">The Leaders&rsquo; Desk</a><a href="{p}standards.html">Standards</a><a href="{p}ethics.html">Ethics</a><a href="{p}standards.html#corrections">Corrections</a><a href="{p}contact.html">Contact</a><a href="{p}advertise.html">Advertise</a><a href="{p}press/">Press</a><a href="{p}contact.html#suggest">Suggest a story</a><a href="mailto:editor@dtbrief.com">editor@dtbrief.com</a></div>
+          <div><h4>About</h4><a href="{p}newsroom/">Newsroom</a><a href="{p}standards.html">Standards</a><a href="{p}ethics.html">Ethics</a><a href="{p}standards.html#corrections">Corrections</a></div>
+          <div><h4>Work with us</h4><a href="{p}contact.html">Contact</a><a href="{p}contact.html#suggest">Suggest a story</a><a href="{p}advertise.html">Advertise</a><a href="{p}press/">Press</a><a href="mailto:editor@dtbrief.com">editor@dtbrief.com</a></div>
         </div>
-        <div class="site-footer-bottom"><span><a href="{p}privacy.html">Privacy</a> &middot; <a href="{p}terms.html">Terms</a> &middot; &copy; <span class="site-footer-year">2026</span> DTBrief &middot; Daily Tech Briefing &middot; AI-assisted and human-directed.</span></div>
-        <script>(function(){{var y=new Date().getFullYear();document.querySelectorAll('.site-footer-year').forEach(function(e){{e.textContent=y>2026?'2026-'+y:'2026';}});}})();</script>
+        <div class="site-footer-bottom"><span><a href="{p}privacy.html">Privacy</a> &middot; <a href="{p}terms.html">Terms</a> &middot; &copy; <span class="site-footer-year">{year_range}</span> DTBrief &middot; Daily Tech Briefing &middot; AI-assisted and human-directed.</span></div>
+        <script>(function(){{var y=new Date().getFullYear();document.querySelectorAll('.site-footer-year').forEach(function(e){{e.textContent='2026\u2013'+Math.max(y,2027);}});}})();</script>
       </div>
     </footer>
 <!-- /site-footer -->"""
