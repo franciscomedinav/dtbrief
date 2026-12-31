@@ -828,7 +828,7 @@ def build_lesson(lesson):
     # lesson's own — headline/dates/description/image must never be
     # inherited stale from the post shell.
     schema = {"@context": "https://schema.org", "@type": "Article",
-              "headline": html_mod.unescape(lesson["title"]),
+              "headline": html_mod.unescape(lesson.get("seo_h1") or lesson["title"]),
               "description": html_mod.unescape(lesson["meta_description"]),
               "datePublished": lesson["date"],
               "dateModified": lesson["date"],
@@ -841,9 +841,16 @@ def build_lesson(lesson):
                             separators=(",", ":")).replace("\\", "\\\\")
                  + "\n    </script>",
                  "json-ld")
-    h = sub_once(h, r'<title>[^<]*</title>',
-                 '<title>%s &mdash; Learning Center &mdash; Daily Tech Briefing</title>'
-                 % lesson["title_short"], "title")
+    # Question-form search title (Dec 31, 2026 SEO pass): seo_title is the
+    # complete <title> incl. brand; seo_h1 is the on-page question H1.
+    # Display title/title_short (index, related, cards) stay unchanged.
+    if lesson.get("seo_title"):
+        h = sub_once(h, r'<title>[^<]*</title>',
+                     '<title>%s</title>' % lesson["seo_title"], "title")
+    else:
+        h = sub_once(h, r'<title>[^<]*</title>',
+                     '<title>%s &mdash; Learning Center &mdash; Daily Tech Briefing</title>'
+                     % lesson["title_short"], "title")
     h = sub_once(h, r'<div class="sr-mast-date">.*?</div>',
                  '<div class="sr-mast-date">'
                  '<strong>Learning Center</strong>'
@@ -857,8 +864,9 @@ def build_lesson(lesson):
                      '<span class="kicker">%s</span>' % kicker, "kicker")
         # Short title (under 10 words) + one-line promise, as previewed.
         h = sub_once(h, r'<h1>.*?</h1>',
-                     '<h1>%s</h1>' % lesson.get("title_short",
-                                                 lesson["title"]), "h1")
+                     '<h1>%s</h1>' % (lesson.get("seo_h1")
+                                      or lesson.get("title_short")
+                                      or lesson["title"]), "h1")
         h = sub_once(h, r'<p class="deck">.*?</p>',
                      '<p class="deck">%s</p>'
                      % (lesson.get("promise") or lesson.get("deck_short")
@@ -875,7 +883,8 @@ def build_lesson(lesson):
                      '<span class="kicker">Learning Center &middot; '
                      'Lesson %d</span>' % lesson["lesson_no"], "kicker")
         h = sub_once(h, r'<h1>.*?</h1>',
-                     '<h1>%s</h1>' % lesson["title"], "h1")
+                     '<h1>%s</h1>' % (lesson.get("seo_h1")
+                                      or lesson["title"]), "h1")
         h = sub_once(h, r'<p class="deck">.*?</p>',
                      '<p class="deck">%s</p>' % lesson["deck"], "deck")
     if not v2:

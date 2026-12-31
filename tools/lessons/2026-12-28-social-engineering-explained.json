@@ -1,133 +1,135 @@
 {
- "briefing": {
-  "episode": 72,
-  "label": "Trump won't sign the chip bill — Daily Tech Briefing",
-  "summary": "Trump reverses on the chip bill, Google fences Gemini off from encryption, and North Korean hackers run a face-stealing theft ring with AI chatbots.",
-  "url": "../posts/2026-12-28-trump-wont-sign-chip-bill.html"
- },
- "date": "2026-12-28",
- "date_long": "December 28, 2026",
- "deck": "The strongest lock in the world does not help if someone talks you into opening the door. Social engineering is the attack that skips the software and goes for the person — and AI chatbots just made it faster, cheaper and far more convincing.",
- "deck_short": "The attack that hacks the person, not the computer — and how AI chatbots supercharged it.",
- "hero": {
-  "alt": "A glowing friendly face on a video call, revealed as a puppet whose strings are pulled by a shadowy hand that also holds chat bubbles and a key",
-  "caption": "Social engineering wears a trusted face. The person you see is real; the hand operating them is not.",
-  "index_alt": "A friendly video-call face operated like a puppet by a hidden hand",
-  "index_caption": "Today&rsquo;s lesson: social engineering &mdash; the attack that hacks the person, not the computer.",
-  "src": "assets/social-engineering-hero.webp?v=20261228-1"
- },
- "key_ideas": [
-  {
-   "fig": "900+",
-   "lbl": "Secretly recorded webcam videos the FBI seized from the FaceStealer scheme"
+  "briefing": {
+    "episode": 72,
+    "label": "Trump won't sign the chip bill — Daily Tech Briefing",
+    "summary": "Trump reverses on the chip bill, Google fences Gemini off from encryption, and North Korean hackers run a face-stealing theft ring with AI chatbots.",
+    "url": "../posts/2026-12-28-trump-wont-sign-chip-bill.html"
   },
-  {
-   "fig": "$400M+",
-   "lbl": "Cryptocurrency the FBI says FaceStealer stole in 18 months"
+  "date": "2026-12-28",
+  "date_long": "December 28, 2026",
+  "deck": "The strongest lock in the world does not help if someone talks you into opening the door. Social engineering is the attack that skips the software and goes for the person — and AI chatbots just made it faster, cheaper and far more convincing.",
+  "deck_short": "The attack that hacks the person, not the computer — and how AI chatbots supercharged it.",
+  "hero": {
+    "alt": "A glowing friendly face on a video call, revealed as a puppet whose strings are pulled by a shadowy hand that also holds chat bubbles and a key",
+    "caption": "Social engineering wears a trusted face. The person you see is real; the hand operating them is not.",
+    "index_alt": "A friendly video-call face operated like a puppet by a hidden hand",
+    "index_caption": "Today&rsquo;s lesson: social engineering &mdash; the attack that hacks the person, not the computer.",
+    "src": "assets/social-engineering-hero.webp?v=20261228-1"
   },
-  {
-   "fig": "121 days",
-   "lbl": "How often the hackers visited Gemini in a year, per the Journal's review of their browsing history"
-  }
- ],
- "lesson_no": 35,
- "meta_description": "Social engineering explained in plain English — phishing, pretexting, the FaceStealer fake video calls, and how to spot the con.",
- "og_description": "The attack that hacks the person, not the computer, explained in plain English.",
- "og_title": "Social Engineering, Explained — Daily Tech Briefing",
- "read_time": "4 min read",
- "sections": [
-  {
-   "num": 1,
-   "paras": [
-    "Social engineering is <strong>tricking a person into revealing information, granting access, or taking an action that helps the attacker</strong> — instead of breaking into a system directly. The National Institute of Standards and Technology, NIST, defines it as deceiving an individual into revealing sensitive information, obtaining unauthorized access, or committing fraud by gaining their confidence and trust.",
-    "The key word is <strong>trust</strong>. A technical attack defeats a lock: it guesses a password or exploits a software flaw. A social engineering attack defeats a judgment call. The victim opens the door themselves — approves the login, sends the payment, runs the file — because the request looked like it came from someone they trust."
-   ],
-   "title": "What it is"
-  },
-  {
-   "loop": {
-    "steps": [
-     {
-      "d": "Learn who the target trusts: colleagues, contacts, routines.",
-      "t": "Research"
-     },
-     {
-      "d": "Invent a believable story and role that make the request look normal.",
-      "t": "Pretext"
-     },
-     {
-      "d": "Add urgency, authority or helpfulness so the target acts before checking.",
-      "t": "Pressure"
-     },
-     {
-      "d": "Collect the password, approval, payment or access — then use it to reach the next victim.",
-      "t": "Harvest"
-     }
-    ]
-   },
-   "loop_after": 1,
-   "num": 2,
-   "paras": [
-    "The forms have names. <strong>Phishing</strong> uses fake emails or websites posing as a trustworthy organization. <strong>Vishing</strong> does it by voice call, <strong>smishing</strong> by text message. <strong>Pretexting</strong> is the invented scenario underneath all of them: the new employee, the repair technician, the bank's fraud team. CISA, the US cybersecurity agency, lists these as the standard shapes of the attack.",
-    "The FBI's FaceStealer case shows the loop at full strength. Hackers hijacked a victim's messaging account, invited that person's contacts to a video call, and played <strong>secretly recorded webcam video of the real victim</strong> so the call looked genuine. Then a fake technical error appeared, and the target was talked into running a &ldquo;fix&rdquo; that installed malware. Each new victim supplied the account, contacts and face for the next round. The FBI seized <strong>more than 900 recorded webcam videos</strong> and says the scheme stole <strong>more than $400 million</strong> in cryptocurrency over 18 months."
-   ],
-   "title": "How it works"
-  },
-  {
-   "num": 3,
-   "paras": [
-    "The nearest familiar thing is <strong>phishing</strong>, and the difference is scope. Phishing is one delivery method — a fraudulent message. Social engineering is the whole category: any attack that works by deceiving a person, whether it arrives by email, text, phone call, video meeting or someone holding a door.",
-    "It also differs from a <strong>software vulnerability</strong>, the flaw a patch can fix. There is no patch for trust. Defenses have to change the process around the person: verify requests through a second channel, require two approvals for payments, and make the safe action the easy action."
-   ],
-   "pull": "Hacking breaks the lock. Social engineering talks you into handing over the key.",
-   "title": "How it differs from the nearest familiar thing"
-  },
-  {
-   "num": 4,
-   "paras": [
-    "Today's briefing carries the reason. The Wall Street Journal reviewed the FaceStealer hackers' own browsing history and found they used American AI chatbots at nearly every stage — visiting <strong>Gemini on 121 separate days, ChatGPT on 107, Claude on 49 and Grok on 39</strong> — to lure victims, write malware and sort stolen data. AI did not replace the con. It industrialized it: flawless writing in any language, instant research on each target, and a tireless assistant for every stage.",
-    "The same weekend, Caixin reported AI-assisted attackers breaching settlement accounts at more than 50 Chinese payment firms through everyday business software. Different country, different method, same lesson: <strong>the cheapest way past strong security is through the people and processes around it</strong>."
-   ],
-   "title": "Why everyone's talking about it now"
-  },
-  {
-   "num": 5,
-   "paras": [
-    "Social engineering works because the instincts it exploits — helpfulness, respect for authority, not wanting to slow the team down — are good instincts. Telling people to &ldquo;be more careful&rdquo; has decades of evidence against it. What works is friction at the right moment: the FBI advises joining meetings through the official app with an invite code rather than a clicked link, verifying unexpected invites on a second channel, and <strong>never pasting code or running a command to &ldquo;fix&rdquo; a meeting</strong>.",
-    "AI cuts both ways. The same models that write the lure can flag it, and verification tools are improving. But the honest summary is uncomfortable: as faces, voices and writing become cheap to fake, <strong>seeing is no longer verifying</strong>. The defense that survives is procedural — check through a channel the attacker does not control, especially when the request is urgent."
-   ],
-   "title": "The honest part"
-  }
- ],
- "slug": "2026-12-28-social-engineering-explained",
- "sources": "NIST Computer Security Resource Center Glossary, 'social engineering' (definitions from NIST SP 800-82r3, SP 800-115 and SP 1800-21B); CISA, 'Avoiding Social Engineering and Phishing Attacks' (human-interaction definition; phishing, vishing, smishing and pretexting forms); FBI FLASH AC-111226-MS, November 12, 2026, and FBI FaceStealer resource page (900+ seized webcam videos, more than $400 million stolen over 18 months, fake video meeting lifecycle, defensive recommendations); TechCrunch reporting The Wall Street Journal, December 26, 2026 (chatbot visit counts: Gemini 121 days, ChatGPT 107, Claude 49, Grok 39; 1,400+ victims); Reuters reporting Caixin, December 27, 2026 (more than 50 Chinese payment firms, figures resting on industry sources).",
- "terms": [
-  {
-   "def": "Deceiving a person into revealing information, granting access or taking an action that helps the attacker, by gaining their confidence and trust.",
-   "term": "Social engineering"
-  },
-  {
-   "def": "Fake emails or websites posing as a trustworthy organization to collect passwords, payments or malware clicks. One form of social engineering.",
-   "term": "Phishing"
-  },
-  {
-   "def": "The invented story and role — new employee, repair technician, fraud team — that makes a fraudulent request look normal.",
-   "term": "Pretexting"
-  },
-  {
-   "def": "Social engineering by voice call (vishing) or text message (smishing), instead of email.",
-   "term": "Vishing / smishing"
-  },
-  {
-   "def": "The FBI's name for a North Korean scheme using hijacked accounts and replayed webcam video in fake meetings; more than $400 million stolen in 18 months.",
-   "term": "FaceStealer"
-  },
-  {
-   "def": "Confirming an unexpected request through a different route than the one it arrived on — a known phone number, the official app — so the attacker cannot fake both.",
-   "term": "Second-channel verification"
-  }
- ],
- "title": "Social Engineering, Explained: The Attack That Hacks the Person, Not the Computer",
- "topic": "Security & Quantum",
- "title_short": "Social Engineering, Explained"
+  "key_ideas": [
+    {
+      "fig": "900+",
+      "lbl": "Secretly recorded webcam videos the FBI seized from the FaceStealer scheme"
+    },
+    {
+      "fig": "$400M+",
+      "lbl": "Cryptocurrency the FBI says FaceStealer stole in 18 months"
+    },
+    {
+      "fig": "121 days",
+      "lbl": "How often the hackers visited Gemini in a year, per the Journal's review of their browsing history"
+    }
+  ],
+  "lesson_no": 35,
+  "meta_description": "What is social engineering? Phishing, pretexting and fake video calls explained — how attackers hack the person, and how to spot the con.",
+  "og_description": "The attack that hacks the person, not the computer, explained in plain English.",
+  "og_title": "What Is Social Engineering? How to Spot It — Daily Tech Briefing",
+  "read_time": "4 min read",
+  "sections": [
+    {
+      "num": 1,
+      "paras": [
+        "Social engineering is <strong>tricking a person into revealing information, granting access, or taking an action that helps the attacker</strong> — instead of breaking into a system directly. The National Institute of Standards and Technology, NIST, defines it as deceiving an individual into revealing sensitive information, obtaining unauthorized access, or committing fraud by gaining their confidence and trust.",
+        "The key word is <strong>trust</strong>. A technical attack defeats a lock: it guesses a password or exploits a software flaw. A social engineering attack defeats a judgment call. The victim opens the door themselves — approves the login, sends the payment, runs the file — because the request looked like it came from someone they trust."
+      ],
+      "title": "What it is"
+    },
+    {
+      "loop": {
+        "steps": [
+          {
+            "d": "Learn who the target trusts: colleagues, contacts, routines.",
+            "t": "Research"
+          },
+          {
+            "d": "Invent a believable story and role that make the request look normal.",
+            "t": "Pretext"
+          },
+          {
+            "d": "Add urgency, authority or helpfulness so the target acts before checking.",
+            "t": "Pressure"
+          },
+          {
+            "d": "Collect the password, approval, payment or access — then use it to reach the next victim.",
+            "t": "Harvest"
+          }
+        ]
+      },
+      "loop_after": 1,
+      "num": 2,
+      "paras": [
+        "The forms have names. <strong>Phishing</strong> uses fake emails or websites posing as a trustworthy organization. <strong>Vishing</strong> does it by voice call, <strong>smishing</strong> by text message. <strong>Pretexting</strong> is the invented scenario underneath all of them: the new employee, the repair technician, the bank's fraud team. CISA, the US cybersecurity agency, lists these as the standard shapes of the attack.",
+        "The FBI's FaceStealer case shows the loop at full strength. Hackers hijacked a victim's messaging account, invited that person's contacts to a video call, and played <strong>secretly recorded webcam video of the real victim</strong> so the call looked genuine. Then a fake technical error appeared, and the target was talked into running a &ldquo;fix&rdquo; that installed malware. Each new victim supplied the account, contacts and face for the next round. The FBI seized <strong>more than 900 recorded webcam videos</strong> and says the scheme stole <strong>more than $400 million</strong> in cryptocurrency over 18 months."
+      ],
+      "title": "How it works"
+    },
+    {
+      "num": 3,
+      "paras": [
+        "The nearest familiar thing is <strong>phishing</strong>, and the difference is scope. Phishing is one delivery method — a fraudulent message. Social engineering is the whole category: any attack that works by deceiving a person, whether it arrives by email, text, phone call, video meeting or someone holding a door.",
+        "It also differs from a <strong>software vulnerability</strong>, the flaw a patch can fix. There is no patch for trust. Defenses have to change the process around the person: verify requests through a second channel, require two approvals for payments, and make the safe action the easy action."
+      ],
+      "pull": "Hacking breaks the lock. Social engineering talks you into handing over the key.",
+      "title": "How it differs from the nearest familiar thing"
+    },
+    {
+      "num": 4,
+      "paras": [
+        "Today's briefing carries the reason. The Wall Street Journal reviewed the FaceStealer hackers' own browsing history and found they used American AI chatbots at nearly every stage — visiting <strong>Gemini on 121 separate days, ChatGPT on 107, Claude on 49 and Grok on 39</strong> — to lure victims, write malware and sort stolen data. AI did not replace the con. It industrialized it: flawless writing in any language, instant research on each target, and a tireless assistant for every stage.",
+        "The same weekend, Caixin reported AI-assisted attackers breaching settlement accounts at more than 50 Chinese payment firms through everyday business software. Different country, different method, same lesson: <strong>the cheapest way past strong security is through the people and processes around it</strong>."
+      ],
+      "title": "Why everyone's talking about it now"
+    },
+    {
+      "num": 5,
+      "paras": [
+        "Social engineering works because the instincts it exploits — helpfulness, respect for authority, not wanting to slow the team down — are good instincts. Telling people to &ldquo;be more careful&rdquo; has decades of evidence against it. What works is friction at the right moment: the FBI advises joining meetings through the official app with an invite code rather than a clicked link, verifying unexpected invites on a second channel, and <strong>never pasting code or running a command to &ldquo;fix&rdquo; a meeting</strong>.",
+        "AI cuts both ways. The same models that write the lure can flag it, and verification tools are improving. But the honest summary is uncomfortable: as faces, voices and writing become cheap to fake, <strong>seeing is no longer verifying</strong>. The defense that survives is procedural — check through a channel the attacker does not control, especially when the request is urgent."
+      ],
+      "title": "The honest part"
+    }
+  ],
+  "slug": "2026-12-28-social-engineering-explained",
+  "sources": "NIST Computer Security Resource Center Glossary, 'social engineering' (definitions from NIST SP 800-82r3, SP 800-115 and SP 1800-21B); CISA, 'Avoiding Social Engineering and Phishing Attacks' (human-interaction definition; phishing, vishing, smishing and pretexting forms); FBI FLASH AC-111226-MS, November 12, 2026, and FBI FaceStealer resource page (900+ seized webcam videos, more than $400 million stolen over 18 months, fake video meeting lifecycle, defensive recommendations); TechCrunch reporting The Wall Street Journal, December 26, 2026 (chatbot visit counts: Gemini 121 days, ChatGPT 107, Claude 49, Grok 39; 1,400+ victims); Reuters reporting Caixin, December 27, 2026 (more than 50 Chinese payment firms, figures resting on industry sources).",
+  "terms": [
+    {
+      "def": "Deceiving a person into revealing information, granting access or taking an action that helps the attacker, by gaining their confidence and trust.",
+      "term": "Social engineering"
+    },
+    {
+      "def": "Fake emails or websites posing as a trustworthy organization to collect passwords, payments or malware clicks. One form of social engineering.",
+      "term": "Phishing"
+    },
+    {
+      "def": "The invented story and role — new employee, repair technician, fraud team — that makes a fraudulent request look normal.",
+      "term": "Pretexting"
+    },
+    {
+      "def": "Social engineering by voice call (vishing) or text message (smishing), instead of email.",
+      "term": "Vishing / smishing"
+    },
+    {
+      "def": "The FBI's name for a North Korean scheme using hijacked accounts and replayed webcam video in fake meetings; more than $400 million stolen in 18 months.",
+      "term": "FaceStealer"
+    },
+    {
+      "def": "Confirming an unexpected request through a different route than the one it arrived on — a known phone number, the official app — so the attacker cannot fake both.",
+      "term": "Second-channel verification"
+    }
+  ],
+  "title": "Social Engineering, Explained: The Attack That Hacks the Person, Not the Computer",
+  "topic": "Security & Quantum",
+  "title_short": "Social Engineering, Explained",
+  "seo_title": "What Is Social Engineering? How to Spot It — Daily Tech Briefing",
+  "seo_h1": "What Is Social Engineering? How to Spot It"
 }

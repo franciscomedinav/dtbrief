@@ -1,1 +1,198 @@
-{"analogy":"The everyday analogy: a master chef does not hand an apprentice a recipe book. The apprentice watches thousands of services, tasting and copying, until their cooking matches the master's — without ever seeing the master's notes.","briefing":{"episode":75,"label":"Grok trained on Claude in secret — Daily Tech Briefing","summary":"SpaceX reportedly trained Grok on Claude's answers, Anthropic foiled break-ins, and OpenAI won't rule out its own chip factory.","url":"../posts/2026-12-31-spacex-grok-claude-distillation.html"},"check_yourself":[{"a":"Because the teacher's confidence across all possible answers — soft targets — shows which wrong answers are close and which are absurd. That extra signal is what Hinton called dark knowledge.","q":"Why does a student learn more from a teacher's answers than from a list of correct answers?"},{"a":"Because it transfers capability the teacher's owner paid to create, without permission. The major labs' terms forbid using their services to train competing models, even though the outputs themselves are visible.","q":"If distillation only uses answers anyone can see, why do labs ban it?"}],"compare":[{"label":"Ordinary training","text":"The model learns from human-written text, code, and labeled examples. Slow and expensive, but the capability is earned from raw material.","who":"Learning from data"},{"agent":true,"label":"Distillation","text":"The student learns from a teacher model's answers. Much cheaper than training from scratch, because the teacher already did the hard learning. This lesson's subject.","who":"Learning from a model"},{"label":"Stealing weights","text":"Taking the teacher's learned numbers directly. Distillation never touches the weights — it only sees answers, which is exactly why it is hard to detect and hard to prove.","who":"Copying the model"}],"date":"2026-12-31","date_long":"December 31, 2026","deck":"Distillation is how a big, expensive AI model teaches a smaller, cheaper one to behave like it. It is also, done to a competitor without permission, the accusation at the center of today's top story. Here is how it works.","deck_short":"Training one model on another's answers — a standard technique, and a forbidden one when the teacher is a rival.","example":"A lab has a huge model that answers brilliantly but costs too much to run for every user. It asks that model millions of questions, records the answers, and trains a model a fraction of the size on those answer pairs. The small model ships in the product; the big one stays in the lab. That is distillation doing its day job.","hero":{"alt":"A large glowing teacher robot pouring a stream of answer cards through a funnel into a smaller student robot that mirrors it","caption":"The teacher model answers; the student model trains on those answers until it behaves like the teacher — smaller, cheaper, and almost as good.","index_alt":"A teacher robot pouring answers into a smaller student robot","index_caption":"Today&rsquo;s lesson: distillation &mdash; training one model on another's answers.","src":"assets/distillation-hero.webp?v=20261231-1"},"in_short":["Distillation trains a smaller student model to imitate a larger teacher model, using the teacher's answers as the training material.","The student learns more than right answers: it learns how confident the teacher is in each possible answer, which is a richer signal than a label alone.","Distilling your own model is standard practice. Distilling a rival's model is banned by the major labs' terms, because it copies capability without paying for the training run."],"key_ideas":[{"fig":"Teacher","lbl":"The large, accurate, expensive model whose answers become training material"},{"fig":"Student","lbl":"The smaller, cheaper model trained to imitate the teacher"},{"fig":"Soft targets","lbl":"The teacher's confidence across all answers, not just the top one"}],"lesson_no":38,"meta_description":"Distillation explained in plain English — how a teacher model trains a student model on its answers, and why labs ban it on rivals.","og_description":"A teacher model, a student model, and a stream of answers. How distillation works and why it is policed.","og_title":"Distillation, Explained — Daily Tech Briefing","promise":"After this lesson you will know what distillation is, why labs use it on their own models, and why doing it to a rival's model is a fight.","read_time":"4 min read","sections":[{"num":1,"paras":["<strong>Knowledge distillation</strong> is a training technique in which a large, accurate model — the <strong>teacher</strong> — trains a smaller model — the <strong>student</strong> — to reproduce its behavior. The student does not learn only from labeled data. It learns from the teacher's outputs, usually including the teacher's full probability distribution over possible answers, called <strong>soft targets</strong>, rather than only the single correct label.","The technique was formalized in a 2015 paper, <em>Distilling the Knowledge in a Neural Network</em>, by Geoffrey Hinton, Oriol Vinyals, and Jeff Dean. Hinton's key insight was that a trained model knows more than its top answer shows: the small probabilities it assigns to wrong answers reveal which mistakes are close and which are absurd. He called that <strong>dark knowledge</strong>, and it is what the student absorbs. For large language models, distillation often takes a simpler form: the teacher generates text — answers, reasoning steps, code — and the student is trained on that text.","We first covered distillation on November 17, 2026, in <a href=\"2026-11-17-model-distillation-explained.html\">Model Distillation, Explained</a> — the mechanism, temperature, and the chip-curbs angle. This lesson is the current version: the rules fight, with today's story as the peg."],"title":"What it is"},{"loop":{"steps":[{"d":"Pose a large set of questions or tasks to the teacher model, chosen to cover the skills the student needs.","t":"Ask the teacher"},{"d":"Record the teacher's answers — ideally with its confidence across alternatives, not just the winning answer.","t":"Collect the answers"},{"d":"Train the smaller model on those question-and-answer pairs, pushing its behavior toward the teacher's.","t":"Train the student"},{"d":"Deploy the small model, which is cheaper and faster to run. The teacher stays behind.","t":"Ship the student"}]},"loop_after":0,"num":2,"paras":["The economics are the point. Training a frontier model from scratch is the expensive part; asking it questions is comparatively cheap. A student trained on enough teacher answers can keep much of the teacher's quality at a fraction of the running cost, which is why small, fast models in products are so often distilled from big ones. The same pipeline works across company lines, though — an A P I that answers questions for customers will also answer them for a competitor building a student, unless the provider detects the pattern and cuts access."],"title":"How it works"},{"num":3,"paras":["The nearest familiar things are <strong>ordinary training</strong> and <strong>stealing weights</strong>. Ordinary training learns from raw material: text, code, labeled examples. Stealing weights takes the learned numbers themselves. Distillation sits between them: it never touches the teacher's internals, only its answers, yet the student ends up with a real share of the teacher's capability. Because the only input is answers, detection means watching for suspicious question patterns, and proof means showing the student's behavior came from the teacher — both harder than finding a copied file."],"pull":"Distillation copies behavior, not the model. That is what makes it useful — and hard to police.","title":"How it differs from the nearest familiar thing"},{"num":4,"paras":["On December 30, 2026, The New York Times reported that SpaceX engineers used Anthropic's Claude models for more than a year to train Grok, comparing answers and at times uploading Claude's responses directly, until Anthropic complained and access was cut last month. Elon Musk disputed the framing, calling the number of examples microscopic beside Grok's training data. Whatever the scale, the episode shows why distillation is now a front-line issue: Anthropic's commercial terms forbid accessing its services to train competing AI models, and the other major labs carry similar bans. The technique every lab uses on itself is the one it forbids rivals to use on it."],"title":"Why everyone's building them now"},{"num":5,"paras":["Distillation has real limits. The student inherits the teacher's mistakes along with its skills, and it rarely matches the teacher on the hardest tasks — it is a compression, and compression loses something. It also raises a question with no settled answer: if a model was trained on public text and its answers are sold by the token, what exactly does the buyer own? The labs' terms answer that contractually, not philosophically, and enforcement so far means cutoffs and audit rights rather than court rulings. Expect the fight to move from terms of service to detection, and possibly to law."],"title":"The honest part"}],"slug":"2026-12-31-distillation-explained","sources":[{"label":"Reuters, December 30, 2026","note":"The New York Times report that SpaceX engineers used Anthropic models to train Grok; Musk's response","url":"https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/"},{"label":"Knowledge distillation, Toloka","note":"teacher-student definition, soft targets, Hinton 2015 origin, dark knowledge","url":"https://toloka.ai/blog/knowledge-distillation/"},{"label":"Anthropic Commercial Terms","note":"use restriction: no accessing the services to train competing AI models except as expressly approved","url":"https://www-cdn.anthropic.com/files/4zrzovbb/website/6b68a6508f0210c5fe08f0199caa05c4ee6fb4dc.pdf"}],"stats":[{"fig":"2015","lbl":"The year Hinton, Vinyals, and Dean named the technique in 'Distilling the Knowledge in a Neural Network'"},{"fig":"100,000","lbl":"Coding examples one reported SpaceX project collected from Claude before stopping, against a 1 million target"},{"fig":"0","lbl":"Access to the teacher's weights that distillation needs — answers alone are enough"}],"terms":[{"def":"Training a student model on a teacher model's answers so the student imitates the teacher's behavior.","term":"Distillation"},{"def":"The large, accurate model whose outputs become the student's training material.","term":"Teacher model"},{"def":"The smaller, cheaper model trained to imitate the teacher.","term":"Student model"},{"def":"The teacher's probabilities across all possible answers, not just the top one — a richer training signal than labels.","term":"Soft targets"},{"def":"Hinton's term for what soft targets reveal: which wrong answers the teacher considers close, and which absurd.","term":"Dark knowledge"},{"def":"Training material generated by a model rather than written by people; teacher answers are one kind.","term":"Synthetic data"}],"title":"Distillation, Explained: Training One AI Model on Another's Answers","title_short":"Distillation, Explained","topic":"AI Models"}
+{
+  "analogy": "The everyday analogy: a master chef does not hand an apprentice a recipe book. The apprentice watches thousands of services, tasting and copying, until their cooking matches the master's — without ever seeing the master's notes.",
+  "briefing": {
+    "episode": 75,
+    "label": "Grok trained on Claude in secret — Daily Tech Briefing",
+    "summary": "SpaceX reportedly trained Grok on Claude's answers, Anthropic foiled break-ins, and OpenAI won't rule out its own chip factory.",
+    "url": "../posts/2026-12-31-spacex-grok-claude-distillation.html"
+  },
+  "check_yourself": [
+    {
+      "a": "Because the teacher's confidence across all possible answers — soft targets — shows which wrong answers are close and which are absurd. That extra signal is what Hinton called dark knowledge.",
+      "q": "Why does a student learn more from a teacher's answers than from a list of correct answers?"
+    },
+    {
+      "a": "Because it transfers capability the teacher's owner paid to create, without permission. The major labs' terms forbid using their services to train competing models, even though the outputs themselves are visible.",
+      "q": "If distillation only uses answers anyone can see, why do labs ban it?"
+    }
+  ],
+  "compare": [
+    {
+      "label": "Ordinary training",
+      "text": "The model learns from human-written text, code, and labeled examples. Slow and expensive, but the capability is earned from raw material.",
+      "who": "Learning from data"
+    },
+    {
+      "agent": true,
+      "label": "Distillation",
+      "text": "The student learns from a teacher model's answers. Much cheaper than training from scratch, because the teacher already did the hard learning. This lesson's subject.",
+      "who": "Learning from a model"
+    },
+    {
+      "label": "Stealing weights",
+      "text": "Taking the teacher's learned numbers directly. Distillation never touches the weights — it only sees answers, which is exactly why it is hard to detect and hard to prove.",
+      "who": "Copying the model"
+    }
+  ],
+  "date": "2026-12-31",
+  "date_long": "December 31, 2026",
+  "deck": "Distillation is how a big, expensive AI model teaches a smaller, cheaper one to behave like it. It is also, done to a competitor without permission, the accusation at the center of today's top story. Here is how it works.",
+  "deck_short": "Training one model on another's answers — a standard technique, and a forbidden one when the teacher is a rival.",
+  "example": "A lab has a huge model that answers brilliantly but costs too much to run for every user. It asks that model millions of questions, records the answers, and trains a model a fraction of the size on those answer pairs. The small model ships in the product; the big one stays in the lab. That is distillation doing its day job.",
+  "hero": {
+    "alt": "A large glowing teacher robot pouring a stream of answer cards through a funnel into a smaller student robot that mirrors it",
+    "caption": "The teacher model answers; the student model trains on those answers until it behaves like the teacher — smaller, cheaper, and almost as good.",
+    "index_alt": "A teacher robot pouring answers into a smaller student robot",
+    "index_caption": "Today&rsquo;s lesson: distillation &mdash; training one model on another's answers.",
+    "src": "assets/distillation-hero.webp?v=20261231-1"
+  },
+  "in_short": [
+    "Distillation trains a smaller student model to imitate a larger teacher model, using the teacher's answers as the training material.",
+    "The student learns more than right answers: it learns how confident the teacher is in each possible answer, which is a richer signal than a label alone.",
+    "Distilling your own model is standard practice. Distilling a rival's model is banned by the major labs' terms, because it copies capability without paying for the training run."
+  ],
+  "key_ideas": [
+    {
+      "fig": "Teacher",
+      "lbl": "The large, accurate, expensive model whose answers become training material"
+    },
+    {
+      "fig": "Student",
+      "lbl": "The smaller, cheaper model trained to imitate the teacher"
+    },
+    {
+      "fig": "Soft targets",
+      "lbl": "The teacher's confidence across all answers, not just the top one"
+    }
+  ],
+  "lesson_no": 38,
+  "meta_description": "What is model distillation? How a smaller student model learns from a teacher model's answers — and why labs ban it on rivals.",
+  "og_description": "A teacher model, a student model, and a stream of answers. How distillation works and why it is policed.",
+  "og_title": "What Is Model Distillation in AI? — Daily Tech Briefing",
+  "promise": "After this lesson you will know what distillation is, why labs use it on their own models, and why doing it to a rival's model is a fight.",
+  "read_time": "4 min read",
+  "sections": [
+    {
+      "num": 1,
+      "paras": [
+        "<strong>Knowledge distillation</strong> is a training technique in which a large, accurate model — the <strong>teacher</strong> — trains a smaller model — the <strong>student</strong> — to reproduce its behavior. The student does not learn only from labeled data. It learns from the teacher's outputs, usually including the teacher's full probability distribution over possible answers, called <strong>soft targets</strong>, rather than only the single correct label.",
+        "The technique was formalized in a 2015 paper, <em>Distilling the Knowledge in a Neural Network</em>, by Geoffrey Hinton, Oriol Vinyals, and Jeff Dean. Hinton's key insight was that a trained model knows more than its top answer shows: the small probabilities it assigns to wrong answers reveal which mistakes are close and which are absurd. He called that <strong>dark knowledge</strong>, and it is what the student absorbs. For large language models, distillation often takes a simpler form: the teacher generates text — answers, reasoning steps, code — and the student is trained on that text.",
+        "We first covered distillation on November 17, 2026, in <a href=\"2026-11-17-model-distillation-explained.html\">Model Distillation, Explained</a> — the mechanism, temperature, and the chip-curbs angle. This lesson is the current version: the rules fight, with today's story as the peg."
+      ],
+      "title": "What it is"
+    },
+    {
+      "loop": {
+        "steps": [
+          {
+            "d": "Pose a large set of questions or tasks to the teacher model, chosen to cover the skills the student needs.",
+            "t": "Ask the teacher"
+          },
+          {
+            "d": "Record the teacher's answers — ideally with its confidence across alternatives, not just the winning answer.",
+            "t": "Collect the answers"
+          },
+          {
+            "d": "Train the smaller model on those question-and-answer pairs, pushing its behavior toward the teacher's.",
+            "t": "Train the student"
+          },
+          {
+            "d": "Deploy the small model, which is cheaper and faster to run. The teacher stays behind.",
+            "t": "Ship the student"
+          }
+        ]
+      },
+      "loop_after": 0,
+      "num": 2,
+      "paras": [
+        "The economics are the point. Training a frontier model from scratch is the expensive part; asking it questions is comparatively cheap. A student trained on enough teacher answers can keep much of the teacher's quality at a fraction of the running cost, which is why small, fast models in products are so often distilled from big ones. The same pipeline works across company lines, though — an A P I that answers questions for customers will also answer them for a competitor building a student, unless the provider detects the pattern and cuts access."
+      ],
+      "title": "How it works"
+    },
+    {
+      "num": 3,
+      "paras": [
+        "The nearest familiar things are <strong>ordinary training</strong> and <strong>stealing weights</strong>. Ordinary training learns from raw material: text, code, labeled examples. Stealing weights takes the learned numbers themselves. Distillation sits between them: it never touches the teacher's internals, only its answers, yet the student ends up with a real share of the teacher's capability. Because the only input is answers, detection means watching for suspicious question patterns, and proof means showing the student's behavior came from the teacher — both harder than finding a copied file."
+      ],
+      "pull": "Distillation copies behavior, not the model. That is what makes it useful — and hard to police.",
+      "title": "How it differs from the nearest familiar thing"
+    },
+    {
+      "num": 4,
+      "paras": [
+        "On December 30, 2026, The New York Times reported that SpaceX engineers used Anthropic's Claude models for more than a year to train Grok, comparing answers and at times uploading Claude's responses directly, until Anthropic complained and access was cut last month. Elon Musk disputed the framing, calling the number of examples microscopic beside Grok's training data. Whatever the scale, the episode shows why distillation is now a front-line issue: Anthropic's commercial terms forbid accessing its services to train competing AI models, and the other major labs carry similar bans. The technique every lab uses on itself is the one it forbids rivals to use on it."
+      ],
+      "title": "Why everyone's building them now"
+    },
+    {
+      "num": 5,
+      "paras": [
+        "Distillation has real limits. The student inherits the teacher's mistakes along with its skills, and it rarely matches the teacher on the hardest tasks — it is a compression, and compression loses something. It also raises a question with no settled answer: if a model was trained on public text and its answers are sold by the token, what exactly does the buyer own? The labs' terms answer that contractually, not philosophically, and enforcement so far means cutoffs and audit rights rather than court rulings. Expect the fight to move from terms of service to detection, and possibly to law."
+      ],
+      "title": "The honest part"
+    }
+  ],
+  "slug": "2026-12-31-distillation-explained",
+  "sources": [
+    {
+      "label": "Reuters, December 30, 2026",
+      "note": "The New York Times report that SpaceX engineers used Anthropic models to train Grok; Musk's response",
+      "url": "https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/"
+    },
+    {
+      "label": "Knowledge distillation, Toloka",
+      "note": "teacher-student definition, soft targets, Hinton 2015 origin, dark knowledge",
+      "url": "https://toloka.ai/blog/knowledge-distillation/"
+    },
+    {
+      "label": "Anthropic Commercial Terms",
+      "note": "use restriction: no accessing the services to train competing AI models except as expressly approved",
+      "url": "https://www-cdn.anthropic.com/files/4zrzovbb/website/6b68a6508f0210c5fe08f0199caa05c4ee6fb4dc.pdf"
+    }
+  ],
+  "stats": [
+    {
+      "fig": "2015",
+      "lbl": "The year Hinton, Vinyals, and Dean named the technique in 'Distilling the Knowledge in a Neural Network'"
+    },
+    {
+      "fig": "100,000",
+      "lbl": "Coding examples one reported SpaceX project collected from Claude before stopping, against a 1 million target"
+    },
+    {
+      "fig": "0",
+      "lbl": "Access to the teacher's weights that distillation needs — answers alone are enough"
+    }
+  ],
+  "terms": [
+    {
+      "def": "Training a student model on a teacher model's answers so the student imitates the teacher's behavior.",
+      "term": "Distillation"
+    },
+    {
+      "def": "The large, accurate model whose outputs become the student's training material.",
+      "term": "Teacher model"
+    },
+    {
+      "def": "The smaller, cheaper model trained to imitate the teacher.",
+      "term": "Student model"
+    },
+    {
+      "def": "The teacher's probabilities across all possible answers, not just the top one — a richer training signal than labels.",
+      "term": "Soft targets"
+    },
+    {
+      "def": "Hinton's term for what soft targets reveal: which wrong answers the teacher considers close, and which absurd.",
+      "term": "Dark knowledge"
+    },
+    {
+      "def": "Training material generated by a model rather than written by people; teacher answers are one kind.",
+      "term": "Synthetic data"
+    }
+  ],
+  "title": "Distillation, Explained: Training One AI Model on Another's Answers",
+  "title_short": "Distillation, Explained",
+  "topic": "AI Models",
+  "seo_title": "What Is Model Distillation in AI? — Daily Tech Briefing",
+  "seo_h1": "What Is Model Distillation in AI?"
+}

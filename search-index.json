@@ -178,7 +178,7 @@
     "type": "Briefing"
   },
   {
-    "title": "Distillation, Explained",
+    "title": "What Is Model Distillation in AI?",
     "excerpt": "After this lesson you will know what distillation is, why labs use it on their own models, and why doing it to a rival's model is a fight.",
     "date": "December 31, 2026",
     "date_iso": "2026-12-31",
@@ -198,7 +198,7 @@
     "type": "Briefing"
   },
   {
-    "title": "Model Weights, Explained",
+    "title": "What Are Model Weights in AI?",
     "excerpt": "After this lesson you will know what people mean by model weights, and why stealing them is different from stealing code.",
     "date": "December 30, 2026",
     "date_iso": "2026-12-30",
@@ -268,7 +268,7 @@
     "type": "Briefing"
   },
   {
-    "title": "Social Engineering, Explained: The Attack That Hacks the Person, Not the Computer",
+    "title": "What Is Social Engineering? How to Spot It",
     "excerpt": "The strongest lock in the world does not help if someone talks you into opening the door. Social engineering is the attack that skips the software and goes for the person — and AI chatbots just made it faster, cheaper and far more convincing.",
     "date": "December 28, 2026",
     "date_iso": "2026-12-28",
@@ -588,7 +588,7 @@
     "type": "Briefing"
   },
   {
-    "title": "Zero-Day Vulnerabilities, Explained: The Flaw Nobody Has Patched Yet",
+    "title": "What Is a Zero-Day Vulnerability?",
     "excerpt": "A zero-day is a flaw in software that attackers can use before the maker has a fix — defenders have had zero days to prepare. Yesterday Google said its new cyber model found more than 100 of them in 48 hours. Here is what that actually means.",
     "date": "December 17, 2026",
     "date_iso": "2026-12-17",
@@ -738,7 +738,7 @@
     "type": "Briefing"
   },
   {
-    "title": "Computer Use, Explained: How AI Learned to Drive Your Computer",
+    "title": "How Do AI Agents Use a Computer?",
     "excerpt": "Computer use is how an AI stops answering questions about your computer and starts operating it: it looks at the screen, decides the next click or keystroke, acts, and looks again. Yesterday OpenAI replaced the screenshots with a live video feed. Here is how the loop works, and why speed changed everything.",
     "date": "December 15, 2026",
     "date_iso": "2026-12-15",
@@ -1120,7 +1120,7 @@
     "type": "Briefing"
   },
   {
-    "title": "Vibe Coding, Explained: How Plain English Became a Programming Language",
+    "title": "What Is Vibe Coding? How It Works",
     "excerpt": "Describe the app, let the AI write it, and judge it by whether it runs. The loop that turned English into code, the startup that just proved the risk, and where the line is between vibing and engineering.",
     "date": "December 7, 2026",
     "date_iso": "2026-12-07",
@@ -1230,7 +1230,7 @@
     "type": "Briefing"
   },
   {
-    "title": "AI Inference, Explained: How the Answer Gets Made",
+    "title": "What Is AI Inference? How Models Answer",
     "excerpt": "Every ChatGPT answer, every Devin code change, every Gemini voice reply is inference — the moment a trained model actually does its job. Here is what happens inside those seconds, and why the companies that run models are now worth more than the ones that train them.",
     "date": "December 4, 2026",
     "date_iso": "2026-12-04",
@@ -1310,7 +1310,7 @@
     "type": "Briefing"
   },
   {
-    "title": "Open-Weight AI Models, Explained: What You Get When You Download the Model",
+    "title": "What Is an Open-Weight AI Model?",
     "excerpt": "Amazon just published the weights of a 1.1-trillion-parameter model for anyone to download. Here is what “open-weight” actually means, why it is not the same as open source, and what you can — and cannot — do with a model you own.",
     "date": "December 2, 2026",
     "date_iso": "2026-12-02",
@@ -1330,7 +1330,7 @@
     "type": "Briefing"
   },
   {
-    "title": "Post-Quantum Cryptography, Explained: The New Math Protecting Your Data From Quantum Computers",
+    "title": "What Is Post-Quantum Cryptography?",
     "excerpt": "A quantum computer could one day break the encryption that protects your bank, your messages and your medical records. The replacement is already standardized — and this week an AI found a crack in it. Here is what post-quantum cryptography is, how it works, and why the race to switch is already on.",
     "date": "December 1, 2026",
     "date_iso": "2026-12-01",
@@ -1452,7 +1452,7 @@
     "type": "Briefing"
   },
   {
-    "title": "Quantum Computing, Explained: A Computer That Tries Every Path at Once",
+    "title": "What Is Quantum Computing? How It Works",
     "excerpt": "A computer that tries every path at once — and why Europe just bet €50 billion that it is the next great technology race.",
     "date": "November 25, 2026",
     "date_iso": "2026-11-25",
@@ -1622,7 +1622,7 @@
     "type": "Briefing"
   },
   {
-    "title": "Mixture of Experts, Explained: How AI Models Get Bigger Without Getting Slower",
+    "title": "What Is Mixture of Experts (MoE) in AI?",
     "excerpt": "One model, hundreds of specialists, and a tiny traffic cop deciding who works on each word — the trick that lets today’s biggest AI models stay affordable to run.",
     "date": "November 16, 2026",
     "date_iso": "2026-11-16",
@@ -1732,7 +1732,7 @@
     "type": "Briefing"
   },
   {
-    "title": "AI Agents, Explained: What They Are, How They Work, and Why Siri Wants to Be One",
+    "title": "What Is an AI Agent? How AI Agents Work",
     "excerpt": "A chatbot answers you. An agent does the job. Here is the difference, the loop that makes it work, and why every big tech company is racing to build one — including the part where they still fail.",
     "date": "November 10, 2026",
     "date_iso": "2026-11-10",

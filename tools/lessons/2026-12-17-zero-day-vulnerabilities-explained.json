@@ -31,9 +31,9 @@
     }
   ],
   "lesson_no": 28,
-  "meta_description": "Zero-day vulnerabilities explained in plain English — what they are, how coordinated disclosure works, what Google's Gemini Titanium found, and why patching is now the bottleneck.",
+  "meta_description": "What is a zero-day vulnerability? A flaw nobody has patched yet — how zero-days are found, disclosed, exploited and fixed.",
   "og_description": "The flaw nobody has patched yet — zero-days, disclosure, and AI bug hunting explained.",
-  "og_title": "Zero-Day Vulnerabilities, Explained — Daily Tech Briefing",
+  "og_title": "What Is a Zero-Day Vulnerability? — Daily Tech Briefing",
   "read_time": "4 min read",
   "sections": [
     {
@@ -129,5 +129,7 @@
   ],
   "title": "Zero-Day Vulnerabilities, Explained: The Flaw Nobody Has Patched Yet",
   "title_short": "Zero-Day Vulnerabilities, Explained",
-  "topic": "Security & Quantum"
+  "topic": "Security & Quantum",
+  "seo_title": "What Is a Zero-Day Vulnerability? — Daily Tech Briefing",
+  "seo_h1": "What Is a Zero-Day Vulnerability?"
 }

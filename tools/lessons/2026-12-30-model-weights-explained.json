@@ -1,201 +1,203 @@
 {
- "lesson_no": 37,
- "date": "2026-12-30",
- "date_long": "December 30, 2026",
- "slug": "2026-12-30-model-weights-explained",
- "title": "Model Weights, Explained: The Billions of Numbers That Are the Model",
- "title_short": "Model Weights, Explained",
- "promise": "After this lesson you will know what people mean by model weights, and why stealing them is different from stealing code.",
- "deck": "A model is not a database of sentences. It is billions of learned numbers &mdash; weights &mdash; and where those numbers sit decides every answer it gives. Here is what they are, how training sets them, and why labs guard them like vaults.",
- "deck_short": "The billions of learned numbers that are the model &mdash; and why copying them is not like copying code.",
- "meta_description": "Model weights explained in plain English \u2014 the billions of learned numbers inside an AI model, how training sets them, and why they are guarded.",
- "og_title": "Model Weights, Explained \u2014 Daily Tech Briefing",
- "og_description": "The numbers are the model. What weights are, how they are learned, and why stealing them matters.",
- "read_time": "4 min read",
- "topic": "AI Models",
- "in_short": [
-  "Model weights are the billions of learned numbers inside an AI model. Almost everything the model knows is stored in them, not in a database of facts.",
-  "Training is the process that sets those numbers: start random, guess, measure the error, nudge the numbers, repeat trillions of times.",
-  "Code describes how a model runs and can be rewritten. Weights are the result of the training run &mdash; copying them is close to copying the model itself."
- ],
- "hero": {
-  "src": "assets/model-weights-hero.webp?v=20261230-1",
-  "alt": "A giant mixing board with thousands of glowing dials and sliders in neat grids, a few highlighted in yellow, light trails flowing through it",
-  "caption": "Think of a model as a mixing board with billions of dials. The architecture is the board. The weights are where every dial ended up after training.",
-  "index_alt": "A mixing board of thousands of glowing dials",
-  "index_caption": "Today&rsquo;s lesson: model weights &mdash; the numbers that are the model."
- },
- "key_ideas": [
-  {
-   "fig": "Billions",
-   "lbl": "Of learned numbers in a large model; the count is its parameter count"
+  "lesson_no": 37,
+  "date": "2026-12-30",
+  "date_long": "December 30, 2026",
+  "slug": "2026-12-30-model-weights-explained",
+  "title": "Model Weights, Explained: The Billions of Numbers That Are the Model",
+  "title_short": "Model Weights, Explained",
+  "promise": "After this lesson you will know what people mean by model weights, and why stealing them is different from stealing code.",
+  "deck": "A model is not a database of sentences. It is billions of learned numbers &mdash; weights &mdash; and where those numbers sit decides every answer it gives. Here is what they are, how training sets them, and why labs guard them like vaults.",
+  "deck_short": "The billions of learned numbers that are the model &mdash; and why copying them is not like copying code.",
+  "meta_description": "What are model weights? The billions of learned numbers inside an AI model, how training sets them, and why labs guard them so closely.",
+  "og_title": "What Are Model Weights in AI? — Daily Tech Briefing",
+  "og_description": "The numbers are the model. What weights are, how they are learned, and why stealing them matters.",
+  "read_time": "4 min read",
+  "topic": "AI Models",
+  "in_short": [
+    "Model weights are the billions of learned numbers inside an AI model. Almost everything the model knows is stored in them, not in a database of facts.",
+    "Training is the process that sets those numbers: start random, guess, measure the error, nudge the numbers, repeat trillions of times.",
+    "Code describes how a model runs and can be rewritten. Weights are the result of the training run &mdash; copying them is close to copying the model itself."
+  ],
+  "hero": {
+    "src": "assets/model-weights-hero.webp?v=20261230-1",
+    "alt": "A giant mixing board with thousands of glowing dials and sliders in neat grids, a few highlighted in yellow, light trails flowing through it",
+    "caption": "Think of a model as a mixing board with billions of dials. The architecture is the board. The weights are where every dial ended up after training.",
+    "index_alt": "A mixing board of thousands of glowing dials",
+    "index_caption": "Today&rsquo;s lesson: model weights &mdash; the numbers that are the model."
   },
-  {
-   "fig": "1 number",
-   "lbl": "Per connection between neurons &mdash; that number is a weight"
+  "key_ideas": [
+    {
+      "fig": "Billions",
+      "lbl": "Of learned numbers in a large model; the count is its parameter count"
+    },
+    {
+      "fig": "1 number",
+      "lbl": "Per connection between neurons &mdash; that number is a weight"
+    },
+    {
+      "fig": "Random",
+      "lbl": "Where every weight starts before training begins"
+    }
+  ],
+  "analogy": "The everyday analogy: a piano is the architecture, and the weights are the trained pianist's hands. Hand someone the same piano and they do not get the performance. Hand them the pianist's exact learned skill and they do.",
+  "example": "Take a model described as 70B. That means roughly 70 billion parameters &mdash; 70 billion decimal numbers, arranged in grids called matrices, stacked in layers. Download an open-weight model and what you receive is essentially those numbers in files. Load them into the right architecture and the model answers; change the numbers and you change the answers.",
+  "compare": [
+    {
+      "who": "The recipe",
+      "label": "Source code",
+      "text": "Instructions written by people: how the model is built, trained, and run. Valuable, but a skilled team can rewrite equivalent code."
+    },
+    {
+      "who": "The learned numbers",
+      "label": "Model weights",
+      "text": "Billions of numbers set by training, not by hand. They encode what the model learned and decide its behavior. This lesson's subject.",
+      "agent": true
+    },
+    {
+      "who": "The training material",
+      "label": "Training data",
+      "text": "The text, code, and images the model learned from. Weights are a compressed statistical imprint of it, not a copy of it."
+    }
+  ],
+  "stats": [
+    {
+      "fig": "70B",
+      "lbl": "Parameters in a model labeled 70B &mdash; about 70 billion learned numbers"
+    },
+    {
+      "fig": "<1%",
+      "lbl": "Share of parameters that are biases rather than weights, in typical descriptions"
+    },
+    {
+      "fig": "0",
+      "lbl": "Weights set by hand in a trained model &mdash; training sets them all"
+    }
+  ],
+  "check_yourself": [
+    {
+      "q": "A headline says a lab's model code was stolen, but its weights were not. Why is that the better outcome?",
+      "a": "Code can be rewritten by a skilled team. Weights are the product of the training run itself &mdash; copying them is close to copying the model, including what it learned."
+    },
+    {
+      "q": "What does the 70B in a model name actually count?",
+      "a": "Roughly 70 billion parameters: the learned decimal numbers, mostly weights, stored in the model's files."
+    }
+  ],
+  "sections": [
+    {
+      "num": 1,
+      "title": "What it is",
+      "paras": [
+        "A <strong>weight</strong> is one number attached to one connection inside a neural network. It says how strongly a signal on that connection counts: a large positive weight pushes the next step's output higher, a large negative weight pushes it lower, and a weight near zero means mostly ignore this connection. A large model has <strong>billions of these numbers</strong>, arranged in grids called matrices and stacked in layers.",
+        "<strong>Parameters</strong> is the umbrella word for every learned number in the model. Almost all of them are weights; the rest are mostly <strong>biases</strong>, one small extra number per neuron that shifts its output up or down. Because biases are such a small share, people use &ldquo;weights&rdquo; and &ldquo;parameters&rdquo; almost interchangeably. When a model is described by a number &mdash; 70B, say &mdash; that is its parameter count: roughly how many learned numbers are in the file."
+      ]
+    },
+    {
+      "num": 2,
+      "title": "How it works",
+      "loop_after": 0,
+      "loop": {
+        "steps": [
+          {
+            "t": "Start random",
+            "d": "Before training, the weights are random numbers. The model knows nothing and its guesses are nonsense."
+          },
+          {
+            "t": "Guess",
+            "d": "The model reads input and predicts what comes next, using its current weights to compute an answer."
+          },
+          {
+            "t": "Measure the error",
+            "d": "The prediction is compared with the right answer. The gap between them is the error signal."
+          },
+          {
+            "t": "Nudge the numbers",
+            "d": "Each weight is adjusted by a tiny amount in the direction that would have reduced the error. Then the loop repeats, at enormous scale."
+          }
+        ]
+      },
+      "paras": [
+        "Training is a loop that sets the numbers. Nobody writes the weights; they are <strong>learned from data</strong> by repeating guess, measure, and nudge across vast amounts of text and compute. When training ends, the numbers are frozen and saved. That saved set of numbers is what people mean by <strong>the weights</strong> &mdash; and an <strong>open-weight</strong> model is one whose creators publish those numbers for anyone to download and run.",
+        "At run time &mdash; inference &mdash; the weights do not change. Your question flows through the layers, each connection multiplying its signal by its weight, and the final numbers decide which next word the model picks. Same weights, same tendencies. That is why two copies of the same weights behave like the same model, wherever they run."
+      ]
+    },
+    {
+      "num": 3,
+      "title": "How it differs from the nearest familiar thing",
+      "pull": "The architecture is the machinery. The weights are what the machinery learned.",
+      "paras": [
+        "The nearest familiar things are <strong>code</strong> and <strong>data</strong>, and weights are neither. Code is written by people and describes how the model is built and run. Training data is what the model learned from. Weights are the compressed result: statistical patterns absorbed from the data, stored as numbers. You cannot read a fact back out of a weight, and there is no shelf of sentences inside the model &mdash; the knowledge is distributed across billions of dials."
+      ]
+    },
+    {
+      "num": 4,
+      "title": "Why everyone's building them now",
+      "paras": [
+        "On December 29, 2026, Google disclosed that an attacker had copied code from versions of two Gemini models out of a testing environment over Christmas, and did not say whether model weights were included. That unanswered question is why this lesson exists: code can be rewritten, but weights carry the training run with them. The same week, Sony's PlayStation policy &mdash; letting it train AI on player data &mdash; drew attention to the other end of the pipeline: the data that becomes weights."
+      ]
+    },
+    {
+      "num": 5,
+      "title": "The honest part",
+      "paras": [
+        "Weights are powerful and opaque at the same time. Nobody can point to the dial that holds a particular fact, which makes models hard to audit and hard to correct precisely. Weights also do not guarantee truth: they encode patterns from training data, including its errors, and a model with copied weights copies the flaws too. And size is not quality &mdash; a parameter count tells you how many numbers there are, not how well they were trained. The numbers are the model, but they are not an explanation of it."
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Weight",
+      "def": "One learned number on one connection in a neural network, setting how strongly that signal counts."
+    },
+    {
+      "term": "Parameter",
+      "def": "Any learned number in a model; weights are most of them, biases are the rest. Parameter count is model size."
+    },
+    {
+      "term": "Bias",
+      "def": "A small learned number added at each neuron, shifting its output up or down regardless of input."
+    },
+    {
+      "term": "Training",
+      "def": "The loop that sets the weights: guess, measure the error, nudge the numbers, repeat at scale."
+    },
+    {
+      "term": "Open-weight",
+      "def": "A model whose creators publish the weight files, so anyone can download and run it."
+    },
+    {
+      "term": "Inference",
+      "def": "Running a trained model to answer questions, with the weights frozen."
+    }
+  ],
+  "briefing": {
+    "episode": 74,
+    "label": "Gemini code stolen over Christmas — Daily Tech Briefing",
+    "summary": "A hacker copied code from two Gemini models, Nvidia's grip loosens, and Oracle arranges a $16B chip loan.",
+    "url": "../posts/2026-12-30-google-gemini-code-stolen.html"
   },
-  {
-   "fig": "Random",
-   "lbl": "Where every weight starts before training begins"
-  }
- ],
- "analogy": "The everyday analogy: a piano is the architecture, and the weights are the trained pianist's hands. Hand someone the same piano and they do not get the performance. Hand them the pianist's exact learned skill and they do.",
- "example": "Take a model described as 70B. That means roughly 70 billion parameters &mdash; 70 billion decimal numbers, arranged in grids called matrices, stacked in layers. Download an open-weight model and what you receive is essentially those numbers in files. Load them into the right architecture and the model answers; change the numbers and you change the answers.",
- "compare": [
-  {
-   "who": "The recipe",
-   "label": "Source code",
-   "text": "Instructions written by people: how the model is built, trained, and run. Valuable, but a skilled team can rewrite equivalent code."
-  },
-  {
-   "who": "The learned numbers",
-   "label": "Model weights",
-   "text": "Billions of numbers set by training, not by hand. They encode what the model learned and decide its behavior. This lesson's subject.",
-   "agent": true
-  },
-  {
-   "who": "The training material",
-   "label": "Training data",
-   "text": "The text, code, and images the model learned from. Weights are a compressed statistical imprint of it, not a copy of it."
-  }
- ],
- "stats": [
-  {
-   "fig": "70B",
-   "lbl": "Parameters in a model labeled 70B &mdash; about 70 billion learned numbers"
-  },
-  {
-   "fig": "<1%",
-   "lbl": "Share of parameters that are biases rather than weights, in typical descriptions"
-  },
-  {
-   "fig": "0",
-   "lbl": "Weights set by hand in a trained model &mdash; training sets them all"
-  }
- ],
- "check_yourself": [
-  {
-   "q": "A headline says a lab's model code was stolen, but its weights were not. Why is that the better outcome?",
-   "a": "Code can be rewritten by a skilled team. Weights are the product of the training run itself &mdash; copying them is close to copying the model, including what it learned."
-  },
-  {
-   "q": "What does the 70B in a model name actually count?",
-   "a": "Roughly 70 billion parameters: the learned decimal numbers, mostly weights, stored in the model's files."
-  }
- ],
- "sections": [
-  {
-   "num": 1,
-   "title": "What it is",
-   "paras": [
-    "A <strong>weight</strong> is one number attached to one connection inside a neural network. It says how strongly a signal on that connection counts: a large positive weight pushes the next step's output higher, a large negative weight pushes it lower, and a weight near zero means mostly ignore this connection. A large model has <strong>billions of these numbers</strong>, arranged in grids called matrices and stacked in layers.",
-    "<strong>Parameters</strong> is the umbrella word for every learned number in the model. Almost all of them are weights; the rest are mostly <strong>biases</strong>, one small extra number per neuron that shifts its output up or down. Because biases are such a small share, people use &ldquo;weights&rdquo; and &ldquo;parameters&rdquo; almost interchangeably. When a model is described by a number &mdash; 70B, say &mdash; that is its parameter count: roughly how many learned numbers are in the file."
-   ]
-  },
-  {
-   "num": 2,
-   "title": "How it works",
-   "loop_after": 0,
-   "loop": {
-    "steps": [
-     {
-      "t": "Start random",
-      "d": "Before training, the weights are random numbers. The model knows nothing and its guesses are nonsense."
-     },
-     {
-      "t": "Guess",
-      "d": "The model reads input and predicts what comes next, using its current weights to compute an answer."
-     },
-     {
-      "t": "Measure the error",
-      "d": "The prediction is compared with the right answer. The gap between them is the error signal."
-     },
-     {
-      "t": "Nudge the numbers",
-      "d": "Each weight is adjusted by a tiny amount in the direction that would have reduced the error. Then the loop repeats, at enormous scale."
-     }
-    ]
-   },
-   "paras": [
-    "Training is a loop that sets the numbers. Nobody writes the weights; they are <strong>learned from data</strong> by repeating guess, measure, and nudge across vast amounts of text and compute. When training ends, the numbers are frozen and saved. That saved set of numbers is what people mean by <strong>the weights</strong> &mdash; and an <strong>open-weight</strong> model is one whose creators publish those numbers for anyone to download and run.",
-    "At run time &mdash; inference &mdash; the weights do not change. Your question flows through the layers, each connection multiplying its signal by its weight, and the final numbers decide which next word the model picks. Same weights, same tendencies. That is why two copies of the same weights behave like the same model, wherever they run."
-   ]
-  },
-  {
-   "num": 3,
-   "title": "How it differs from the nearest familiar thing",
-   "pull": "The architecture is the machinery. The weights are what the machinery learned.",
-   "paras": [
-    "The nearest familiar things are <strong>code</strong> and <strong>data</strong>, and weights are neither. Code is written by people and describes how the model is built and run. Training data is what the model learned from. Weights are the compressed result: statistical patterns absorbed from the data, stored as numbers. You cannot read a fact back out of a weight, and there is no shelf of sentences inside the model &mdash; the knowledge is distributed across billions of dials."
-   ]
-  },
-  {
-   "num": 4,
-   "title": "Why everyone's building them now",
-   "paras": [
-    "On December 29, 2026, Google disclosed that an attacker had copied code from versions of two Gemini models out of a testing environment over Christmas, and did not say whether model weights were included. That unanswered question is why this lesson exists: code can be rewritten, but weights carry the training run with them. The same week, Sony's PlayStation policy &mdash; letting it train AI on player data &mdash; drew attention to the other end of the pipeline: the data that becomes weights."
-   ]
-  },
-  {
-   "num": 5,
-   "title": "The honest part",
-   "paras": [
-    "Weights are powerful and opaque at the same time. Nobody can point to the dial that holds a particular fact, which makes models hard to audit and hard to correct precisely. Weights also do not guarantee truth: they encode patterns from training data, including its errors, and a model with copied weights copies the flaws too. And size is not quality &mdash; a parameter count tells you how many numbers there are, not how well they were trained. The numbers are the model, but they are not an explanation of it."
-   ]
-  }
- ],
- "terms": [
-  {
-   "term": "Weight",
-   "def": "One learned number on one connection in a neural network, setting how strongly that signal counts."
-  },
-  {
-   "term": "Parameter",
-   "def": "Any learned number in a model; weights are most of them, biases are the rest. Parameter count is model size."
-  },
-  {
-   "term": "Bias",
-   "def": "A small learned number added at each neuron, shifting its output up or down regardless of input."
-  },
-  {
-   "term": "Training",
-   "def": "The loop that sets the weights: guess, measure the error, nudge the numbers, repeat at scale."
-  },
-  {
-   "term": "Open-weight",
-   "def": "A model whose creators publish the weight files, so anyone can download and run it."
-  },
-  {
-   "term": "Inference",
-   "def": "Running a trained model to answer questions, with the weights frozen."
-  }
- ],
- "briefing": {
-  "episode": 74,
-  "label": "Gemini code stolen over Christmas \u2014 Daily Tech Briefing",
-  "summary": "A hacker copied code from two Gemini models, Nvidia's grip loosens, and Oracle arranges a $16B chip loan.",
-  "url": "../posts/2026-12-30-google-gemini-code-stolen.html"
- },
- "sources": [
-  {
-   "label": "Engadget, December 29, 2026",
-   "url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/",
-   "note": "Google's disclosure that code was copied from Gemini 4 Hydrogen and Carbon; scope and weights not stated"
-  },
-  {
-   "label": "Parameters & Weights, Unrote",
-   "url": "https://unrote.com/ai/parameters-and-weights/",
-   "note": "weights as one number per connection; parameters as the umbrella term"
-  },
-  {
-   "label": "Model weights explained, LocalAIModelOnMac",
-   "url": "https://www.localaimodelonmac.com/weights-explained/",
-   "note": "parameter counts, biases under 1 percent, weights saved as files"
-  },
-  {
-   "label": "Model Weights vs. Model Parameters, EITC",
-   "url": "http://www.eitc.org/research-opportunities/new-media-and-new-digital-economy/ai-machine-learning-deep-learning-and-neural-networks/ml-research-and-applications/foundations-of-ml/model-weights-vs-model-parameters",
-   "note": "weights as multipliers on connections; random initialization"
-  }
- ]
+  "sources": [
+    {
+      "label": "Engadget, December 29, 2026",
+      "url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/",
+      "note": "Google's disclosure that code was copied from Gemini 4 Hydrogen and Carbon; scope and weights not stated"
+    },
+    {
+      "label": "Parameters & Weights, Unrote",
+      "url": "https://unrote.com/ai/parameters-and-weights/",
+      "note": "weights as one number per connection; parameters as the umbrella term"
+    },
+    {
+      "label": "Model weights explained, LocalAIModelOnMac",
+      "url": "https://www.localaimodelonmac.com/weights-explained/",
+      "note": "parameter counts, biases under 1 percent, weights saved as files"
+    },
+    {
+      "label": "Model Weights vs. Model Parameters, EITC",
+      "url": "http://www.eitc.org/research-opportunities/new-media-and-new-digital-economy/ai-machine-learning-deep-learning-and-neural-networks/ml-research-and-applications/foundations-of-ml/model-weights-vs-model-parameters",
+      "note": "weights as multipliers on connections; random initialization"
+    }
+  ],
+  "seo_title": "What Are Model Weights in AI? — Daily Tech Briefing",
+  "seo_h1": "What Are Model Weights in AI?"
 }
