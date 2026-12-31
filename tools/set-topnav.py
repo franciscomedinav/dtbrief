@@ -138,6 +138,10 @@ CSS = """<style>
   .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
   .sitehdr-drop a { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: var(--sr-air, #EDF1F8); text-decoration: none; padding: 9px 11px; border-radius: 8px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
   .sitehdr-drop a:hover { background: var(--sr-step-on-bg, rgba(0, 194, 255, .1)); color: var(--sr-signal, #00C2FF); }
+  .sr-search-empty { color: var(--sr-air-dim, #A9B4CC); font-size: 14.5px; padding: 6px 2px 2px; }
+  .sr-search-empty p { margin: 6px 0; }
+  .sr-chip { font: inherit; font-size: 13.5px; font-weight: 600; color: var(--sr-signal, #00C2FF); background: var(--sr-step-on-bg, rgba(0, 194, 255, .1)); border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 999px; padding: 5px 13px; margin: 2px 2px; cursor: pointer; }
+  .sr-chip:hover { border-color: var(--sr-signal, #00C2FF); }
   @media (max-width: 620px) {
     .srm-inner { padding: 0 16px; }
     .sitehdr-drop { position: static; border: none; box-shadow: none; background: none; padding: 0 0 4px 16px; min-width: 0; }
@@ -166,6 +170,7 @@ SUN_SVG = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" '
            'stroke-width="2" stroke-linecap="round"/></svg>')
 
 SCRIPT = """<script>
+    /*__DTB_SEARCH_CORE__*/
     (function () {
       var hdr = document.currentScript.previousElementSibling;
       if (!hdr) return;
@@ -180,22 +185,27 @@ SCRIPT = """<script>
         return String(s == null ? '' : s).replace(/&/g, '&amp;')
           .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
-      function words(q) {
-        return q.toLowerCase().split(/\\s+/).filter(function (w) { return w.length > 0; });
-      }
-      function matches(item, ws) {
-        var hay = (item.title + ' ' + item.excerpt + ' ' + item.date + ' ' + (item.type||'')).toLowerCase();
-        return ws.every(function (w) { return hay.indexOf(w) !== -1; });
+      function emptyHtml(query, suggestion) {
+        var h = '<div class="sr-search-empty"><p>No results for \u201c' + esc(query) + '\u201d. Try fewer words.</p>';
+        if (suggestion) h += '<p>Did you mean <button type="button" class="sr-chip" data-dtb-q="' + esc(suggestion) + '">' + esc(suggestion) + '</button>?</p>';
+        h += '<p>Popular: ' + DTB_POPULAR.map(function (p) {
+          return '<button type="button" class="sr-chip" data-dtb-q="' + esc(p) + '">' + esc(p) + '</button>';
+        }).join(' ') + '</p></div>';
+        return h;
       }
       function render() {
         var query = (input.value || '').trim();
         if (!query) { resultsBox.innerHTML = ''; meta.textContent = ''; return; }
-        if (!loaded) { meta.textContent = 'Search is still loading\\u2026'; return; }
-        var list = index.filter(function (item) { return matches(item, words(query)); });
-        meta.textContent = list.length + (list.length === 1 ? ' result' : ' results') +
-          ' for \\u201c' + query + '\\u201d';
+        if (!loaded) { meta.textContent = 'Search is still loading\u2026'; return; }
+        var out = dtbSearch(index, query, 30);
+        meta.textContent = out.total === 0 ? '0 results for \u201c' + query + '\u201d'
+          : (out.total > out.results.length
+              ? 'Showing ' + out.results.length + ' of ' + out.total + ' results'
+              : out.total + (out.total === 1 ? ' result' : ' results')) +
+            ' for \u201c' + query + '\u201d';
+        if (!out.total) { resultsBox.innerHTML = emptyHtml(query, out.suggestion); return; }
         var html = '';
-        list.forEach(function (item) {
+        out.results.forEach(function (item) {
           html += '<a class="pcard" href="' + esc(PREFIX + item.url) + '">' +
             '<span class="pkicker">' + esc(item.type || 'Top Story') + '</span>' +
             '<h3>' + esc(item.title) + '</h3>' +
@@ -204,6 +214,12 @@ SCRIPT = """<script>
         });
         resultsBox.innerHTML = html;
       }
+      resultsBox.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-dtb-q]') : null;
+        if (!b) return;
+        input.value = b.getAttribute('data-dtb-q');
+        loadIndex(); render(); input.focus();
+      });
       function loadIndex() {
         if (loaded || loading) return;
         loading = true;
@@ -231,6 +247,8 @@ SCRIPT = """<script>
       });
     })();
     </script>"""
+SCRIPT = SCRIPT.replace("/*__DTB_SEARCH_CORE__*/",
+                        _load_tool("search_core").SEARCH_JS)
 
 
 # --- Approved nav (Pepe, Dec 21, 2026; preview dtbrief-nav-preview) ---

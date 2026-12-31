@@ -2,9 +2,14 @@
 """Regenerate search-index.json for full-site search.
 
 Indexes briefing posts, Learning Center lessons, Editor's Takes, glossary
-terms, Leaders' Desk entries, From the Source entries, Learning Path pages,
-section pages, and the Shows / Events / CES 2027 landing pages.
-Each entry: title, excerpt, date, date_iso, episode, spotify, url, type.
+terms (anchored to the term row), Leaders' Desk entries, From the Source
+entries, Learning Path pages, section pages, Shows / Events / CES 2027
+landings, every event page, and the utility pages (Press, Advertise,
+Standards, Ethics, Contact, Atlas, Subscribe, Privacy, Terms, Newsroom,
+Kit, System, Learning Center, Archive, Leaders / Takes / Breaking
+landings) with keywords + a ranking boost (Dec 31, 2026 search fix).
+Each entry: title, excerpt, date, date_iso, episode, spotify, url, type,
+plus optional keywords / boost consumed by tools/search_core.py ranking.
 Backward compatible: briefing entries keep their original fields.
 Run after adding a post or lesson (the techbriefing-daily cron does this
 every run). Consumers that only want posts must filter type == "Briefing"
@@ -37,8 +42,9 @@ def fmt_date(iso):
         return ""
 
 
-def entry(title, excerpt, date_iso, url, type_, episode=None, spotify=None, date_str=None):
-    return {
+def entry(title, excerpt, date_iso, url, type_, episode=None, spotify=None,
+          date_str=None, keywords=None, boost=None):
+    e = {
         "title": clean(title),
         "excerpt": clean(excerpt)[:400],
         "date": date_str if date_str is not None else fmt_date(date_iso),
@@ -48,6 +54,15 @@ def entry(title, excerpt, date_iso, url, type_, episode=None, spotify=None, date
         "url": url,
         "type": type_,
     }
+    if keywords:
+        e["keywords"] = keywords
+    if boost:
+        e["boost"] = boost
+    return e
+
+
+def slugify(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
 def page_title_excerpt(path):
@@ -100,8 +115,8 @@ def main():
             entries.append(entry(title, excerpt, name[:10],
                                  f"{folder}/{name}", type_))
 
-    # Glossary terms (JSON-LD DefinedTermSet; terms have no page anchors,
-    # so results land on the glossary page itself)
+    # Glossary terms (JSON-LD DefinedTermSet; rows carry slug ids and the
+    # glossary JS highlights/scrolls to the hash, so anchor to the term)
     gloss = os.path.join(ROOT, "glossary", "index.html")
     if os.path.exists(gloss):
         s = open(gloss, encoding="utf-8").read()
@@ -109,7 +124,8 @@ def main():
                 r'"@type":\s*"DefinedTerm",\s*"name":\s*"([^"]+)",\s*'
                 r'"description":\s*"([^"]*)"', s):
             entries.append(entry(m.group(1), m.group(2), "",
-                                 "glossary/", "Glossary", date_str=""))
+                                 "glossary/#" + slugify(m.group(1)),
+                                 "Glossary", date_str=""))
 
     # Leaders' Desk entries
     leaders_path = os.path.join(HERE, "leaders.json")
@@ -147,11 +163,10 @@ def main():
         entries.append(entry(title, excerpt, "", url, "Learning Path",
                              date_str=""))
 
-    # Sections + landing pages
+    # Sections + landing pages (CES hub is in UTILITY below, boosted)
     landing = [("sections", "*.html", "Section"),
                ("shows", "index.html", "Shows"),
-               ("events", "index.html", "Events"),
-               ("ces-2027", "index.html", "CES 2027")]
+               ("events", "index.html", "Events")]
     for folder, pattern, type_ in landing:
         for path in sorted(glob.glob(os.path.join(ROOT, folder, pattern))):
             name = os.path.basename(path)
@@ -161,7 +176,77 @@ def main():
             if not title:
                 continue
             url = f"{folder}/" if name == "index.html" else f"{folder}/{name}"
-            entries.append(entry(title, excerpt, "", url, type_, date_str=""))
+            kw = {"shows/": "podcast shows melody ted friday discussion listen",
+                  "events/": "events conferences calendar dates"}.get(url)
+            entries.append(entry(title, excerpt, "", url, type_, date_str="",
+                                 keywords=kw))
+
+    # Every individual event page
+    for path in sorted(glob.glob(os.path.join(ROOT, "events", "*.html"))):
+        name = os.path.basename(path)
+        if name == "index.html":
+            continue
+        title, excerpt, _ = page_title_excerpt(path)
+        if not title:
+            continue
+        kw = "event conference " + name[:-5].replace("-", " ")
+        entries.append(entry(title, excerpt, "", f"events/{name}", "Event",
+                             date_str="", keywords=kw, boost=10))
+
+    # Utility / landing pages (Dec 31, 2026: a sponsor searching
+    # "advertise" or PR searching "press" must land here first).
+    # (file, url, type, title override or None, keywords, boost)
+    UTILITY = [
+        ("press/index.html", "press/", "Press", "Press & Media",
+         "press media kit journalist pr embargo credential logo boilerplate", 45),
+        ("advertise.html", "advertise.html", "Advertise",
+         "Advertise — Sponsor the Daily Tech Briefing",
+         "advertise advertising sponsor sponsorship media kit rates pilot", 45),
+        ("standards.html", "standards.html", "Standards",
+         "Standards & Corrections",
+         "standards corrections accuracy ai disclosure how we work", 40),
+        ("ethics.html", "ethics.html", "Ethics", "Editor's Code of Ethics",
+         "ethics code embargo sources conflicts sponsors ai disclosure", 40),
+        ("contact.html", "contact.html", "Contact", "Contact",
+         "contact tip correction lesson idea business email editor", 40),
+        ("atlas/index.html", "atlas/", "Atlas", "60-Second AI Atlas",
+         "atlas free pdf diagrams download signup", 40),
+        ("subscribe/index.html", "subscribe/", "Subscribe", "Subscribe",
+         "subscribe newsletter signup email free briefing atlas", 45),
+        ("privacy.html", "privacy.html", "Privacy", "Privacy Policy",
+         "privacy policy data analytics newsletter tracking", 35),
+        ("terms.html", "terms.html", "Terms", "Terms of Use",
+         "terms of use legal sponsors affiliate", 35),
+        ("newsroom/index.html", "newsroom/", "Newsroom", "Newsroom",
+         "newsroom how it is made agents editor production behind the scenes", 40),
+        ("kit/index.html", "kit/", "Kit", "Agent Development Kit",
+         "kit agent development memory skills guardrails subagents distribution", 35),
+        ("system/index.html", "system/", "System", "System Map",
+         "system map how dtbrief works newsroom agents architecture", 35),
+        ("learn/index.html", "learn/", "Learning Center", "Learning Center",
+         "lessons learning center explained plain english courses", 40),
+        ("archive.html", "archive.html", "Archive", "Archive",
+         "archive every story past briefings episodes search", 35),
+        ("ces-2027/index.html", "ces-2027/", "CES 2027", "CES 2027",
+         "ces 2027 las vegas media days show floor guide coverage", 60),
+        ("leaders/index.html", "leaders/", "Leaders' Desk",
+         "The Leaders' Desk",
+         "leaders desk what they said quotes ceo statements weekly", 35),
+        ("takes/index.html", "takes/", "Editor's Take", "Editor's Take",
+         "editor take opinion francisco medina weekly", 35),
+        ("breaking/index.html", "breaking/", "Breaking", "Breaking News",
+         "breaking news latest updates outcomes", 35),
+        ("glossary/index.html", "glossary/", "Glossary", "Glossary",
+         "glossary definitions terms dictionary explained", 30),
+    ]
+    for rel, url, type_, title, kw, boost in UTILITY:
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            print(f"SKIP utility {rel}: missing", file=sys.stderr)
+            continue
+        _, excerpt, _ = page_title_excerpt(path)
+        entries.append(entry(title, excerpt, "", url, type_, date_str="",
+                             keywords=kw, boost=boost))
 
     # Breaking News posts (Pepe Dec 20, 2026: strip links to a post)
     bn_path = os.path.join(HERE, "breaking-news.json")

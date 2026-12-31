@@ -9,6 +9,9 @@ import pathlib, re
 
 ROOT = pathlib.Path.home() / "workspace/dtbrief-blog"
 OUT = ROOT / "404.html"
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("search_core", ROOT / "tools/search_core.py")
+_core = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_core)
 s = (ROOT / "standards.html").read_text()
 
 s = s.replace("<title>Standards — Daily Tech Briefing</title>",
@@ -51,6 +54,8 @@ CONTENT = """<!-- notfound-content -->
       .nf-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
       .nf-links a { font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 11px 20px; }
       .nf-links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+      .nf-chip { font: inherit; font-size: 13.5px; font-weight: 600; color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; margin: 2px; cursor: pointer; }
+      .nf-chip:hover { border-color: var(--accent); }
     </style>
     <div class="nf-search">
       <label for="nf-q">Search briefings, lessons and more</label>
@@ -74,6 +79,7 @@ CONTENT = """<!-- notfound-content -->
   <div class="std-foot"><span><span class="nm">Page not found</span> &middot; Daily Tech Briefing</span><span>editor@dtbrief.com</span></div>
 </div>
 <script>
+/*__DTB_SEARCH_CORE__*/
 (function () {
   var INDEX_URL = 'https://dtbrief.com/search-index.json';
   var q = document.getElementById('nf-q');
@@ -108,19 +114,33 @@ CONTENT = """<!-- notfound-content -->
     latestSection.hidden = false;
   }
   function runSearch() {
-    var term = q.value.trim().toLowerCase();
+    var term = q.value.trim();
     results.innerHTML = '';
     if (!term) { msg.textContent = ''; return; }
     if (loadFailed) { msg.textContent = 'Search is unavailable right now. Try the Archive or Learning Center above.'; return; }
-    if (!index) { msg.textContent = 'Loading search\\u2026'; return; }
-    var hits = index.filter(function (i) {
-      if (!i || !i.url || !i.title) return false;
-      var hay = [i.title, i.excerpt, i.date, i.type].join(' ').toLowerCase();
-      return term.split(/\\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
-    }).slice(0, 8);
-    msg.textContent = hits.length ? hits.length + (hits.length === 1 ? ' result' : ' results') : 'Nothing matched \\u201c' + q.value.trim() + '\\u201d. Try fewer words.';
-    results.innerHTML = hits.map(itemHtml).join('');
+    if (!index) { msg.textContent = 'Loading search\u2026'; return; }
+    var out = dtbSearch(index, term, 8);
+    if (!out.total) {
+      var h = 'Nothing matched \u201c' + term + '\u201d. Try fewer words.';
+      if (out.suggestion) h += ' Did you mean <button type="button" class="nf-chip" data-dtb-q="' + esc(out.suggestion) + '">' + esc(out.suggestion) + '</button>?';
+      h += '<br>Popular: ' + DTB_POPULAR.map(function (p) {
+        return '<button type="button" class="nf-chip" data-dtb-q="' + esc(p) + '">' + esc(p) + '</button>';
+      }).join(' ');
+      msg.innerHTML = h;
+      results.innerHTML = '';
+      return;
+    }
+    msg.textContent = (out.total > out.results.length
+      ? 'Showing ' + out.results.length + ' of ' + out.total + ' results'
+      : out.total + (out.total === 1 ? ' result' : ' results'));
+    results.innerHTML = out.results.map(itemHtml).join('');
   }
+  msg.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-dtb-q]') : null;
+    if (!b) return;
+    q.value = b.getAttribute('data-dtb-q');
+    runSearch(); q.focus();
+  });
   fetch(INDEX_URL).then(function (r) {
     if (!r.ok) throw new Error('index');
     return r.json();
@@ -136,6 +156,8 @@ CONTENT = """<!-- notfound-content -->
 })();
 </script>
 <!-- /notfound-content -->"""
+
+CONTENT = CONTENT.replace("/*__DTB_SEARCH_CORE__*/", _core.SEARCH_JS)
 
 s = re.sub(r"<!-- standards-content -->.*?<!-- /standards-content -->",
            lambda m: CONTENT, s, flags=re.S)

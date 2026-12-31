@@ -110,8 +110,8 @@ entries = [{"date_iso": e["date_iso"], "kind": e.get("type", "Briefing"),
             "url": BASE + "/" + e["url"].lstrip("/"),
             "description": e["excerpt"]}
            for e in idx
-           if e.get("type", "Briefing") in ("Briefing", "Breaking",
-                                            "Editor's Take")]
+           if e.get("date_iso") and e.get("type", "Briefing") in (
+               "Briefing", "Breaking", "Editor's Take")]
 entries += lesson_items()
 entries.sort(key=lambda e: pub_dt(e["date_iso"], e["kind"]), reverse=True)
 

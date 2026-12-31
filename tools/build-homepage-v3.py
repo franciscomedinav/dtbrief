@@ -108,9 +108,9 @@ def esc(s):
 # Dec 31 only — ~3.2s, tap to skip, once per visitor that day,
 # reduced-motion safe. Same date gate; Jan 1 has zero splash code.
 NYE_DATE = "2026-12-31"
-ASSET_TOKENS = {"2026-12-31": "20261231-nye2",
+ASSET_TOKENS = {"2026-12-31": "20261231-search1",
                 "2027-01-01": "20270101-1"}
-DEFAULT_ASSET_TOKEN = "20261229-6"
+DEFAULT_ASSET_TOKEN = "20261231-search1"
 
 
 def is_nye(data):
@@ -906,42 +906,54 @@ def previous(cards):
 
 
 SEARCH_SCRIPT = """  <script>
+    /*__DTB_SEARCH_CORE__*/
     (function () {
-      var btn = document.querySelector('.sr-searchbtn');
+      var btns = document.querySelectorAll('.sr-searchbtn');
       var row = document.getElementById('sr-searchrow');
       var input = document.getElementById('hdr-search');
       var meta = document.getElementById('hdr-search-meta');
       var resultsBox = document.getElementById('hdr-search-results');
-      if (!btn || !row || !input || !meta || !resultsBox) return;
+      if (!btns.length || !row || !input || !meta || !resultsBox) return;
       var index = null, loaded = false, loading = false;
       function escS(s) {
         return String(s == null ? '' : s).replace(/&/g, '&amp;')
           .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
-      function words(q) {
-        return q.toLowerCase().split(/\\s+/).filter(function (w) { return w.length > 0; });
-      }
-      function matches(item, ws) {
-        var hay = (item.title + ' ' + item.excerpt + ' ' + item.date + ' ' + (item.type||'')).toLowerCase();
-        return ws.every(function (w) { return hay.indexOf(w) !== -1; });
+      function emptyHtml(query, suggestion) {
+        var h = '<div class="sr-search-empty"><p>No results for \u201c' + escS(query) + '\u201d. Try fewer words.</p>';
+        if (suggestion) h += '<p>Did you mean <button type="button" class="sr-chip" data-dtb-q="' + escS(suggestion) + '">' + escS(suggestion) + '</button>?</p>';
+        h += '<p>Popular: ' + DTB_POPULAR.map(function (p) {
+          return '<button type="button" class="sr-chip" data-dtb-q="' + escS(p) + '">' + escS(p) + '</button>';
+        }).join(' ') + '</p></div>';
+        return h;
       }
       function render() {
         var query = (input.value || '').trim();
         if (!query) { resultsBox.innerHTML = ''; meta.textContent = ''; return; }
-        if (!loaded) { meta.textContent = 'Search is still loading\\u2026'; return; }
-        var list = index.filter(function (item) { return matches(item, words(query)); });
-        meta.textContent = list.length + (list.length === 1 ? ' result' : ' results') +
-          ' for \\u201c' + query + '\\u201d';
-        var out = '';
-        list.forEach(function (item) {
-          out += '<a class="pcard" href="' + escS(item.url) + '">' +
+        if (!loaded) { meta.textContent = 'Search is still loading\u2026'; return; }
+        var out = dtbSearch(index, query, 30);
+        meta.textContent = out.total === 0 ? '0 results for \u201c' + query + '\u201d'
+          : (out.total > out.results.length
+              ? 'Showing ' + out.results.length + ' of ' + out.total + ' results'
+              : out.total + (out.total === 1 ? ' result' : ' results')) +
+            ' for \u201c' + query + '\u201d';
+        if (!out.total) { resultsBox.innerHTML = emptyHtml(query, out.suggestion); return; }
+        var html = '';
+        out.results.forEach(function (item) {
+          html += '<a class="pcard" href="' + escS('' + item.url) + '">' +
             '<span class="pkicker">' + escS(item.type || 'Top Story') + '</span>' +
             '<h3>' + escS(item.title) + '</h3>' +
             '<p>' + escS(item.excerpt) + '</p>' +
             '<span class="meta">' + escS(item.date) + (item.episode ? ' &middot; Episode ' + escS(item.episode) : '') + '</span></a>';
         });
-        resultsBox.innerHTML = out;
+        resultsBox.innerHTML = html;
       }
+      resultsBox.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-dtb-q]') : null;
+        if (!b) return;
+        input.value = b.getAttribute('data-dtb-q');
+        loadIndex(); render(); input.focus();
+      });
       function loadIndex() {
         if (loaded || loading) return;
         loading = true;
@@ -950,21 +962,24 @@ SEARCH_SCRIPT = """  <script>
           .then(function (data) { index = data; loaded = true; loading = false; render(); })
           .catch(function () { loading = false; meta.textContent = 'Search is unavailable right now.'; });
       }
-      btn.addEventListener('click', function () {
-        var show = row.hidden;
+      function setOpen(show) {
         row.hidden = !show;
-        btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+        btns.forEach(function (b) {
+          b.setAttribute('aria-expanded', show ? 'true' : 'false');
+        });
         if (show) { loadIndex(); input.focus(); }
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () { setOpen(row.hidden); });
       });
       input.addEventListener('input', function () { loadIndex(); render(); });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !row.hidden) {
-          row.hidden = true;
-          btn.setAttribute('aria-expanded', 'false');
-        }
+        if (e.key === 'Escape' && !row.hidden) setOpen(false);
       });
     })();
   </script>"""
+SEARCH_SCRIPT = SEARCH_SCRIPT.replace(
+    "/*__DTB_SEARCH_CORE__*/", _load("search_core", "search_core.py").SEARCH_JS)
 
 
 def main():
