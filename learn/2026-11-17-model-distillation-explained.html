@@ -733,6 +733,7 @@
           <p>Model distillation is a way to shrink a big AI model into a small one without losing most of what it knows. You train a small student model to imitate a large teacher model &mdash; not by copying its weights, but by learning from its answers.</p>
           <p>The idea was formalized by Geoffrey Hinton, Oriol Vinyals and Jeff Dean in 2015, in a paper called &ldquo;Distilling the Knowledge in a Neural Network.&rdquo; Their insight: a trained model&rsquo;s knowledge is not just in its weights, or even in its top answer. It is in the probabilities it assigns to every possible answer &mdash; including the wrong ones.</p>
           <p>Think of it this way. A normal answer key says &ldquo;Question 5, answer B.&rdquo; A good teacher explains why B is right, why C is a tempting wrong answer, and why A is far off. Distillation gives the student the teacher&rsquo;s explanations, not just the answer key.</p>
+          <p><strong>Update, December 31, 2026:</strong> we revisited distillation in <a href="2026-12-31-distillation-explained.html">Distillation, Explained</a> — the current version, angled on the rules fight when a rival's model is the teacher. This November lesson remains the mechanism deep-dive: temperature, soft labels, and the chip-curbs angle.</p>
         </section>
 
         <section aria-labelledby="s2">
