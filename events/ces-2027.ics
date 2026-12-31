@@ -4,12 +4,12 @@ PRODID:-//Daily Tech Briefing//Tech Events//EN
 X-WR-CALNAME:DTBrief Tech Events
 BEGIN:VEVENT
 UID:ces-2027@dtbrief.com
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261231T000000Z
 DTSTART:20270104T160000Z
 DTEND:20270110T000000Z
 SUMMARY:CES 2027
-DESCRIPTION:The biggest tech show on Earth - the week the year's gadgets\, cars and AI products make their debut. Guide: https://dtbrief.com/events/ces-2027.html
+DESCRIPTION:The biggest tech show on Earth - the week the year's gadgets\, cars and AI products make their debut. Guide: https://dtbrief.com/ces-2027/
 LOCATION:Las Vegas\, NV
-URL:https://dtbrief.com/events/ces-2027.html
+URL:https://dtbrief.com/ces-2027/
 END:VEVENT
 END:VCALENDAR

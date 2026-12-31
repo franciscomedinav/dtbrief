@@ -4,8 +4,8 @@ PRODID:-//Daily Tech Briefing//Tech Events//EN
 X-WR-CALNAME:DTBrief Tech Events
 BEGIN:VEVENT
 UID:ifa-berlin-2027@dtbrief.com
-DTSTAMP:20261227T000000Z
-DTSTART:20270903T080000Z
+DTSTAMP:20261231T000000Z
+DTSTART:20270903T073000Z
 DTEND:20270907T160000Z
 SUMMARY:IFA Berlin 2027
 DESCRIPTION:Europe's big consumer-electronics launch show before the holiday season. Guide: https://dtbrief.com/events/ifa-berlin-2027.html
