@@ -145,7 +145,11 @@
   "aws.amazon.com": "AWS",
   "freshsynapse.com": "FreshSynapse",
   "trendforce.com": "TrendForce",
-  "cen.acs.org": "Chemical & Engineering News"
+  "cen.acs.org": "Chemical & Engineering News",
+  "technode.com": "TechNode",
+  "stockanalysis.com": "StockAnalysis",
+  "robotics.xiaomi.com": "Xiaomi Robotics",
+  "wvlt.tv": "Associated Press"
  },
  "url_replacements": {
   "2026-11-06": {

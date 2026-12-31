@@ -38,20 +38,169 @@
       rel="stylesheet"
     />
   <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
-    <link rel="stylesheet" href="/assets/v3.css?v=20261229-6" />
-    <script src="/assets/v3.js?v=20261229-6" defer></script>
-  </head>
-  <body class="sr-home">
+    <link rel="stylesheet" href="/assets/v3.css?v=20261231-nye2" />
+    <script src="/assets/v3.js?v=20261231-nye2" defer></script>
+    <style>
+    /* NYE festive — color only, same layout/size (Dec 31, 2026) */
+    body.sr-nye {
+      --sr-signal: #E8C15A; --sr-signal-deep: #C9A227;
+      --sr-volt: #F2D98C; --sr-volt-text: #F2D98C;
+      --sr-coral: #FF8A6B;
+      --sr-line: rgba(232, 193, 90, .38);
+      --sr-grid-line: rgba(232, 193, 90, .035);
+      --sr-hover-tint: rgba(232, 193, 90, .07);
+      --sr-active-tint: rgba(232, 193, 90, .10);
+      --sr-step-on-bg: rgba(232, 193, 90, .12);
+      --sr-lesson-wash: rgba(232, 193, 90, .15);
+      --sr-volt-line: rgba(232, 193, 90, .55);
+      --sr-toggle-active-bg: #E8C15A;
+      --sr-toggle-active-text: #0A0F1E;
+    }
+    :root[data-theme="light"] body.sr-nye {
+      --sr-signal: #9A7B14; --sr-signal-deep: #7A5C00;
+      --sr-volt: #C9A227; --sr-volt-text: #7A5C00;
+      --sr-coral: #C7431F;
+      --sr-line: rgba(154, 123, 20, .42);
+      --sr-grid-line: rgba(154, 123, 20, .045);
+      --sr-hover-tint: rgba(154, 123, 20, .07);
+      --sr-active-tint: rgba(154, 123, 20, .10);
+      --sr-step-on-bg: rgba(154, 123, 20, .10);
+      --sr-lesson-wash: rgba(154, 123, 20, .12);
+      --sr-volt-line: rgba(154, 123, 20, .6);
+      --sr-toggle-active-bg: #9A7B14;
+      --sr-toggle-active-text: #FFFFFF;
+    }
+    body.sr-nye .sr-hero-card {
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(242,217,140,.9) 50%, transparent 51%),
+        radial-gradient(1.6px 1.6px at 84% 12%, rgba(237,241,248,.85) 50%, transparent 51%),
+        radial-gradient(1.8px 1.8px at 68% 30%, rgba(0,194,255,.8) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 30% 8%, rgba(255,138,107,.8) 50%, transparent 51%),
+        radial-gradient(2px 2px at 93% 42%, rgba(242,217,140,.8) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 5% 55%, rgba(196,181,253,.75) 50%, transparent 51%);
+    }
+    .sr-nye-ribbon {
+      display: flex; align-items: center; gap: .6rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--sr-volt-text); margin: 0 0 .9rem;
+    }
+    .sr-nye-ribbon::before, .sr-nye-ribbon::after {
+      content: ""; height: 1px; flex: 1;
+      background: linear-gradient(90deg, transparent, var(--sr-volt-line), transparent);
+    }
+    .sr-nye-ribbon strong {
+      font-family: "Sora", sans-serif; font-size: 1.05rem;
+      letter-spacing: .04em; text-transform: none;
+      background: linear-gradient(90deg, #C9A227, #F2D98C, #C9A227);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: #C9A227;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body.sr-nye .sr-hero-card { animation: sr-nye-twinkle 3.2s ease-in-out infinite alternate; }
+      @keyframes sr-nye-twinkle { from { background-position: 0 0; } to { background-position: 0 3px; } }
+    }
+    </style>  </head>
+  <body class="sr-home sr-nye">
+  <div id="sr-nye-splash" role="presentation" aria-hidden="true">
+    <canvas id="sr-nye-canvas"></canvas>
+    <div class="sr-nye-splash-msg">
+      <div class="sr-nye-splash-kicker">Daily Tech Briefing</div>
+      <div class="sr-nye-splash-title">Happy New Year</div>
+      <div class="sr-nye-splash-year">2027</div>
+      <div class="sr-nye-splash-sub">No noise. Just signal. See you in the new year.</div>
+    </div>
+  </div>
+  <style>
+    #sr-nye-splash{position:fixed;inset:0;z-index:99999;background:#0B1020;
+      display:flex;align-items:center;justify-content:center;overflow:hidden;
+      opacity:1;transition:opacity .6s ease;cursor:pointer}
+    #sr-nye-splash.sr-nye-hide{opacity:0;pointer-events:none}
+    #sr-nye-canvas{position:absolute;inset:0;width:100%;height:100%}
+    .sr-nye-splash-msg{position:relative;z-index:2;text-align:center;
+      padding:0 20px;font-family:"Sora",system-ui,-apple-system,sans-serif;
+      animation:sr-nye-in .7s ease both}
+    .sr-nye-splash-kicker{letter-spacing:.35em;font-size:11px;color:#E8C15A;
+      text-transform:uppercase}
+    .sr-nye-splash-title{margin:14px 0 4px;font-size:clamp(34px,8vw,58px);
+      font-weight:800;line-height:1.05;
+      background:linear-gradient(90deg,#F6D365,#E8C15A,#FFF3C4,#E8C15A);
+      -webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;color:#E8C15A}
+    .sr-nye-splash-year{font-size:clamp(64px,16vw,120px);font-weight:800;
+      line-height:1;color:#FFFFFF;text-shadow:0 0 34px rgba(232,193,90,.65)}
+    .sr-nye-splash-sub{color:#D7DCEA;font-size:15px;margin-top:14px}
+    @keyframes sr-nye-in{from{opacity:0;transform:translateY(12px) scale(.98)}
+      to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){
+      .sr-nye-splash-msg{animation:none}
+      #sr-nye-splash{transition:opacity .3s ease}}
+  </style>
+  <script>
+  (function(){
+    var KEY='sr-nye-splash-2026-12-31',el=document.getElementById('sr-nye-splash');
+    if(!el)return;
+    try{
+      if(localStorage.getItem(KEY)||sessionStorage.getItem(KEY)){el.remove();return;}
+      localStorage.setItem(KEY,'1');sessionStorage.setItem(KEY,'1');
+    }catch(e){}
+    var done=false;
+    function dismiss(){
+      if(done)return;done=true;
+      el.classList.add('sr-nye-hide');
+      setTimeout(function(){el.remove();},650);
+    }
+    el.addEventListener('click',dismiss);
+    el.addEventListener('touchstart',dismiss,{passive:true});
+    document.addEventListener('keydown',dismiss);
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced){setTimeout(dismiss,1200);return;}
+    setTimeout(dismiss,3200);
+    var cv=document.getElementById('sr-nye-canvas'),ctx=cv.getContext('2d');
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    function size(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;}
+    size();addEventListener('resize',size);
+    var parts=[],shots=0,start=performance.now();
+    var cols=['#E8C15A','#FFF3C4','#EDF1F8','#7DD3FC','#F9A8D4','#A7F3D0'];
+    function burst(x,y){
+      for(var i=0;i<80;i++){
+        var a=Math.random()*Math.PI*2,s=(Math.random()*3.2+0.8)*dpr;
+        parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-dpr,
+          g:0.04*dpr,life:1,c:cols[i%cols.length],
+          r:(Math.random()*1.9+0.9)*dpr});
+      }
+    }
+    function frame(t){
+      if(done&&!parts.length)return;
+      ctx.clearRect(0,0,cv.width,cv.height);
+      var el2=t-start;
+      if(shots<7&&el2>shots*400){
+        burst(cv.width*(0.12+Math.random()*0.76),
+              cv.height*(0.10+Math.random()*0.45));
+        shots++;
+      }
+      parts=parts.filter(function(p){return p.life>0;});
+      for(var i=0;i<parts.length;i++){
+        var p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.life-=0.011;
+        ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.c;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      if(el2<3800||parts.length)requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+  </script>
   <div class="sr-statusbar">
     <div class="sr-wrap">
       <span class="sr-live-dot" aria-hidden="true"></span>
       <span>Signal live</span>
       <span class="sr-sep" aria-hidden="true">·</span>
-      <span>Last run 5:02 AM</span>
+      <span>Last run 5:03 AM</span>
       <span class="sr-sep" aria-hidden="true">·</span>
-      <a href="https://open.spotify.com/episode/1mTpKyXzGyeFAUFonWeof0" target="_blank" rel="noopener">EP. 74 PUBLISHED</a>
+      <a href="https://open.spotify.com/episode/1nu3YsSS0M01RZBgQArAZb" target="_blank" rel="noopener">EP. 75 PUBLISHED</a>
       <span class="sr-sep" aria-hidden="true">·</span>
-      <span>Next run <span class="sr-ok">THURSDAY 5:00 AM</span></span>
+      <span>Next run <span class="sr-ok">MONDAY 5:00 AM</span></span>
     </div>
   </div>
   <div class="sr-wrap">
@@ -66,7 +215,7 @@
         </a>
         <span class="dtb-mobile-actions"><button class="dtb-iconbtn sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sr-searchrow" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="dtb-iconbtn dtb-burger" type="button" aria-expanded="false" aria-controls="dtb-menu" aria-label="Menu"><span aria-hidden="true">&#9776;</span></button></span>
         <div class="sr-mast-right">
-          <div class="sr-mast-date"><strong>Wednesday, December 30, 2026</strong><span>Weekday mornings · 5:00 AM ET</span></div>
+          <div class="sr-mast-date"><strong>Thursday, December 31, 2026</strong><span>Weekday mornings · 5:00 AM ET</span></div>
           <div class="sr-theme-toggle" role="group" aria-label="Color theme">
             <button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button>
             <button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button>
@@ -108,60 +257,61 @@
     <main>
       <section class="sr-hero" aria-label="Today's episode">
        <div class="sr-hero-card">
+        <p class="sr-nye-ribbon"><span>Dec 31</span><strong>Happy New Year</strong><span>See you in 2027</span></p>
         <div class="sr-hero-meta">
-          <span class="sr-chip">Episode 74</span>
+          <span class="sr-chip">Episode 75</span>
           <span class="sr-chip sr-volt">10 stories</span>
-          <span>Wednesday · December 30, 2026</span>
-          <span>11 MIN 57 SEC</span>
+          <span>Thursday · December 31, 2026</span>
+          <span>12 MIN 22 SEC</span>
         </div>
-        <h1>Ep. 74 — <span class="sr-hl">Gemini code stolen over Christmas</span>, Nvidia&#x27;s grip loosens &amp; Oracle&#x27;s $16B chip loan</h1>
-        <p class="sr-hero-sub">An attacker copied code from two Gemini AI models over Christmas. Google has not said how much was taken — or whether model weights were included. <a href="posts/2026-12-30-google-gemini-code-stolen.html">Read the full briefing &rarr;</a></p>
+        <h1>Ep. 75 — <span class="sr-hl">Grok trained on Claude in secret</span>, Anthropic foils break-ins &amp; OpenAI eyes its own chip factory</h1>
+        <p class="sr-hero-sub">For more than a year, SpaceX teams reportedly compared Grok&#x27;s answers with Claude&#x27;s and fed Claude&#x27;s responses into Grok. Elon Musk says the examples were microscopic. <a href="posts/2026-12-31-spacex-grok-claude-distillation.html">Read the full briefing &rarr;</a></p>
         <div class="sr-player">
           <div class="sr-player-top">
-            <button class="sr-play-btn" id="hp-play" type="button" data-ep="74" aria-label="Play episode 74">
+            <button class="sr-play-btn" id="hp-play" type="button" data-ep="75" aria-label="Play episode 75">
               <span id="hp-play-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.1v13.8c0 .8.9 1.3 1.6.9l11-6.9c.6-.4.6-1.4 0-1.8l-11-6.9c-.7-.4-1.6.1-1.6.9Z" fill="#0A0F1E"/></svg></span>
               <span id="hp-pause-icon" style="display:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="4.5" width="4.4" height="15" rx="1.4" fill="#0A0F1E"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1.4" fill="#0A0F1E"/></svg></span>
             </button>
             <div class="sr-player-info">
               <div class="sr-player-now"><span id="hp-now-label">Now cued · Chapter 1 of 10</span></div>
-              <h2 class="sr-player-title" id="hp-now-title">Gemini code stolen over Christmas</h2>
+              <h2 class="sr-player-title" id="hp-now-title">Grok trained on Claude in secret</h2>
               <div class="sr-player-anchor">Read by Melody, your AI anchor</div>
             </div>
             <div class="sr-player-time">
               <span class="sr-cur" id="hp-time-cur">0:00</span>
-              <span class="sr-dur" id="hp-time-dur">of 11:57</span>
+              <span class="sr-dur" id="hp-time-dur">of 12:22</span>
             </div>
           </div>
           <div class="sr-wave" id="hp-wave" role="img" aria-label="Episode waveform"></div>
           <div class="sr-player-foot">
-            <span>Ep. 74 · Full episode audio</span>
+            <span>Ep. 75 · Full episode audio</span>
             <span>Chapters jump to each story</span>
-            <span class="sr-sp">Also on <a href="https://open.spotify.com/episode/1mTpKyXzGyeFAUFonWeof0" target="_blank" rel="noopener">Spotify</a> · <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a> · <a href="https://music.amazon.com/podcasts/08af7052-6072-4ddc-be9c-0e9483bdd651" target="_blank" rel="noopener">Amazon Music</a></span>
+            <span class="sr-sp">Also on <a href="https://open.spotify.com/episode/1nu3YsSS0M01RZBgQArAZb" target="_blank" rel="noopener">Spotify</a> · <a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a> · <a href="https://music.amazon.com/podcasts/08af7052-6072-4ddc-be9c-0e9483bdd651" target="_blank" rel="noopener">Amazon Music</a></span>
           </div>
           <audio id="hp-audio" preload="metadata">
-            <source src="audio/2026-12-30-google-gemini-code-stolen-episode.mp3?v=20261230-1" type="audio/mpeg" />
-            <source src="audio/2026-12-30-google-gemini-code-stolen.mp3" type="audio/mpeg" />
+            <source src="audio/2026-12-31-spacex-grok-claude-distillation-episode.mp3?v=20261231-1" type="audio/mpeg" />
+            <source src="audio/2026-12-31-spacex-grok-claude-distillation.mp3" type="audio/mpeg" />
           </audio>
         </div>
         <div class="sr-chapters">
-          <div class="sr-chapters-head">Chapters · tap to jump — or <a href="posts/2026-12-30-google-gemini-code-stolen.html">read them in the post</a></div>
+          <div class="sr-chapters-head">Chapters · tap to jump — or <a href="posts/2026-12-31-spacex-grok-claude-distillation.html">read them in the post</a></div>
           <div id="chapterList"></div>
           <noscript>
             <ul>
-            <li><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-1">Gemini code stolen over Christmas</a></li>
-            <li><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-2">Nvidia&#x27;s grip loosens</a></li>
-            <li><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-3">Oracle&#x27;s $16B chip loan</a></li>
-            <li><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-4">Meta AI chief apologizes</a></li>
-            <li><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-5">China banks tighten controls</a></li>
-            <li><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-6">XPeng robots vs cars</a></li>
-            <li><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-7">Moore Threads flagship GPU</a></li>
-            <li><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-8">PlayStation AI training policy</a></li>
-            <li><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-9">Nature back online</a></li>
-            <li><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-10">Tesla door-handle probe</a></li>
+            <li><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-1">Grok trained on Claude in secret</a></li>
+            <li><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-2">Anthropic foils break-ins</a></li>
+            <li><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-3">OpenAI eyes its own chip factory</a></li>
+            <li><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-4">Five AI CEOs to testify Feb 9</a></li>
+            <li><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-5">Alibaba Qwen-Audio-4 ships</a></li>
+            <li><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-6">Xiaomi robot folds 3,294 bins</a></li>
+            <li><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-7">Chip export law takes effect Jan 1</a></li>
+            <li><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-8">Italian bank IT goes dark</a></li>
+            <li><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-9">DeepSeek disrupted three times</a></li>
+            <li><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-10">Laser X files $307M IPO</a></li>
             </ul>
           </noscript>
         </div>
-        <script type="application/json" id="hp-chapters">[{"t": 18, "title": "Gemini code stolen over Christmas", "href": "posts/2026-12-30-google-gemini-code-stolen.html#story-1"}, {"t": 120, "title": "Nvidia's grip loosens", "href": "posts/2026-12-30-google-gemini-code-stolen.html#story-2"}, {"t": 205, "title": "Oracle's $16B chip loan", "href": "posts/2026-12-30-google-gemini-code-stolen.html#story-3"}, {"t": 269, "title": "Meta AI chief apologizes", "href": "posts/2026-12-30-google-gemini-code-stolen.html#story-4"}, {"t": 342, "title": "China banks tighten controls", "href": "posts/2026-12-30-google-gemini-code-stolen.html#story-5"}, {"t": 406, "title": "XPeng robots vs cars", "href": "posts/2026-12-30-google-gemini-code-stolen.html#story-6"}, {"t": 468, "title": "Moore Threads flagship GPU", "href": "posts/2026-12-30-google-gemini-code-stolen.html#story-7"}, {"t": 530, "title": "PlayStation AI training policy", "href": "posts/2026-12-30-google-gemini-code-stolen.html#story-8"}, {"t": 587, "title": "Nature back online", "href": "posts/2026-12-30-google-gemini-code-stolen.html#story-9"}, {"t": 640, "title": "Tesla door-handle probe", "href": "posts/2026-12-30-google-gemini-code-stolen.html#story-10"}]</script>
+        <script type="application/json" id="hp-chapters">[{"t": 13, "title": "Grok trained on Claude in secret", "href": "posts/2026-12-31-spacex-grok-claude-distillation.html#story-1"}, {"t": 125, "title": "Anthropic foils break-ins", "href": "posts/2026-12-31-spacex-grok-claude-distillation.html#story-2"}, {"t": 196, "title": "OpenAI eyes its own chip factory", "href": "posts/2026-12-31-spacex-grok-claude-distillation.html#story-3"}, {"t": 276, "title": "Five AI CEOs to testify Feb 9", "href": "posts/2026-12-31-spacex-grok-claude-distillation.html#story-4"}, {"t": 338, "title": "Alibaba Qwen-Audio-4 ships", "href": "posts/2026-12-31-spacex-grok-claude-distillation.html#story-5"}, {"t": 409, "title": "Xiaomi robot folds 3,294 bins", "href": "posts/2026-12-31-spacex-grok-claude-distillation.html#story-6"}, {"t": 483, "title": "Chip export law takes effect Jan 1", "href": "posts/2026-12-31-spacex-grok-claude-distillation.html#story-7"}, {"t": 548, "title": "Italian bank IT goes dark", "href": "posts/2026-12-31-spacex-grok-claude-distillation.html#story-8"}, {"t": 613, "title": "DeepSeek disrupted three times", "href": "posts/2026-12-31-spacex-grok-claude-distillation.html#story-9"}, {"t": 674, "title": "Laser X files $307M IPO", "href": "posts/2026-12-31-spacex-grok-claude-distillation.html#story-10"}]</script>
        </div>
       </section>
   <div class="newsletter-band sr-newsband-slim">
@@ -185,94 +335,94 @@
         <div class="sr-grid">
         <article class="sr-card sr-lead">
           <div class="sr-prov">
-            <span class="sr-src">Source · <a href="https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/" target="_blank" rel="noopener">Engadget</a></span>
+            <span class="sr-src">Source · <a href="https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/" target="_blank" rel="noopener">Reuters</a></span>
             <span class="sr-spot">From the overnight news scan</span>
           </div>
-          <h3><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-1">Google says a hacker stole code from two Gemini AI models over Christmas</a></h3>
-          <p>An attacker used a weakness involving an employee credential to enter a Google testing system on December 24 and 25 and copy code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google has not said whether model weights were taken.</p>
-          <div class="sr-why"><b>Why it made the cut</b>The model itself was the target, and the open question is whether what left was code or the learned numbers that make the model valuable.</div>
-          <a class="sr-explain" href="learn/2026-12-30-model-weights-explained.html">Explain it: Model weights &rarr;</a>
+          <h3><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-1">SpaceX engineers secretly used Anthropic&#x27;s Claude to train Grok, report says</a></h3>
+          <p>For more than a year, SpaceX teams compared Grok&#x27;s answers with Claude&#x27;s and fed Claude&#x27;s responses into Grok, The New York Times reported. Musk calls the examples microscopic beside 130 trillion tokens.</p>
+          <div class="sr-why"><b>Why it made the cut</b>Training on a rival&#x27;s answers copies capability without paying for the training run, and every lab now has to police it.</div>
+          <a class="sr-explain" href="learn/2026-12-31-distillation-explained.html">Explain it: Distillation &rarr;</a>
         </article>
         <article class="sr-card">
           <div class="sr-prov">
-            <span class="sr-src">Source · <a href="https://www.reuters.com/world/nvidias-grip-ai-market-loosens-huangs-troubles-persist-2026-12-29/" target="_blank" rel="noopener">Reuters</a></span>
+            <span class="sr-src">Source · <a href="https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/" target="_blank" rel="noopener">Reuters</a></span>
             <span class="sr-spot">From the overnight news scan</span>
           </div>
-          <h3><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-2">Nvidia&#x27;s grip on AI chips loosens as its biggest customers shop around</a></h3>
-          <p>Google expects its 2027 chip production to roughly match Nvidia&#x27;s, Meta agreed to lease Google chip capacity, and AMD and Google alternatives are increasingly on the table.</p>
-          <div class="sr-why"><b>Why it made the cut</b>For years fear of losing Nvidia supply kept buyers loyal; if that fear fades, pricing power moves to customers.</div>
+          <h3><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-2">Anthropic foiled break-in attempts around the time of Google&#x27;s AI breach</a></h3>
+          <p>Anthropic stopped attempts similar to Google&#x27;s Christmas code theft, with no indication anything was stolen.</p>
+          <div class="sr-why"><b>Why it made the cut</b>Three labs reporting intrusions in one week makes model code a primary espionage target.</div>
         </article>
         <article class="sr-card">
           <div class="sr-prov">
-            <span class="sr-src">Source · <a href="https://www.reuters.com/technology/oracle-borrowing-up-16-billion-buy-openais-jalapeo-chips-information-reports-2026-12-30/" target="_blank" rel="noopener">Reuters</a></span>
+            <span class="sr-src">Source · <a href="https://stockanalysis.com/news/openai-hardware-chief-own-chip-fab/" target="_blank" rel="noopener">Semafor</a></span>
             <span class="sr-spot">From the overnight news scan</span>
           </div>
-          <h3><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-3">Oracle to borrow up to $15.7 billion from Broadcom to buy OpenAI&#x27;s chips</a></h3>
-          <p>The loan could see Oracle own OpenAI&#x27;s Jalapeño chips outright and lease them back, according to The Information. Reuters could not immediately verify the report.</p>
-          <div class="sr-why"><b>Why it made the cut</b>AI chips are now financed like aircraft, spreading the buildout&#x27;s risk across balance sheets.</div>
+          <h3><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-3">OpenAI&#x27;s hardware chief won&#x27;t rule out building its own chip factory</a></h3>
+          <p>Richard Ho would not put a fab out of the question, though no plan was announced; an Ohio data center is reported for 2028.</p>
+          <div class="sr-why"><b>Why it made the cut</b>Even discussing owning the factory shows the bottleneck moved from software to physical supply.</div>
         </article>
         <article class="sr-card">
           <div class="sr-prov">
-            <span class="sr-src">Source · <a href="https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/" target="_blank" rel="noopener">TechCrunch</a></span>
+            <span class="sr-src">Source · <a href="https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/" target="_blank" rel="noopener">Engadget</a></span>
             <span class="sr-spot">From the overnight news scan</span>
           </div>
-          <h3><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-4">Meta&#x27;s AI chief apologizes for private remarks calling humans stupid</a></h3>
-          <p>Alexandr Wang said AI will beat people at building businesses in a private founder talk; after the audio surfaced he apologized and said excerpts were out of context.</p>
-          <div class="sr-why"><b>Why it made the cut</b>The gap between the public empowerment message and private replacement talk is now on tape.</div>
+          <h3><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-4">Five AI chief executives set to testify before House committee February 9</a></h3>
+          <p>Altman, Amodei, Zuckerberg, Pichai, and Musk will testify on AI safety, reportedly voluntarily.</p>
+          <div class="sr-why"><b>Why it made the cut</b>It is the first real test of whether Congress writes enforceable AI rules.</div>
         </article>
         <article class="sr-card">
           <div class="sr-prov">
-            <span class="sr-src">Source · <a href="https://www.reuters.com/legal/litigation/chinese-banks-tighten-payment-controls-after-ai-powered-cyberattacks-sources-say-2026-12-30/" target="_blank" rel="noopener">Reuters</a></span>
+            <span class="sr-src">Source · <a href="https://technode.com/2026/12/30/alibaba-launches-qwen-audio-4-models-trained-partly-on-its-own-ai-chips/" target="_blank" rel="noopener">TechNode</a></span>
             <span class="sr-spot">From the overnight news scan</span>
           </div>
-          <h3><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-5">China&#x27;s biggest banks tighten payment controls after AI-assisted cyberattacks</a></h3>
-          <p>Hackers siphoned millions of yuan through business software connections to banks, prompting manual payment checks. Reuters could not establish how AI was used.</p>
-          <div class="sr-why"><b>Why it made the cut</b>The weak point was automated payment connections that move money without human approval.</div>
+          <h3><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-5">Alibaba releases Qwen-Audio-4 voice models, partly trained on its own chips</a></h3>
+          <p>Live conversation, synthesis in 138 languages, and recognition in 153, from 0.18 yuan per minute.</p>
+          <div class="sr-why"><b>Why it made the cut</b>Alibaba closes the loop between chip, model, and cloud inside one company.</div>
         </article>
         <article class="sr-card">
           <div class="sr-prov">
-            <span class="sr-src">Source · <a href="https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/" target="_blank" rel="noopener">TechCrunch</a></span>
+            <span class="sr-src">Source · <a href="https://robotics.xiaomi.com/" target="_blank" rel="noopener">Xiaomi Robotics</a></span>
             <span class="sr-spot">From the overnight news scan</span>
           </div>
-          <h3><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-6">XPeng expects humanoid robots to out-earn its cars within four years</a></h3>
-          <p>Mass production of the IRON humanoid begins in January 2027, aimed at businesses first, with 30 to 40 languages supported offline.</p>
-          <div class="sr-why"><b>Why it made the cut</b>A carmaker put a date and profit claim on humanoids, turning demos into a manufacturing test.</div>
+          <h3><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-6">Xiaomi&#x27;s robot model folds 3,294 bins in a 20-hour factory run</a></h3>
+          <p>One set of weights reportedly handles 200-plus unseen tasks; open-source release is planned, not yet public.</p>
+          <div class="sr-why"><b>Why it made the cut</b>Open weights are what would let anyone verify the robot claim.</div>
         </article>
         <article class="sr-card">
           <div class="sr-prov">
-            <span class="sr-src">Source · <a href="https://www.trendforce.com/news/2026/12/29/news-moore-threads-unveils-s6000-eyes-100k-gpu-clusters-as-ceo-highlights-7x-u-s-china-ai-compute-gap/" target="_blank" rel="noopener">TrendForce</a></span>
+            <span class="sr-src">Source · <a href="https://www.wvlt.tv/2026/12/27/trump-says-he-wont-sign-chips-export-control-bill-it-can-become-law-without-him/" target="_blank" rel="noopener">wvlt.tv</a></span>
             <span class="sr-spot">From the overnight news scan</span>
           </div>
-          <h3><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-7">Moore Threads unveils a flagship AI GPU and a 100,000-chip cluster design</a></h3>
-          <p>The S6000 claims three times its predecessor&#x27;s AI compute, but the company told investors the products have no sales revenue yet.</p>
-          <div class="sr-why"><b>Why it made the cut</b>China&#x27;s domestic chip push has flagship claims on stage; its filing separates specs from purchase orders.</div>
+          <h3><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-7">Tougher US chip export controls become law January 1 without Trump&#x27;s signature</a></h3>
+          <p>The unanimously passed act requires location-verification safeguards and bans Nvidia Blackwell sales to China.</p>
+          <div class="sr-why"><b>Why it made the cut</b>Executive rules becoming statute are harder for any administration to quietly loosen.</div>
         </article>
         <article class="sr-card">
           <div class="sr-prov">
-            <span class="sr-src">Source · <a href="https://www.gadgets360.com/ai/news/sony-playstation-account-privacy-updated-user-data-ai-training-not-optional-12529050" target="_blank" rel="noopener">Gadgets 360</a></span>
+            <span class="sr-src">Source · <a href="https://www.reuters.com/legal/litigation/italian-banking-it-provider-cse-suspend-online-services-2026-12-31/" target="_blank" rel="noopener">Reuters</a></span>
             <span class="sr-spot">From the overnight news scan</span>
           </div>
-          <h3><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-8">PlayStation&#x27;s policy lets Sony train AI on player data, told to players months later</a></h3>
-          <p>The rule took effect September 29; Sony emailed players in late December, with no opt-out for AI training.</p>
-          <div class="sr-why"><b>Why it made the cut</b>Millions played for three months under an AI-training rule they had not been told about.</div>
+          <h3><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-8">Italian banking IT provider to shut online services over New Year cyber fears</a></h3>
+          <p>CSE goes dark from December 31 evening to January 4 morning to fix vulnerabilities AI makes easy to exploit.</p>
+          <div class="sr-why"><b>Why it made the cut</b>Defenders now treat holiday downtime as cheaper than an AI-assisted breach.</div>
         </article>
         <article class="sr-card">
           <div class="sr-prov">
-            <span class="sr-src">Source · <a href="https://cen.acs.org/policy/publishing/springer-nature-website-outage-cybersecurity/104/web/2026/12" target="_blank" rel="noopener">Chemical &amp; Engineering News</a></span>
+            <span class="sr-src">Source · <a href="https://technode.com/2026/12/30/deepseek-suffers-three-service-disruptions-in-a-single-day/" target="_blank" rel="noopener">TechNode</a></span>
             <span class="sr-spot">From the overnight news scan</span>
           </div>
-          <h3><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-9">Nature publisher Springer Nature brings its research platforms back online</a></h3>
-          <p>All published research is readable again five days after a cybersecurity shutdown; submissions update comes in the coming days.</p>
-          <div class="sr-why"><b>Why it made the cut</b>One publisher&#x27;s shutdown took a large share of scientific literature offline for five days.</div>
+          <h3><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-9">DeepSeek&#x27;s chatbot and APIs disrupted three times in one day</a></h3>
+          <p>Three incidents totaled 103 minutes; its Flash models carried 56.3 percent of OpenRouter tokens last week.</p>
+          <div class="sr-why"><b>Why it made the cut</b>At that traffic share, one lab&#x27;s outage becomes everyone else&#x27;s downtime.</div>
         </article>
         <article class="sr-card">
           <div class="sr-prov">
-            <span class="sr-src">Source · <a href="https://electrek.co/2026/12/29/nhtsa-tesla-door-handle-probe-3-7-million-cars/" target="_blank" rel="noopener">Electrek</a></span>
+            <span class="sr-src">Source · <a href="https://www.reuters.com/technology/chinese-optical-equipment-maker-laser-x-seeks-307-million-shanghai-ipo-2026-12-31/" target="_blank" rel="noopener">Reuters</a></span>
             <span class="sr-spot">From the overnight news scan</span>
           </div>
-          <h3><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-10">US safety regulator expands Tesla door-handle probe to 3.7 million vehicles</a></h3>
-          <p>The engineering analysis covers five models after 34 complaints, 29 alleging occupants were trapped when handles lost power.</p>
-          <div class="sr-why"><b>Why it made the cut</b>Electronic handles with no outside mechanical backup are now a safety question for nearly every US Tesla.</div>
+          <h3><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-10">Chinese optical equipment maker Laser X files for $307 million Shanghai IPO</a></h3>
+          <p>Laser X makes equipment to assemble and test optical components that carry data using light.</p>
+          <div class="sr-why"><b>Why it made the cut</b>Money is flowing to the unglamorous machines behind AI data-center links.</div>
         </article>
         </div>
       </section>
@@ -285,14 +435,19 @@
         <div class="sr-learn-grid">
           <div class="sr-lesson-main">
             <div class="sr-prov">
-              <span class="sr-src">Lesson 37 · Today</span>
-              <span class="sr-spot">December 30, 2026 · 4 min read</span>
+              <span class="sr-src">Lesson 38 · Today</span>
+              <span class="sr-spot">December 31, 2026 · 4 min read</span>
             </div>
-            <h3>Model Weights, Explained: The Billions of Numbers That Are the Model</h3>
-            <p>The billions of learned numbers that are the model — and why copying them is not like copying code.</p>
-            <a class="sr-btn-signal" href="learn/2026-12-30-model-weights-explained.html">Read the lesson</a>
+            <h3>Distillation, Explained: Training One AI Model on Another&#x27;s Answers</h3>
+            <p>Training one model on another&#x27;s answers — a standard technique, and a forbidden one when the teacher is a rival.</p>
+            <a class="sr-btn-signal" href="learn/2026-12-31-distillation-explained.html">Read the lesson</a>
           </div>
           <div class="sr-lesson-tiles">
+            <a class="sr-lesson-tile" href="learn/2026-12-30-model-weights-explained.html">
+              <span class="sr-n">L37</span>
+              <span class="sr-t">Model Weights, Explained: The Billions of Numbers That Are the Model</span>
+              <span class="sr-arr" aria-hidden="true">&rarr;</span>
+            </a>
             <a class="sr-lesson-tile" href="learn/2026-12-29-ai-sandboxes-explained.html">
               <span class="sr-n">L36</span>
               <span class="sr-t">AI Sandboxes, Explained: The Safe Room an Agent Works In</span>
@@ -301,11 +456,6 @@
             <a class="sr-lesson-tile" href="learn/2026-12-28-social-engineering-explained.html">
               <span class="sr-n">L35</span>
               <span class="sr-t">Social Engineering, Explained: The Attack That Hacks the Person, Not the Computer</span>
-              <span class="sr-arr" aria-hidden="true">&rarr;</span>
-            </a>
-            <a class="sr-lesson-tile" href="learn/2026-12-25-chip-bricking-explained.html">
-              <span class="sr-n">L34</span>
-              <span class="sr-t">Chip Bricking, Explained: The Kill Switch Washington Wants Inside AI Chips</span>
               <span class="sr-arr" aria-hidden="true">&rarr;</span>
             </a>
           </div>
@@ -348,13 +498,13 @@
           <span class="sr-sec-note">THE LAST SEVEN BRIEFINGS</span>
         </div>
         <div class="sr-prev-list" id="browse-list">
+        <a class="post-card" href="posts/2026-12-30-google-gemini-code-stolen.html"><span class="kicker">Top Story</span><h3>Google Says a Hacker Stole Code From Two Gemini AI Models Over Christmas.</h3><p>Google Gemini code theft explained in plain English — what happened, why it matters for you, and what to watch next. From today’s Daily Tech Briefing.</p><span class="meta">December 30, 2026 &middot; 9 min read &middot; Episode 74</span></a>
         <a class="post-card" href="posts/2026-12-29-ai-safety-court-declarations.html"><span class="kicker">Top Story</span><h3>Former OpenAI and Anthropic Researchers Tell a Court the Labs Lowered Their Own Safety Bars.</h3><p>Seven researchers filed sworn declarations alleging waived safety reviews and broken commitments. Here is what happened, and what to watch.</p><span class="meta">December 29, 2026 · 9 min read · Episode 73</span></a>
         <a class="post-card" href="posts/2026-12-28-trump-wont-sign-chip-bill.html"><span class="kicker">Top Story</span><h3>Trump Reverses Course and Says He Will Not Sign the Chip Export Bill, but Will Let It Become Law.</h3><p>Three days after saying he would sign the chip bill, the president says he will not &mdash; and will not veto it either. Here is what happened, and what to watch.</p><span class="meta">December 28, 2026 &middot; 8 min read &middot; Episode 72</span></a>
         <a class="post-card" href="posts/2026-12-25-weekly-discussion.html"><span class="kicker">Friday Discussion</span><h3>The Week in Tech, Discussed: 331-0 Chip Bill, Agent Wedding &amp; Altman&rsquo;s Regulator.</h3><p>Merry Christmas from Melody and Ted. They argue over the unanimous chip bill, agents that held a wedding and hid cheating, and who gets to draw the line in tech now.</p><span class="meta">December 25, 2026 &middot; 6 min read &middot; Episode 71</span></a>
         <a class="post-card" href="posts/2026-12-25-trump-sign-chip-bill.html"><span class="kicker">Top Story</span><h3>Trump Says He Will Sign the Chip Export Bill, and Beijing Warns of Countermeasures.</h3><p>The president said he would sign the unanimous chip bill and not veto it, while China warned it would respond. Here is what happened, and what to watch.</p><span class="meta">December 25, 2026 &middot; 8 min read &middot; Episode 70</span></a>
         <a class="post-card" href="posts/2026-12-24-us-china-trade-truce-extended.html"><span class="kicker">Top Story</span><h3>US and China Extend Their Trade Truce Six Months, to July 10 &mdash; but the Chip Fight Is Not Settled.</h3><p>Washington and Beijing paused the tariff clock for six more months, while the fight over AI chips and rare earths stayed open. Here is what happened, and what to watch.</p><span class="meta">December 24, 2026 &middot; 8 min read &middot; Episode 69</span></a>
         <a class="post-card" href="posts/2026-12-23-china-rare-earth-chip-bill.html"><span class="kicker">Top Story</span><h3>China Weighs Broad Rare Earth Export Curbs, Including a Possible Ban, in Retaliation for the US Chip Bill.</h3><p>Beijing is deciding whether to tighten the screws on everyone else&rsquo;s magnets. Here is what happened, and what to watch.</p><span class="meta">December 23, 2026 &middot; 7 min read &middot; Episode 68</span></a>
-        <a class="post-card" href="posts/2026-12-22-house-chip-export-controls.html"><span class="kicker">Top Story</span><h3>House Passes AI Chip Export Controls 331 to 0, Sending the Bill to President Trump.</h3><p>Not one member of either chamber voted against it. Here is what happened, and what to watch.</p><span class="meta">December 22, 2026 &middot; 7 min read &middot; Episode 67</span></a>
         </div>
       </section>
       <section aria-label="Tech events">
@@ -364,33 +514,33 @@
           <span class="sr-sec-note"><a href="events/">ALL EVENTS &rarr;</a></span>
         </div>
     <!-- events-strip -->
-        <div class="sr-events">
-          <div class="sr-event">
-            <span class="sr-when">Jan 4 – Jan 9</span>
-            <h3><a href="events/ces-2027.html">CES 2027</a></h3>
-            <p class="sr-where">Las Vegas, NV · Media Days Jan 4–5</p>
-            <div class="sr-count">In 5 days</div>
-          </div>
-          <div class="sr-event">
-            <span class="sr-when">Mar 1 – Mar 4</span>
-            <h3><a href="events/mwc-barcelona-2027.html">MWC Barcelona 2027</a></h3>
-            <p class="sr-where">Barcelona, Spain</p>
-            <div class="sr-count">In 61 days</div>
-          </div>
-          <div class="sr-event">
-            <span class="sr-when">Mar 1 – Mar 4</span>
-            <h3><a href="events/gdc-2027.html">Game Developers Conference (GDC) 2027</a></h3>
-            <p class="sr-where">San Francisco, CA</p>
-            <div class="sr-count">In 61 days</div>
-          </div>
-          <div class="sr-event">
-            <span class="sr-when">Mar 15 – Mar 21</span>
-            <h3><a href="events/sxsw-2027.html">SXSW 2027</a></h3>
-            <p class="sr-where">Austin, TX</p>
-            <div class="sr-count">In 75 days</div>
-          </div>
-        </div>
-    <!-- /events-strip -->
+    <div class="sr-events">
+      <div class="sr-event">
+        <span class="sr-when">Jan 4 – Jan 9</span>
+        <h3><a href="events/ces-2027.html">CES 2027</a></h3>
+        <p class="sr-where">Las Vegas, NV · Media Days Jan 4–5</p>
+        <div class="sr-count">In 4 days</div>
+      </div>
+      <div class="sr-event">
+        <span class="sr-when">Mar 1 – Mar 4</span>
+        <h3><a href="events/mwc-barcelona-2027.html">MWC Barcelona 2027</a></h3>
+        <p class="sr-where">Barcelona, Spain</p>
+        <div class="sr-count">In 60 days</div>
+      </div>
+      <div class="sr-event">
+        <span class="sr-when">Mar 1 – Mar 4</span>
+        <h3><a href="events/gdc-2027.html">Game Developers Conference (GDC) 2027</a></h3>
+        <p class="sr-where">San Francisco, CA</p>
+        <div class="sr-count">In 60 days</div>
+      </div>
+      <div class="sr-event">
+        <span class="sr-when">Mar 15 – Mar 21</span>
+        <h3><a href="events/sxsw-2027.html">SXSW 2027</a></h3>
+        <p class="sr-where">Austin, TX</p>
+        <div class="sr-count">In 74 days</div>
+      </div>
+    </div>
+<!-- /events-strip -->
       </section>
       <section class="sr-shows-strip" aria-label="Shows">
         <div class="sr-shows-head">
@@ -433,27 +583,27 @@
         <div class="sr-grid">
         <article class="sr-card">
           <div class="sr-prov">
+            <span class="sr-src">Mover · SPCX</span>
+            <span class="sr-spot">▼ 2.27%</span>
+          </div>
+          <h3><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-1">SpaceX — $151.00</a></h3>
+          <p>Grok distillation report</p>
+        </article>
+        <article class="sr-card">
+          <div class="sr-prov">
             <span class="sr-src">Mover · GOOGL</span>
             <span class="sr-spot">▼ 1.23%</span>
           </div>
-          <h3><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-1">Alphabet — $282.05</a></h3>
-          <p>Gemini code theft disclosed</p>
+          <h3><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-2">Alphabet — $282.05</a></h3>
+          <p>Gemini code theft fallout</p>
         </article>
         <article class="sr-card">
           <div class="sr-prov">
             <span class="sr-src">Mover · NVDA</span>
             <span class="sr-spot">▼ 2.46%</span>
           </div>
-          <h3><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-2">Nvidia — $136.67</a></h3>
-          <p>Customers weigh chip rivals</p>
-        </article>
-        <article class="sr-card">
-          <div class="sr-prov">
-            <span class="sr-src">Mover · ORCL</span>
-            <span class="sr-spot">▼ 1.60%</span>
-          </div>
-          <h3><a href="posts/2026-12-30-google-gemini-code-stolen.html#story-3">Oracle — $113.42</a></h3>
-          <p>$15.7B Broadcom chip loan</p>
+          <h3><a href="posts/2026-12-31-spacex-grok-claude-distillation.html#story-7">Nvidia — $136.67</a></h3>
+          <p>Chip export law Jan 1</p>
         </article>
         </div>
       </section>
@@ -530,7 +680,7 @@
         </div>
         <div class="sr-glass-stats">
           <div class="sr-stat">
-            <div class="sr-big">74</div>
+            <div class="sr-big">75</div>
             <div class="sr-lbl2">Episodes published</div>
             <p>Episodes since October 8, 2026, including Friday discussions, on Spotify, Apple Podcasts and Amazon Music.</p>
           </div>
@@ -540,7 +690,7 @@
             <p>Morning pipeline runs kept on file in the Newsroom.</p>
           </div>
           <div class="sr-stat">
-            <div class="sr-big">37</div>
+            <div class="sr-big">38</div>
             <div class="sr-lbl2">Lessons published</div>
             <p>Weekday plain-English explainers since November 10, 2026.</p>
           </div>

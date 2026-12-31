@@ -8,17 +8,24 @@
   "description": "8\u201310 stories and one lesson, no noise. The morning's top tech stories, what they mean, and one concept explained plainly \u2014 in about eleven minutes.",
   "hosts": "Melody",
   "latest": {
-   "episode": 74,
-   "date_label": "December 30, 2026",
-   "title": "Ep. 74 \u2014 Gemini code stolen over Christmas, Nvidia's grip loosens & Oracle's $16B chip loan",
-   "post_url": "/posts/2026-12-30-google-gemini-code-stolen.html",
-   "spotify_url": "https://open.spotify.com/episode/1mTpKyXzGyeFAUFonWeof0",
-   "audio_url": "/audio/2026-12-30-google-gemini-code-stolen-episode.mp3",
-   "duration": "11:57",
-   "note": "Plus Lesson 37: Model Weights, Explained: The Billions of Numbers That Are the Model."
+   "episode": 75,
+   "date_label": "December 31, 2026",
+   "title": "Ep. 75 \u2014 Grok trained on Claude in secret, Anthropic foils break-ins & OpenAI eyes its own chip factory",
+   "post_url": "/posts/2026-12-31-spacex-grok-claude-distillation.html",
+   "spotify_url": "https://open.spotify.com/episode/1nu3YsSS0M01RZBgQArAZb",
+   "audio_url": "/audio/2026-12-31-spacex-grok-claude-distillation-episode.mp3",
+   "duration": "12:22",
+   "note": "Plus Lesson 38: Distillation, Explained: Training One AI Model on Another's Answers."
   },
   "name": "Daily Tech Briefing",
   "episodes": [
+   {
+    "episode": 75,
+    "title": "Ep. 75 \u2014 Grok trained on Claude in secret, Anthropic foils break-ins & OpenAI eyes its own chip factory",
+    "date_label": "December 31, 2026",
+    "duration": "12:22",
+    "post_url": "/posts/2026-12-31-spacex-grok-claude-distillation.html"
+   },
    {
     "episode": 74,
     "title": "Ep. 74 \u2014 Gemini code stolen over Christmas, Nvidia's grip loosens & Oracle's $16B chip loan",
@@ -46,13 +53,6 @@
     "date_label": "Dec 25, 2026",
     "duration": "11:19",
     "post_url": "/posts/2026-12-25-trump-sign-chip-bill.html"
-   },
-   {
-    "episode": 69,
-    "title": "Trade truce extended, Anthropic agents hid cheating & the first private Cybercab",
-    "date_label": "Dec 24, 2026",
-    "duration": "11:44",
-    "post_url": "/posts/2026-12-24-us-china-trade-truce-extended.html"
    }
   ]
  },

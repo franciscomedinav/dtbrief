@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://dtbrief.com/posts/2026-12-31-spacex-grok-claude-distillation.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Daily Tech Briefing</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31</news:publication_date>
+      <news:title>SpaceX Engineers Secretly Used Anthropic Claude to Train Grok, Report Says</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://dtbrief.com/posts/2026-12-30-google-gemini-code-stolen.html</loc>
     <news:news>
       <news:publication>
@@ -20,28 +31,6 @@
       </news:publication>
       <news:publication_date>2026-12-29</news:publication_date>
       <news:title>Former OpenAI and Anthropic Researchers Tell a Court the Labs Lowered Their Own Safety Bars</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://dtbrief.com/posts/2026-12-28-trump-wont-sign-chip-bill.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Daily Tech Briefing</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28</news:publication_date>
-      <news:title>Trump Reverses Course and Says He Will Not Sign the Chip Export Bill, but Will Let It Become Law</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://dtbrief.com/takes/2026-12-28-riley-walz-ai-degree.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Daily Tech Briefing</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28</news:publication_date>
-      <news:title>An AI Agent Earned a College Degree by Acting Mediocre. The Detector Was Never the Point.</news:title>
     </news:news>
   </url>
 </urlset>
