@@ -188,6 +188,16 @@
     "type": "Lesson"
   },
   {
+    "title": "Virginia declares a state of emergency over cyberattacks and activates the National Guard",
+    "excerpt": "Virginia Governor Abigail Spanberger declared a state of emergency Thursday over escalating cyber threats and ongoing attacks on state agencies, activating members of the Virginia National Guard for cybersecurity operations, Reuters reported. Virginia is the fifth state to declare a cyber emergency this month, after Christmas attacks hit social-services systems and a wildlife-licensing vendor.",
+    "date": "December 31, 2026",
+    "date_iso": "2026-12-31",
+    "episode": null,
+    "spotify": null,
+    "url": "breaking/2026-12-31-virginia-declares-state-emergency-cyberattacks-national-guard.html",
+    "type": "Breaking"
+  },
+  {
     "title": "Google Says a Hacker Stole Code From Two Gemini AI Models Over Christmas.",
     "excerpt": "An attacker used a weakness involving an employee credential to enter a Google testing system on December 24 and 25 and copy code from Gemini 4 Hydrogen and Gemini 4 Carbon. Google has not said how much was taken — or whether model weights were included.",
     "date": "December 30, 2026",

@@ -1,6 +1,56 @@
 {
   "items": [
     {
+      "date": "2026-12-31",
+      "date_label": "Thursday, December 31, 2026",
+      "time_label": "Dec 31",
+      "headline": "Virginia declares a state of emergency over cyberattacks and activates the National Guard",
+      "summary": "Virginia Governor Abigail Spanberger declared a state of emergency Thursday over escalating cyber threats and ongoing attacks on state agencies, activating members of the Virginia National Guard for cybersecurity operations, Reuters reported. Virginia is the fifth state to declare a cyber emergency this month, after Christmas attacks hit social-services systems and a wildlife-licensing vendor.",
+      "live": true,
+      "links": [
+        {
+          "href": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html",
+          "label": "Governor of Virginia announcement"
+        },
+        {
+          "href": "https://www.reuters.com/legal/government/virginia-governor-declares-state-emergency-response-escalating-cyber-threats-2026-12-31/",
+          "label": "Reuters report"
+        },
+        {
+          "href": "breaking/index.html",
+          "label": "All breaking news",
+          "site": true
+        }
+      ],
+      "post": "breaking/2026-12-31-virginia-declares-state-emergency-cyberattacks-national-guard.html",
+      "body": [
+        "Virginia Governor Abigail Spanberger signed Executive Order 27 on Thursday, declaring a state of emergency in response to escalating cyber threats and ongoing cyberattacks affecting state agencies, her office announced. The order activates members of the Virginia National Guard to active duty in support of cybersecurity operations, authorizes emergency procurement, and directs all state-agency cyber incidents through the Commonwealth's Cyber Center. Reuters reported Virginia is the fifth state to declare a cyber emergency this month, joining Maryland, Missouri, Kansas and Wyoming.",
+        "In plain English, this is no longer one agency fixing one break-in — the state is treating the attacks as an emergency on the scale of a storm or flood. Attacks on December 24 and 25 affected multiple Virginia Department of Social Services systems, including CommonHelp and the Virginia Case Management System, and a separate attack hit Brandt Information Services, the vendor behind the Department of Wildlife Resources' Go Outdoors Virginia website, USA Today reported from the order. An earlier attack targeted eight systems across four agencies and an outside vendor. Spanberger's office said artificial intelligence is materially increasing the speed, scale and optimization of attacks.",
+        "The order authorizes up to $12 million for state and local response and recovery and stays in effect for 45 days unless amended or rescinded, USA Today reported. Officials have not said who is behind the attacks or how many residents' information was reached, and Social Services is still determining the full scope. What happens next is whether the emergency powers and National Guard support stop the attacks from spreading — and whether more states follow Virginia."
+      ],
+      "id": "virginia-cyber-emergency",
+      "category": "Security",
+      "status": "Developing",
+      "status_extra": "",
+      "outcome": "Declared Dec 31: Virginia entered a 45-day cyber state of emergency under Executive Order 27, activating National Guard cybersecurity support and authorizing up to $12 million after Christmas attacks on social-services systems and a state vendor.",
+      "outcome_checked": "2026-12-31",
+      "caveat": "Still unverified: who is behind the attacks, how many residents were affected, and whether personal data was taken. The full scope at Social Services is still being determined.",
+      "related": [
+        "ai-hacking-wave",
+        "cyberattack-takes-uk"
+      ],
+      "outcome_links": [
+        {
+          "label": "Governor of Virginia announcement",
+          "href": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html"
+        },
+        {
+          "label": "Reuters report",
+          "href": "https://www.reuters.com/legal/government/virginia-governor-declares-state-emergency-response-escalating-cyber-threats-2026-12-31/"
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "date_label": "Wednesday, December 30, 2026",
       "time_label": "Dec 30",
