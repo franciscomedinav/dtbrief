@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-31T10:05:58+00:00",
+ "generated_at": "2026-12-31T12:45:56+00:00",
  "latest_run": "2026-12-31-daily",
  "today": {
-  "date": "2026-12-30",
-  "ep": 74,
+  "date": "2026-12-31",
+  "ep": 75,
   "kind": "daily",
-  "title": "Gemini code stolen over Christmas, Nvidia's grip loosens & Oracle's $16B chip loan",
-  "duration": "11:57",
-  "qc_dev": 4.1,
-  "spotify": "https://open.spotify.com/episode/1mTpKyXzGyeFAUFonWeof0",
-  "post": "https://dtbrief.com/posts/2026-12-30-google-gemini-code-stolen.html",
+  "title": "Grok trained on Claude in secret, Anthropic foils break-ins & OpenAI eyes its own chip factory",
+  "duration": "12:23",
+  "qc_dev": null,
+  "spotify": "https://open.spotify.com/episode/1nu3YsSS0M01RZBgQArAZb",
+  "post": "https://dtbrief.com/posts/2026-12-31-spacex-grok-claude-distillation.html",
   "lesson": {
-   "title": "Model Weights, Explained: The Billions of Numbers That Are the Model",
-   "url": "https://dtbrief.com/learn/2026-12-30-model-weights-explained.html"
+   "title": "Distillation, Explained: Training One AI Model on Another's Answers",
+   "url": "https://dtbrief.com/learn/2026-12-31-distillation-explained.html"
   }
  },
  "floor": [
@@ -60,12 +60,23 @@
   },
   {
    "agent": "Teacher",
-   "state": "idle",
-   "last": null,
-   "ts": null
+   "state": "done",
+   "last": "Lesson 38 Distillation built; post and homepage ready",
+   "ts": "2026-12-31T10:12:11+00:00"
   }
  ],
  "stream": [
+  {
+   "ts": "2026-12-31T10:12:11+00:00",
+   "run": "2026-12-31-daily",
+   "agent": "Teacher",
+   "event": "done",
+   "summary": "Lesson 38 Distillation built; post and homepage ready",
+   "links": {
+    "post": "https://dtbrief.com/posts/2026-12-31-spacex-grok-claude-distillation.html",
+    "lesson": "https://dtbrief.com/learn/2026-12-31-distillation-explained.html"
+   }
+  },
   {
    "ts": "2026-12-31T10:05:58+00:00",
    "run": "2026-12-31-daily",
@@ -369,20 +380,23 @@
    "agent": "Scout",
    "event": "done",
    "summary": "Overnight scan complete \u2014 10 stories picked, Trump chip bill signing lead"
-  },
-  {
-   "ts": "2026-12-24T12:46:36+00:00",
-   "run": "2026-12-24-daily",
-   "agent": "Teacher",
-   "event": "done",
-   "summary": "Lesson 33 Formal Verification live; homepage + post live",
-   "links": {
-    "post": "https://dtbrief.com/posts/2026-12-24-us-china-trade-truce-extended.html",
-    "lesson": "https://dtbrief.com/learn/2026-12-24-formal-verification-explained.html"
-   }
   }
  ],
  "runs": [
+  {
+   "date": "2026-12-31",
+   "ep": 75,
+   "kind": "daily",
+   "title": "Grok trained on Claude in secret, Anthropic foils break-ins & OpenAI eyes its own chip factory",
+   "duration": "12:23",
+   "qc_dev": null,
+   "spotify": "https://open.spotify.com/episode/1nu3YsSS0M01RZBgQArAZb",
+   "post": "https://dtbrief.com/posts/2026-12-31-spacex-grok-claude-distillation.html",
+   "lesson": {
+    "title": "Distillation, Explained: Training One AI Model on Another's Answers",
+    "url": "https://dtbrief.com/learn/2026-12-31-distillation-explained.html"
+   }
+  },
   {
    "date": "2026-12-30",
    "ep": 74,
