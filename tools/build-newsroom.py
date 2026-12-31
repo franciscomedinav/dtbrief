@@ -337,7 +337,7 @@ def index_page(data, corrections):
         'target="_blank" rel="noopener">LinkedIn</a>'
         '<a href="https://x.com/dtbrief" target="_blank" rel="noopener">X @dtbrief</a>'
         '<a href="mailto:fmedina@dtbrief.com">Press: fmedina@dtbrief.com</a>'
-        '<a href="mailto:info@dtbrief.com">General: info@dtbrief.com</a>'
+        '<a href="mailto:editor@dtbrief.com">General: editor@dtbrief.com</a>'
         '</div>\n'
         '            </div>\n'
         '          </div>\n'
