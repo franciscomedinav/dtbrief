@@ -9,11 +9,11 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Daily Tech Briefing" href="https://dtbrief.com/feed.xml" />
     <meta name="theme-color" content="#0A0F1E" />
-    <meta name="description" content="How dtbrief.com handles data: privacy-first analytics, a newsletter run through beehiiv, no data sold and no ad trackers." />
+    <meta name="description" content="How dtbrief.com handles data: privacy-first analytics, a newsletter run on our own system, no data sold and no ad trackers." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Daily Tech Briefing" />
     <meta property="og:title" content="Privacy Policy — Daily Tech Briefing" />
-    <meta property="og:description" content="How dtbrief.com handles data: privacy-first analytics, a newsletter run through beehiiv, no data sold and no ad trackers." />
+    <meta property="og:description" content="How dtbrief.com handles data: privacy-first analytics, a newsletter run on our own system, no data sold and no ad trackers." />
     <meta property="og:url" content="https://dtbrief.com/privacy.html" />
     <link rel="canonical" href="https://dtbrief.com/privacy.html" />
     <meta property="og:image" content="https://dtbrief.com/assets/og-card-1200x630.png" />
@@ -29,368 +29,100 @@
       rel="stylesheet"
     />
     <style>
-      :root, :root[data-theme="dark"] {
-        --paper: #0A0F1E;
-        --ink: #EDF1F8;
-        --ink-soft: #C7D3E8;
-        --ink-faint: #93A0B8;
-        --rule: #263350;
-        --accent: #00C2FF;
-        --accent-soft: rgba(0, 194, 255, 0.12);
-        --card: #101A30;
-        --chip-bg: #EDF1F8;
-        --chip-ink: #0A0F1E;
-      }
-      :root[data-theme="light"] {
-        --paper: #F5F5F7;
-        --ink: #1D1D1F;
-        --ink-soft: #424245;
-        --ink-faint: #6E6E73;
-        --rule: #D2D2D7;
-        --accent: #0066CC;
-        --accent-soft: rgba(0, 113, 227, 0.08);
-        --card: #ffffff;
-        --chip-bg: #1D1D1F;
-        --chip-ink: #F5F5F7;
-      }
-      
-
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: "IBM Plex Sans", system-ui, sans-serif;
-        -webkit-font-smoothing: antialiased;
-      }
-      .sans { font-family: "IBM Plex Sans", system-ui, sans-serif; }
-
-      #progress {
-        position: fixed;
-        top: 0; left: 0;
-        height: 3px;
-        width: 0%;
-        background: #00C2FF;
-        z-index: 50;
-      }
-
-      /* ---------- Masthead ---------- */
-      .masthead { border-bottom: 3px solid var(--ink); }
-      .masthead-inner {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 26px 24px 16px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 10px;
-      }
-      .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); }
-      .brand-mark { width: 46px; height: 46px; flex: none; display: grid; place-items: center; }
-      .brand-mark svg { width: 46px; height: 46px; }
-      .brand-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 31px; letter-spacing: -0.015em; line-height: 1.02; display: block; text-align: left; }
-      .brand-dot { color: var(--accent); }
-      .brand-tag { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12.5px; color: var(--ink-faint); margin-top: 3px; display: block; text-align: left; }
-      .masthead-meta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint); text-align: center; line-height: 1.5; }
-      .masthead-meta strong { color: var(--ink); font-weight: 600; }
-
-      /* ---------- Layout ---------- */
-      .wrap {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-      article {
-        max-width: 700px;
-        margin: 0 auto;
-        padding: 44px 0 8px;
-      }
-
-      .dateline-row {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-bottom: 22px;
-      }
-      .kicker {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--accent);
-      }
-      .sample-chip {
-        font-family: "IBM Plex Sans", system-ui, sans-serif;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        background: var(--chip-bg);
-        color: var(--chip-ink);
-        padding: 4px 9px;
-        border-radius: 999px;
-      }
-
-      h1 {
-        font-family: "Sora", sans-serif;
-        font-size: clamp(34px, 5.4vw, 54px);
-        line-height: 1.04;
-        font-weight: 800;
-        letter-spacing: -0.015em;
-        margin: 0 0 18px;
-      }
-      h1 .money { color: var(--accent); }
-      .deck {
-        font-size: clamp(19px, 2.6vw, 22px);
-        line-height: 1.45;
-        font-style: italic;
-        color: var(--ink-soft);
-        margin: 0 0 26px;
-      }
-      .byline {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        flex-wrap: wrap;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 13px;
-        color: var(--ink-faint);
-        border-top: 1px solid var(--rule);
-        border-bottom: 1px solid var(--rule);
-        padding: 12px 0;
-        margin-bottom: 34px;
-      }
-      .byline .who { color: var(--ink); font-weight: 600; }
-      .byline .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-faint); }
-
-      /* ---------- Key numbers ---------- */
-      .keynums {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        background: var(--card);
-        border: 1px solid var(--rule);
-        border-radius: 14px;
-        overflow: hidden;
-        margin-bottom: 40px;
-      }
-      .keynum {
-        padding: 20px 20px 16px;
-      }
-      .keynum + .keynum { border-left: 1px solid var(--rule); }
-      .keynum .fig {
-        font-family: "Sora", sans-serif;
-        font-size: clamp(24px, 3.4vw, 32px);
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        line-height: 1;
-      }
-      .keynum .fig em { font-style: normal; color: var(--accent); }
-      .keynum .lbl {
-        font-family: "IBM Plex Sans", system-ui, sans-serif;
-        font-size: 12px;
-        line-height: 1.45;
-        color: var(--ink-faint);
-        margin-top: 8px;
-      }
-
-      /* ---------- Body copy ---------- */
-      section { margin-bottom: 38px; }
-      h2 {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        margin: 0 0 16px;
-        display: flex;
-        align-items: baseline;
-        gap: 10px;
-      }
-      h2 .num {
-        font-family: "Sora", sans-serif;
-        font-size: 26px;
-        font-weight: 800;
-        letter-spacing: 0;
-        color: var(--accent);
-        line-height: 1;
-      }
-      p {
-        font-size: 19px;
-        line-height: 1.68;
-        color: var(--ink-soft);
-        margin: 0 0 18px;
-      }
-      p strong { color: var(--ink); font-weight: 700; }
-      p a, .source-card a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-      .inline-icon { width: 16px; height: 16px; vertical-align: -2px; }
-
-      .pull {
-        border-left: 3px solid var(--accent);
-        padding: 4px 0 4px 20px;
-        margin: 28px 0;
-        font-size: 22px;
-        line-height: 1.4;
-        font-weight: 500;
-        font-style: italic;
-        color: var(--ink);
-      }
-
-      ul.watch {
-        list-style: none;
-        margin: 0 0 18px;
-        padding: 0;
-      }
-      ul.watch li {
-        font-size: 19px;
-        line-height: 1.6;
-        color: var(--ink-soft);
-        padding: 12px 0 12px 0;
-        border-top: 1px solid var(--rule);
-        display: grid;
-        grid-template-columns: 132px 1fr;
-        gap: 14px;
-      }
-      ul.watch li:first-child { border-top: none; padding-top: 2px; }
-      ul.watch .w-label {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 12.5px;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: var(--ink);
-        padding-top: 5px;
-      }
-
-      /* ---------- Source + episode ---------- */
-      .source-card {
-        background: var(--accent-soft);
-        border-radius: 14px;
-        padding: 22px 24px;
-        margin: 44px 0 18px;
-      }
-      .source-card .sc-label {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 11.5px;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 8px;
-      }
-      .source-card p { font-size: 17px; margin: 0; line-height: 1.55; }
-
-      .episode-note {
-        display: flex;
-        gap: 14px;
-        align-items: flex-start;
-        border: 1px solid var(--rule);
-        border-radius: 14px;
-        padding: 18px 20px;
-        margin-bottom: 48px;
-        background: var(--card);
-      }
-      .play-btn {
-        width: 42px; height: 42px;
-        flex: none;
-        border-radius: 50%;
-        background: #00C2FF;
-        display: grid;
-        place-items: center;
-      }
-      .episode-note p { font-size: 16.5px; margin: 0; line-height: 1.55; }
-      .episode-note .ep-label {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 11.5px;
-        font-weight: 600;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--ink-faint);
-        margin-bottom: 4px;
-      }
-
-      footer {
-        border-top: 2px solid var(--ink);
-        margin-top: 8px;
-      }
-      .footer-inner {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 20px 24px 34px;
-        display: flex;
-        justify-content: space-between;
-        gap: 14px;
-        flex-wrap: wrap;
-        font-family: "IBM Plex Sans", system-ui, sans-serif;
-        font-size: 12.5px;
-        color: var(--ink-faint);
-        line-height: 1.6;
-      }
-
-      @media (max-width: 620px) {
-        .keynums { grid-template-columns: 1fr; }
-        .keynum + .keynum { border-left: none; border-top: 1px solid var(--rule); }
-        ul.watch li { grid-template-columns: 1fr; gap: 2px; }
-        ul.watch .w-label { padding-top: 0; }
-        .masthead-meta { text-align: left; }
-        article { padding-top: 32px; }
-      }
-
-      .search-box {
-        width: 100%;
-        font-family: "IBM Plex Sans", system-ui, sans-serif;
-        font-size: 17px;
-        padding: 13px 16px;
-        border: 1px solid var(--rule);
-        border-radius: 12px;
-        background: var(--card);
-        color: var(--ink);
-        margin: 0 0 8px;
-      }
-      .search-box:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-      .search-meta {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 12.5px;
-        color: var(--ink-faint);
-        margin: 0 0 18px;
-      }
-      .search-results { margin-bottom: 8px; }
-      .search-results .post-card:last-child { margin-bottom: 24px; }
-
-      .post-card {
-        display: block;
-        background: var(--card);
-        border: 1px solid var(--rule);
-        border-radius: 14px;
-        padding: 24px 26px;
-        text-decoration: none;
-        color: var(--ink);
-        margin-bottom: 16px;
-      }
-      .post-card:hover { border-color: var(--accent); }
-      .post-card .kicker {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 12px; font-weight: 600;
-        letter-spacing: 0.14em; text-transform: uppercase;
-        color: var(--accent);
-      }
-      .post-card h3 {
-        font-family: "Sora", sans-serif;
-        font-size: 26px; line-height: 1.2;
-        font-weight: 800; letter-spacing: -0.01em;
-        margin: 10px 0 8px;
-      }
-      .post-card p {
-        font-size: 17px; line-height: 1.55;
-        color: var(--ink-soft); margin: 0 0 10px;
-      }
-      .post-card .meta {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 12.5px; color: var(--ink-faint);
-      }
-    </style>
+/* Standards preview Dec 30, 2026 — scoped .std-* */
+.std{--bg:#0a0e14;--bg-raise:#101623;--panel:#121a2a;--ink:#eef2f8;--ink-2:#b7c2d4;--ink-3:#7e8ca3;--line:#22304a;--line-soft:#1a2539;--accent:#4da3ff;--accent-ink:#0a0e14;--red:#ff5147;--amber:#ffb340;--green:#3ddc84;--chip:#182238;--shadow:0 18px 50px rgba(0,0,0,.45);
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.65;color:var(--ink);max-width:1080px;margin:0 auto;padding:0 24px}
+:root[data-theme="light"] .std{--bg:#f5f5f7;--bg-raise:#ffffff;--panel:#ffffff;--ink:#1d1d1f;--ink-2:#424245;--ink-3:#6e6e73;--line:#d2d2d7;--line-soft:#e8e8ed;--accent:#0066cc;--accent-ink:#ffffff;--red:#d70015;--amber:#b25e00;--green:#0a7d3b;--chip:#ececf0;--shadow:0 14px 40px rgba(0,0,0,.08)}
+.std *{box-sizing:border-box}
+.std ::selection{background:var(--accent);color:var(--accent-ink)}
+.std a{color:var(--accent);text-decoration:none}
+.std a:hover{text-decoration:underline}
+.std-head{padding-top:56px}
+.std-brandline{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px}
+.std-brandline .dot{color:var(--red)}
+.std h1{font-size:clamp(44px,7vw,72px);font-weight:800;line-height:1.02;letter-spacing:-0.03em;margin:0 0 16px;color:var(--ink)}
+.std-lede{font-size:clamp(18px,2.4vw,21px);color:var(--ink-2);max-width:42em;margin:0 0 14px}
+.std-updated{font-size:14px;color:var(--ink-3);margin:0}
+.std-updated time{color:var(--ink-2);font-weight:600}
+.std-summary{margin-top:36px;border-top:2px solid var(--ink)}
+.std-summary ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr}
+.std-summary li{display:flex;gap:18px;padding:22px 28px 22px 4px;border-bottom:1px solid var(--line-soft);font-size:clamp(19px,2.6vw,24px);font-weight:700;letter-spacing:-0.015em;line-height:1.3;color:var(--ink)}
+.std-summary li:nth-child(odd){border-right:1px solid var(--line-soft)}
+.std-summary li:nth-child(even){padding-left:28px}
+.std-summary .n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:600;color:var(--red);letter-spacing:.08em;padding-top:6px}
+.std-jump{position:sticky;top:0;z-index:20;margin:28px -24px 0;padding:12px 24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft);display:flex;flex-wrap:wrap;gap:8px}
+.std-jump a{display:inline-flex;align-items:center;min-height:38px;padding:7px 16px;border-radius:999px;background:var(--chip);color:var(--ink);font-size:14.5px;font-weight:600}
+.std-jump a:hover{background:var(--accent);color:var(--accent-ink);text-decoration:none}
+.std section{padding:52px 0 6px;scroll-margin-top:76px}
+.std-sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.std-sec-num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+.std h2{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-0.025em;line-height:1.12;margin:0;color:var(--ink)}
+.std section p{color:var(--ink-2);max-width:46em;margin:14px 0}
+.std section p strong,.std li strong{color:var(--ink)}
+.std-sub{font-size:15px;color:var(--ink-3)}
+.std-donts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.std-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:18px;padding:24px 24px 20px}
+.std-x{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:1.5px solid var(--red);border-radius:50%;color:var(--red);font-size:15px;font-weight:700;margin-bottom:14px}
+.std-card h3{font-size:19px;letter-spacing:-0.01em;margin:0 0 8px;color:var(--ink)}
+.std-card p{font-size:15.5px;margin:0}
+.std-outlets{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px;padding:0}
+.std-outlets li{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;font-weight:600;color:var(--ink-2);background:var(--bg-raise)}
+.std-rules{list-style:none;max-width:52em;margin:20px 0 0;padding:0}
+.std-rules li{position:relative;padding:16px 0 16px 34px;border-top:1px solid var(--line-soft);color:var(--ink-2)}
+.std-rules li::before{content:"";position:absolute;left:4px;top:27px;width:14px;height:2px;background:var(--accent)}
+.std-demo{margin-top:24px;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.std-demo-bar{background:var(--red);color:#fff;padding:9px 18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.std-demo-bar .b{font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.std-demo-bar .v{font-weight:600;letter-spacing:.02em;opacity:.92;font-size:14px}
+.std-demo-body{background:var(--panel);padding:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.std-demo-body .lbl{font-size:13.5px;color:var(--ink-3)}
+.std-tag{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:1px solid}
+.std-tag.dev{color:var(--amber);border-color:var(--amber)}
+.std-tag.upd{color:var(--accent);border-color:var(--accent)}
+.std-tag.res{color:var(--green);border-color:var(--green)}
+.std-pull{margin-top:28px;padding-left:22px;border-left:3px solid var(--red);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-0.015em;line-height:1.35;color:var(--ink)!important;max-width:34em}
+.std-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.std-split .std-card{padding:24px}
+.std-split h3{font-size:18px}
+.std-who{font-size:13px;color:var(--ink-3);margin:0 0 6px}
+.std-split ul{list-style:none;margin:0;padding:0}
+.std-split li{position:relative;font-size:15.5px;color:var(--ink-2);padding:10px 0 10px 26px;border-top:1px solid var(--line-soft)}
+.std-split li:first-child{border-top:none}
+.std-split li::before{content:"\2192";position:absolute;left:2px;color:var(--accent)}
+.std-voices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.std-voice{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--bg-raise);display:flex;gap:18px}
+.std-wave{display:flex;align-items:center;gap:3px;height:34px;flex:none;margin-top:4px}
+.std-wave i{display:block;width:3.5px;border-radius:2px;background:var(--accent)}
+.std-voice h3{font-size:20px;margin:0 0 6px;color:var(--ink)}
+.std-ai-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;background:var(--accent);color:var(--accent-ink);padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:3px}
+.std-voice p{font-size:15px;margin:0}
+.std-model{margin-top:22px;padding:20px 24px;border-radius:18px;background:var(--chip);color:var(--ink-2);font-size:16px;max-width:none!important}
+.std-model strong{color:var(--ink)}
+.std-log{margin-top:28px;border-top:2px solid var(--ink)}
+.std-log-entry{display:grid;grid-template-columns:170px 1fr;gap:28px;padding:24px 0;border-bottom:1px solid var(--line-soft)}
+.std-log-date{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;font-weight:700;color:var(--red);letter-spacing:.04em}
+.std-log-entry h3{font-size:18.5px;letter-spacing:-0.01em;margin:0 0 8px;color:var(--ink)}
+.std-log-entry p{font-size:15.5px;max-width:48em;margin:0}
+.std-editor{display:grid;grid-template-columns:1.2fr 0.8fr;gap:16px;margin-top:24px}
+.std-editor .std-card{padding:26px;display:flex;flex-direction:column}
+.std-editor h3{font-size:20px;margin-bottom:10px}
+.std-editor p{font-size:15.5px;margin:0 0 12px}
+.std-btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:42px;padding:9px 20px;border-radius:999px;background:var(--accent);color:var(--accent-ink)!important;font-weight:700;font-size:15px}
+.std-btn:hover{opacity:.88;text-decoration:none}
+.std-foot{margin-top:72px;border-top:1px solid var(--line-soft);padding:28px 0 36px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--ink-3)}
+.std-foot .nm{color:var(--ink-2);font-weight:700}
+@media (max-width:720px){
+.std{padding:0 18px}
+.std-head{padding-top:40px}
+.std-summary ol,.std-donts,.std-split,.std-voices,.std-editor{grid-template-columns:1fr}
+.std-summary li{padding:18px 4px}
+.std-summary li:nth-child(odd){border-right:none}
+.std-summary li:nth-child(even){padding-left:4px}
+.std-jump{margin:28px -18px 0;padding:12px 18px}
+.std section{padding-top:44px}
+.std-log-entry{grid-template-columns:1fr;gap:8px}
+}
+</style>
   <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
     <link rel="stylesheet" href="/assets/v3.css?v=20261229-5" />
     <script src="/assets/v3.js?v=20261229-5" defer></script>
@@ -446,7 +178,7 @@
         </a>
         <span class="dtb-mobile-actions"><button class="dtb-iconbtn sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="dtb-iconbtn dtb-burger" type="button" aria-expanded="false" aria-controls="dtb-menu" aria-label="Menu"><span aria-hidden="true">&#9776;</span></button></span>
         <div class="sr-mast-right">
-          <div class="sr-mast-date"><strong>Privacy Policy</strong><span>How this site handles data</span></div>
+          <div class="sr-mast-date"><strong>Standards</strong><span>Sourcing, verification, corrections</span></div>
           <div class="sr-theme-toggle" role="group" aria-label="Color theme">
             <button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button>
             <button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button>
@@ -548,50 +280,72 @@
 </div>
 <!-- /site-topnav -->
 
-    <div class="wrap">
+    <!-- privacy-content -->
+<div class="std">
+  <div class="std-head">
+    <p class="std-brandline">Daily Tech Briefing <span class="dot">&#9679;</span> dtbrief.com</p>
+    <h1>Privacy Policy</h1>
+    <p class="std-lede">The short version: we collect as little as we can, we sell nothing, and there are no ad trackers on this site.</p>
+    <p class="std-updated">Updated <time datetime="2026-12-30">December 30, 2026</time> &middot; Francisco Medina, Editor</p>
+  </div>
+
+  <nav class="std-jump" aria-label="Privacy sections">
+    <a href="#who-we-are">Who we are</a><a href="#analytics">Analytics</a><a href="#newsletter">Newsletter</a><a href="#messages">Messages</a><a href="#retention">Retention</a><a href="#your-choices">Your choices</a><a href="#embedded-media">Embedded media</a><a href="#what-we-never-do">What we never do</a>
+  </nav>
+
+  <section id="who-we-are">
+    <div class="std-sec-head"><span class="std-sec-num">01</span><h2>Who we are</h2></div>
+    <p>Daily Tech Briefing (dtbrief.com) is published by Francisco Medina in Haddonfield, New Jersey. Questions about this policy, or about your data, go to <a href="mailto:editor@dtbrief.com">editor@dtbrief.com</a>.</p>
+  </section>
+
+  <section id="analytics">
+    <div class="std-sec-head"><span class="std-sec-num">02</span><h2>Analytics</h2></div>
+    <p>Reading the site collects almost nothing. We use Cloudflare Web Analytics to see how many people visit and which pages they read. It is privacy-first analytics: it does not use cookies to follow you around the web and it does not build a profile of you. We get aggregate numbers &mdash; visits, popular pages, rough geography &mdash; not a list of who you are.</p>
+  </section>
+
+  <section id="newsletter">
+    <div class="std-sec-head"><span class="std-sec-num">03</span><h2>The newsletter</h2></div>
+    <p>If you subscribe to the email newsletter, your email address is stored in our own newsletter system on Cloudflare, and email is sent through Amazon SES. We use it only to send you the Daily Tech Briefing and related updates from this publication. Every email carries a one-click unsubscribe, and unsubscribing removes you from the list. You can subscribe at <a href="https://dtbrief.com/subscribe/">dtbrief.com/subscribe</a>.</p>
+    <p><strong>We do not track whether you open our emails, and we do not track the links you click in them</strong> &mdash; with two exceptions, stated plainly:</p>
+    <ul class="std-rules">
+      <li><strong>Welcome-email choices.</strong> The welcome email asks you to vote for a lesson topic and offers the Atlas download. Clicking one of those links records that choice together with your subscriber email address, so we know which lesson readers picked and who asked for the download.</li>
+      <li><strong>Sponsor-strip clicks on the site.</strong> When a sponsor strip appears on the website, clicks on it are counted anonymously &mdash; the sponsor slug, the page, and the time &mdash; so we can report honest totals. That count is not tied to you or your email address.</li>
+    </ul>
+  </section>
+
+  <section id="messages">
+    <div class="std-sec-head"><span class="std-sec-num">04</span><h2>Messages you send us</h2></div>
+    <p>The suggestion form on our contact page sends us the type of message, the message itself, and &mdash; only if you choose to add them &mdash; your name and email address. To keep the form from being abused, we keep a hashed form of your IP address for rate limiting; the hash does not identify you. We use what you send only to reply to you and to consider your suggestion.</p>
+  </section>
+
+  <section id="retention">
+    <div class="std-sec-head"><span class="std-sec-num">05</span><h2>Retention</h2></div>
+    <p>Your newsletter email address is kept until you unsubscribe, and is deleted within 30 days after you do. Messages you send us through the suggestion form are kept for 12 months, then deleted.</p>
+  </section>
+
+  <section id="your-choices">
+    <div class="std-sec-head"><span class="std-sec-num">06</span><h2>Your choices</h2></div>
+    <p>You can ask to see, correct, or delete the personal information we hold about you &mdash; your newsletter address or a message you sent us. Email <a href="mailto:editor@dtbrief.com">editor@dtbrief.com</a> and we will handle it. You can also unsubscribe from the newsletter at any time with the one-click link in every email.</p>
+  </section>
+
+  <section id="embedded-media">
+    <div class="std-sec-head"><span class="std-sec-num">07</span><h2>Embedded media</h2></div>
+    <p>Pages on this site embed players from Spotify, Apple Podcasts, and YouTube (through youtube-nocookie) so you can listen and watch without leaving the site. Those players are served by Spotify, Apple, and Google, and when you use them they may set their own cookies and collect usage data under their own privacy policies.</p>
+  </section>
+
+  <section id="what-we-never-do">
+    <div class="std-sec-head"><span class="std-sec-num">08</span><h2>What we never do</h2></div>
+    <p>We do not sell personal information. We do not run third-party advertising trackers. This site itself sets no tracking cookies. If any of that ever changes, this page will be updated first, with a new date at the top.</p>
+    <p class="std-model"><strong>Questions?</strong> Anything about privacy: <a href="mailto:editor@dtbrief.com">editor@dtbrief.com</a>.</p>
+  </section>
+
+  <div class="std-foot"><span><span class="nm">Privacy Policy</span> &middot; Daily Tech Briefing</span><span>Updated: December 30, 2026</span></div>
+</div>
+<!-- /privacy-content -->
       <article>
-        <div class="dateline-row">
-          <span class="kicker">Privacy</span>
-        </div>
 
-        <h1>Privacy Policy</h1>
-
-        <p class="deck">The short version: we collect as little as we can, we sell nothing, and there are no ad trackers on this site.</p>
-
-        <div class="byline">
-          <span class="who">Daily Tech Briefing</span>
-          <span class="dot" aria-hidden="true"></span>
-          <span>Last updated: November 14, 2026</span>
-        </div>
-
-        <section>
-          <h2>What we collect</h2>
-          <p>Reading the site collects almost nothing. We use <strong>Cloudflare Web Analytics</strong> to see how many people visit and which pages they read. It is privacy-first analytics: it does not use cookies to follow you around the web and it does not build a profile of you. We get aggregate numbers — visits, popular pages, rough geography — not a list of who you are.</p>
-        </section>
-
-        <section>
-          <h2>The newsletter</h2>
-          <p>If you subscribe to the email newsletter, your email address is stored in our own newsletter system (Cloudflare) and email is sent through Amazon SES. We use it only to send you the Daily Tech Briefing and related updates from this publication. Every email carries a one-click unsubscribe, and unsubscribing removes you from the list. You can subscribe <a href="https://franciscos-newsletter-df7908.beehiiv.com/subscribe" target="_blank" rel="noopener">here</a>.</p>
-        </section>
-
-        <section>
-          <h2>Embedded players</h2>
-          <p>The homepage and post pages embed the Spotify and Apple Podcasts players so you can listen without leaving the site. Those players are served by Spotify and Apple, and when you use them they may set their own cookies and collect usage data under their own privacy policies.</p>
-        </section>
-
-        <section>
-          <h2>What we never do</h2>
-          <p>We do not sell personal information. We do not run third-party advertising trackers. This site itself sets no tracking cookies. If any of that ever changes, this page will be updated first, with a new date at the top.</p>
-        </section>
-
-        <section>
-          <h2>Questions</h2>
-          <p>Anything about privacy: <a href="mailto:info@dtbrief.com">info@dtbrief.com</a>.</p>
-        </section>
-
-        <div class="newsletter-band nl-band"><div class="nl-h">The Daily Tech Briefing, in your inbox by 7 AM</div><p class="nl-p">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted discuss the week. Free, no spam, unsubscribe anytime.</p><form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p></form><div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a></div></div>
+        <div class="newsletter-band nl-band"><div class="nl-h">The Daily Tech Briefing, in your inbox by 7 AM</div><p class="nl-p">Weekday mornings: the 8&ndash;10 tech stories that matter, explained in plain English in about 4 minutes. Friday at noon: Melody and Ted (both AI voices) discuss the week. Free, no spam, unsubscribe anytime.</p><form class="nl-form" data-nl-form><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button type="submit" class="nl-btn">Subscribe</button><p class="nl-msg" role="status" aria-live="polite"></p></form><div class="nl-more"><a href="/subscribe/">See what you get &rarr;</a></div></div>
       </article>
-    </div>
 
     <!-- site-footer -->
 <style>
