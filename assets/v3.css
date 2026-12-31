@@ -323,6 +323,10 @@ nav.sr-mainnav .sr-searchbtn { margin-left: auto; color: var(--sr-air-dim); }
 .sr-searchmeta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--sr-air-faint); margin: 10px 0 0; }
 .sr-search-results { display: grid; gap: 12px; margin-top: 12px; max-height: 55vh; overflow-y: auto; }
 .sr-search-results:empty { margin-top: 0; }
+.sr-search-empty { color: var(--sr-air-dim); font-size: 14.5px; padding: 6px 2px 2px; }
+.sr-search-empty p { margin: 6px 0; }
+button.sr-chip { font: inherit; font-size: 13.5px; font-weight: 600; background: var(--sr-step-on-bg, rgba(0, 194, 255, .1)); padding: 5px 13px; margin: 2px; cursor: pointer; }
+button.sr-chip:hover { border-color: var(--sr-signal); }
 .sr-search-results .pcard { display: block; background: var(--sr-panel); border: 1px solid var(--sr-line-soft); border-radius: 14px; padding: 18px 20px; text-decoration: none; color: var(--sr-air); }
 .sr-search-results .pcard:hover { border-color: var(--sr-line); }
 .sr-search-results .pcard .pkicker { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--sr-signal); }
