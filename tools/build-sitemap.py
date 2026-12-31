@@ -29,7 +29,7 @@ SEED = {
     "/system/": "2026-12-23", "/es/": "2026-12-09",
     "/paths/": "2026-12-29", "/paths/agentic-ai/": "2026-12-29",
     "/learn/python-ai/": "2026-12-27", "/shows/": "2026-12-18",
-    "/newsroom/": "2026-12-29", "/events/ces-2027.html": "2026-12-29",
+    "/newsroom/": "2026-12-29",
 }
 SEED_PREFIX = [("/paths/week-", "2026-12-14"), ("/plans/", "2026-12-10"),
                ("/events/", "2026-11-29")]
@@ -123,7 +123,9 @@ for p in sorted(glob.glob(os.path.join(ROOT, "breaking", "*.html")), reverse=Tru
 # Events section (Nov 29, 2026): index + one page per event.
 add("/events/", None, "weekly", "0.6")
 for p in sorted(glob.glob(os.path.join(ROOT, "events", "*.html"))):
-    if os.path.basename(p) != "index.html":
+    # CES guide canonicalizes to the hub (Dec 31, 2026): keep it out of
+    # the sitemap so search consolidates on /ces-2027/.
+    if os.path.basename(p) not in ("index.html", "ces-2027.html"):
         add("/events/" + os.path.basename(p), None, "weekly", "0.6")
 # Editor's Take section (Dec 5, 2026): index + one page per take.
 add("/takes/", None, "weekly", "0.6", seed=newest)

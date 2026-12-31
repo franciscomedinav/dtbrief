@@ -30,6 +30,10 @@ SHELL_SRC = os.path.join(ROOT, "archive.html")
 OUT_DIR = os.path.join(ROOT, "events")
 HOME = os.path.join(ROOT, "index.html")
 ET = ZoneInfo("America/New_York")
+# Current v3 asset token (Dec 31, 2026 search fix). Events inherit the
+# archive shell, whose token can lag; normalize every event page to this
+# so no visitor is stranded on cached pre-fix CSS/JS. Bump with v3 assets.
+ASSET_TOKEN = "20261231-search1"
 NOW = datetime.now(timezone.utc)
 
 
@@ -253,9 +257,14 @@ def parse(ts):
     return datetime.fromisoformat(ts.replace("Z", "+00:00"))
 
 
+def eff_start(ev):
+    """Effective start: Media Days count (CES is live Jan 4-9, not Jan 6)."""
+    return parse(ev.get("media_start_utc") or ev.get("start_utc"))
+
+
 def state(ev):
     """(state, days_to_start) — days counted on Eastern dates."""
-    start = parse(ev.get("start_utc"))
+    start = eff_start(ev)
     if start is None:
         return "expected", None
     end = parse(ev.get("end_utc")) or start
@@ -316,11 +325,15 @@ def _tags(ev):
     return "".join('<span class="ev-tag">%s</span>' % esc(t) for t in topics(ev))
 
 
+def _local(ev, ts):
+    return parse(ts).astimezone(ZoneInfo(ev.get("tz") or "America/New_York"))
+
+
 def _short_when(ev):
-    """Preview date column: 'Mar 1–4' + year small; 'Dec 9' single day."""
-    start = parse(ev["start_utc"]).astimezone(ET)
-    end = parse(ev.get("end_utc")) or parse(ev["start_utc"])
-    end = end.astimezone(ET)
+    """Preview date column: 'Mar 1–4' + year small; 'Dec 9' single day.
+    Event-local dates (Computex Jun 1-4 Taipei, not May 31 Eastern)."""
+    start = _local(ev, ev["start_utc"])
+    end = _local(ev, ev.get("end_utc") or ev["start_utc"])
     if start.date() == end.date():
         label = start.strftime("%b %-d")
     elif start.month == end.month:
@@ -345,14 +358,15 @@ def watch_label(ev):
 
 
 def date_label(ev):
-    """Short range label in Eastern, e.g. 'Mon, Nov 30 - Fri, Dec 4, 2026'."""
+    """Short range label in event-local dates, e.g. 'Tue, Jun 1 - Fri, Jun 4, 2027'."""
     if ev.get("date_note"):
-        return ev["date_note"] + ", 2027"
+        return ev["date_note"]
     start = parse(ev.get("start_utc"))
     if start is None:
         return "Date to be announced"
     end = parse(ev.get("end_utc")) or start
-    s, e = start.astimezone(ET), end.astimezone(ET)
+    tz = ZoneInfo(ev.get("tz") or "America/New_York")
+    s, e = start.astimezone(tz), end.astimezone(tz)
     if s.date() == e.date():
         return "%s, %d" % (_fmt_day(s), s.year)
     if s.year == e.year:
@@ -361,28 +375,38 @@ def date_label(ev):
 
 
 def when_label(ev):
-    """Full 'when' line: Eastern range + start time in local and Eastern."""
+    """Full 'when' line: event-local date range + start time local/Eastern.
+    Exact times are stated as fact only when time_status is 'confirmed';
+    otherwise the registry time is typical and the line says so."""
     start = parse(ev.get("start_utc"))
     if start is None:
         return "Date to be announced - the organizer has not confirmed one yet."
     if ev.get("date_note"):
-        return ev["date_note"] + ", 2027 (Las Vegas)."
-    local = start.astimezone(ZoneInfo(ev["tz"]))
+        return ev["date_note"] + " (Las Vegas)."
+    tz = ZoneInfo(ev.get("tz") or "America/New_York")
+    local = start.astimezone(tz)
     et = start.astimezone(ET)
     end = parse(ev.get("end_utc")) or start
-    if start.astimezone(ET).date() == end.astimezone(ET).date():
-        rng = _fmt_day_long(et)
+    e_local = end.astimezone(tz)
+    if local.date() == e_local.date():
+        rng = _fmt_day_long(local)
     else:
-        rng = "%s - %s" % (_fmt_day_long(start.astimezone(ET)),
-                           _fmt_day_long(end.astimezone(ET)))
-    t_local = local.strftime("%-I:%M %p ") + local.tzname()
+        rng = "%s - %s" % (_fmt_day_long(local), _fmt_day_long(e_local))
+    t_local = local.strftime("%-I:%M %p ") + (local.tzname() or "")
     if ev["tz"] == "America/New_York":
-        return "%s - starts %s Eastern." % (rng, t_local)
-    t_et = et.strftime("%-I:%M %p Eastern")
-    return "%s - starts %s local (%s)." % (rng, t_local, t_et)
+        t_part = "%s Eastern" % t_local
+    else:
+        t_et = et.strftime("%-I:%M %p Eastern")
+        if et.date() != local.date():
+            t_et += " on " + et.strftime("%b %-d")
+        t_part = "%s local (%s)" % (t_local, t_et)
+    if ev.get("time_status") == "confirmed":
+        return "%s - starts %s." % (rng, t_part)
+    return ("%s - dates confirmed; exact start time not published yet, "
+            "typically around %s." % (rng, t_part))
 
 
-def shell(title, description, url, body_css=True):
+def shell(title, description, url, body_css=True, og_image=None):
     shell_html = open(SHELL_SRC, encoding="utf-8").read()
     marker = '    <div class="wrap">'
     assert marker in shell_html, "wrap marker not found in archive.html shell"
@@ -407,6 +431,12 @@ def shell(title, description, url, body_css=True):
     for old, new in (('href="favicon.svg"', 'href="../favicon.svg"'),):
         assert old in top, "shell anchor missing: %s" % old
         top = top.replace(old, new)
+    if og_image:
+        top = top.replace(
+            "https://dtbrief.com/assets/og-card-1200x630.png", og_image)
+    # Normalize asset token (archive shell can lag the current v3 token).
+    top = re.sub(r"(/assets/v3\.(?:css|js)\?v=)[0-9A-Za-z-]+",
+                 r"\g<1>" + ASSET_TOKEN, top)
     top = TOPNAV.apply_to_html(top, "../", "events")
     assert "</style>" in top
     top = top.replace("</style>", EXTRA_CSS + "    </style>", 1)
@@ -451,12 +481,21 @@ def _row(ev):
                esc(ev.get("city", "")), ev["slug"], off))
 
 
+def _years_label(evs):
+    years = sorted({_local(e, e["start_utc"]).year for e in evs
+                    if e.get("start_utc")})
+    if not years:
+        return "Coming up"
+    return str(years[0]) if len(years) == 1 else "%d–%d" % (years[0], years[-1])
+
+
 def index_page(events):
     """Preview events-organized transplanted 1:1 (Pepe, Dec 28, 2026)."""
     title = "Tech Events — Daily Tech Briefing"
     desc = ("The major tech events worth your time — dates, start times, "
             "what to expect and how to watch, in plain English.")
-    top, tail = shell(title, desc, "https://dtbrief.com/events/")
+    top, tail = shell(title, desc, "https://dtbrief.com/events/",
+                      og_image="https://dtbrief.com/assets/og/events/index.jpg")
     dated = sorted([e for e in events if e.get("start_utc")],
                    key=lambda e: e["start_utc"])
     upcoming = [e for e in dated if state(e)[0] in ("live", "upcoming")]
@@ -475,28 +514,41 @@ def index_page(events):
         '          <div class="ev-intro-row"><div class="ev-stats">'
         '<span class="ev-stat"><b>%d</b> dated ahead</span>'
         '<span class="ev-stat"><b>%d</b> dates to be announced</span>'
-        '<span class="ev-stat"><b>%d</b> recently covered</span>'
+        '<span class="ev-stat"><b>%d</b> recently ended</span>'
         '</div></div>\n        </header>\n'
         % (len(upcoming), len(expected), len(past)))
     if hero:
         ev = hero
-        target = ("2027-01-04T14:00:00Z" if ev["slug"] == "ces-2027"
-                  else ev.get("media_start_utc") or ev["start_utc"])  # preview target: Media Days Jan 4, 9 AM ET
+        h_state, _ = state(ev)
+        live = h_state == "live"
+        # Countdown target from the registry only: Media Days start when
+        # present (CES Jan 4, 11 AM ET), else the event start; while live,
+        # count down to the end instead of clamping at zero.
+        if live:
+            target = ev.get("end_utc") or ev["start_utc"]
+        else:
+            target = ev.get("media_start_utc") or ev["start_utc"]
+        badge = "Live now" if live else "Next up"
         if ev["slug"] == "ces-2027":
-            dates = "Media Days Jan 4–5 · Show floor Jan 6–9"
+            dates = "Media Days Jan 4–5 · Show floor Jan 6–9, 2027"
             expect = ("<b>What to expect:</b> the biggest tech show on Earth — "
                       "the week the year's gadgets, cars and AI products make "
-                      "their debut. We cover it live from the hub, media days "
+                      "their debut. We cover it online from the hub, media days "
                       "through the show floor.")
             main = ('<a class="ev-btn" href="../ces-2027/">'
                     'Open the CES 2027 hub →</a>')
-            note = ("Counting down to Media Days, Jan 4. The guide lives inside "
-                    "the hub now — one page for the whole show.")
+            if live:
+                note = ("Live now — Media Days Jan 4–5, show floor Jan 6–9. "
+                        "Counting down to the end of the show.")
+            else:
+                note = ("Counting down to Media Days, Jan 4, 11:00 AM ET. "
+                        "Live coverage runs Jan 4–9 in the hub.")
         else:
             dates = date_label(ev)
             expect = "<b>What to expect:</b> %s" % esc(ev["short"])
             main = '<a class="ev-btn" href="%s.html">Full guide →</a>' % ev["slug"]
-            note = "Counting down to %s." % dates
+            note = ("Live now — counting down to the end." if live
+                    else "Counting down to %s." % dates)
         off = ""
         if ev.get("official_url"):
             off = ('<a class="ev-ghost" href="%s" target="_blank" '
@@ -507,13 +559,15 @@ def index_page(events):
             '<div class="ev-lab">%s</div></div>' % (k, lab)
             for k, lab in (("d", "Days"), ("h", "Hours"),
                            ("m", "Mins"), ("s", "Secs")))
+        aria = ("Time left in %s" % ev["name"] if live
+                else "Countdown to %s" % ev["name"])
         parts.append(
             '        <section class="ev-sec">\n'
-            '          <div class="ev-sec-head"><h2>Next up</h2>'
+            '          <div class="ev-sec-head"><h2>%s</h2>'
             '<span>The one that matters first</span></div>\n'
             '          <div class="ev-card ev-ces"><div class="ev-ces-grid">\n'
             '            <div><div class="ev-ces-top">'
-            '<span class="ev-badge">Next up</span>%s</div>\n'
+            '<span class="ev-badge">%s</span>%s</div>\n'
             '            <h2>%s</h2>\n'
             '            <p class="ev-ces-dates">%s</p>\n'
             '            <p class="ev-where">%s</p>\n'
@@ -521,11 +575,12 @@ def index_page(events):
             '            <div class="ev-actions">%s'
             '<a class="ev-ghost" href="%s.ics">＋ Add to calendar</a>%s</div></div>\n'
             '            <div><div class="ev-count" role="timer" '
-            'aria-label="Countdown to CES Media Days, January 4, 2027">%s</div>'
+            'aria-label="%s">%s</div>'
             '<p class="ev-count-note">%s</p></div>\n'
             '          </div></div>\n        </section>\n'
-            % (_tags(ev), esc(ev["name"]), esc(dates), esc(ev.get("city", "")),
-               expect, main, ev["slug"], off, cells, esc(note)))
+            % (badge, badge, _tags(ev), esc(ev["name"]), esc(dates),
+               esc(ev.get("city", "")), expect, main, ev["slug"], off,
+               esc(aria), cells, esc(note)))
         parts.append(
             '        <script>(function(){var t=new Date(%s).getTime();'
             'function p(n){return (n<10?"0":"")+n;}'
@@ -548,16 +603,16 @@ def index_page(events):
         '          <div class="ev-chips" role="group" '
         'aria-label="Filter events by topic">%s</div>\n'
         '          <p class="ev-filter-note" id="ev-filter-note" aria-live="polite">'
-        'Showing all %d dated events after CES, plus %d undated.</p>\n'
+        'Showing all %d dated events in the timeline, plus %d undated.</p>\n'
         '        </section>\n' % ("".join(chips), len(rest), len(expected)))
     qnames = {1: "Jan – Mar", 2: "Apr – Jun", 3: "Jul – Sep", 4: "Oct – Dec"}
     parts.append(
         '        <section class="ev-sec" id="ev-timeline">\n'
         '          <div class="ev-sec-head"><h2>Timeline by quarter</h2>'
-        '<span>2027, in order</span></div>\n')
+        '<span>%s, in order</span></div>\n' % _years_label(rest))
     cur_q = None
     for ev in rest:
-        s = parse(ev["start_utc"]).astimezone(ET)
+        s = _local(ev, ev["start_utc"])
         q = (s.year, (s.month - 1) // 3 + 1)
         if q != cur_q:
             if cur_q is not None:
@@ -577,8 +632,8 @@ def index_page(events):
     parts.append(
         '        <section class="ev-sec"><div class="ev-card ev-feed">'
         '<div class="ev-feed-text"><h3>Subscribe to the whole year</h3>'
-        '<p>One calendar feed with every dated event above — CES Media Days and '
-        'show floor included. Subscribe once and new dates update automatically '
+        '<p>One calendar feed with every upcoming dated event above. '
+        'Subscribe once and new dates update automatically '
         'in Google, Apple or Outlook Calendar.</p></div>'
         '<a class="ev-btn" href="events.ics">⬇ Subscribe to the feed (.ics)</a>'
         '</div></section>\n')
@@ -586,8 +641,8 @@ def index_page(events):
         parts.append(
             '        <section class="ev-sec" id="ev-tba">\n'
             '          <div class="ev-sec-head"><h2>Date to be announced</h2>'
-            '<span>Five regulars, with their usual month</span></div>\n'
-            '          <div class="ev-card ev-tba-strip">\n')
+            '<span>%d regulars, with their usual month</span></div>\n'
+            '          <div class="ev-card ev-tba-strip">\n' % len(expected))
         for ev in expected:
             usual = USUAL_SHORT.get(ev.get("usual_month", ""),
                                     ev.get("usual_month", ""))
@@ -610,8 +665,8 @@ def index_page(events):
     if past:
         parts.append(
             '        <section class="ev-sec">\n'
-            '          <div class="ev-sec-head"><h2>Recently covered</h2>'
-            '<span>What just happened, and our coverage</span></div>\n'
+            '          <div class="ev-sec-head"><h2>Recently ended</h2>'
+            '<span>What just happened, and our coverage where we ran it</span></div>\n'
             '          <div class="ev-card ev-covered">\n')
         for ev in reversed(past):
             cov = ev.get("coverage") or []
@@ -630,23 +685,26 @@ def index_page(events):
                              'rel="noopener">%s</a>'
                              % (html.escape(ev["watch_url"], quote=True),
                                 watch_label(ev)))
-                cov_html = ('<p class="ev-nocov">No briefing coverage linked '
-                            'yet.%s</p>' % watch)
-            s = parse(ev["start_utc"]).astimezone(ET)
-            e = (parse(ev.get("end_utc")) or parse(ev["start_utc"])).astimezone(ET)
+                cov_html = ('<p class="ev-nocov">No DTBrief briefing '
+                            'coverage linked for this event.%s</p>' % watch)
+            s = _local(ev, ev["start_utc"])
+            e = _local(ev, ev.get("end_utc") or ev["start_utc"])
             when = (s.strftime("%b %-d, %Y") if s.date() == e.date() else
                     "%s – %s, %d" % (s.strftime("%b %-d"), e.strftime("%b %-d"),
                                      e.year))
             parts.append(
                 '            <div class="ev-cov"><div class="ev-cov-head">'
-                '<span class="ev-cov-when">%s</span><h4>%s</h4>'
+                '<span class="ev-cov-when">%s</span>'
+                '<h4><a href="%s.html">%s</a></h4>'
                 '<span class="ev-place">%s</span>%s</div><p>%s</p>%s</div>\n'
-                % (when, esc(ev["name"]), esc(ev.get("city", "")), _tags(ev),
+                % (when, ev["slug"], esc(ev["name"]),
+                   esc(ev.get("city", "")), _tags(ev),
                    esc(ev["short"]), cov_html))
         parts.append('          </div>\n        </section>\n')
     parts.append(
-        "        <footer class=\"ev-foot\"><p>Dates checked Dec 28, 2026 against "
-        "each organizer's listing. Undated events show their usual month until "
+        "        <footer class=\"ev-foot\"><p>Dates checked against each "
+        "organizer's listing — every guide shows its own last-checked date. "
+        "Undated events show their usual month until "
         'the organizer confirms.</p></footer>\n')
     parts.append(
         '        <script>(function(){'
@@ -672,10 +730,12 @@ def index_page(events):
         'var ue=document.getElementById("ev-tba-empty");'
         'if(ue)ue.hidden=nu>0;'
         'note.textContent=v==="All topics"?'
-        '"Showing all %d dated events after CES, plus %d undated.":'
+        '"Showing all %d dated events in the timeline, plus %d undated.":'
         '"Showing "+nd+" dated and "+nu+" undated in "+v+'
-        '". CES stays up top — it\'s next either way.";'
-        '});});})();</script>\n' % (len(rest), len(expected)))
+        '". %s stays up top either way.";'
+        '});});})();</script>\n'
+        % (len(rest), len(expected),
+           esc(hero["name"]) if hero else "The next event"))
     parts.append(BAND)
     parts.append('      </article>\n    </div>\n\n')
     parts.append(tail)
@@ -684,11 +744,38 @@ def index_page(events):
     return page
 
 
+def og_image_url(ev):
+    return "https://dtbrief.com/assets/og/events/%s.jpg" % ev["slug"]
+
+
 def event_page(ev):
     title = "%s — DTBrief Tech Events" % ev["name"]
     desc = esc(ev["short"])
-    url = "https://dtbrief.com/events/%s.html" % ev["slug"]
-    top, tail = shell(title, desc, url)
+    # CES guide canonicalizes to the hub (Dec 31, 2026 dedupe): the hub is
+    # the live-coverage page; the guide stays as the evergreen explainer,
+    # linked from the hub, but search/social consolidate on the hub.
+    if ev["slug"] == "ces-2027":
+        url = "https://dtbrief.com/ces-2027/"
+    else:
+        url = "https://dtbrief.com/events/%s.html" % ev["slug"]
+    top, tail = shell(title, desc, url, og_image=og_image_url(ev))
+    st0, _ = state(ev)
+    if ev.get("start_utc"):
+        ld = {"@context": "https://schema.org", "@type": "Event",
+              "name": ev["name"], "description": ev["short"],
+              "startDate": ev.get("media_start_utc") or ev["start_utc"],
+              "endDate": ev.get("end_utc") or ev["start_utc"],
+              "eventStatus": "https://schema.org/EventScheduled",
+              "location": {"@type": "Place",
+                           "name": ev.get("venue") or ev.get("city", ""),
+                           "address": ev.get("city", "")},
+              "organizer": {"@type": "Organization",
+                            "name": ev.get("organizer", "")},
+              "url": url}
+        top = top.replace(
+            "</head>",
+            '<script type="application/ld+json">%s</script>\n    </head>'
+            % json.dumps(ld), 1)
     parts = [top]
     parts.append('      <article class="ev-body">\n')
     parts.append('        <div class="dateline-row">\n'
@@ -696,6 +783,11 @@ def event_page(ev):
                  '        </div>\n')
     parts.append('        <h1>%s</h1>\n' % esc(ev["name"]))
     parts.append('        <p class="deck">%s</p>\n' % esc(ev["short"]))
+    if ev["slug"] == "ces-2027":
+        parts.append('        <p><strong>Live coverage lives in the '
+                     '<a href="../ces-2027/">CES 2027 hub</a></strong> — '
+                     'announcements as embargoes lift, Jan 4–9. This page '
+                     'is the evergreen guide to the show itself.</p>\n')
     parts.append('        <dl class="ev-facts">\n')
     parts.append('          <div><dt>When</dt><dd>%s</dd></div>\n'
                  % esc(when_label(ev)))
@@ -718,34 +810,59 @@ def event_page(ev):
         parts.append('          <div><dt>Official</dt><dd><a href="%s" '
                      'target="_blank" rel="noopener">%s</a></dd></div>\n'
                      % (html.escape(ev["official_url"], quote=True),
-                        esc(ev["official_url"].replace("https://", "")
+                        esc(ev.get("official_label") or
+                            ev["official_url"].replace("https://", "")
                             .replace("www.", "").rstrip("/"))))
     parts.append('        </dl>\n')
-    parts.append('        <h2 class="ev-sec">What it is</h2>\n')
+    past = st0 == "past"
+    parts.append('        <h2 class="ev-sec">%s</h2>\n'
+                 % ("What it was" if past else "What it is"))
     parts.append('        <p>%s</p>\n' % esc(ev["what"]))
     conf = ev.get("expect_confirmed") or []
-    rep = ev.get("expect_reported") or []
-    if conf or rep:
-        parts.append('        <h2 class="ev-sec">What to expect</h2>\n')
+    rep_items = ev.get("expect_reported") or []
+    parts.append('        <h2 class="ev-sec">%s</h2>\n'
+                 % ("What was expected" if past else "What to expect"))
+    if conf or rep_items:
         if conf:
             parts.append('        <p><strong>Confirmed:</strong></p>\n        <ul>\n')
             for item in conf:
                 parts.append('          <li>%s</li>\n' % esc(item))
             parts.append('        </ul>\n')
-        if rep:
+        if rep_items:
             parts.append('        <p><strong>Widely reported — not confirmed:</strong></p>\n'
                          '        <ul>\n')
-            for item in rep:
+            for item in rep_items:
                 parts.append('          <li>%s</li>\n' % esc(item))
             parts.append('        </ul>\n')
-    parts.append('        <h2 class="ev-sec">How to watch</h2>\n')
-    parts.append('        <p>%s</p>\n' % esc(ev.get("watch_note", "")))
+    else:
+        # No published program yet: fill from registry facts only, labeled.
+        parts.append('        <p>The detailed program is not published yet. '
+                     'What we know from the organizer listing:</p>\n        <ul>\n')
+        facts = []
+        if ev.get("organizer") and ev.get("venue"):
+            facts.append("%s runs it at %s (%s)."
+                         % (ev["organizer"], ev["venue"], ev.get("city", "")))
+        facts.append(ev["short"])
+        if ev.get("topic"):
+            facts.append("Topic focus: %s." % ev["topic"])
+        facts.append("DTBrief covers the announcements in the next "
+                     "morning's briefing.")
+        for item in facts:
+            parts.append('          <li>%s</li>\n' % esc(item))
+        parts.append('        </ul>\n')
+    parts.append('        <h2 class="ev-sec">%s</h2>\n'
+                 % ("How it was watched" if past else "How to watch"))
+    watch_note = (ev.get("watch_note_past") if past else None) \
+        or ev.get("watch_note", "")
+    parts.append('        <p>%s</p>\n' % esc(watch_note))
     if ev.get("watch_url"):
+        label = watch_label(ev)
+        if ev.get("official_label") and label == "Official site":
+            label = "Official site (%s)" % ev["official_label"]
         parts.append('        <p><a href="%s" target="_blank" rel="noopener">'
                      '%s</a></p>\n'
-                     % (html.escape(ev["watch_url"], quote=True),
-                        watch_label(ev)))
-    if ev.get("start_utc"):
+                     % (html.escape(ev["watch_url"], quote=True), esc(label)))
+    if ev.get("start_utc") and not past:
         parts.append('        <p><a href="%s.ics">Add to calendar</a> · '
                      '<a href="events.ics">Subscribe to the calendar feed</a></p>\n'
                      % ev["slug"])
@@ -753,6 +870,10 @@ def event_page(ev):
     if cov:
         parts.append('        <h2 class="ev-sec">DTBrief coverage</h2>\n')
         parts.append('        <div class="ev-links">%s</div>\n' % cov)
+    elif past:
+        parts.append('        <h2 class="ev-sec">DTBrief coverage</h2>\n')
+        parts.append('        <p>No DTBrief briefing coverage is linked '
+                     'for this event.</p>\n')
     parts.append('        <p class="ev-verified">Dates last checked against the '
                  'official source: %s. <a href="index.html">All tech events</a></p>\n'
                  % esc(ev.get("last_verified", "")))
@@ -781,10 +902,19 @@ def _ics_event(ev):
              "DTEND:%s" % end.strftime(fmt),
              "SUMMARY:%s" % _ics_escape(ev["name"]),
              "DESCRIPTION:%s" % _ics_escape(
-                 ev["short"] + " Guide: https://dtbrief.com/events/%s.html"
-                 % ev["slug"]),
+                 ev["short"]
+                 + ("" if ev.get("time_status") == "confirmed"
+                    else " Start time is typical, not confirmed by the "
+                         "organizer; dates are confirmed.")
+                 + " Guide: " + ("https://dtbrief.com/ces-2027/"
+                                  if ev["slug"] == "ces-2027"
+                                  else "https://dtbrief.com/events/%s.html"
+                                  % ev["slug"])),
              "LOCATION:%s" % _ics_escape(ev.get("city", "")),
-             "URL:https://dtbrief.com/events/%s.html" % ev["slug"],
+             "URL:%s" % ("https://dtbrief.com/ces-2027/"
+                         if ev["slug"] == "ces-2027"
+                         else "https://dtbrief.com/events/%s.html"
+                         % ev["slug"]),
              "END:VEVENT"]
     return "\r\n".join(lines)
 
@@ -799,10 +929,11 @@ def ics_calendar(events):
 
 
 def _short_range(ev):
-    """Compact card date label in Eastern, e.g. 'Nov 30 – Dec 4'."""
+    """Compact card date label, event-local, e.g. 'Jun 1 – Jun 4'."""
     start = parse(ev.get("media_start_utc") or ev.get("start_utc"))
     end = parse(ev.get("end_utc")) or start
-    s, e = start.astimezone(ET), end.astimezone(ET)
+    tz = ZoneInfo(ev.get("tz") or "America/New_York")
+    s, e = start.astimezone(tz), end.astimezone(tz)
     if s.date() == e.date():
         return s.strftime("%a, %b %-d")
     return "%s – %s" % (s.strftime("%b %-d"), e.strftime("%b %-d"))
@@ -817,13 +948,11 @@ def strip_html(events):
     live, upcoming = [], []
     for ev in events:
         st, days = state(ev)
-        if ev.get("media_start_utc") and st == "upcoming":
-            ms = parse(ev["media_start_utc"])
-            days = (ms.astimezone(ET).date() - NOW.astimezone(ET).date()).days
+        key = ev.get("media_start_utc") or ev.get("start_utc") or ""
         if st == "live":
-            live.append((ev["start_utc"] or "", ev, st, days))
+            live.append((key, ev, st, days))
         elif st == "upcoming":
-            upcoming.append((ev["start_utc"] or "", ev, st, days))
+            upcoming.append((key, ev, st, days))
     live.sort()
     upcoming.sort()
     chosen = (live + upcoming)[:4]
@@ -849,11 +978,13 @@ def strip_html(events):
         cards.append(
             '      <div class="%s">\n'
             '        <span class="sr-when">%s%s</span>\n'
-            '        <h3><a href="events/%s.html">%s</a></h3>\n'
+            '        <h3><a href="%s">%s</a></h3>\n'
             '        <p class="sr-where">%s</p>\n'
             '        <div class="sr-count">%s</div>\n'
             '      </div>'
-            % (cls, _short_range(ev), flag, ev["slug"],
+            % (cls, _short_range(ev), flag,
+               "ces-2027/" if ev["slug"] == "ces-2027"
+               else "events/%s.html" % ev["slug"],
                esc(ev["name"]), city, count))
     block = (STRIP_START + "\n"
              '    <div class="sr-events">\n'
@@ -886,6 +1017,75 @@ def update_homepage(events):
         print("index.html: events strip unchanged")
 
 
+def make_og_images(events):
+    """Per-event share cards 1200x630 (assets/og/events/<slug>.jpg).
+    Deterministic Signal Room card: name, local dates, city, topic.
+    Binaries ship via GitHub web UI (push-files is UTF-8 only)."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    except ImportError:
+        print("OG images skipped: PIL unavailable")
+        return
+    fonts = "/home/hatch/workspace/youtube/daily-tech-briefing/brand/fonts"
+    def F(name, size):
+        return ImageFont.truetype(os.path.join(fonts, name), size)
+    out_dir = os.path.join(ROOT, "assets", "og", "events")
+    os.makedirs(out_dir, exist_ok=True)
+    INK, SIGNAL, VOLT = (10, 15, 30), (0, 194, 255), (255, 200, 0)
+    WHITE, AIR, MUTED = (255, 255, 255), (237, 241, 248), (169, 180, 204)
+    cards = list(events) + [{
+        "slug": "index", "name": "Tech Events", "city": "Every show worth your time",
+        "topic": "Dates · guides · coverage", "start_utc": None,
+        "date_note": "The year in tech events"}]
+    for ev in cards:
+        W, H = 1200, 630
+        img = Image.new("RGB", (W, H), INK)
+        glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(glow)
+        gd.ellipse((W - 520, -440, W + 280, 360), fill=(0, 194, 255, 64))
+        img = Image.alpha_composite(
+            img.convert("RGBA"),
+            glow.filter(ImageFilter.GaussianBlur(140))).convert("RGB")
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, H - 14, W, H), fill=SIGNAL)
+        f_kick = F("IBMPlexMono-SemiBold.ttf", 30)
+        d.text((72, 64), "DTBRIEF.COM · TECH EVENTS", font=f_kick, fill=VOLT)
+        # wrap event name to <=3 lines, shrink to fit
+        size = 92
+        while size > 44:
+            f_name = F("Sora-ExtraBold.ttf", size)
+            words, lines, cur = ev["name"].split(), [], ""
+            for w in words:
+                t = (cur + " " + w).strip()
+                if d.textlength(t, font=f_name) <= W - 144 or not cur:
+                    cur = t
+                else:
+                    lines.append(cur); cur = w
+            if cur:
+                lines.append(cur)
+            if len(lines) <= 3:
+                break
+            size -= 8
+        y = 150
+        for ln in lines[:3]:
+            d.text((72, y), ln, font=f_name, fill=WHITE)
+            y += int(size * 1.12)
+        when = date_label(ev)
+        f_when = F("IBMPlexMono-SemiBold.ttf", 36)
+        while d.textlength(when, font=f_when) > W - 144 and f_when.size > 20:
+            f_when = F("IBMPlexMono-SemiBold.ttf", f_when.size - 2)
+        d.text((72, y + 18), when, font=f_when, fill=SIGNAL)
+        meta = " · ".join(x for x in (ev.get("city", ""), ev.get("topic", ""))
+                          if x)
+        f_meta = F("IBMPlexSans-Regular.ttf", 34)
+        while d.textlength(meta, font=f_meta) > W - 144 and f_meta.size > 18:
+            f_meta = F("IBMPlexSans-Regular.ttf", f_meta.size - 2)
+        d.text((72, y + 78), meta, font=f_meta, fill=MUTED)
+        out = os.path.join(out_dir, ev["slug"] + ".jpg")
+        img.save(out, quality=88)
+    print("assets/og/events/*.jpg written: %d cards" % len(cards))
+
+
 def main():
     data = json.load(open(REGISTRY, encoding="utf-8"))
     events = data["events"]
@@ -899,12 +1099,15 @@ def main():
         open(out, "w", encoding="utf-8").write(p)
         print("events/%s.html written: %d bytes" % (ev["slug"], len(p)))
     dated = [e for e in events if e.get("start_utc")]
+    feed = [e for e in dated if state(e)[0] != "past"]
     open(os.path.join(OUT_DIR, "events.ics"), "w", encoding="utf-8",
-         newline="").write(ics_calendar(dated))
+         newline="").write(ics_calendar(feed))
     for ev in dated:
         open(os.path.join(OUT_DIR, ev["slug"] + ".ics"), "w",
              encoding="utf-8", newline="").write(ics_calendar([ev]))
-    print("events/*.ics written: feed + %d events" % len(dated))
+    print("events/*.ics written: feed (%d upcoming/live) + %d events"
+          % (len(feed), len(dated)))
+    make_og_images(events)
     # Weekend markets refresh (Dec 12, 2026 fix): the 07:54 ET events
     # refresh runs seven days a week, but the homepage Markets block was
     # only rebuilt on weekday mornings — Friday's close never replaced

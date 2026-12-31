@@ -97,6 +97,12 @@ def shell(title, description, url):
         assert old in top, "shell anchor missing: %r" % old
         top = top.replace(old, new)
     top = top.replace('href="favicon.svg"', 'href="../favicon.svg"')
+    # Current v3 asset token (Dec 31, 2026 search fix); archive shell lags.
+    top = re.sub(r"(/assets/v3\.(?:css|js)\?v=)[0-9A-Za-z-]+",
+                 r"\g<1>20261231-search1", top)
+    # Per-event OG card (shared with the CES guide).
+    top = top.replace("https://dtbrief.com/assets/og-card-1200x630.png",
+                      "https://dtbrief.com/assets/og/events/ces-2027.jpg")
     top = TOPNAV.apply_to_html(top, "../", "ces")
     assert "</style>" in top
     top = top.replace("</style>", EXTRA_CSS + "    </style>", 1)
@@ -356,7 +362,12 @@ def index_page(reg):
             ("SUN JAN 10",
              "The wrap: best of CES, what to actually buy or watch.")]:
         p.append('            <div><b>%s</b>%s</div>\n' % (when, what))
-    p.append('          </div>\n        </section>\n')
+    p.append('          </div>\n')
+    p.append('          <p class="ces-lede">New to the show? Read the '
+             '<a href="../events/ces-2027.html">evergreen CES 2027 guide</a> '
+             '&mdash; what CES is, where it happens, and how to watch from '
+             'home.</p>\n')
+    p.append('        </section>\n')
 
     p.append('        <section class="ces-sec">\n')
     p.append(SIGNUP_BOTTOM)

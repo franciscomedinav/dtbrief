@@ -181,17 +181,47 @@ def main():
             entries.append(entry(title, excerpt, "", url, type_, date_str="",
                                  keywords=kw))
 
-    # Every individual event page
+    # Every individual event page, from the registry so excerpts carry
+    # local dates + status and past events rank below upcoming ones.
+    # The CES guide is excluded: it canonicalizes to the hub (UTILITY,
+    # boost 60), so search shows one CES result, not two.
+    reg_path = os.path.join(HERE, "events.json")
+    registry = {}
+    if os.path.exists(reg_path):
+        for e in json.load(open(reg_path, encoding="utf-8"))["events"]:
+            registry[e["slug"]] = e
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+    now = datetime.now(timezone.utc)
     for path in sorted(glob.glob(os.path.join(ROOT, "events", "*.html"))):
         name = os.path.basename(path)
-        if name == "index.html":
+        if name in ("index.html", "ces-2027.html"):
             continue
         title, excerpt, _ = page_title_excerpt(path)
         if not title:
             continue
+        ev = registry.get(name[:-5], {})
         kw = "event conference " + name[:-5].replace("-", " ")
-        entries.append(entry(title, excerpt, "", f"events/{name}", "Event",
-                             date_str="", keywords=kw, boost=10))
+        date_iso, boost = "", 10
+        if ev.get("start_utc"):
+            tz = ZoneInfo(ev.get("tz") or "America/New_York")
+            start = datetime.fromisoformat(
+                ev["start_utc"].replace("Z", "+00:00"))
+            end = datetime.fromisoformat(
+                (ev.get("end_utc") or ev["start_utc"]).replace("Z", "+00:00"))
+            date_iso = start.astimezone(tz).date().isoformat()
+            status = ("Wrapped" if now >= end else
+                      "Live now" if now >= (datetime.fromisoformat(
+                          (ev.get("media_start_utc") or ev["start_utc"])
+                          .replace("Z", "+00:00"))) else "Upcoming")
+            if status == "Wrapped":
+                boost = -10
+            excerpt = "%s · %s — %s" % (fmt_date(date_iso), status, excerpt)
+        elif ev.get("usual_month"):
+            excerpt = "Date to be announced (%s) — %s" % (
+                ev["usual_month"], excerpt)
+        entries.append(entry(title, excerpt, date_iso, f"events/{name}",
+                             "Event", keywords=kw, boost=boost))
 
     # Utility / landing pages (Dec 31, 2026: a sponsor searching
     # "advertise" or PR searching "press" must land here first).
