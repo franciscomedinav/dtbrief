@@ -7,7 +7,7 @@ post's own HTML, and writes sections/<key>.html for the five topics plus
 sections/index.html, using archive.html as the page shell (prefix "../").
 Re-run after adding/classifying a post; include sections/ in the push."""
 import glob, html, json, os, re
-from datetime import datetime
+from datetime import datetime, date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -71,6 +71,17 @@ def _extract_newsletter(html_text):
 
 
 NEWSLETTER = _extract_newsletter(home).strip()
+# Atlas-first signup (Pepe, Dec 31, 2026): CES guide is a dated extra,
+# removed by the builder after Jan 9, 2027 (daily rebuild carries it).
+_ces_extra = (" Until January 9, your welcome email also carries the "
+              "free CES 2027 guide.") if date.today() <= date(2027, 1, 9) else ""
+NEWSLETTER = NEWSLETTER.replace(
+    "Get the free CES 2027 guide + the daily briefing",
+    "Get the free 60-Second AI Atlas + the daily briefing").replace(
+    "<em>CES 2027: The 10 Announcements That Will Matter</em> "
+    "(free PDF in your welcome email) + weekday tech",
+    "The free <em>60-Second AI Atlas</em> (PDF in your welcome email)"
+    + _ces_extra + " Weekday tech")
 
 
 def plain(fragment):
@@ -152,61 +163,164 @@ def write_page(fname, page_shell, article_html, active=None):
     print("wrote sections/" + fname, len(p))
 
 
-def ai_hub_cards(infos):
-    """SEO pilot AI hub (Pepe, Dec 27, 2026): pinned evergreen lessons,
-    latest Editor's Take, recent AI briefings, glossary row. Data-driven
-    from lessons.json/takes.json/topics so daily rebuild stays fresh."""
+HUB = {
+    "ai": {
+        "lessons": ["2026-11-10-ai-agents-explained",
+                    "2026-12-04-ai-inference-explained",
+                    "2026-12-30-model-weights-explained",
+                    "2026-11-16-mixture-of-experts-explained",
+                    "2026-12-02-open-weight-models-explained",
+                    "2026-12-15-computer-use-explained"],
+        "terms": [("AI agent", "ai-agents"), ("Inference", "ai-inference"),
+                  ("Model weights", "model-weights"),
+                  ("Prompt injection", "prompt-injection"),
+                  ("Token", "token"), ("Context window", "context-window"),
+                  ("Distillation", "distillation"), ("Training", "training"),
+                  ("Fine-tuning", "fine-tuning"), ("Open-weight", "open-weight")],
+        "take_kw": ["agent", "chatgpt", "ai labs", "anthropic"],
+    },
+    "chips": {
+        "lessons": ["2026-11-18-on-device-ai-explained",
+                    "2026-11-30-custom-ai-chips-explained",
+                    "2026-12-18-advanced-packaging-explained",
+                    "2026-12-23-rare-earths-explained",
+                    "2026-12-09-export-controls-explained",
+                    "2026-12-25-chip-bricking-explained"],
+        "terms": [("HBM", "hbm"), ("Chiplet", "chiplet"),
+                  ("Advanced packaging", "advanced-packaging"),
+                  ("Rare earths", "rare-earths"),
+                  ("Export controls", "export-controls"), ("NPU", "npu"),
+                  ("TOPS", "tops"), ("Quantization", "quantization"),
+                  ("On-device AI", "on-device-ai")],
+        "take_kw": ["chip", "nvidia", "semiconductor"],
+    },
+    "big-tech": {
+        "lessons": ["2026-12-15-computer-use-explained",
+                    "2026-11-13-neoclouds-explained",
+                    "2026-11-26-ebpf-explained"],
+        "terms": [("Hyperscaler", "hyperscaler"),
+                  ("GPU cluster", "gpu-cluster"), ("API", "api"),
+                  ("Lock-in", "lock-in"), ("Sandbox", "sandbox"),
+                  ("Computer use", "computer-use"), ("eBPF", "ebpf"),
+                  ("InfiniBand", "infiniband")],
+        "take_kw": ["microsoft", "gates", "google", "apple", "meta"],
+    },
+    "business": {
+        "lessons": ["2026-11-13-neoclouds-explained",
+                    "2026-12-09-export-controls-explained"],
+        "terms": [("ARR", "arr"), ("Hyperscaler", "hyperscaler"),
+                  ("Neoclouds", "neoclouds"), ("GPU cluster", "gpu-cluster"),
+                  ("Export controls", "export-controls"),
+                  ("Lock-in", "lock-in")],
+        "take_kw": ["costs", "jobs", "congress"],
+    },
+    "security": {
+        "lessons": ["2026-12-28-social-engineering-explained",
+                    "2026-12-17-zero-day-vulnerabilities-explained",
+                    "2026-12-01-post-quantum-cryptography-explained",
+                    "2026-11-25-quantum-computing-explained"],
+        "terms": [("Phishing", "phishing"),
+                  ("Social engineering", "social-engineering"),
+                  ("Zero-day vulnerabilities", "zero-day-vulnerabilities"),
+                  ("Exploit", "exploit"), ("Patch", "patch"),
+                  ("Prompt injection", "prompt-injection"),
+                  ("Post-quantum cryptography", "post-quantum-cryptography")],
+        "take_kw": ["safety", "regulate", "security"],
+    },
+}
+
+
+def trim(text, limit=150):
+    """1-2 line summary: plain text, sentence-aware truncation."""
+    t = plain(text)
+    if len(t) <= limit:
+        return html.escape(t)
+    cut = t[:limit].rsplit(". ", 1)[0]
+    if len(cut) < 60:
+        cut = t[:limit].rsplit(" ", 1)[0]
+    return html.escape(cut.rstrip(" ,;:") + ".")
+
+
+def today_briefing():
+    """Clear link to today's briefing (fixes the floating story count):
+    newest homepage JSON if present, else newest post."""
+    import glob as _g
+    files = sorted(_g.glob(os.path.join(
+        os.path.dirname(ROOT), "techbriefing", "*-homepage.json")))
+    if files:
+        try:
+            d = json.load(open(files[-1], encoding="utf-8"))
+            ep = d["episode"]
+            return (f"../{ep['post_url']}",
+                    f"Today&rsquo;s briefing &mdash; Ep. {ep['no']}: "
+                    + html.escape(ep["title_hl"]),
+                    html.escape(ep["deck"]))
+        except Exception:
+            pass
+    posts = sorted(glob.glob(os.path.join(ROOT, "posts", "*.html")))
+    if posts:
+        info = post_info(os.path.basename(posts[-1]))
+        return ("../posts/" + info["file"],
+                "Today&rsquo;s briefing: " + html.escape(info["headline"]),
+                trim(info["deck"]))
+    return None
+
+
+def hub_cards(key, name, infos):
+    """Topic hub (Pepe, Dec 31, 2026, AI preview approved + rolled to all
+    five): today's briefing link, latest 3 stories, numbered Start here
+    lessons, relevant Editor's Take, Recent <topic> stories (trimmed),
+    basics-first terms. No filters. Data-driven; daily rebuild fresh."""
+    cfg = HUB[key]
     lessons = json.load(open(os.path.join(HERE, "lessons.json"),
                              encoding="utf-8"))
-    pinned_slugs = ["2026-11-10-ai-agents-explained",
-                    "2026-11-16-mixture-of-experts-explained",
-                    "2026-12-02-open-weight-models-explained"]
     by_slug = {l["slug"]: l for l in lessons}
-    out = ['        <h2>Start here: the evergreen AI lessons</h2>']
-    for slug in pinned_slugs:
-        l = by_slug.get(slug)
-        if l:
-            out.append(card("../learn/%s.html" % slug, "Lesson",
+    out = []
+    tb = today_briefing()
+    if tb:
+        out.append(card(tb[0], "Today&rsquo;s briefing", tb[1], tb[2],
+                        "Read it &rarr;"))
+    out.append(f"        <h2>Latest {html.escape(name)} stories</h2>")
+    for i in infos[:3]:
+        out.append(card("../posts/%s" % i["file"], html.escape(name),
+                        html.escape(i["headline"]), trim(i["deck"]),
+                        i["date"] + (f" &middot; {i['mins']} min read"
+                                     if i["mins"] else "")))
+    pinned = [by_slug[s] for s in cfg["lessons"] if s in by_slug]
+    if pinned:
+        out.append("        <h2>Start here</h2>")
+        for n, l in enumerate(pinned, 1):
+            out.append(card("../learn/%s.html" % l["slug"],
+                            f"Lesson {n} of {len(pinned)}",
                             html.unescape(l["title"]),
-                            html.escape(html.unescape(l["deck_short"])),
+                            trim(l["deck_short"]),
                             l["date_long"] + " &middot; " + l["read_time"]))
     takes = json.load(open(os.path.join(HERE, "takes.json"),
                            encoding="utf-8"))["takes"]
-    if takes:
-        t = max(takes, key=lambda x: x["date"])
-        out.append('        <h2>Latest Editor&rsquo;s Take</h2>')
+    rel = [t for t in takes if any(
+        k in (t["headline"] + " " + t["dek"]).lower() for k in cfg["take_kw"])]
+    if rel:
+        t = max(rel, key=lambda x: x["date"])
+        out.append("        <h2>Latest Editor&rsquo;s Take</h2>")
         out.append(card("../takes/%s.html" % t["slug"], "Editor's Take",
-                        t["headline"], html.escape(t["dek"]),
-                        t["date_label"]))
-    out.append('        <h2>Recent AI briefings</h2>')
-    for i in infos[:8]:
-        out.append(card("../posts/%s" % i["file"], "AI",
-                        html.escape(i["headline"]), i["deck"],
-                        i["date"] + (f" &middot; {i['mins']} min read"
-                                     if i["mins"] else "")))
-    terms = []
-    for l in lessons:
-        if l.get("topic") in ("AI Models", "Agents"):
-            for t in l.get("terms") or []:
-                terms.append(t["term"])
+                        t["headline"], trim(t["dek"]), t["date_label"]))
+    recent = infos[3:11]
+    if recent:
+        out.append(f"        <h2>Recent {html.escape(name)} stories</h2>")
+        for i in recent:
+            out.append(card("../posts/%s" % i["file"], html.escape(name),
+                            html.escape(i["headline"]), trim(i["deck"]),
+                            i["date"] + (f" &middot; {i['mins']} min read"
+                                         if i["mins"] else "")))
     gloss = open(os.path.join(ROOT, "glossary", "index.html"),
                  encoding="utf-8").read()
-    # Homonym terms carry a sense suffix in the glossary (Dec 28, 2026
-    # audit #5); map the bare term to the sense this section means.
-    anchor_overrides = {"Kill switch": "kill-switch-agents"}
-
-    def anchor(t):
-        return anchor_overrides.get(
-            t, re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-"))
-
-    terms = [t for t in dict.fromkeys(terms)
-             if 'id="term-%s"' % anchor(t) in gloss][:10]
+    terms = [(t, a) for t, a in cfg["terms"] if 'id="%s"' % a in gloss]
     if terms:
         links = " &middot; ".join(
-            '<a href="../glossary/#term-%s">%s</a>'
-            % (anchor(t), html.escape(t)) for t in terms)
-        out.append('        <h2>AI terms, defined plainly</h2>')
-        out.append('        <p>%s</p>' % links)
+            '<a href="../glossary/#%s">%s</a>' % (a, html.escape(t))
+            for t, a in terms)
+        out.append(f"        <h2>{html.escape(name)} terms, defined plainly</h2>")
+        out.append("        <p>%s</p>" % links)
     return "\n".join(out)
 
 
@@ -224,18 +338,17 @@ if missing:
 
 for key, name, desc in SECTIONS:
     infos = by_topic[key]
-    cards = "\n".join(
-        card(f"../posts/{i['file']}", html.escape(name), html.escape(i["headline"]),
-             i["deck"],
-             i["date"] + (f" &middot; {i['mins']} min read" if i["mins"] else ""))
-        for i in infos)
     if key == "ai":
         desc = ("AI is the beat this briefing was built for: the models, "
                 "the agents, and the labs racing to ship them, explained "
-                "in plain English every weekday. Start with the evergreen "
-                "lessons, read the latest Editor's Take, then catch up "
-                "on the recent briefings.")
-        cards = ai_hub_cards(infos)
+                "in plain English every weekday. Latest stories first, "
+                "then the evergreen lessons, the Editor's Take, and the "
+                "key terms.")
+    else:
+        desc = desc + (" Latest stories first, then the evergreen "
+                       "lessons, recent stories, and the key terms, "
+                       "explained in plain English.")
+    cards = hub_cards(key, name, infos)
     write_page(f"{key}.html",
                shell_for(f"{name} — Daily Tech Briefing", desc,
                          f"https://dtbrief.com/sections/{key}.html", name, "Section"),
