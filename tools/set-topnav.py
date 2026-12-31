@@ -305,7 +305,9 @@ def nav_html(p, active, search_id):
                             ("atlas", "60-Second AI Atlas", "atlas/")])
         + group("About", [("newsroom", "Newsroom", "newsroom/"),
                           ("standards", "Standards", "standards.html"),
-                          ("ethics", "Editor&rsquo;s Code of Ethics", "ethics.html")])
+                          ("ethics", "Editor&rsquo;s Code of Ethics", "ethics.html"),
+                          ("advertise", "Advertise", "advertise.html"),
+                          ("press", "Press", "press/")])
         + '<div class="dtb-menu-group"><h3>Listen</h3>'
           '<a class="dtb-menu-link" href="%s" target="_blank" rel="noopener">Spotify</a>'
           '<a class="dtb-menu-link" href="%s" target="_blank" rel="noopener">Apple Podcasts</a></div>'
