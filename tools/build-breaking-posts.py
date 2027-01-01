@@ -28,7 +28,7 @@ def _load_topnav():
 
 
 TOPNAV = _load_topnav()
-ASSET_TOKEN = "20261231-10"
+ASSET_TOKEN = "20261231-11"
 SHELL_SRC = os.path.join(ROOT, "archive.html")
 
 EXTRA_CSS = """

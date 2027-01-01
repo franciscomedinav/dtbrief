@@ -3,7 +3,7 @@
     {
       "date": "2026-12-31",
       "date_label": "Thursday, December 31, 2026",
-      "time_label": "Dec 31 · updated evening ET",
+      "time_label": "Updated 8:35 PM ET",
       "headline": "Virginia declares a state of emergency over cyberattacks and activates the National Guard",
       "summary": "Virginia Governor Abigail Spanberger declared a state of emergency Thursday over escalating cyber threats and ongoing attacks on state agencies, activating members of the Virginia National Guard for cybersecurity operations, Reuters reported. Virginia is the fifth state to declare a cyber emergency this month, and the Department of Social Services says the Christmas attack accessed SNAP EBT card information and the personal information of some Virginians, with January TANF benefits delayed one day.",
       "live": true,
@@ -59,7 +59,8 @@
       ],
       "strip_headline": "Virginia declares cyber emergency, activates National Guard",
       "published_at": "2026-12-31T15:33:00-05:00",
-      "expires_at": "2027-01-01T03:33:00-05:00"
+      "expires_at": "2027-01-01T03:33:00-05:00",
+      "updated_at": "2026-12-31T20:35:00-05:00"
     },
     {
       "date": "2026-12-30",

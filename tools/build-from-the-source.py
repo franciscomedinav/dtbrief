@@ -22,7 +22,7 @@ REGISTRY = os.path.join(ROOT, "tools", "from-the-source.json")
 SHELL_SRC = os.path.join(ROOT, "archive.html")
 OUT_DIR = os.path.join(ROOT, "from-the-source")
 # Sitewide asset token (Dec 29, 2026 strips pass, never fetched pre-deploy).
-ASSET_TOKEN = "20261231-10"
+ASSET_TOKEN = "20261231-11"
 
 TYPES = OrderedDict([
     ("models", "Models"),

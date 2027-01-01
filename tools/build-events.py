@@ -33,7 +33,7 @@ ET = ZoneInfo("America/New_York")
 # Current v3 asset token (Dec 31, 2026 search fix). Events inherit the
 # archive shell, whose token can lag; normalize every event page to this
 # so no visitor is stranded on cached pre-fix CSS/JS. Bump with v3 assets.
-ASSET_TOKEN = "20261231-10"
+ASSET_TOKEN = "20261231-11"
 NOW = datetime.now(timezone.utc)
 
 

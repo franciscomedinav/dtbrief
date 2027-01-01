@@ -17,6 +17,11 @@ browser at the 12-hour expiry (timer + visibility re-check), so
 pages never rebuilt cannot keep showing stale breaking news.
 Fail closed: a live item with no parseable publish time does not
 render — an undated "Breaking" band costs trust.
+Timestamp (Pepe, Dec 31, 2026): a real clock time, never vague
+("updated evening") — "Updated h:mm AM/PM ET" from updated_at when
+the item was materially updated in place, else the published_at
+time; rendered smaller, under the headline. Jobs must set
+updated_at (ISO ET) on every material in-place update.
 Strip links to the DTBrief breaking post (Pepe, Dec 20, 2026),
 falling back to the first source link only when no post exists.
 """
@@ -82,6 +87,19 @@ def expiry_for(item):
     return stamp + timedelta(hours=12)
 
 
+def time_text(item):
+    """Real ET clock time for the band, or "" — never vague words."""
+    updated = _parse_iso(item.get("updated_at"))
+    if updated:
+        return updated.astimezone(ET).strftime("Updated %-I:%M %p ET")
+    published = _parse_iso(item.get("published_at"))
+    if published:
+        return published.astimezone(ET).strftime("%-I:%M %p ET")
+    when = item.get("time_label") or ""
+    m = re.search(r"(\d{1,2}:\d{2}\s*[AP]M(?:\s*ET)?)", when, re.I)
+    return m.group(1).upper().replace("  ", " ") if m else ""
+
+
 def strip_html(prefix="", indent="    ", registry=None, now=None):
     """The red breaking band + expiry script, or "" when nothing live.
 
@@ -104,13 +122,7 @@ def strip_html(prefix="", indent="    ", registry=None, now=None):
     else:
         href = prefix + href.lstrip("/")
         attrs = ""
-    when = item.get("time_label") or item.get("date_label") or ""
-    try:
-        day = datetime.strptime(item.get("date") or "", "%Y-%m-%d").date()
-        if when and not re.match(r"(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b", when):
-            when = day.strftime("%a ") + when
-    except (ValueError, TypeError):
-        pass
+    when = time_text(item)
     expiry = expiry_for(item)
     if expiry is None:
         print("breaking strip has no publish time, not rendering: %s"
