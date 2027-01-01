@@ -67,6 +67,17 @@
       "type": "money"
     },
     {
+      "date": "2026-12-29",
+      "company": "Google",
+      "headline": "Google says an attacker stole code for two Gemini 4 models from a standalone testing environment",
+      "summary": "Google disclosed that on December 24 and 25, 2026, an attacker broke into a standalone cloud testing environment hosting Gemini models by exploiting a vulnerability involving an employee credential, and obtained copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Google says its security teams blocked the attacker's access, that there are no signs of model tampering, insider involvement, or unauthorized access to customer, user or training data, and that it has seen no indication the attacker reached its other models, including unreleased next-generation offerings. It says products and operations continue normally and it is working with law enforcement to identify the attacker.",
+      "key_number": "Code from versions of 2 models — Gemini 4 Hydrogen and Gemini 4 Carbon — taken over December 24-25, 2026.",
+      "not_saying": "Google does not say how much code was taken, whether it could be used to replicate or distill the models, or who the attacker was; the disclosure is six short paragraphs, with no detail on the credential vulnerability itself.",
+      "source_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "briefing_url": "posts/2026-12-30-google-gemini-code-stolen.html",
+      "type": "policy"
+    },
+    {
       "date": "2026-12-23",
       "company": "SpaceX",
       "headline": "SpaceX confirms it capped Starlink speeds in Ukraine at 80 mph over drone use, then lifted the cap in government-controlled areas",
