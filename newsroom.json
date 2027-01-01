@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T10:05:01+00:00",
+ "generated_at": "2027-01-01T12:45:31+00:00",
  "latest_run": "2027-01-01-daily",
  "today": {
   "date": "2027-01-01",
@@ -19,53 +19,116 @@
   {
    "agent": "Scout",
    "state": "done",
-   "last": "Overnight scan complete \u2014 10 stories picked, Grok distillation lead",
-   "ts": "2026-12-31T10:05:58+00:00"
+   "last": "Overnight scan complete \u2014 10 stories picked, Anthropic Sift lead",
+   "ts": "2027-01-01T10:05:01+00:00"
   },
   {
    "agent": "Editor",
    "state": "done",
-   "last": "Briefing written \u2014 10 stories, Grok trained on Claude Story 1",
-   "ts": "2026-12-31T10:05:58+00:00"
+   "last": "Briefing written \u2014 10 stories, Anthropic chat titles Story 1",
+   "ts": "2027-01-01T10:05:01+00:00"
   },
   {
    "agent": "Writer",
    "state": "done",
-   "last": "Script written \u2014 1,697 words for Melody",
-   "ts": "2026-12-31T10:05:58+00:00"
+   "last": "Script written \u2014 1,663 words for Melody",
+   "ts": "2027-01-01T10:05:01+00:00"
   },
   {
    "agent": "Anchor",
    "state": "done",
-   "last": "Narration recorded \u2014 12:22, Melody",
-   "ts": "2026-12-31T10:05:58+00:00"
+   "last": "Narration recorded \u2014 12:02, Melody",
+   "ts": "2027-01-01T10:05:01+00:00"
   },
   {
    "agent": "QC",
    "state": "done",
-   "last": "Duration check \u2014 742s against ~688s expected at 148 wpm (+7.9%)",
-   "ts": "2026-12-31T10:05:58+00:00"
+   "last": "Duration check \u2014 722s against ~674s expected at 148 wpm (+7.1%)",
+   "ts": "2027-01-01T10:05:01+00:00"
   },
   {
    "agent": "Mixer",
    "state": "done",
    "last": "Music bed ducked, mastered to -16 LUFS",
-   "ts": "2026-12-31T10:05:58+00:00"
+   "ts": "2027-01-01T10:05:01+00:00"
   },
   {
    "agent": "Publisher",
    "state": "done",
-   "last": "Ep. 75 live on Spotify at 5:03 AM",
-   "ts": "2026-12-31T10:05:58+00:00"
+   "last": "Ep. 76 live on Spotify at 5:04 AM",
+   "ts": "2027-01-01T10:05:01+00:00"
   },
   {
    "agent": "Teacher",
    "state": "done",
-   "last": "Lesson 38 Distillation built; post and homepage ready",
-   "ts": "2026-12-31T10:12:11+00:00"
+   "last": "Lesson 39 Device Fingerprinting built; post and homepage ready",
+   "ts": "2027-01-01T10:05:01+00:00"
   }
  ],
  "stream": [
+  {
+   "ts": "2027-01-01T10:05:01+00:00",
+   "run": "2027-01-01-daily",
+   "agent": "Teacher",
+   "event": "done",
+   "summary": "Lesson 39 Device Fingerprinting built; post and homepage ready",
+   "links": {
+    "post": "https://dtbrief.com/posts/2027-01-01-anthropic-chat-titles-sift.html",
+    "lesson": "https://dtbrief.com/learn/2027-01-01-device-fingerprinting-explained.html"
+   }
+  },
+  {
+   "ts": "2027-01-01T10:05:01+00:00",
+   "run": "2027-01-01-daily",
+   "agent": "Publisher",
+   "event": "done",
+   "summary": "Ep. 76 live on Spotify at 5:04 AM",
+   "links": {
+    "spotify": "https://open.spotify.com/episode/0DMy5OezEgDsqpLMKA8rUA"
+   }
+  },
+  {
+   "ts": "2027-01-01T10:05:01+00:00",
+   "run": "2027-01-01-daily",
+   "agent": "Mixer",
+   "event": "done",
+   "summary": "Music bed ducked, mastered to -16 LUFS"
+  },
+  {
+   "ts": "2027-01-01T10:05:01+00:00",
+   "run": "2027-01-01-daily",
+   "agent": "QC",
+   "event": "done",
+   "summary": "Duration check \u2014 722s against ~674s expected at 148 wpm (+7.1%)"
+  },
+  {
+   "ts": "2027-01-01T10:05:01+00:00",
+   "run": "2027-01-01-daily",
+   "agent": "Anchor",
+   "event": "done",
+   "summary": "Narration recorded \u2014 12:02, Melody"
+  },
+  {
+   "ts": "2027-01-01T10:05:01+00:00",
+   "run": "2027-01-01-daily",
+   "agent": "Writer",
+   "event": "done",
+   "summary": "Script written \u2014 1,663 words for Melody"
+  },
+  {
+   "ts": "2027-01-01T10:05:01+00:00",
+   "run": "2027-01-01-daily",
+   "agent": "Editor",
+   "event": "done",
+   "summary": "Briefing written \u2014 10 stories, Anthropic chat titles Story 1"
+  },
+  {
+   "ts": "2027-01-01T10:05:01+00:00",
+   "run": "2027-01-01-daily",
+   "agent": "Scout",
+   "event": "done",
+   "summary": "Overnight scan complete \u2014 10 stories picked, Anthropic Sift lead"
+  },
   {
    "ts": "2026-12-31T10:12:11+00:00",
    "run": "2026-12-31-daily",
@@ -317,69 +380,6 @@
    "agent": "Scout",
    "event": "done",
    "summary": "Overnight scan complete \u2014 10 stories picked, Trump chip bill reversal lead"
-  },
-  {
-   "ts": "2026-12-25T10:12:59+00:00",
-   "run": "2026-12-25-daily",
-   "agent": "Teacher",
-   "event": "done",
-   "summary": "Lesson 34 Chip Bricking built; post and homepage ready",
-   "links": {
-    "post": "https://dtbrief.com/posts/2026-12-25-trump-sign-chip-bill.html",
-    "lesson": "https://dtbrief.com/learn/2026-12-25-chip-bricking-explained.html"
-   }
-  },
-  {
-   "ts": "2026-12-25T10:12:59+00:00",
-   "run": "2026-12-25-daily",
-   "agent": "Publisher",
-   "event": "done",
-   "summary": "Ep. 70 live on Spotify at 5:04 AM",
-   "links": {
-    "spotify": "https://open.spotify.com/episode/5PAPQPDWhQddm5ZmukxVYD"
-   }
-  },
-  {
-   "ts": "2026-12-25T10:12:59+00:00",
-   "run": "2026-12-25-daily",
-   "agent": "Mixer",
-   "event": "done",
-   "summary": "Music bed ducked, mastered to -16 LUFS"
-  },
-  {
-   "ts": "2026-12-25T10:12:59+00:00",
-   "run": "2026-12-25-daily",
-   "agent": "QC",
-   "event": "done",
-   "summary": "Duration check \u2014 679s against ~659s expected at 148 wpm (+3.0%)"
-  },
-  {
-   "ts": "2026-12-25T10:12:59+00:00",
-   "run": "2026-12-25-daily",
-   "agent": "Anchor",
-   "event": "done",
-   "summary": "Narration recorded \u2014 11:19, Melody"
-  },
-  {
-   "ts": "2026-12-25T10:12:59+00:00",
-   "run": "2026-12-25-daily",
-   "agent": "Writer",
-   "event": "done",
-   "summary": "Script written \u2014 1,625 words for Melody, with Merry Christmas greeting"
-  },
-  {
-   "ts": "2026-12-25T10:12:59+00:00",
-   "run": "2026-12-25-daily",
-   "agent": "Editor",
-   "event": "done",
-   "summary": "Briefing written \u2014 10 stories, chip bill Story 1"
-  },
-  {
-   "ts": "2026-12-25T10:12:59+00:00",
-   "run": "2026-12-25-daily",
-   "agent": "Scout",
-   "event": "done",
-   "summary": "Overnight scan complete \u2014 10 stories picked, Trump chip bill signing lead"
   }
  ],
  "runs": [
@@ -1329,12 +1329,74 @@
  ],
  "breaking": [
   {
+   "date": "2026-12-31",
+   "date_label": "Thursday, December 31, 2026",
+   "time_label": "Updated 8:35 PM ET",
+   "headline": "Virginia declares a state of emergency over cyberattacks and activates the National Guard",
+   "summary": "Virginia Governor Abigail Spanberger declared a state of emergency Thursday over escalating cyber threats and ongoing attacks on state agencies, activating members of the Virginia National Guard for cybersecurity operations, Reuters reported. Virginia is the fifth state to declare a cyber emergency this month, and the Department of Social Services says the Christmas attack accessed SNAP EBT card information and the personal information of some Virginians, with January TANF benefits delayed one day.",
+   "live": true,
+   "links": [
+    {
+     "href": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html",
+     "label": "Governor of Virginia announcement"
+    },
+    {
+     "href": "https://www.dss.virginia.gov/security/",
+     "label": "Virginia Department of Social Services incident notice"
+    },
+    {
+     "href": "https://www.reuters.com/legal/government/virginia-governor-declares-state-emergency-response-escalating-cyber-threats-2026-12-31/",
+     "label": "Reuters report"
+    },
+    {
+     "href": "breaking/index.html",
+     "label": "All breaking news",
+     "site": true
+    }
+   ],
+   "post": "breaking/2026-12-31-virginia-declares-state-emergency-cyberattacks-national-guard.html",
+   "body": [
+    "Virginia Governor Abigail Spanberger signed Executive Order 27 on Thursday, declaring a state of emergency in response to escalating cyber threats and ongoing cyberattacks affecting state agencies, her office announced. The order activates members of the Virginia National Guard to active duty in support of cybersecurity operations, authorizes emergency procurement, and directs all state-agency cyber incidents through the Commonwealth's Cyber Center. Reuters reported Virginia is the fifth state to declare a cyber emergency this month, joining Maryland, Missouri, Kansas and Wyoming.",
+    "In plain English, this is no longer one agency fixing one break-in \u2014 the state is treating the attacks as an emergency on the scale of a storm or flood. Attacks on December 24 and 25 affected multiple Virginia Department of Social Services systems, including CommonHelp and the Virginia Case Management System, and a separate attack hit Brandt Information Services, the vendor behind the Department of Wildlife Resources' Go Outdoors Virginia website, USA Today reported from the order. An earlier attack targeted eight systems across four agencies and an outside vendor. Spanberger's office said artificial intelligence is materially increasing the speed, scale and optimization of attacks.",
+    "The order authorizes up to $12 million for state and local response and recovery and stays in effect for 45 days unless amended or rescinded, USA Today reported. In an incident notice last updated Thursday morning, the Virginia Department of Social Services said the attack accessed Supplemental Nutrition Assistance Program EBT card information and the personal information of some Virginians, that some online services remain temporarily unavailable, and that January TANF benefits will be issued one day late. The department is still verifying which records were accessed and says it will notify impacted Virginians; officials have not said who is behind the attacks or how many residents were affected. What happens next is whether the emergency powers and National Guard support stop the attacks from spreading \u2014 and whether more states follow Virginia."
+   ],
+   "id": "virginia-cyber-emergency",
+   "category": "Security",
+   "status": "Developing",
+   "status_extra": "",
+   "outcome": "Declared Dec 31: Virginia entered a 45-day cyber state of emergency under Executive Order 27, activating National Guard cybersecurity support and authorizing up to $12 million after Christmas attacks on social-services systems and a state vendor. Social Services confirmed the attack accessed SNAP EBT card information and some Virginians' personal information; January TANF benefits delayed one day.",
+   "outcome_checked": "2026-12-31",
+   "caveat": "Still unverified: who is behind the attacks, how many residents were affected, and exactly which records were accessed. Social Services is still verifying records and will notify impacted Virginians.",
+   "related": [
+    "ai-hacking-wave",
+    "cyberattack-takes-uk"
+   ],
+   "outcome_links": [
+    {
+     "label": "Governor of Virginia announcement",
+     "href": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html"
+    },
+    {
+     "label": "Virginia Department of Social Services incident notice",
+     "href": "https://www.dss.virginia.gov/security/"
+    },
+    {
+     "label": "Reuters report",
+     "href": "https://www.reuters.com/legal/government/virginia-governor-declares-state-emergency-response-escalating-cyber-threats-2026-12-31/"
+    }
+   ],
+   "strip_headline": "Virginia declares cyber emergency, activates National Guard",
+   "published_at": "2026-12-31T15:33:00-05:00",
+   "expires_at": "2027-01-01T03:33:00-05:00",
+   "updated_at": "2026-12-31T20:35:00-05:00"
+  },
+  {
    "date": "2026-12-30",
    "date_label": "Wednesday, December 30, 2026",
    "time_label": "Dec 30",
    "headline": "Snap settles with 38 state attorneys general and accepts a 90-minute daily limit for teens on Snapchat",
    "summary": "Snap has agreed to pay $337 million \u2014 up to $500 million if all eligible states and territories join \u2014 to settle claims by 38 attorneys general that Snapchat was designed to hook young users and misled the public about its dangers, the attorneys general announced Wednesday. The deal also caps teens at 90 minutes a day outside messaging and blocks content feeds from midnight to 6 a.m., making Snap the second social media company to accept sweeping state limits after Meta.",
-   "live": true,
+   "live": false,
    "links": [
     {
      "href": "https://www.michigan.gov/ag/news/press-releases/2026/12/30/ag-nessel-joins-bipartisan-national-settlement-with-snapchat",
