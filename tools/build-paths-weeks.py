@@ -266,7 +266,7 @@ def build_week(w, weeks, template, topnav, paths_mod):
                   '<a href="../../atlas/">60-Second AI Atlas</a>'
                   '<a href="../../events/">', 1)
     h = re.sub(r"(/assets/v3\.(?:css|js)\?v=)[0-9-]+",
-               r"\g<1>20261231-9", h)
+               r"\g<1>20261231-10", h)
     return h
 
 

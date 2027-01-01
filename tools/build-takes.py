@@ -212,7 +212,7 @@ def shell(title, description, url):
         top = top.replace(old, new)
     top = TOPNAV.apply_to_html(top, "../", "takes")
     top = re.sub(r"/assets/v3\.(css|js)\?v=[^\"']+",
-                 r"/assets/v3.\1?v=20261231-9", top)
+                 r"/assets/v3.\1?v=20261231-10", top)
     assert "</style>" in top
     top = top.replace("</style>", EXTRA_CSS + "    </style>", 1)
     fmark = "    <!-- site-footer -->"

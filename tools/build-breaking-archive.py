@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, "tools", "breaking-news.json")
 SHELL_SRC = os.path.join(ROOT, "archive.html")
 OUT = os.path.join(ROOT, "breaking", "index.html")
-ASSET_TOKEN = "20261231-9"
+ASSET_TOKEN = "20261231-10"
 CATEGORIES = ["Security", "Chips and policy", "Outages", "Business"]
 STATUSES = ["Developing", "Updated", "Resolved"]
 

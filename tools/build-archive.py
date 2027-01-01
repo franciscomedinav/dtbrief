@@ -597,7 +597,7 @@ def main():
         footer_date = ""
 
     new = current
-    new = re.sub(r"(/assets/v3\.(?:css|js)\?v=)[0-9-]+", r"\g<1>20261231-9", new)
+    new = re.sub(r"(/assets/v3\.(?:css|js)\?v=)[0-9-]+", r"\g<1>20261231-10", new)
     m = re.search(
         r'(<div class="byline">.*?<span class="dot"[^>]*></span>\s*<span>)'
         r'[^<]+(</span>.*?<span class="dot"[^>]*></span>\s*<span>)'

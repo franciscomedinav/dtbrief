@@ -574,7 +574,7 @@ PP_CSS = """
       .pp-page .capstone p { color:var(--pp-muted);max-width:560px;margin:0 auto }
 """
 
-ASSET_TOKEN = "20261231-9"
+ASSET_TOKEN = "20261231-10"
 
 
 def hub_article_html():

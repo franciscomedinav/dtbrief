@@ -17,7 +17,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-TOKEN = "20261231-9"
+TOKEN = "20261231-10"
 
 
 def _load(name):

@@ -7,11 +7,16 @@ homepage (tools/build-homepage-v3.py) and every inner page (via the
 shared header in tools/set-topnav.py) render the identical band.
 
 Renders only when tools/breaking-news.json has a newest live:true
-item within 12 hours of its dated time label (V16 guard: dated
-label, never a bare time; stale live:true never renders on rebuild).
-The inline script also removes the band in the visitor's browser
-once the 12-hour expiry passes, so pages that are never rebuilt
-(old posts/lessons) cannot keep showing stale breaking news.
+item within 12 hours of published_at (ISO, ET offset; falls back
+to date + exact time in time_label). Pepe, Dec 31, 2026: strip
+headline (strip_headline, else headline) is capped at 70 chars —
+jobs must write strip_headline <=70; builder word-truncates as a
+last-resort guard so a long headline never renders in the band.
+The inline script + assets/v3.js remove the band in the visitor's
+browser at the 12-hour expiry (timer + visibility re-check), so
+pages never rebuilt cannot keep showing stale breaking news.
+Fail closed: a live item with no parseable publish time does not
+render — an undated "Breaking" band costs trust.
 Strip links to the DTBrief breaking post (Pepe, Dec 20, 2026),
 falling back to the first source link only when no post exists.
 """
@@ -27,11 +32,54 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REGISTRY = os.path.join(HERE, "breaking-news.json")
 ET = ZoneInfo("America/New_York")
 
-SCRIPT = """<script>(function(){var s=document.currentScript.previousElementSibling;if(!s)return;var x=s.getAttribute('data-breaking-expires');if(x&&Date.now()>Date.parse(x))s.remove();})();</script>"""
+HEADLINE_MAX = 70
+SCRIPT = """<script>(function(){var s=document.currentScript.previousElementSibling;if(!s)return;var x=Date.parse(s.getAttribute('data-breaking-expires')||'');if(!x){s.remove();return;}function c(){if(Date.now()>=x)s.remove();else setTimeout(c,Math.min(x-Date.now(),2147483647));}c();document.addEventListener('visibilitychange',function(){if(!document.hidden)c();});})();</script>"""
 
 
 def esc(s):
     return html.escape(str(s), quote=True)
+
+
+def strip_headline(item):
+    """Band headline, hard-capped at HEADLINE_MAX chars."""
+    text = " ".join(str(item.get("strip_headline")
+                        or item.get("headline") or "").split())
+    if len(text) <= HEADLINE_MAX:
+        return text
+    print("breaking strip headline >%d chars, truncating: %s"
+          % (HEADLINE_MAX, text), file=sys.stderr)
+    cut = text[:HEADLINE_MAX - 1].rsplit(" ", 1)[0].rstrip(" ,;:")
+    return cut + "…"
+
+
+def _parse_iso(value):
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=ET)
+
+
+def expiry_for(item):
+    """12h expiry datetime, or None when no publish time is known."""
+    exp = _parse_iso(item.get("expires_at"))
+    if exp:
+        return exp
+    pub = _parse_iso(item.get("published_at"))
+    if pub:
+        return pub + timedelta(hours=12)
+    when = item.get("time_label") or ""
+    m = re.search(r"(\d{1,2}):(\d{2})\s*([AP]M)", when, re.I)
+    if not m:
+        return None
+    try:
+        day = datetime.strptime(item.get("date") or "", "%Y-%m-%d").date()
+    except ValueError:
+        return None
+    hour = int(m.group(1)) % 12 + (12 if m.group(3).upper() == "PM" else 0)
+    stamp = datetime(day.year, day.month, day.day, hour,
+                     int(m.group(2)), tzinfo=ET)
+    return stamp + timedelta(hours=12)
 
 
 def strip_html(prefix="", indent="    ", registry=None, now=None):
@@ -57,24 +105,22 @@ def strip_html(prefix="", indent="    ", registry=None, now=None):
         href = prefix + href.lstrip("/")
         attrs = ""
     when = item.get("time_label") or item.get("date_label") or ""
-    expires = ""
     try:
         day = datetime.strptime(item.get("date") or "", "%Y-%m-%d").date()
         if when and not re.match(r"(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b", when):
             when = day.strftime("%a ") + when
-        m = re.search(r"(\d{1,2}):(\d{2})\s*([AP]M)", when or "", re.I)
-        if m:
-            hour = int(m.group(1)) % 12 + (12 if m.group(3).upper() == "PM" else 0)
-            stamp = datetime(day.year, day.month, day.day, hour,
-                             int(m.group(2)), tzinfo=ET)
-            expiry = stamp + timedelta(hours=12)
-            if (now or datetime.now(ET)) > expiry:
-                print("breaking strip expired (>12h): %s" % item["headline"],
-                      file=sys.stderr)
-                return ""
-            expires = expiry.isoformat()
     except (ValueError, TypeError):
         pass
+    expiry = expiry_for(item)
+    if expiry is None:
+        print("breaking strip has no publish time, not rendering: %s"
+              % item["headline"], file=sys.stderr)
+        return ""
+    if (now or datetime.now(ET)) >= expiry:
+        print("breaking strip expired (>12h): %s" % item["headline"],
+              file=sys.stderr)
+        return ""
+    expires = expiry.isoformat()
     i = indent
     when_html = (f' <span class="breaking-band-time">{esc(when)}</span>'
                  if when else "")
@@ -82,7 +128,7 @@ def strip_html(prefix="", indent="    ", registry=None, now=None):
     return f"""{i}<!-- breaking-news-strip -->
 {i}<div class="breaking-band-strip" role="alert"{exp_attr}>
 {i}  <span class="breaking-band-label"><span class="breaking-band-dot" aria-hidden="true"></span>Breaking</span>
-{i}  <span class="breaking-band-headlines"><a href="{esc(href)}"{attrs}>{esc(item["headline"])}</a>{when_html}</span>
+{i}  <span class="breaking-band-headlines"><a href="{esc(href)}"{attrs}>{esc(strip_headline(item))}</a>{when_html}</span>
 {i}</div>
 {i}{SCRIPT}
 {i}<!-- /breaking-news-strip -->"""

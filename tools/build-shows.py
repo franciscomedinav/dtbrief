@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, "tools", "shows.json")
 SHELL_SRC = os.path.join(ROOT, "archive.html")
 OUT_DIR = os.path.join(ROOT, "shows")
-ASSET_TOKEN = "20261231-9"
+ASSET_TOKEN = "20261231-10"
 
 BAND = """
         <div class="nl-band">

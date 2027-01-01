@@ -539,7 +539,7 @@ def build_glossary(registry):
 
     terms = merged_terms(registry)
     h = re.sub(r"/assets/v3\.(css|js)\?v=[^\"]+",
-               r"/assets/v3.\1?v=20261231-9", h)
+               r"/assets/v3.\1?v=20261231-10", h)
 
     schema = {
         "@context": "https://schema.org",
