@@ -63,18 +63,25 @@
   "description": "The week's biggest stories, argued out loud. Melody lays out what happened; Ted pushes back. They don't always agree — that's the point.",
   "hosts": "Melody & Ted",
   "latest": {
-   "date_label": "Dec 25, 2026",
-   "episode": 71,
-   "note": "Melody and Ted argue the week: the 331-0 chip bill, an agent wedding, and Altman's regulator.",
-   "post_url": "/posts/2026-12-25-weekly-discussion.html",
-   "spotify_url": "https://open.spotify.com/episode/5pxHAVF48idp1F6blEGD79",
-   "title": "The Week in Tech, Discussed: 331-0 chip bill, agent wedding & Altman's regulator",
-   "audio_url": "/audio/2026-12-25-weekly-discussion-episode.mp3",
-   "duration": "17:15",
+   "date_label": "Jan 1, 2027",
+   "episode": 77,
+   "note": "Melody and Ted argue the week: Anthropic's trust week, chips becoming law, and safety under oath.",
+   "post_url": "/posts/2027-01-01-weekly-discussion.html",
+   "spotify_url": "https://open.spotify.com/episode/6O9aSVTrVOvkWJKIsS1qOj",
+   "title": "The Week in Tech, Discussed: Anthropic's trust week, chips & safety under oath",
+   "audio_url": "/audio/2027-01-01-weekly-discussion-episode.mp3?v=20270101-1",
+   "duration": "17:28",
    "sample_start": 60
   },
   "name": "The Week in Tech, Discussed",
   "episodes": [
+   {
+    "episode": 77,
+    "title": "Anthropic's trust week, chips & safety under oath",
+    "date_label": "Jan 1, 2027",
+    "duration": "17:28",
+    "post_url": "/posts/2027-01-01-weekly-discussion.html"
+   },
    {
     "episode": 71,
     "title": "331-0 chip bill, agent wedding & Altman's regulator",
