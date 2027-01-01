@@ -3,19 +3,19 @@
   "cadence": "Launched Dec 18, 2026. New edition every Friday; never skipped.",
   "schedule_notes": [
     {
-      "label": "No edition Dec 25",
-      "detail": "Christmas week",
-      "until": "2027-01-01"
-    },
-    {
-      "label": "Back Fri Jan 1, 2027",
-      "detail": "next edition",
+      "label": "Fri Jan 1, 2027",
+      "detail": "this edition",
       "until": "2027-01-02"
     },
     {
       "label": "Fri Jan 8, 2027",
       "detail": "CES edition",
       "until": "2027-01-09"
+    },
+    {
+      "label": "Fri Jan 15, 2027",
+      "detail": "next edition",
+      "until": "2027-01-16"
     }
   ],
   "leaders": [
@@ -33,9 +33,59 @@
     "Alex Karp",
     "Demis Hassabis",
     "Ilya Sutskever",
-    "Yann LeCun"
+    "Yann LeCun",
+    "Mustafa Suleyman"
   ],
   "entries": [
+    {
+      "date": "2026-12-31",
+      "name": "Elon Musk",
+      "quote": "Importantly, Grok 5 is NOT nerfed for helping you with your AI/SI work and scores #1 in the world at doing so.",
+      "read": "Anthropic locks the research door; Musk advertises that his is open. Watch who builders walk to.",
+      "role": "CEO, SpaceX / Tesla",
+      "source_label": "Musk's own post on X",
+      "source_url": "https://x.com/elonmusk/status/2138751939575746665",
+      "venue": "Post on X",
+      "week": "Week of December 28, 2026",
+      "why": "Musk is selling the opposite policy from Anthropic's: Grok 5 will help users — including rivals — with AI research, a day after reports that SpaceX engineers used Claude to train Grok and Musk said he cut Anthropic off over \"tainted data.\" Whether labs may restrict help with building AI is now an open fight between leaders."
+    },
+    {
+      "date": "2026-12-30",
+      "name": "Dario Amodei",
+      "quote": "Anthropic is also broadly supportive of legislation which ties the amount of available AI R&D compute to clear security milestones or standards, as a way of incentivizing stronger security across the industry.",
+      "read": "The lab asking for rules again — but this time the rule would bite its own compute first.",
+      "role": "CEO, Anthropic",
+      "source_label": "Amodei's own post on X",
+      "source_url": "https://x.com/DarioAmodei/status/2138418069097906601",
+      "venue": "Post on X",
+      "week": "Week of December 28, 2026",
+      "why": "Amodei said Anthropic is making security its top priority in the new year, moving some of its best capabilities staff to security even if that slows model development. Tying a lab's research compute to proven security is a new policy lever — access to the scarcest input in AI would depend on defending what it produces.",
+      "featured": true
+    },
+    {
+      "date": "2026-12-29",
+      "name": "Mustafa Suleyman",
+      "quote": "We are living through the arrival of a force completely unlike us, an alien intelligence that's on track to be far smarter and more capable than any human by the end of 2027.",
+      "read": "His boss asks if people are better off; he says the alien lands this year. Same company, two clocks.",
+      "role": "CEO, Microsoft AI",
+      "source_label": "Suleyman's own post on X",
+      "source_url": "https://x.com/mustafasuleyman/status/2137942334503370810",
+      "venue": "X essay \"15 Predictions for AI in 2027\"",
+      "week": "Week of December 28, 2026",
+      "why": "Suleyman calls autonomous recursive self-improvement \"really dangerous\" and says it needs regulation and a coordinated slowdown now, while predicting a serious loss-of-control incident and a leaders' pause after a disaster. Coming from inside Microsoft, it is a public break from pure acceleration talk."
+    },
+    {
+      "date": "2026-12-27",
+      "name": "Satya Nadella",
+      "quote": "While often the scaling laws feel like they're handing us superpowers, I sometimes catch myself wondering whether any of this will actually leave people better off.",
+      "read": "When the man selling the superpowers asks who they are for, that is the question of 2027.",
+      "role": "Chairman and CEO, Microsoft",
+      "source_label": "Nadella's own post on X",
+      "source_url": "https://x.com/satyanadella/status/2137211713187713495",
+      "venue": "X essay \"A Golden Age for the Living\"",
+      "week": "Week of December 28, 2026",
+      "why": "The head of one of AI's biggest spenders argues progress should be measured by outcomes for people alive now, not model benchmarks, and that pouring fortunes into more capable models alone will not produce better societies. He also says models and agents should be treated as insider risks, with authority kept in human hands."
+    },
     {
       "date": "2026-12-16",
       "name": "Sundar Pichai",
