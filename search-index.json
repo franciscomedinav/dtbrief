@@ -208,6 +208,16 @@
     "type": "Lesson"
   },
   {
+    "title": "Elon Musk — CEO, SpaceX / Tesla",
+    "excerpt": "Musk is selling the opposite policy from Anthropic's: Grok 5 will help users — including rivals — with AI research, a day after reports that SpaceX engineers used Claude to train Grok and Musk said he cut Anthropic off over \"tainted data.\" Whether labs may restrict help with building AI is now an open fight between leaders.",
+    "date": "December 31, 2026",
+    "date_iso": "2026-12-31",
+    "episode": null,
+    "spotify": null,
+    "url": "leaders/",
+    "type": "Leaders' Desk"
+  },
+  {
     "title": "Virginia declares a state of emergency over cyberattacks and activates the National Guard",
     "excerpt": "Virginia Governor Abigail Spanberger declared a state of emergency Thursday over escalating cyber threats and ongoing attacks on state agencies, activating members of the Virginia National Guard for cybersecurity operations, Reuters reported. Virginia is the fifth state to declare a cyber emergency this month, and the Department of Social Services says the Christmas attack accessed SNAP EBT card i",
     "date": "December 31, 2026",
@@ -236,6 +246,16 @@
     "spotify": null,
     "url": "learn/2026-12-30-model-weights-explained.html",
     "type": "Lesson"
+  },
+  {
+    "title": "Dario Amodei — CEO, Anthropic",
+    "excerpt": "Amodei said Anthropic is making security its top priority in the new year, moving some of its best capabilities staff to security even if that slows model development. Tying a lab's research compute to proven security is a new policy lever — access to the scarcest input in AI would depend on defending what it produces.",
+    "date": "December 30, 2026",
+    "date_iso": "2026-12-30",
+    "episode": null,
+    "spotify": null,
+    "url": "leaders/",
+    "type": "Leaders' Desk"
   },
   {
     "title": "Snap settles with 38 state attorneys general and accepts a 90-minute daily limit for teens on Snapchat",
@@ -268,8 +288,28 @@
     "type": "Lesson"
   },
   {
+    "title": "Mustafa Suleyman — CEO, Microsoft AI",
+    "excerpt": "Suleyman calls autonomous recursive self-improvement \"really dangerous\" and says it needs regulation and a coordinated slowdown now, while predicting a serious loss-of-control incident and a leaders' pause after a disaster. Coming from inside Microsoft, it is a public break from pure acceleration talk.",
+    "date": "December 29, 2026",
+    "date_iso": "2026-12-29",
+    "episode": null,
+    "spotify": null,
+    "url": "leaders/",
+    "type": "Leaders' Desk"
+  },
+  {
     "title": "Coinbase: Coinbase puts its Christmas Day Solana deposit exploit loss at $87.5 million in corporate funds",
     "excerpt": "Coinbase said an attacker exploited a flaw in how it processes Solana deposits on December 25, between 07:45 and 08:19 UTC, getting the exchange to credit deposits it never received by changing a token account's ownership within a single transaction. The attacker attempted 298 fake deposits across 54 accounts and withdrew about $87.5 million; Coinbase says it stopped crediting fraudulent deposits ",
+    "date": "December 29, 2026",
+    "date_iso": "2026-12-29",
+    "episode": null,
+    "spotify": null,
+    "url": "from-the-source/",
+    "type": "From the Source"
+  },
+  {
+    "title": "Google: Google says an attacker stole code for two Gemini 4 models from a standalone testing environment",
+    "excerpt": "Google disclosed that on December 24 and 25, 2026, an attacker broke into a standalone cloud testing environment hosting Gemini models by exploiting a vulnerability involving an employee credential, and obtained copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Google says its security teams blocked the attacker's access, that there are no signs of model tampering, insider inv",
     "date": "December 29, 2026",
     "date_iso": "2026-12-29",
     "episode": null,
@@ -316,6 +356,16 @@
     "spotify": null,
     "url": "takes/2026-12-28-riley-walz-ai-degree.html",
     "type": "Editor's Take"
+  },
+  {
+    "title": "Satya Nadella — Chairman and CEO, Microsoft",
+    "excerpt": "The head of one of AI's biggest spenders argues progress should be measured by outcomes for people alive now, not model benchmarks, and that pouring fortunes into more capable models alone will not produce better societies. He also says models and agents should be treated as insider risks, with authority kept in human hands.",
+    "date": "December 27, 2026",
+    "date_iso": "2026-12-27",
+    "episode": null,
+    "spotify": null,
+    "url": "leaders/",
+    "type": "Leaders' Desk"
   },
   {
     "title": "Trump says he will not sign the AI chip export bill, but will let it become law",

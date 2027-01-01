@@ -6,7 +6,7 @@
       "time_label": "Updated 8:35 PM ET",
       "headline": "Virginia declares a state of emergency over cyberattacks and activates the National Guard",
       "summary": "Virginia Governor Abigail Spanberger declared a state of emergency Thursday over escalating cyber threats and ongoing attacks on state agencies, activating members of the Virginia National Guard for cybersecurity operations, Reuters reported. Virginia is the fifth state to declare a cyber emergency this month, and the Department of Social Services says the Christmas attack accessed SNAP EBT card information and the personal information of some Virginians, with January TANF benefits delayed one day.",
-      "live": true,
+      "live": false,
       "links": [
         {
           "href": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html",
@@ -178,15 +178,19 @@
       "category": "Chips and policy",
       "status": "Developing",
       "status_extra": "",
-      "outcome": "Update, Dec 28: China warned of “resolute countermeasures” if the bill is pushed into force; it had not yet become law and was still expected to take effect without Trump’s signature around Jan 1.",
-      "outcome_checked": "2026-12-29",
-      "caveat": "Still unverified: whether Trump signs or vetoes before the window closes, what form any Chinese countermeasure takes, and Commerce licensing guidance. Formal enactment may be recorded Jan 2, not Jan 1.",
+      "outcome": "Update, Jan 1: The sweeping US chip export controls were set to become law on Friday without Trump's signature, Reuters reported, after Congress passed the bill unanimously in December; China had warned of countermeasures, with no specific response reported in the Jan 1 account.",
+      "outcome_checked": "2027-01-01",
+      "caveat": "Still unverified: what form any Chinese countermeasure takes, Commerce licensing guidance, and the formal enactment recording (Jan 1 vs Jan 2).",
       "related": [
         "trump-says-will-sign",
         "senate-unanimously",
         "closes-ai-chip-cloud"
       ],
       "outcome_links": [
+        {
+          "label": "Reuters, Jan 1",
+          "href": "https://www.reuters.com/legal/government/us-chip-curbs-china-set-become-law-risking-renewed-trade-tensions-2027-01-01/"
+        },
         {
           "label": "USA Today, Dec 27",
           "href": "https://www.usatoday.com/story/news/politics/2026/12/27/trump-ai-chip-export-bill-law-china/93373715007/"

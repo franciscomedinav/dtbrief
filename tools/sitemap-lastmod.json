@@ -1,286 +1,286 @@
 {
  "/": {
-  "lastmod": "2026-12-31",
-  "sha256": "179fb63a640844327107ceb111fdb736d06147aeb1aff6c42e5920268cab2d66"
+  "lastmod": "2027-01-01",
+  "sha256": "94e88380de2f5a2c6985c4e38d41599bfab3be2558a48d3b9888cc38b195e4e0"
  },
  "/advertise.html": {
-  "lastmod": "2026-12-30",
-  "sha256": "ed7b247ca3e92d08d325cbbcc508a25536a7bdddc2bed331fbcb54152e21dcaf"
+  "lastmod": "2027-01-01",
+  "sha256": "b80254140ba549d271f1fe57c927da56ef4894cdd7cb9cf474431651c7302398"
  },
  "/archive.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "98e6abfd52f32ce485534ece5475a56799da1ed565e71bbe944084de936abbfe"
+  "lastmod": "2027-01-01",
+  "sha256": "934a847f476592d25e524801bb27662c14a5c0e0acc26de8da0b03e211689fde"
  },
  "/atlas/": {
-  "lastmod": "2026-12-29",
-  "sha256": "7a227b0c56f0d8858fa52467eaa4f7972a8e9b26d4a4487dfd9e6abf5b169c3f"
+  "lastmod": "2027-01-01",
+  "sha256": "b70fc04af668eaf4a68ef695945c39fb54c8b2078a957e28e7634a9a297cd424"
  },
  "/breaking/": {
-  "lastmod": "2026-12-31",
-  "sha256": "1ed132d1c73a0a64b09a9ba492eab892dd6b58684439b9a57ec173be64993b95"
+  "lastmod": "2027-01-01",
+  "sha256": "5ba44b2e3f9c81f1a5a92a09b9dae9e91f797d0613cbaddbbbffc2b29fa2bbe7"
  },
  "/ces-2027/": {
-  "lastmod": "2026-12-31",
-  "sha256": "c877749156b674983f42f26e3317bf44aa84a6a38c5ca98a74fabf3a47a3d54f"
+  "lastmod": "2027-01-01",
+  "sha256": "6182acb9d422a266885004d9fb267c172a2506746e58b005e62fdf03e046b37a"
  },
  "/contact.html": {
-  "lastmod": "2026-12-30",
-  "sha256": "980599700c2644ef3004750353d77bfa6a28d987c558b51c9c8b27bd841a5a4d"
+  "lastmod": "2027-01-01",
+  "sha256": "d7dff8b3c1c49f0a0dca233c6a071fa93f81dd8f7c583f5891f73e0dc64e4b65"
  },
  "/es/": {
-  "lastmod": "2026-12-09",
-  "sha256": "ba3a284e68e37778549187e19f887880b91d14adce28d817ab05432877c26bc3"
+  "lastmod": "2027-01-01",
+  "sha256": "b7dce4f8fb7d2dda9ea371372861d222ec6d175357c40a6a8c2a0ff6ab5bb379"
  },
  "/ethics.html": {
-  "lastmod": "2026-12-30",
-  "sha256": "25f7d017eda0b978d3b76d222d6f72e6226768e2bf02e704f8ec6e4a222789f4"
+  "lastmod": "2027-01-01",
+  "sha256": "6ac09a582cd05cc92e97e4a2235fd6b018bb813bb0ce8576a7ef373280a7cc79"
  },
  "/events/": {
-  "lastmod": "2026-12-31",
-  "sha256": "cb7a396c014969bed6f20c571afaca324fff652daedf31fe748b9b3b05e1f3af"
+  "lastmod": "2027-01-01",
+  "sha256": "4afe8740ed5b9c7f5536d22a2d6a5b378c205d9341c4482354ce6cde1b3dc151"
  },
  "/events/apple-wwdc-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "43d7e6ec68ffa3025b9caa2e097a2b8a4dcdc2fff3aacc58f193f5556b3c4d21"
+  "lastmod": "2027-01-01",
+  "sha256": "8de422a59503ae48ed2dbad8ed0292d878b775cbeff5c9f06b8118047f240670"
  },
  "/events/aws-reinvent-2026.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "62cedb94040dd5faff08723d75fe1eea1c824f021e236c73269bda83c638fb87"
+  "lastmod": "2027-01-01",
+  "sha256": "f7c5486507cea8bd11d0e8cae1f20289eabd611f7c1268ed61ee3b424cadefb0"
  },
  "/events/aws-reinvent-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "02e66ecc46d29e7cdb32507a1682bcaaf65d25871e63c547e60b24f80fd9a6ab"
+  "lastmod": "2027-01-01",
+  "sha256": "194fd9016abd17c502b8fd9240e0f6cf7bb4627a0038a8867b20c81dde65a684"
  },
  "/events/black-hat-usa-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "9266d70b7899d15818c2e1d2c6fcf75bea299156f1a4c2a534f76f4495008fa9"
+  "lastmod": "2027-01-01",
+  "sha256": "cedb07d00d56bc71e9297e97adc3b30f238c9a7a45cfa2a274cab96879d76cba"
  },
  "/events/computex-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "88689aa99691598687f0fda31bedb1c3db7fdb913923adc485dc68054405073e"
+  "lastmod": "2027-01-01",
+  "sha256": "d370a2cbb073a1326723bd95cdd91fa2279447c3c493b61ce6e10fc9b3de3f1b"
  },
  "/events/def-con-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "1b357d58d7d5dac61127d31e0a27dd668a390d1942f955fd0c6552694b7fb566"
+  "lastmod": "2027-01-01",
+  "sha256": "ab01239f5c1d4a6c2175a45f639341c021e546d5d38dfe19b3832425824ccfe9"
  },
  "/events/dreamforce-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "215d39e3894394892ab23064d6c1d03f207589265c7cae046222c3f566adbe82"
+  "lastmod": "2027-01-01",
+  "sha256": "338a430134f3584a8de98083deaef82e5f680891ac92436d6d93dcf31d5e2a10"
  },
  "/events/galaxy-unpacked-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "8ed8fb804879ed3723493ca34a71fbe4c3e2d537234987f3213dfc5d12cb69ed"
+  "lastmod": "2027-01-01",
+  "sha256": "288d8a611e721df4823410b56a028b9573be06312c3ed282ae87f38a57d341f1"
  },
  "/events/gdc-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "3ffdfd99ef2fdce989b76cf03fe21a5b14176ca231efa90c60ea135af9e92843"
+  "lastmod": "2027-01-01",
+  "sha256": "d4487a751f7359282b2abbf904dcbdf14330b21e056cfccd1cae41330a4fa119"
  },
  "/events/google-io-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "fff20bcdb23161b94c106d17539cbedbf41123592012b18b3cba67a1d8cc59e5"
+  "lastmod": "2027-01-01",
+  "sha256": "1c03dd2f3eb43e13e43af7adb58069590c5e4a7b708471976cdff738cd2ca700"
  },
  "/events/ifa-berlin-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "6ff4cc06a529a0dcbdef8877f624dded67ea4e14c0731a647daf71f7c5a74eeb"
+  "lastmod": "2027-01-01",
+  "sha256": "caca8bbd26750fa84f51d3d9e5b50342b5ff17f42443a941434669e0d1cde0a4"
  },
  "/events/meta-connect-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "5f60e17752729130faf3d04c14b63b8eda09ed27caa9684abe060cd201ac72fd"
+  "lastmod": "2027-01-01",
+  "sha256": "8903218e0fa0021f3b51942e43838540be2cb53a12f2cd31e8d51f95d17a9222"
  },
  "/events/microsoft-build-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "b8a808f01e5e1e5bc66d0305a239c6cb74774fd3b64b50ef87a903040d361b21"
+  "lastmod": "2027-01-01",
+  "sha256": "2d91595fe54371432f062056f20c609d727c5ab12fe3f57217a8f10e3d15c4a6"
  },
  "/events/mwc-barcelona-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "79787ab2b6e5581a5966129d24ff4cd8a72f9af24529f6e056172afae64d6ffa"
+  "lastmod": "2027-01-01",
+  "sha256": "ca4ca9428b81d8e815abc97b36df72e33f28f2ccf5cedf912c2af31dcb965d90"
  },
  "/events/neurips-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "0f60fc55be73d27469765f86a6534a5b91ca315174bc713fcaebcd652d305bfd"
+  "lastmod": "2027-01-01",
+  "sha256": "a12121bb273a4738edb7e4cbd2e6c9d4231e4114dca0948517923ee9b6931940"
  },
  "/events/nvidia-gtc-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "65f69592580b0ea57be4066b2f2560254a7c7c7da7c9a492b6088e1c5369ed36"
+  "lastmod": "2027-01-01",
+  "sha256": "d960cc3ade32eb2966cf332ac8728015e65d33909649dadad6e450d0047e8f14"
  },
  "/events/rsa-conference-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "e110e9c9bdba367448c34a19bda4929a5d845160f4239b4c164f54bfd8a5a4ae"
+  "lastmod": "2027-01-01",
+  "sha256": "dc58e2fd8b644a6548cedcd87a8a8a5189eec8dbde05ec478d7f8f8f72d2c488"
  },
  "/events/sxsw-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "28d7ea0d820832784ecac0b3ea59b7d6af884c968d11a80c40ed3b9f93c5ff30"
+  "lastmod": "2027-01-01",
+  "sha256": "ad8caff366306426e8cb3cb6dd8bce06e8d22dec72641cb76ee114bd3b823de9"
  },
  "/events/the-game-awards-2026.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "95ceb7b1bb96298751ac9f860d02f0cb9caaa54ff46b375128f5119e92df31c2"
+  "lastmod": "2027-01-01",
+  "sha256": "61a897112ce23aa4cb881639214c72adfe8bdb7f22869f990fa7678b9d897de2"
  },
  "/events/the-game-awards-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "3c563c2d8e9c75f9d6c713ccb9cd26be734b54f137a56a35a938be1af2f6c0a9"
+  "lastmod": "2027-01-01",
+  "sha256": "2ea191c5be32ad1360b34a3fe71c260dd76194137814cccc82811191c262fe88"
  },
  "/events/web-summit-2027.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "73111845dbcb11e3d2852a3729fe04dccfcc27511ad4ef9412f399d6319c9ba7"
+  "lastmod": "2027-01-01",
+  "sha256": "2cc3e7b396e0ab772903ed04acd9519f4f8bff8091a2666ddc7afac7dca882d1"
  },
  "/from-the-source/": {
-  "lastmod": "2026-12-31",
-  "sha256": "a06dcc7ecac30285ab1f79fb75fea2ed649b162cd7654ba0b57869a67bded23e"
+  "lastmod": "2027-01-01",
+  "sha256": "fc54e1f5283486d7e6f7b6345730f0f7b8935321df6257314ad6bf5091ef7946"
  },
  "/glossary/": {
-  "lastmod": "2026-12-31",
-  "sha256": "5487b14d10e9f6994b6892d9a44ddc62b2bd1c0f588fce170a9a5f3eeb473b89"
+  "lastmod": "2027-01-01",
+  "sha256": "18fe1653bd17476bc754f70ca5df35def666060c803db7162126a2b1dcf51ac2"
  },
  "/kit/": {
-  "lastmod": "2026-12-24",
-  "sha256": "ad5477ab99b414c18a8723d163a3ba337c137a76726adbe90ca1a1183c584841"
+  "lastmod": "2027-01-01",
+  "sha256": "fe5bc43ff8e7adcda0395e7fe4658fd8b086f07c566ce886031c68e06948902d"
  },
  "/leaders/": {
-  "lastmod": "2026-12-29",
-  "sha256": "1c7038dea31a38900929043a28d881fb56f06d09652959cf3670ece775217fd0"
+  "lastmod": "2027-01-01",
+  "sha256": "aeb0fb6cba4037a0e0ccd93d1fc83f0e7b3ea520d515ca34ef7a0ae9def54c6c"
  },
  "/learn/": {
-  "lastmod": "2026-12-31",
-  "sha256": "bbc5741683abf5e08f1082ad03a04b5880a2d61e0e48b64d65519677e49ac7d6"
+  "lastmod": "2027-01-01",
+  "sha256": "6807712606388142302273443d8c3dfc057cc67f28413bae198db525db98ad2d"
  },
  "/learn/python-ai/": {
-  "lastmod": "2026-12-27",
-  "sha256": "72fa226cb9ee0cc95122415ef2bbbb76e1bfbb226165f4d1d17ce229668891cc"
+  "lastmod": "2027-01-01",
+  "sha256": "67942c2cc14bac454c96ddca37e314bd40222b75b711b2ff7e863412a9d146a9"
  },
  "/newsroom/": {
-  "lastmod": "2026-12-31",
-  "sha256": "199c6f3623402a68ec18eb67aa4a7dae87bbf8506bae1c819d915b14b1d103d3"
+  "lastmod": "2027-01-01",
+  "sha256": "ad5780098b952616ca42bfa66b0904c304caeacf62077a1b8fa1a23c210b955f"
  },
  "/paths/": {
-  "lastmod": "2026-12-29",
-  "sha256": "1d1ef99b9b7f082a7393b236e8bf2fc3a6165c9bf4cb93fccb3112dcbbb6843c"
+  "lastmod": "2027-01-01",
+  "sha256": "3946054124bf5ce3ee6241344e8192403716b96b4e74dbad45524361eb9731cf"
  },
  "/paths/agentic-ai/": {
-  "lastmod": "2026-12-29",
-  "sha256": "ff41554b12a959bf5556c2838d96ac34e01748a1439ed5a2cbd79f1b10465835"
+  "lastmod": "2027-01-01",
+  "sha256": "c05fedaa8ec8f966fd1f8e822c0449ab3bacf8c1f94bd5ef6b0cc17482c924e1"
  },
  "/paths/week-1/": {
-  "lastmod": "2026-12-14",
-  "sha256": "3a8c2cb4b43ae909edf7f664457adcb83fcff98be41f2c6817beb0a694b922de"
+  "lastmod": "2027-01-01",
+  "sha256": "5bd752a0dcb4daad476cc9436830daad694b2c8ddd0325f315f0967666a39cf1"
  },
  "/paths/week-10/": {
-  "lastmod": "2026-12-14",
-  "sha256": "25df29799f4c1ff9cc817cc1c04fd2af33cd4ad8e86871f1015c22e59beff9dd"
+  "lastmod": "2027-01-01",
+  "sha256": "31492f3dfb2282d61b5c8e54fcd43da571de8b6a48e16905acae7e935e09e73d"
  },
  "/paths/week-11/": {
-  "lastmod": "2026-12-14",
-  "sha256": "bc38b80adcea366f9cc9acfd2e908aaaafef0ac23a66a47de7b54b7b340a0839"
+  "lastmod": "2027-01-01",
+  "sha256": "f1f5291dfe0c310fd00a87d245f969b619f0b13cad44c03dececb6d5b40ed430"
  },
  "/paths/week-12/": {
-  "lastmod": "2026-12-14",
-  "sha256": "ae5a11daafd7bbdc68fc16ba96b7d7732f6fea666495ab95c15fdb05b5fed902"
+  "lastmod": "2027-01-01",
+  "sha256": "0f50e7e06d6651cb19993fe0ae276f2aad0a7f5af8c5a28842d99cb48e2bb83f"
  },
  "/paths/week-13/": {
-  "lastmod": "2026-12-14",
-  "sha256": "4b0e3ebfbdc077c27f597a9b2deef78c3e32a0569bc2c6de194458addda8750e"
+  "lastmod": "2027-01-01",
+  "sha256": "869e4e5febd0512cb208ba47cd1bd32bf387feb75a04d2387577758cf8bf461b"
  },
  "/paths/week-14/": {
-  "lastmod": "2026-12-14",
-  "sha256": "10e7e6f226a5e64a507e0dc8ca47bd300459244e4406208d70f77195a76c2b37"
+  "lastmod": "2027-01-01",
+  "sha256": "ba26f57a0f13baa77fc19c355d5f501d5ff18f452f77e5683d468e0298aa8c21"
  },
  "/paths/week-15/": {
-  "lastmod": "2026-12-14",
-  "sha256": "bc29a519dbfee7ffdc0d4d29c5579f88eb7547e0c324c913f8c522cd85999c53"
+  "lastmod": "2027-01-01",
+  "sha256": "8a89108a7f25035863aa15eee1013441b81e9e6ee174f87b7db157116d076453"
  },
  "/paths/week-16/": {
-  "lastmod": "2026-12-14",
-  "sha256": "0eb26d96a61028f3035cc4ac1cf6f52ed06330a6a25fd504dfa896ca3ca624bb"
+  "lastmod": "2027-01-01",
+  "sha256": "c5f84472fc61f443dbf04a207dca560af44b4ccd2dec88af6b5e8d2028ed950a"
  },
  "/paths/week-2/": {
-  "lastmod": "2026-12-14",
-  "sha256": "979c49d1717561b2daf5985747cbbe42aa32f776272f00556871abfc62342d91"
+  "lastmod": "2027-01-01",
+  "sha256": "b48efc7e909abd1c4b9c3de06f01174a274351525a4d41e7040654675b9049ad"
  },
  "/paths/week-3/": {
-  "lastmod": "2026-12-14",
-  "sha256": "ef178f2d3efce5fe19371bf02333de77bbbe1c85b52c11bf52fba41dd08db7e8"
+  "lastmod": "2027-01-01",
+  "sha256": "d8ee8b27f5984e2a3d50d60cefb0355f96ce40002005cf14e697cb1bd366f518"
  },
  "/paths/week-4/": {
-  "lastmod": "2026-12-14",
-  "sha256": "c25b7590e6807da85c98c29dd3e9bedcab00f497becb107fa0b25e4d99dd5050"
+  "lastmod": "2027-01-01",
+  "sha256": "8429227a0304afc6e0bf7d12c3478688951d6495c87472a7e76f16c1f1382ed2"
  },
  "/paths/week-5/": {
-  "lastmod": "2026-12-14",
-  "sha256": "cc34e17f797f75c1e94ee7abe55ee7c9d52dec1314eafbdd6b787b2f501abc06"
+  "lastmod": "2027-01-01",
+  "sha256": "5ccfab91704a2bc9cf04e1bd458b57958034ba46f388c393b4e4603ee065dbd0"
  },
  "/paths/week-6/": {
-  "lastmod": "2026-12-14",
-  "sha256": "996ab83fa8f82a66c7063c46c6101d0f757e774532188e313c5e5e7c1292c701"
+  "lastmod": "2027-01-01",
+  "sha256": "5ea328881718146ce9dd8ba13201c949f83d0e1bda7b00a1ed8f0087db9b3a52"
  },
  "/paths/week-7/": {
-  "lastmod": "2026-12-14",
-  "sha256": "f25fa2f5706a0a74005d6687b8a0ec3f49a81b5f6c0994a0d1fb9c73bc84ea37"
+  "lastmod": "2027-01-01",
+  "sha256": "f4b5e672143bc4bba0c7e38a017f13ccb434d6669cab4477ecd53a719450a646"
  },
  "/paths/week-8/": {
-  "lastmod": "2026-12-14",
-  "sha256": "a192839a1fd6d16cd9f8311c7293b7cda36a820b5f36db5dfda3afa034c7227c"
+  "lastmod": "2027-01-01",
+  "sha256": "32684f9131fa54decb1a02eb8e7abbee1c877e012f9e331888e812d40afe4d18"
  },
  "/paths/week-9/": {
-  "lastmod": "2026-12-14",
-  "sha256": "415c6d1396886457c459287e9b9fab11a3be9ea3ca769b0085f6ef59ff17d2bb"
+  "lastmod": "2027-01-01",
+  "sha256": "ec9b32dc80a491ea2f1bd55ec3302b3a82492d7fc3893f2d69198d1940bdde0e"
  },
  "/plans/agentic-ai-cloud-consultant.html": {
-  "lastmod": "2026-12-10",
-  "sha256": "83e98b2da7a8e5b56aa433416c519e69bcb267ad08e719cc134b8ef4523a5b29"
+  "lastmod": "2027-01-01",
+  "sha256": "46299381893bb86002267f391dfb6d95ce5f6827548756a4123d723e51740223"
  },
  "/press/": {
-  "lastmod": "2026-12-30",
-  "sha256": "7223c3b10c03121ce15b36d26bf1fe13afe869508f76c1975775eb72e73b47ba"
+  "lastmod": "2027-01-01",
+  "sha256": "98914a43d9ee6457d3c101833c2cb32a7e965739b314c4484c332ac59e134cfa"
  },
  "/privacy.html": {
-  "lastmod": "2026-12-30",
-  "sha256": "5d9433569b6f24877c47b335b311ba4da0d2050f5971501c67a6e2aacd889816"
+  "lastmod": "2027-01-01",
+  "sha256": "5610c5bc1e8084c6650b77c0562ad5495c83386cc93e0e32877207883fdcab5e"
  },
  "/sections/": {
-  "lastmod": "2026-12-31",
-  "sha256": "52905bdcc01166413dfcfe06737bcdcacc3b2ed29fd19d0839ff8293afb89196"
+  "lastmod": "2027-01-01",
+  "sha256": "8fd1edd9426b0afb0a66456645879ca7d835b1b5845d00a1afa09cea77820517"
  },
  "/sections/ai.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "6a1fa2732bba975187951820a954d4f2deebe92445eb14eb15779627ced37d7f"
+  "lastmod": "2027-01-01",
+  "sha256": "124caab511f6b5cd0b29ac13eca384c68e2c1cccf8b11b05fd6583d6fee3bbde"
  },
  "/sections/big-tech.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "8b464ae8ecb13dc9f276a29d7e6ff66d0cf4c7afca31d7806b3c11a462b11145"
+  "lastmod": "2027-01-01",
+  "sha256": "ac5cfc19a1243685ab30a9b8f98a9f055f5848ec4e8f2707fe0c05a96a505714"
  },
  "/sections/business.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "0189a9fb0838a6e3756a9293e8a77c852193f1a99f677896a96a6fa8367db049"
+  "lastmod": "2027-01-01",
+  "sha256": "b2f69a0ed1fd83c46ef69a12ad8d3922bde744b7fbac8166dce92abbd7cb9609"
  },
  "/sections/chips.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "6b64d2dbf2ddcec56d0caf982141416df3163abb3e5f0d5f7308cbcb31d03505"
+  "lastmod": "2027-01-01",
+  "sha256": "eb413a7e7bead326d3291ad7c313eb1fae469fe160b803124e4a5e0b925b0745"
  },
  "/sections/security.html": {
-  "lastmod": "2026-12-31",
-  "sha256": "25de3dcc5455e8d2f16aaad61f6293a8c84343cb43464afef2beaffce805dfc6"
+  "lastmod": "2027-01-01",
+  "sha256": "a36653b6fa55745d690b623e606596c8d184705915d203ef98e4bd73edb7ebad"
  },
  "/shows/": {
-  "lastmod": "2026-12-18",
-  "sha256": "c624148bb327a60d76a57339e4b172857fe27e654652779ceb101d15eb419e64"
+  "lastmod": "2027-01-01",
+  "sha256": "b7aff1d09f263840a891f9a77f16c140b2f3cb2d031b2fe923dd48275e63537d"
  },
  "/standards.html": {
-  "lastmod": "2026-12-30",
-  "sha256": "9fecfded16ae5d2cba9e2949f1443ddedaef9b5a337c0d1fa1adb794ecb56585"
+  "lastmod": "2027-01-01",
+  "sha256": "1459f33f948db0803604b1817ac51d4bde958e60b56cc97e2b8dd096d95a333d"
  },
  "/subscribe/": {
-  "lastmod": "2026-12-30",
-  "sha256": "bcbbe60e3984cd6af6bb5fe01ec8e43bb7c083826bffe659167b8635651fb27b"
+  "lastmod": "2027-01-01",
+  "sha256": "50abf03a055dee25d902acd9f9ebf0e34a3bd96450bf946273041c3722be531d"
  },
  "/system/": {
-  "lastmod": "2026-12-23",
-  "sha256": "4eece126ac6fca42d94f14bec4c2c35de6b790cfffd1945615a35f6500d737e8"
+  "lastmod": "2027-01-01",
+  "sha256": "8e8d70d4d1c8c5d921f881cda49de46794b9b118e1d9574d43cd4f71b09aceab"
  },
  "/takes/": {
-  "lastmod": "2026-12-31",
-  "sha256": "036197c8f5655e46db10b9fccc76559fd4e9eaf9f7c39ab86cb16d73da2e6804"
+  "lastmod": "2027-01-01",
+  "sha256": "d846904647f0f38e4c54b5d09009e4dd055c13fa62a24ed149ba2eb16b8d392e"
  },
  "/terms.html": {
-  "lastmod": "2026-12-30",
-  "sha256": "d9a0756b1f2808806ce2da3a3e9bbea1c45f9bfae69edb4d0d1395bffcfe2950"
+  "lastmod": "2027-01-01",
+  "sha256": "c89c5c87d486507c532d5ef6eab5bd89c9665b219a2671ee18dd3349ae8628cf"
  }
 }
