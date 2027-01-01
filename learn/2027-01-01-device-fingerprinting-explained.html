@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Daily Tech Briefing" href="https://dtbrief.com/feed.xml" />
+    <meta name="theme-color" content="#0A0F1E" />
+    <meta name="description" content="What is device fingerprinting? How dozens of small device details combine into an identifier that recognizes your computer without cookies." />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Daily Tech Briefing" />
+    <meta property="og:title" content="What Is Device Fingerprinting? — Daily Tech Briefing" />
+    <meta property="og:description" content="No cookie, no login, still recognized. How device fingerprinting works and why it is contested." />
+    <meta property="og:url" content="https://dtbrief.com/learn/2027-01-01-device-fingerprinting-explained.html" />
+    <link rel="canonical" href="https://dtbrief.com/learn/2027-01-01-device-fingerprinting-explained.html" />
+    <meta property="og:image" content="https://dtbrief.com/assets/og/2027-01-01-device-fingerprinting-explained.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="https://dtbrief.com/assets/og/2027-01-01-device-fingerprinting-explained.jpg" />
+    <meta property="article:published_time" content="2027-01-01" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Device Fingerprinting, Explained","description":"What is device fingerprinting? How dozens of small device details combine into an identifier that recognizes your computer without cookies.","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","name":"Francisco Medina","jobTitle":"Editor, Daily Tech Briefing","url":"https://dtbrief.com/newsroom/"},"publisher":{"@type":"Organization","name":"Daily Tech Briefing","url":"https://dtbrief.com/"},"image":"https://dtbrief.com/assets/og/2027-01-01-device-fingerprinting-explained.jpg","mainEntityOfPage":"https://dtbrief.com/learn/2027-01-01-device-fingerprinting-explained.html"}
+    </script>
+    <title>What Is Device Fingerprinting? — Daily Tech Briefing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root, :root[data-theme="dark"] {
+        --paper: #0A0F1E;
+        --ink: #EDF1F8;
+        --ink-soft: #C7D3E8;
+        --ink-faint: #93A0B8;
+        --rule: #263350;
+        --accent: #00C2FF;
+        --accent-soft: rgba(0, 194, 255, 0.12);
+        --card: #101A30;
+        --chip-bg: #EDF1F8;
+        --chip-ink: #0A0F1E;
+      }
+      :root[data-theme="light"] {
+        --paper: #F5F5F7;
+        --ink: #1D1D1F;
+        --ink-soft: #424245;
+        --ink-faint: #6E6E73;
+        --rule: #D2D2D7;
+        --accent: #0066CC;
+        --accent-soft: rgba(0, 113, 227, 0.08);
+        --card: #ffffff;
+        --chip-bg: #1D1D1F;
+        --chip-ink: #F5F5F7;
+      }
+      
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .sans { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+
+      #progress {
+        position: fixed;
+        top: 0; left: 0;
+        height: 3px;
+        width: 0%;
+        background: #00C2FF;
+        z-index: 50;
+      }
+
+      /* ---------- Masthead ---------- */
+      .masthead { border-bottom: 3px solid var(--ink); }
+      .masthead-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 26px 24px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+      }
+      .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--ink); }
+      .brand-mark { width: 46px; height: 46px; flex: none; display: grid; place-items: center; }
+      .brand-mark svg { width: 46px; height: 46px; }
+      .brand-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 31px; letter-spacing: -0.015em; line-height: 1.02; display: block; text-align: left; }
+      .brand-dot { color: var(--accent); }
+      .brand-tag { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12.5px; color: var(--ink-faint); margin-top: 3px; display: block; text-align: left; }
+      .masthead-meta { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint); text-align: center; line-height: 1.5; }
+      .masthead-meta strong { color: var(--ink); font-weight: 600; }
+
+      /* ---------- Layout ---------- */
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      article {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 44px 0 8px;
+      }
+
+      .dateline-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .kicker {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .sample-chip {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: var(--chip-bg);
+        color: var(--chip-ink);
+        padding: 4px 9px;
+        border-radius: 999px;
+      }
+
+      h1 {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(34px, 5.4vw, 54px);
+        line-height: 1.04;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        margin: 0 0 18px;
+      }
+      h1 .money { color: var(--accent); }
+      .deck {
+        font-size: clamp(19px, 2.6vw, 22px);
+        line-height: 1.45;
+        font-style: italic;
+        color: var(--ink-soft);
+        margin: 0 0 26px;
+      }
+      .byline {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: var(--ink-faint);
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        padding: 12px 0;
+        margin-bottom: 34px;
+      }
+      .byline .who { color: var(--ink); font-weight: 600; }
+      .byline .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-faint); }
+
+      /* ---------- Key numbers ---------- */
+      .keynums {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: var(--card);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 40px;
+      }
+      .keynum {
+        padding: 20px 20px 16px;
+      }
+      .keynum + .keynum { border-left: 1px solid var(--rule); }
+      .keynum .fig {
+        font-family: "Sora", sans-serif;
+        font-size: clamp(24px, 3.4vw, 32px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .keynum .fig em { font-style: normal; color: var(--accent); }
+      .keynum .lbl {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--ink-faint);
+        margin-top: 8px;
+      }
+
+      /* ---------- Body copy ---------- */
+      section { margin-bottom: 38px; }
+      h2 {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin: 0 0 16px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      h2 .num {
+        font-family: "Sora", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0;
+        color: var(--accent);
+        line-height: 1;
+      }
+      p {
+        font-size: 19px;
+        line-height: 1.68;
+        color: var(--ink-soft);
+        margin: 0 0 18px;
+      }
+      p strong { color: var(--ink); font-weight: 700; }
+      p a, .source-card a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .inline-icon { width: 16px; height: 16px; vertical-align: -2px; }
+
+      .pull {
+        border-left: 3px solid var(--accent);
+        padding: 4px 0 4px 20px;
+        margin: 28px 0;
+        font-size: 22px;
+        line-height: 1.4;
+        font-weight: 500;
+        font-style: italic;
+        color: var(--ink);
+      }
+
+      ul.watch {
+        list-style: none;
+        margin: 0 0 18px;
+        padding: 0;
+      }
+      ul.watch li {
+        font-size: 19px;
+        line-height: 1.6;
+        color: var(--ink-soft);
+        padding: 12px 0 12px 0;
+        border-top: 1px solid var(--rule);
+        display: grid;
+        grid-template-columns: 132px 1fr;
+        gap: 14px;
+      }
+      ul.watch li:first-child { border-top: none; padding-top: 2px; }
+      ul.watch .w-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+        padding-top: 5px;
+      }
+
+      /* ---------- Source + episode ---------- */
+      .source-card {
+        background: var(--accent-soft);
+        border-radius: 14px;
+        padding: 22px 24px;
+        margin: 44px 0 18px;
+      }
+      .source-card .sc-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      .source-card p { font-size: 17px; margin: 0; line-height: 1.55; }
+
+      .episode-note {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin-bottom: 48px;
+        background: var(--card);
+      }
+      .play-btn {
+        width: 42px; height: 42px;
+        flex: none;
+        border-radius: 50%;
+        background: #00C2FF;
+        display: grid;
+        place-items: center;
+      }
+      .episode-note p { font-size: 16.5px; margin: 0; line-height: 1.55; }
+      .episode-note .ep-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        margin-bottom: 4px;
+      }
+
+      .listen-bar {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin: 0 0 28px;
+        background: var(--card);
+      }
+      .listen-toggle {
+        border: none;
+        padding: 0;
+        cursor: pointer;
+      }
+      .listen-toggle .icon-pause { display: none; }
+      .listen-bar.playing .listen-toggle .icon-play { display: none; }
+      .listen-bar.playing .listen-toggle .icon-pause { display: block; }
+      .listen-label {
+        font-family: "Sora", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+        line-height: 1.3;
+      }
+      .listen-meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        color: var(--ink-faint);
+        margin-top: 3px;
+      }
+
+      footer {
+        border-top: 2px solid var(--ink);
+        margin-top: 8px;
+      }
+      .footer-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 24px 34px;
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        line-height: 1.6;
+      }
+
+      @media (max-width: 620px) {
+        .keynums { grid-template-columns: 1fr; }
+        .keynum + .keynum { border-left: none; border-top: 1px solid var(--rule); }
+        ul.watch li { grid-template-columns: 1fr; gap: 2px; }
+        ul.watch .w-label { padding-top: 0; }
+        .masthead-meta { text-align: left; }
+        article { padding-top: 32px; }
+      }
+
+      /* Learning Center extras: figures, loop diagram, comparison cards */
+      .figure { margin: 28px 0; }
+      .figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--rule); }
+      .figure figcaption { font-size: 13.5px; color: var(--ink-faint); margin-top: 10px; line-height: 1.5; }
+      .figure a { display: block; text-decoration: none; }
+      .latest-lesson { border: 1px solid var(--accent); border-radius: 14px; background: var(--accent-soft); padding: 18px 20px; margin: 24px 0 4px; }
+      .latest-lesson .w-label { display: block; margin-bottom: 6px; font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+      .latest-lesson h2 { font-family: "Sora", sans-serif; font-size: 23px; line-height: 1.3; margin: 0 0 8px; }
+      .latest-lesson h2 a { color: var(--ink); text-decoration: none; }
+      .latest-lesson h2 a:hover { text-decoration: underline; }
+      .latest-lesson p { font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 10px; }
+      .latest-lesson .read-latest { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; }
+      .loop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+      .loop-step { background: var(--accent-soft); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; }
+      .loop-step .loop-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--chip-bg); color: var(--chip-ink); font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+      .loop-step strong { display: block; font-family: "Sora", sans-serif; font-size: 17px; margin-bottom: 4px; }
+      .loop-step span { display: block; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+      .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+      .vs-card { border: 1px solid var(--rule); border-radius: 12px; padding: 18px; background: var(--card); }
+      .vs-card.agent { border-color: var(--accent); background: var(--accent-soft); }
+      .vs-card strong { display: block; font-family: "Sora", sans-serif; font-size: 18px; margin-bottom: 6px; }
+      .vs-card span { display: block; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+      @media (max-width: 560px) {
+        .loop-grid, .vs-grid { grid-template-columns: 1fr; }
+      }
+
+      article.lt-page { max-width: 760px; font-size: 18px; line-height: 1.65; }
+      .lt-page h1 { font-size: clamp(34px, 7vw, 54px); line-height: 1.08; margin: 14px 0 12px; }
+      .lt-page .deck { font-size: 21px; font-style: normal; color: var(--sr-air-dim, #A7B3CC); margin: 0 0 18px; }
+      .lt-kicker { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--sr-signal, #00C2FF); margin: 0; }
+      .lt-byline { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--sr-air-dim, #A7B3CC); display: flex; gap: 10px; flex-wrap: wrap; margin: 0; }
+      .lt-page h2 { font-family: "Sora", sans-serif; font-size: clamp(24px, 4.5vw, 32px); line-height: 1.2; margin: 44px 0 14px; text-transform: none; letter-spacing: normal; display: block; }
+      .lt-page section { margin-bottom: 0; }
+      .lt-inshort { background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, #24315E); border-left: 4px solid var(--sr-signal, #00C2FF); border-radius: 16px; padding: 20px 24px; margin: 28px 0; }
+      .lt-inshort h2 { margin: 0 0 10px; font-size: 20px; }
+      .lt-inshort ul { margin: 0; padding-left: 22px; }
+      .lt-inshort li { margin: 8px 0; }
+      .lt-page figure { margin: 28px 0; }
+      .lt-page figure img { width: 100%; height: auto; border-radius: 18px; display: block; }
+      .lt-page figcaption { font-size: 14px; color: var(--sr-air-dim, #A7B3CC); margin-top: 10px; }
+      .lt-watch { display: inline-block; margin-top: 12px; color: var(--sr-signal, #00C2FF); font-weight: 600; text-decoration: none; }
+      .lt-loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
+      .lt-step { background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, #24315E); border-radius: 16px; padding: 18px 14px; position: relative; }
+      .lt-step .n { font-family: "IBM Plex Mono", monospace; color: var(--sr-volt-text, #FFC800); font-size: 13px; }
+      .lt-step h3 { font-family: "Sora", sans-serif; margin: 6px 0 8px; font-size: 19px; }
+      .lt-step p { margin: 0; font-size: 15px; color: var(--sr-air-dim, #A7B3CC); }
+      .lt-loopback { text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--sr-signal, #00C2FF); margin: 4px 0 18px; }
+      .lt-example, .lt-newsbox { background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, #24315E); border-radius: 16px; padding: 20px 24px; margin: 20px 0; }
+      .lt-compare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+      .lt-compare.lt-cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .lt-col { background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, #24315E); border-radius: 16px; padding: 18px; }
+      .lt-col.agent { border-color: var(--sr-signal, #00C2FF); box-shadow: 0 0 0 1px var(--sr-signal, #00C2FF); }
+      .lt-col h3 { font-family: "Sora", sans-serif; margin: 0 0 10px; font-size: 19px; }
+      .lt-col p { font-size: 15px; color: var(--sr-air-dim, #A7B3CC); margin: 0; }
+      .lt-col .who { font-family: "IBM Plex Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--sr-volt-text, #FFC800); margin: 0 0 6px; }
+      .lt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
+      .lt-stat { background: var(--sr-panel2, #141E3D); border: 1px solid var(--sr-line, #24315E); border-radius: 16px; padding: 18px; text-align: center; }
+      .lt-stat b { font-family: "Sora", sans-serif; font-size: 34px; color: var(--sr-coral, #FF5A3C); display: block; line-height: 1.1; }
+      .lt-stat span { font-size: 13px; color: var(--sr-air-dim, #A7B3CC); }
+      .lt-newsbox { border-left: 4px solid var(--sr-volt, #FFC800); }
+      .lt-newsbox h2 { margin-top: 0; }
+      .lt-terms { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+      .lt-term { background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, #24315E); border-radius: 14px; padding: 16px; }
+      .lt-term a { font-family: "Sora", sans-serif; font-weight: 700; text-decoration: none; color: var(--sr-signal, #00C2FF); }
+      .lt-term p { margin: 6px 0 0; font-size: 15px; color: var(--sr-air-dim, #A7B3CC); }
+      .lt-q { background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, #24315E); border-radius: 16px; padding: 20px 24px; margin: 14px 0; }
+      .lt-q button, .lt-share-btn { font: inherit; cursor: pointer; border: 1px solid var(--sr-line, #24315E); background: var(--sr-panel, #101830); color: var(--sr-air, #EDF1F8); border-radius: 999px; padding: 8px 16px; font-size: 14px; min-height: 44px; }
+      .lt-q button:hover, .lt-share-btn:hover { border-color: var(--sr-signal, #00C2FF); }
+      .lt-answer { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--sr-line, #24315E); color: var(--sr-air-dim, #A7B3CC); }
+      .lt-answer.open { display: block; }
+      .lt-sources li { margin: 10px 0; }
+      .lt-next { display: block; background: var(--sr-panel, #101830); border: 1px solid var(--sr-signal, #00C2FF); border-radius: 18px; padding: 24px; text-decoration: none; color: var(--sr-air, #EDF1F8); margin: 20px 0; }
+      .lt-next b { font-family: "Sora", sans-serif; font-size: 24px; display: block; margin: 6px 0; }
+      .lt-footer { border-top: 1px solid var(--sr-line, #24315E); margin-top: 44px; padding-top: 24px; display: grid; gap: 18px; }
+      .lt-footer p { margin: 6px 0 0; }
+      @media (max-width: 640px) {
+        .lt-loop, .lt-compare, .lt-stats { grid-template-columns: 1fr; }
+        .lt-terms { grid-template-columns: 1fr; }
+        article.lt-page { font-size: 17px; }
+      }
+    </style>
+  <script>(function(){try{var t=localStorage.getItem('dtb-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/assets/v3.css?v=20261231-11" />
+    <script src="/assets/v3.js?v=20261231-11" defer></script>
+    
+    
+    
+    
+      
+      
+    
+    
+    
+    
+      
+    <!-- breadcrumbs -->
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dtbrief.com/"},{"@type":"ListItem","position":2,"name":"Learning Center","item":"https://dtbrief.com/learn/"},{"@type":"ListItem","position":3,"name":"Device Fingerprinting, Explained","item":"https://dtbrief.com/learn/2027-01-01-device-fingerprinting-explained.html"}]}
+    </script>
+    <!-- /breadcrumbs -->
+  </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+
+<!-- site-topnav -->
+<style>
+  /* Signal Room masthead, inner pages (v3 fix pass, Dec 4, 2026): the
+     homepage masthead — tile + wordmark, tagline, date slot, Dark/Light
+     pill, mono nav rows — reusing the .sr-* rules in /assets/v3.css.
+     Only the inner-page container, the secondary section nav and the
+     Listen dropdown are styled here. Colors come from the --sr-*
+     variables in /assets/v3.css (dark values as fallbacks). */
+  .srm-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  /* CES 2027 strip (Dec 18, 2026): same .sr-statusbar band as the
+     homepage strip, inner row at the homepage strip's 1180px geometry so the band stays one line on desktop. */
+  .ces-strip-inner { max-width: 1180px; margin: 0 auto; padding: 9px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  @media (max-width: 620px) {
+    .ces-strip-inner { flex-wrap: nowrap; overflow-x: auto; gap: 10px; padding: 7px 16px; scrollbar-width: none; }
+    .ces-strip-inner::-webkit-scrollbar { display: none; }
+    .ces-strip-inner span, .ces-strip-inner a { white-space: nowrap; }
+  }
+  .srm-secnav { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); }
+  .srm-secnav > a, .sitehdr-listen-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); text-decoration: none; padding: 10px 9px; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .srm-secnav > a:hover, .sitehdr-listen-label:hover { color: var(--sr-signal, #00C2FF); }
+  .srm-secnav > a.active { color: var(--sr-signal, #00C2FF); border-bottom-color: var(--sr-signal, #00C2FF); }
+  .sitehdr-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FF5A3C; margin-right: 6px; vertical-align: 2px; animation: sitehdr-pulse 1.6s ease-in-out infinite; }
+  @keyframes sitehdr-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .sitehdr-dot { animation: none; } }
+  .sitehdr-listen { position: relative; display: inline-block; }
+  .sitehdr-listen-label { cursor: pointer; display: inline-block; }
+  .sitehdr-drop { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; background: var(--sr-panel, #101830); border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 12px; box-shadow: 0 10px 30px rgba(10, 15, 30, .14); padding: 8px; z-index: 60; }
+  .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  .sitehdr-drop a { display: block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; color: var(--sr-air, #EDF1F8); text-decoration: none; padding: 9px 11px; border-radius: 8px; white-space: nowrap; text-transform: none; letter-spacing: 0; }
+  .sitehdr-drop a:hover { background: var(--sr-step-on-bg, rgba(0, 194, 255, .1)); color: var(--sr-signal, #00C2FF); }
+  .sr-search-empty { color: var(--sr-air-dim, #A9B4CC); font-size: 14.5px; padding: 6px 2px 2px; }
+  .sr-search-empty p { margin: 6px 0; }
+  .sr-chip { font: inherit; font-size: 13.5px; font-weight: 600; color: var(--sr-signal, #00C2FF); background: var(--sr-step-on-bg, rgba(0, 194, 255, .1)); border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 999px; padding: 5px 13px; margin: 2px 2px; cursor: pointer; }
+  .sr-chip:hover { border-color: var(--sr-signal, #00C2FF); }
+  @media (max-width: 620px) {
+    .srm-inner { padding: 0 16px; }
+    .sitehdr-drop { position: static; border: none; box-shadow: none; background: none; padding: 0 0 4px 16px; min-width: 0; }
+    .sitehdr-listen:hover .sitehdr-drop, .sitehdr-listen:focus-within .sitehdr-drop { display: block; }
+  }
+</style>
+    <header class="sr-masthead">
+      <div class="srm-inner">
+      <div class="sr-mast-top">
+        <a class="sr-brand" href="../index.html" aria-label="Daily Tech Briefing home">
+          <span class="sr-brand-tile" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+          <span>
+            <span class="sr-brand-name">DT<span>Brief</span></span>
+            <span class="sr-brand-tag">Your daily dose of tech news — signal, not noise.</span>
+          </span>
+        </a>
+        <span class="dtb-mobile-actions"><button class="dtb-iconbtn sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="dtb-iconbtn dtb-burger" type="button" aria-expanded="false" aria-controls="dtb-menu" aria-label="Menu"><span aria-hidden="true">&#9776;</span></button></span>
+        <div class="sr-mast-right">
+          <div class="sr-mast-date"><strong>Learning Center</strong><span>One technology, explained in plain English</span></div>
+          <div class="sr-theme-toggle" role="group" aria-label="Color theme">
+            <button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button>
+            <button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button>
+          </div>
+        </div>
+      </div>
+      <nav class="dtb-nav" aria-label="Site"><a href="../index.html" class="dtb-navitem">Briefing</a><a href="../shows/" class="dtb-navitem">Shows</a><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn sr-active" aria-expanded="false" aria-haspopup="true">Learn <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../learn/" class="dtb-drop-link sr-active" aria-current="page">Learning Center</a><a href="../paths/" class="dtb-drop-link">Learning Paths</a><a href="../learn/python-ai/" class="dtb-drop-link">Python for AI</a><a href="../atlas/" class="dtb-drop-link">60-Second AI Atlas</a><a href="../glossary/" class="dtb-drop-link">Glossary</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Editor&rsquo;s Take <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../takes/" class="dtb-drop-link">Editor&rsquo;s Take</a><a href="../leaders/" class="dtb-drop-link">The Leaders&rsquo; Desk</a></span></span><span class="dtb-dd"><button type="button" class="dtb-navitem dtb-dd-btn" aria-expanded="false" aria-haspopup="true">Events <span aria-hidden="true">&#9662;</span></button><span class="dtb-drop" hidden><a href="../ces-2027/" class="dtb-drop-link">CES 2027</a><a href="../events/" class="dtb-drop-link">All events</a></span></span><a href="../newsroom/" class="dtb-navitem">Newsroom</a><button class="dtb-navitem sr-searchbtn sitehdr-searchbtn" type="button" aria-expanded="false" aria-controls="sitehdr-searchrow" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2.2"/><path d="m20.5 20.5 -4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><a class="dtb-subscribe" href="../subscribe/">Subscribe</a></nav>      <nav class="dtb-secondary" aria-label="More sections"><a href="../archive.html">Archive</a><a href="../from-the-source/">From the Source</a><a href="../breaking/">Breaking</a></nav>      <nav class="dtb-tabrow" aria-label="Main"><a href="../index.html" class="dtb-tab">Briefing</a><a href="../shows/" class="dtb-tab">Shows</a><a href="../learn/" class="dtb-tab sr-active" aria-current="page">Learn</a><a href="../takes/" class="dtb-tab">Takes</a></nav>      <div class="dtb-menu" id="dtb-menu" hidden><div class="dtb-menu-group"><h3>Read</h3><a href="../from-the-source/" class="dtb-menu-link">From the Source</a><a href="../archive.html" class="dtb-menu-link">Archive</a><a href="../leaders/" class="dtb-menu-link">The Leaders&rsquo; Desk</a><a href="../breaking/" class="dtb-menu-link">Breaking</a></div><div class="dtb-menu-group"><h3>Explore</h3><a href="../events/" class="dtb-menu-link">Events</a><a href="../ces-2027/" class="dtb-menu-link">CES 2027</a><a href="../glossary/" class="dtb-menu-link">Glossary</a><a href="../paths/" class="dtb-menu-link">Learning Paths</a><a href="../learn/python-ai/" class="dtb-menu-link">Python for AI</a><a href="../atlas/" class="dtb-menu-link">60-Second AI Atlas</a></div><div class="dtb-menu-group"><h3>About</h3><a href="../newsroom/" class="dtb-menu-link">Newsroom</a><a href="../standards.html" class="dtb-menu-link">Standards</a><a href="../ethics.html" class="dtb-menu-link">Editor&rsquo;s Code of Ethics</a><a href="../advertise.html" class="dtb-menu-link">Advertise</a><a href="../press/" class="dtb-menu-link">Press</a></div><div class="dtb-menu-group"><h3>Listen</h3><a class="dtb-menu-link" href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><a class="dtb-menu-link" href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a></div><div class="dtb-menu-group dtb-menu-theme"><h3>Theme</h3><div class="sr-theme-toggle" role="group" aria-label="Color theme"><button type="button" data-theme-btn="dark" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.6 14.2A8.5 8.5 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.5 10.5 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>Dark</button><button type="button" data-theme-btn="light" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Light</button></div></div><a class="dtb-subscribe dtb-menu-sub" href="../subscribe/">Subscribe</a></div>
+      <div class="sr-searchrow sitehdr-searchrow" id="sitehdr-searchrow" hidden>
+        <div class="sr-searchinner">
+          <input id="hdr-search" class="sr-searchbox" type="search" placeholder="Search everything &mdash; try &ldquo;packaging&rdquo; or &ldquo;Anthropic&rdquo;" autocomplete="off" aria-label="Search the briefing" />
+          <p id="hdr-search-meta" class="sr-searchmeta" aria-live="polite"></p>
+          <div id="hdr-search-results" class="sr-search-results"></div>
+        </div>
+      </div>
+      </div>
+    </header>
+<script>
+    
+      function dtbNorm(s) {
+        return String(s == null ? '' : s).normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      }
+      function dtbWords(s) {
+        return dtbNorm(s).split(/[^a-z0-9]+/).filter(function (w) { return w; });
+      }
+      function dtbWordScore(w, titleW, kwW, typeW, exW, titleN, exN) {
+        var i, best = -1;
+        for (i = 0; i < titleW.length; i++) {
+          if (titleW[i] === w) return 50;
+          if (titleW[i].indexOf(w) === 0) best = Math.max(best, 32);
+        }
+        for (i = 0; i < kwW.length; i++) {
+          if (kwW[i] === w) best = Math.max(best, 36);
+          else if (kwW[i].indexOf(w) === 0) best = Math.max(best, 20);
+        }
+        for (i = 0; i < typeW.length; i++) {
+          if (typeW[i] === w) best = Math.max(best, 18);
+        }
+        for (i = 0; i < exW.length; i++) {
+          if (exW[i] === w) best = Math.max(best, 14);
+          else if (exW[i].indexOf(w) === 0) best = Math.max(best, 8);
+        }
+        if (best < 0 && w.length >= 4) {
+          if (titleN.indexOf(w) !== -1) best = 12;
+          else if (exN.indexOf(w) !== -1) best = 4;
+        }
+        return best;
+      }
+      function dtbScore(item, ws, phrase) {
+        var titleN = dtbNorm(item.title), exN = dtbNorm(item.excerpt);
+        var titleW = dtbWords(item.title), kwW = dtbWords(item.keywords || '');
+        var typeW = dtbWords(item.type || ''), exW = dtbWords(item.excerpt);
+        var score = item.boost || 0;
+        for (var i = 0; i < ws.length; i++) {
+          var s = dtbWordScore(ws[i], titleW, kwW, typeW, exW, titleN, exN);
+          if (s < 0) return -1;
+          score += s;
+        }
+        if (phrase && ws.length > 1 && titleN.indexOf(phrase) !== -1) score += 50;
+        if (titleN === phrase) score += 80;
+        else if (phrase && titleN.indexOf(phrase) === 0) score += 30;
+        if (item.type === 'Glossary') score -= 90;
+        else if (item.type === 'From the Source' || item.type === "Leaders' Desk") score -= 15;
+        return score;
+      }
+      function dtbEdit(a, b) {
+        var m = a.length, n = b.length, d = [], i, j;
+        for (i = 0; i <= m; i++) { d[i] = [i]; }
+        for (j = 0; j <= n; j++) d[0][j] = j;
+        for (i = 1; i <= m; i++) {
+          for (j = 1; j <= n; j++) {
+            var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1,
+              d[i - 1][j - 1] + cost);
+            if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+              d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+            }
+          }
+        }
+        return d[m][n];
+      }
+      function dtbSuggest(index, word) {
+        if (!word || word.length < 4) return '';
+        var maxD = word.length < 6 ? 1 : 2, best = '', bestD = maxD + 1, seen = {};
+        for (var i = 0; i < index.length; i++) {
+          var ws = dtbWords(index[i].title + ' ' + (index[i].keywords || ''));
+          for (var j = 0; j < ws.length; j++) {
+            var w = ws[j];
+            if (w.length < 4 || seen[w] || Math.abs(w.length - word.length) > maxD) continue;
+            seen[w] = 1;
+            var d = dtbEdit(word, w);
+            if (d < bestD) { bestD = d; best = w; if (d === 1 && word.length < 6) return best; }
+          }
+        }
+        return bestD <= maxD ? best : '';
+      }
+      function dtbSearch(index, query, cap) {
+        var ws = dtbWords(query), phrase = ws.join(' ');
+        var scored = [];
+        if (!ws.length) return { total: 0, results: [], suggestion: '' };
+        for (var i = 0; i < index.length; i++) {
+          var s = dtbScore(index[i], ws, phrase);
+          if (s >= 0) scored.push({ item: index[i], score: s, i: i });
+        }
+        scored.sort(function (a, b) {
+          if (b.score !== a.score) return b.score - a.score;
+          var da = a.item.date_iso || '', db = b.item.date_iso || '';
+          if (da !== db) return db < da ? -1 : 1;
+          return a.i - b.i;
+        });
+        var suggestion = '';
+        if (!scored.length && ws.length === 1) suggestion = dtbSuggest(index, ws[0]);
+        return {
+          total: scored.length,
+          results: scored.slice(0, cap).map(function (x) { return x.item; }),
+          suggestion: suggestion
+        };
+      }
+      var DTB_POPULAR = ['CES 2027', 'lessons', 'subscribe'];
+
+    (function () {
+      var hdr = document.currentScript.previousElementSibling;
+      if (!hdr) return;
+      var PREFIX = "../";
+      var row = hdr.querySelector('.sitehdr-searchrow');
+      var toggles = hdr.querySelectorAll('.sitehdr-searchbtn');
+      var input = hdr.querySelector('#hdr-search');
+      var meta = hdr.querySelector('#hdr-search-meta');
+      var resultsBox = hdr.querySelector('#hdr-search-results');
+      var index = null, loaded = false, loading = false;
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function emptyHtml(query, suggestion) {
+        var h = '<div class="sr-search-empty"><p>No results for “' + esc(query) + '”. Try fewer words.</p>';
+        if (suggestion) h += '<p>Did you mean <button type="button" class="sr-chip" data-dtb-q="' + esc(suggestion) + '">' + esc(suggestion) + '</button>?</p>';
+        h += '<p>Popular: ' + DTB_POPULAR.map(function (p) {
+          return '<button type="button" class="sr-chip" data-dtb-q="' + esc(p) + '">' + esc(p) + '</button>';
+        }).join(' ') + '</p></div>';
+        return h;
+      }
+      function render() {
+        var query = (input.value || '').trim();
+        if (!query) { resultsBox.innerHTML = ''; meta.textContent = ''; return; }
+        if (!loaded) { meta.textContent = 'Search is still loading…'; return; }
+        var out = dtbSearch(index, query, 30);
+        meta.textContent = out.total === 0 ? '0 results for “' + query + '”'
+          : (out.total > out.results.length
+              ? 'Showing ' + out.results.length + ' of ' + out.total + ' results'
+              : out.total + (out.total === 1 ? ' result' : ' results')) +
+            ' for “' + query + '”';
+        if (!out.total) { resultsBox.innerHTML = emptyHtml(query, out.suggestion); return; }
+        var html = '';
+        out.results.forEach(function (item) {
+          html += '<a class="pcard" href="' + esc(PREFIX + item.url) + '">' +
+            '<span class="pkicker">' + esc(item.type || 'Top Story') + '</span>' +
+            '<h3>' + esc(item.title) + '</h3>' +
+            '<p>' + esc(item.excerpt) + '</p>' +
+            '<span class="meta">' + esc(item.date) + (item.episode ? ' &middot; Episode ' + esc(item.episode) : '') + '</span></a>';
+        });
+        resultsBox.innerHTML = html;
+      }
+      resultsBox.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-dtb-q]') : null;
+        if (!b) return;
+        input.value = b.getAttribute('data-dtb-q');
+        loadIndex(); render(); input.focus();
+      });
+      function loadIndex() {
+        if (loaded || loading) return;
+        loading = true;
+        fetch(PREFIX + 'search-index.json')
+          .then(function (r) { if (!r.ok) throw new Error('index HTTP ' + r.status); return r.json(); })
+          .then(function (data) { index = data; loaded = true; loading = false; render(); })
+          .catch(function () { loading = false; meta.textContent = 'Search is unavailable right now.'; });
+      }
+      function setOpen(show) {
+        row.hidden = !show;
+        toggles.forEach(function (t) {
+          t.setAttribute('aria-expanded', show ? 'true' : 'false');
+        });
+        if (show) { loadIndex(); input.focus(); }
+      }
+      toggles.forEach(function (t) {
+        t.addEventListener('click', function () { setOpen(row.hidden); });
+      });
+      input.addEventListener('input', function () { loadIndex(); render(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !row.hidden) setOpen(false);
+      });
+      document.addEventListener('click', function (e) {
+        if (!row.hidden && !hdr.contains(e.target)) setOpen(false);
+      });
+    })();
+    </script>
+<div class="srm-inner">
+<!-- ces-2027-strip -->
+<div class="ces-blue-strip" role="region" aria-label="CES 2027 coverage">
+  <span class="ces-blue-label"><span class="ces-blue-dot" aria-hidden="true"></span><span data-ces-label>CES 2027</span></span>
+  <span class="ces-blue-headlines">
+      <a data-ces-headline href="../ces-2027/">CES 2027 Media Days Jan 4&ndash;5, show floor Jan 6&ndash;9</a>
+      <a data-ces-headline href="../ces-2027/" hidden>DTBrief special coverage Jan 4&ndash;9, online from New Jersey</a>
+      <a data-ces-headline href="../ces-2027/" hidden>Follow it at dtbrief.com/ces-2027</a>
+  </span>
+  <span class="ces-blue-nav">
+    <button type="button" data-ces-prev aria-label="Previous CES headline">&lsaquo;</button>
+    <button type="button" data-ces-next aria-label="Next CES headline">&rsaquo;</button>
+  </span>
+</div>
+<script>(function(){var s=document.currentScript.previousElementSibling;if(!s)return;try{var d=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());if(d<'2026-12-17'||d>'2027-01-09'){s.remove();return;}if(d>='2027-01-04'){var l=s.querySelector('[data-ces-label]');if(l)l.textContent='Live coverage';}}catch(e){}var items=s.querySelectorAll('[data-ces-headline]');if(items.length<2)return;var i=0,timer=null;function show(n){i=(n+items.length)%items.length;items.forEach(function(el,j){el.hidden=j!==i;});}function stop(){if(timer){clearInterval(timer);timer=null;}}function start(){stop();if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;timer=setInterval(function(){show(i+1);},6000);}var p=s.querySelector('[data-ces-prev]'),x=s.querySelector('[data-ces-next]');if(p)p.addEventListener('click',function(){show(i-1);start();});if(x)x.addEventListener('click',function(){show(i+1);start();});s.addEventListener('mouseenter',stop);s.addEventListener('mouseleave',start);s.addEventListener('focusin',stop);s.addEventListener('focusout',start);start();})();</script>
+<!-- /ces-2027-strip -->
+</div>
+<!-- /site-topnav -->
+
+    <div class="wrap">
+      <article class="lt-page">
+
+<div class="dateline-row">
+          <span class="kicker">Lesson 39 &middot; Security & Quantum</span>
+        </div>
+
+        <h1>Device Fingerprinting, Explained</h1>
+
+        <p class="deck">After this lesson you will know what a device fingerprint is, why fraud teams rely on it, and why privacy advocates distrust it.</p>
+
+        <!-- byline -->
+        <p class="lt-byline"><span>By Francisco Medina</span><span>&middot;</span><span>January 1, 2027</span><span>&middot;</span><span>4 min read</span></p>
+        <!-- /byline -->
+
+                <section class="lt-inshort" aria-label="In short">
+          <h2>In short</h2>
+          <ul>
+            <li>Device fingerprinting combines dozens of small details a device reveals — screen size, time zone, fonts, graphics hardware — into one identifier.</li>
+            <li>Each detail is shared by millions of people. The combination is often unique, and it stays similar from visit to visit.</li>
+            <li>Fraud teams use it to link fake accounts to one machine. Privacy advocates object because there is nothing stored on your device to delete.</li>
+          </ul>
+        </section>
+        <figure>
+          <img src="assets/device-fingerprinting-hero.webp?v=20270101-1" alt="A laptop surrounded by glowing measurement tags for its screen, fonts, time zone and graphics chip, combining into one fingerprint pattern" width="2048" height="1152" />
+          <figcaption>No single detail identifies a computer. Dozens of ordinary details, combined, often do — that is device fingerprinting.</figcaption>
+          <!-- lt-watch -->
+        </figure>
+        <h2>What it is</h2>
+        <p><strong>Device fingerprinting</strong> is a technique for recognizing a specific computer or phone from the details it reveals when it connects. The W3C Privacy Working Group defines browser fingerprinting as the capability of a site to identify or re-identify a visiting user, user agent, or device. Device fingerprinting is the wider term: inside a native app, software can read device-level attributes a browser cannot reach.</p>
+        <p>The signals are ordinary. Browser version, operating system, screen size, installed fonts, language, time zone, processor cores, graphics hardware, and even the exact pixels the device produces when asked to draw a hidden image. None of these is secret, and most exist for good reasons: a site needs your screen size to lay out the page and your language to pick a translation. The fingerprint is what happens when someone collects all of them at once and combines them into one identifier, usually by hashing — turning the list into a short code that can be compared across visits.</p>
+        <p>The everyday analogy: a cookie is a name tag someone sticks on your coat. A fingerprint is recognizing you by your height, your coat, your shoes and your walk. You can peel off the name tag. You cannot peel off how you look.</p>
+        <h2>How it works</h2>
+        <p>Collection comes in two kinds. <strong>Passive</strong> fingerprinting uses what the device sends anyway, such as its network address and request headers. <strong>Active</strong> fingerprinting runs code that asks for more: window size, available fonts, how a hidden drawing renders. The rendering tests are the subtle ones. A script does not ask what your graphics chip is; it asks the device to draw something and measures the result, and tiny differences in hardware and drivers change the pixels.</p>
+        <div class="lt-loop" aria-label="The steps">
+          <div class="lt-step"><span class="n">01</span><h3>Collect the signals</h3><p>A script in the page or app reads what the device exposes: screen, fonts, time zone, language, hardware, rendering behavior.</p></div>
+          <div class="lt-step"><span class="n">02</span><h3>Combine and hash</h3><p>The signals are combined into one identifier. The same device, measured again, produces the same or a very similar code.</p></div>
+          <div class="lt-step"><span class="n">03</span><h3>Compare with history</h3><p>The identifier is checked against past visits: has this device been seen, and what accounts or cards touched it?</p></div>
+          <div class="lt-step"><span class="n">04</span><h3>Score the risk</h3><p>A known device lowers friction. A device linked to many accounts, or one that looks like an emulator, raises it.</p></div>
+        </div>
+        <p class="lt-loopback">&#8635; then repeat &mdash; until the goal is met, or it hits a limit and asks a human</p>
+        <div class="lt-example">
+          <p class="lt-kicker">One concrete example</p>
+          <p>A fraud ring creates fifty fake accounts with fifty different email addresses. Every account looks clean on its own. But all fifty sign up from devices with the same screen size, fonts, time zone and graphics rendering — one machine, or a rack of identical ones. The fingerprint links them, and the ring is caught by the computer it could not disguise.</p>
+        </div>
+        <h2>How it differs</h2>
+        <div class="lt-compare">
+          <div class="lt-col"><p class="who">A cookie</p><h3>Stored identifier</h3><p>A small file a site stores in your browser and reads back later. You can see it, block it, and delete it.</p></div>
+          <div class="lt-col agent"><p class="who">A device fingerprint</p><h3>Computed identifier</h3><p>Nothing is stored. The site measures what your device already reveals and computes an identifier from the combination. Clearing cookies does not remove it.</p></div>
+          <div class="lt-col"><p class="who">A login</p><h3>Declared identity</h3><p>You tell the site who you are with a password. A fingerprint works before you log in, and across accounts that claim to be different people.</p></div>
+        </div>
+        <p>The nearest familiar thing is the <strong>cookie</strong>, and the difference is where the identifier lives. A cookie is stored on your device; you can inspect it, block it, and delete it, and in many places sites must ask before setting one for advertising. A fingerprint is computed from your device each time, so there is nothing to delete and usually no prompt. Private browsing does not help much either, because the device being measured is the same device.</p>
+        <p>It also differs from a <strong>login</strong>. A login declares an identity you chose. A fingerprint links sessions that claim to be different people: the same machine behind fifty new accounts is visible even when every email address is different. That linkage is exactly what fraud teams buy it for — and exactly what makes it a tracking tool when the purpose is advertising instead of fraud.</p>
+        <p><strong>A cookie can be deleted. A fingerprint is re-measured.</strong></p>
+        <h2>The honest part</h2>
+        <div class="lt-stats">
+          <div class="lt-stat"><b>83.6%</b><span>Share of 470,161 browsers with a unique fingerprint in the EFF's 2010 Panopticlick study</span></div>
+          <div class="lt-stat"><b>0</b><span>Files a fingerprint needs to store on your device — it is computed from what the device reveals</span></div>
+          <div class="lt-stat"><b><10%</b><span>Share of personal Claude accounts Anthropic says its December device-check test reached</span></div>
+        </div>
+        <p>A fingerprint is a <strong>probability signal, not proof of identity</strong>. Fingerprints drift as browsers update, monitors are plugged in, and people travel across time zones. Identical corporate laptops can look alike. A determined attacker can spoof signals or use real devices in a farm. Fraud teams that treat a fingerprint as a verdict, rather than one input to a risk score, will block innocent people who share a machine or a configuration.</p>
+        <p>The privacy cost is structural. In the Electronic Frontier Foundation's 2010 Panopticlick study, 83.6 percent of 470,161 tested browsers had a fingerprint no other browser in the sample shared. Browsers have since reduced some signals, but the combination problem remains: every useful device feature is also a distinguishing feature. And because nothing is stored, the usual consent tools fit badly — there is no file to refuse, only measurement to detect. The honest summary is that fingerprinting is genuinely effective against real fraud, and genuinely hard to opt out of. Both facts have to be held at once.</p>
+        <aside class="lt-newsbox" aria-label="In the news when we wrote this">
+          <p class="lt-kicker">Dated context &mdash; January 1, 2027</p>
+          <h2>In the news when we wrote this</h2>
+          <p><em>This box is frozen at publication. The lesson above is written to stay true; the news below is what was happening that week.</em></p>
+          <p>Fraud moved to scale. Fake account farms, account takeover, promotion abuse and card testing all rotate the easy identifiers — email addresses, passwords, network addresses — because those are cheap to change. The device is harder to rotate. A fingerprint that links many accounts or cards to one machine is strong evidence, and it works silently, without adding friction for genuine users. That is why anti-fraud vendors build their products around device signals, and why an A I company fighting bulk fake accounts would reach for the same tool.</p>
+          <p>That is the news peg. Anthropic says a fraud-prevention test in Claude Desktop ran from December 15 to 27, 2026, on fewer than 10 percent of personal accounts, collecting device details such as hardware serial numbers, security settings and VPN use, before being switched off; two subscribers sued over it on December 30, alleging inspection without consent. Anthropic says the test did not read chats and that collected data is being deleted. The fight is not over whether fingerprinting works. It is over whether running it silently, without telling the people whose computers were inspected, is acceptable.</p>
+          <p><a href="../posts/2027-01-01-anthropic-chat-titles-sift.html">Read the briefing from that day &mdash; Episode 76: Anthropic sent chat titles to Sift — Daily Tech Briefing</a></p>
+        </aside>
+        <h2>Key terms</h2>
+        <div class="lt-terms">
+          <div class="lt-term"><a href="../glossary/">Device fingerprint</a><p>An identifier computed from the combination of details a device reveals, used to recognize it across visits.</p></div>
+          <div class="lt-term"><a href="../glossary/">Signal</a><p>One measured detail — screen size, time zone, fonts, graphics rendering — that contributes to a fingerprint.</p></div>
+          <div class="lt-term"><a href="../glossary/">Hash</a><p>A short code computed from a set of values, so two sets can be compared without storing the full list.</p></div>
+          <div class="lt-term"><a href="../glossary/">Passive fingerprinting</a><p>Using what a device sends anyway, such as network address and request headers.</p></div>
+          <div class="lt-term"><a href="../glossary/">Active fingerprinting</a><p>Running code on the device to measure more, such as fonts, window size, or how a hidden drawing renders.</p></div>
+          <div class="lt-term"><a href="../glossary/">Linkage</a><p>Connecting accounts, cards or sessions that share one device fingerprint — the core fraud-detection use.</p></div>
+        </div>
+        <h2>Check yourself</h2>
+        <div class="lt-q">
+          <p><strong>1.</strong> Why does clearing your cookies not stop fingerprinting?</p>
+          <button type="button" class="lt-reveal" aria-expanded="false">Reveal answer</button>
+          <div class="lt-answer">Because nothing is stored on your device. The site re-measures your screen, fonts, time zone and graphics rendering on each visit and recomputes the same identifier.</div>
+        </div>
+        <div class="lt-q">
+          <p><strong>2.</strong> If each signal is shared by millions of people, how does the combination identify one device?</p>
+          <button type="button" class="lt-reveal" aria-expanded="false">Reveal answer</button>
+          <div class="lt-answer">Each signal narrows the crowd. Screen size cuts it, time zone cuts it again, fonts and rendering cut it further. After a few dozen signals, often only one device in a large sample matches.</div>
+        </div>
+        <h2>Sources</h2>
+        <ul class="lt-sources">
+          <li><a href="https://packet.guru/blog/what-is-a-browser-fingerprint" target="_blank" rel="noopener">Packet Guru, browser fingerprint guide</a> &mdash; W3C definition, passive vs active fingerprinting, signal categories</li>
+          <li><a href="https://www.merchantfraudjournal.com/device-fingerprinting/" target="_blank" rel="noopener">Merchant Fraud Journal, device fingerprinting guide</a> &mdash; fraud uses: account takeover, multi-accounting, promotion abuse; probability signal, not proof</li>
+          <li><a href="https://stockanalysis.com/news/anthropic-admits-sending-chat-titles-outside-firm/" target="_blank" rel="noopener">StockAnalysis, January 1, 2027</a> &mdash; Anthropic's December device-check test, fewer than 10 percent of personal accounts, proposed class action</li>
+        </ul>
+<!-- lt-next -->
+        <a class="lt-next" href="index.html">
+          <span class="lt-kicker">Next lesson</span>
+          <b>A new lesson every weekday &rarr;</b>
+          <span>Tomorrow&rsquo;s lesson lands here. Until then, browse the Learning Center.</span>
+        </a>
+        <!-- /lt-next -->
+        <footer class="lt-footer">
+          <div><p class="lt-kicker">Author</p><p><strong>Francisco Medina</strong> &mdash; editor of the Daily Tech Briefing. No noise, just signal.</p></div>
+          <div><p class="lt-kicker">Subscribe</p><p>One briefing, every weekday morning. <a href="../subscribe/">Get it at dtbrief.com</a></p></div>
+          <div><p class="lt-kicker">Share</p><button type="button" class="lt-share-btn" id="lt-share">Share this lesson</button> <span id="lt-share-msg" role="status"></span></div>
+        </footer>
+        <script>
+(function(){
+  document.querySelectorAll('.lt-reveal').forEach(function(b){
+    b.addEventListener('click',function(){
+      var a=b.nextElementSibling,o=a.classList.toggle('open');
+      b.setAttribute('aria-expanded',o);
+      b.textContent=o?'Hide answer':'Reveal answer';
+    });
+  });
+  var sb=document.getElementById('lt-share');
+  if(sb){sb.addEventListener('click',async function(){
+    var d={title:document.title,url:location.href};
+    try{
+      if(navigator.share){await navigator.share(d);}
+      else{await navigator.clipboard.writeText(location.href);
+        document.getElementById('lt-share-msg').textContent='Link copied.';}
+    }catch(e){}
+  });}
+})();
+        </script>
+      </article>
+    </div>
+
+    <!-- site-footer -->
+<style>
+  /* Signal Room footer (v3 fidelity pass, Dec 4, 2026): theme-following,
+     tile + wordmark, mono micro-labels; colors from the --sr-* variables
+     in /assets/v3.css (dark values as fallbacks). */
+  footer.site-footer { border-top: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); background: transparent; color: var(--sr-air, #EDF1F8); margin-top: 56px; }
+  .site-footer-inner { max-width: 1080px; margin: 0 auto; padding: 34px 24px 30px; }
+  .site-footer-top { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start; }
+  .site-footer-brand { display: flex; gap: 13px; align-items: center; text-decoration: none; color: inherit; }
+  .site-footer-tile { width: 40px; height: 40px; border-radius: 9px; background: var(--sr-signal, #00C2FF); display: flex; align-items: center; justify-content: center; flex: none; }
+  .site-footer-tile svg { display: block; }
+  .site-footer-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 21px; line-height: 1; display: block; }
+  .site-footer-name span { color: var(--sr-signal, #00C2FF); }
+  .site-footer-tag { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--sr-air-faint, #6E7B99); display: block; margin-top: 5px; letter-spacing: .04em; }
+  .site-footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+  .site-footer-links a { color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14px; padding: 8px 2px; display: inline-flex; align-items: center; }
+  .site-footer-links a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-cols { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-top: 32px; }
+  @media (max-width: 980px) { .site-footer-cols { grid-template-columns: repeat(3, 1fr); } } @media (max-width: 620px) { .site-footer-cols { grid-template-columns: 1fr 1fr; } } .site-footer-subscribe { margin-left:auto; background:var(--sr-signal,#00C2FF); color:#0A0F1E; font-weight:700; padding:10px 18px; border-radius:999px; text-decoration:none; font-size:14px; } .site-footer-break { display:block; border-top:1px solid var(--sr-line-soft, rgba(237,241,248,.14)); margin:14px 0 2px; } .site-footer-social { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; } .site-footer-bottom a { color:inherit; }
+  .site-footer h4 { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-air-faint, #6E7B99); margin: 0 0 13px; }
+  .site-footer-cols a { display: block; color: var(--sr-air-dim, #A9B4CC); text-decoration: none; font-size: 14.5px; line-height: 1.5; margin-bottom: 9px; }
+  .site-footer-cols a:hover { color: var(--sr-signal, #00C2FF); }
+  .site-footer-bottom { border-top: 1px solid var(--sr-line-soft, rgba(237, 241, 248, .09)); margin-top: 30px; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px 18px; flex-wrap: wrap; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--sr-air-faint, #6E7B99); }
+  .site-footer-social a.social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid var(--sr-line, rgba(0, 194, 255, .22)); border-radius: 999px; color: var(--sr-air-dim, #A9B4CC); font-size: 13px; font-weight: 600; line-height: 1.2; text-decoration: none; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  .site-footer-social a.social-btn:hover { border-color: var(--sr-signal, #00C2FF); color: var(--sr-signal, #00C2FF); }
+  .site-footer-social a.social-btn svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+</style>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div class="site-footer-top">
+          <a class="site-footer-brand" href="../index.html" aria-label="Daily Tech Briefing home">
+            <span class="site-footer-tile" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8Z" fill="#0A0F1E"/></svg></span>
+            <span>
+              <span class="site-footer-name">DT<span>Brief</span></span>
+              <span class="site-footer-tag">Your daily dose of tech news &mdash; signal, not noise.</span>
+            </span>
+          </a>
+          <a class="site-footer-subscribe" href="../subscribe/">Subscribe</a>
+        </div>
+        <div class="site-footer-cols">
+          <div><h4>Read</h4><a href="../index.html">Briefing</a><a href="../takes/">Editor&rsquo;s Take</a><a href="../leaders/">The Leaders&rsquo; Desk</a><a href="../from-the-source/">From the Source</a><a href="../breaking/">Breaking</a><a href="../archive.html">Archive</a><a href="../events/">Events</a><a href="../ces-2027/">CES 2027</a></div>
+          <div><h4>Learn</h4><a href="../learn/">Learning Center</a><a href="../glossary/">Glossary</a><a href="../paths/">Learning Paths</a><a href="../learn/python-ai/">Python for AI</a><a href="../atlas/">60-Second AI Atlas</a></div>
+          <div><h4>Topics</h4><a href="../sections/ai.html">AI</a><a href="../sections/chips.html">Chips</a><a href="../sections/big-tech.html">Big Tech</a><a href="../sections/business.html">Business</a><a href="../sections/security.html">Security</a></div>
+          <div><h4>Listen and follow</h4><a href="../shows/">Shows</a><a href="../subscribe/">Subscribe</a><a href="https://open.spotify.com/show/2ssu27PcFaDaeQkVqPz9ls" target="_blank" rel="noopener">Spotify</a><a href="https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922" target="_blank" rel="noopener">Apple Podcasts</a><a href="https://music.amazon.com/podcasts/08af7052-6072-4ddc-be9c-0e9483bdd651" target="_blank" rel="noopener">Amazon Music</a><span class="site-footer-break" aria-hidden="true"></span>
+            <span class="site-footer-social"><a class="social-btn" href="https://x.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on X (@dtbrief)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>X &middot; @dtbrief</span></a><a class="social-btn" href="https://whatsapp.com/channel/0029VbEElQg59PwPjHt18P2r" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on WhatsApp"><span>WhatsApp</span></a><a class="social-btn" href="https://www.facebook.com/dtbrief" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047v-2.66c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z"/></svg><span>Facebook</span></a><a class="social-btn" href="https://www.instagram.com/dtbrief/" target="_blank" rel="noopener" aria-label="Follow Daily Tech Briefing on Instagram (@dtbrief)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98C.014 8.333 0 8.741 0 12s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.668-.072-4.948-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg><span>Instagram &middot; @dtbrief</span></a></span></div>
+          <div><h4>About</h4><a href="../newsroom/">Newsroom</a><a href="../standards.html">Standards</a><a href="../ethics.html">Ethics</a><a href="../standards.html#corrections">Corrections</a></div>
+          <div><h4>Work with us</h4><a href="../contact.html">Contact</a><a href="../contact.html#suggest">Suggest a story</a><a href="../advertise.html">Advertise</a><a href="../press/">Press</a><a href="mailto:editor@dtbrief.com">editor@dtbrief.com</a></div>
+        </div>
+        <div class="site-footer-bottom"><span><a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a> &middot; &copy; <span class="site-footer-year">2026–2027</span> DTBrief &middot; Daily Tech Briefing &middot; AI-assisted and human-directed.</span></div>
+        <script>(function(){var y=new Date().getFullYear();document.querySelectorAll('.site-footer-year').forEach(function(e){e.textContent='2026–'+Math.max(y,2027);});})();</script>
+      </div>
+    </footer>
+<!-- /site-footer -->
+
+    <script>
+      (function () {
+        var bar = document.getElementById('progress');
+        function onScroll() {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+          bar.style.width = pct + '%';
+        }
+        document.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        /* Listen-aloud: toggle the story audio on the play button. */
+        document.querySelectorAll('.listen-bar').forEach(function (listenBar) {
+          var btn = listenBar.querySelector('.listen-toggle');
+          var audio = listenBar.querySelector('audio');
+          btn.addEventListener('click', function () {
+            if (audio.paused) { audio.play(); } else { audio.pause(); }
+          });
+          audio.addEventListener('play', function () {
+            listenBar.classList.add('playing');
+            btn.setAttribute('aria-pressed', 'true');
+          });
+          function stopped() {
+            listenBar.classList.remove('playing');
+            btn.setAttribute('aria-pressed', 'false');
+          }
+          audio.addEventListener('pause', stopped);
+          audio.addEventListener('ended', stopped);
+        });
+      })();
+    </script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0d3d9c0c884e4b5b827d30970f4bb08a"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- ces-guide-popup -->
+    <style>
+      .ces-pop-backdrop{position:fixed;inset:0;z-index:1200;background:rgba(4,8,18,.66);
+        display:flex;align-items:center;justify-content:center;padding:18px}
+      .ces-pop-backdrop[hidden]{display:none}
+      .ces-pop,.ces-pop *{box-sizing:border-box}
+      .ces-pop{position:relative;max-width:460px;width:100%;border-radius:18px;
+        background:var(--sr-panel,#101830);color:var(--sr-air,#EDF1F8);
+        border:1px solid var(--sr-line,rgba(0,194,255,.35));
+        border-top:4px solid var(--sr-signal,#00C2FF);
+        box-shadow:0 24px 60px rgba(0,0,0,.45);padding:30px 28px 24px;
+        font-family:"Sora",system-ui,sans-serif}
+      .ces-pop-kicker{font-family:"IBM Plex Mono",monospace;font-size:11.5px;
+        font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+        color:var(--sr-volt-text,#FFC800);margin:0 0 10px}
+      .ces-pop h2{font-family:"Sora",system-ui,sans-serif;font-size:26px;font-weight:800;letter-spacing:0;text-transform:none;line-height:1.2;margin:0 0 10px;color:var(--sr-air,#EDF1F8)}
+      .ces-pop p{font-size:15.5px;line-height:1.6;color:var(--sr-air-dim,#A9B4CC);margin:0 0 18px}
+      .ces-pop form{display:flex;flex-wrap:wrap;gap:10px}
+      .ces-pop input[type=email]{flex:1 1 220px;min-width:0;padding:13px 16px;
+        border-radius:999px;border:1px solid var(--sr-line,rgba(0,194,255,.4));
+        background:var(--sr-ink2,#0E1528);color:var(--sr-air,#EDF1F8);font-size:16px}
+      .ces-pop input[type=email]:focus-visible{outline:2px solid var(--sr-signal,#00C2FF);outline-offset:2px}
+      .ces-pop button[type=submit]{padding:13px 24px;border-radius:999px;border:none;
+        background:var(--sr-signal,#00C2FF);color:var(--sr-on-signal,#0A0F1E);
+        font-weight:700;font-size:15px;cursor:pointer}
+      .ces-pop button[type=submit]:focus-visible,.ces-pop-close:focus-visible{
+        outline:2px solid var(--sr-signal,#00C2FF);outline-offset:2px}
+      .ces-pop .nl-msg{flex-basis:100%;font-size:14px;line-height:1.5;
+        color:var(--sr-air-dim,#A9B4CC);margin:4px 0 0}
+      .ces-pop-fine{font-size:12.5px!important;color:var(--sr-air-faint,#6E7B99)!important;margin:14px 0 0!important}
+      .ces-pop-close{position:absolute;top:10px;right:12px;width:38px;height:38px;
+        border-radius:50%;border:1px solid var(--sr-line-soft,rgba(237,241,248,.2));
+        background:transparent;color:var(--sr-air-dim,#A9B4CC);font-size:20px;
+        line-height:1;cursor:pointer}
+      @media (prefers-reduced-motion:no-preference){
+        .ces-pop{animation:ces-pop-in .25s ease-out}
+        @keyframes ces-pop-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+      }
+    </style>
+    <div class="ces-pop-backdrop" id="ces-guide-popup" hidden>
+      <div class="ces-pop" role="dialog" aria-modal="true"
+           aria-labelledby="ces-pop-title" aria-describedby="ces-pop-desc">
+        <button type="button" class="ces-pop-close" aria-label="Close">&times;</button>
+        <p class="ces-pop-kicker">Free guide &middot; CES 2027 &middot; Jan 4&ndash;9</p>
+        <h2 id="ces-pop-title">Get the free CES 2027 guide + the daily briefing</h2>
+        <p id="ces-pop-desc"><em>CES 2027: The 10 Announcements That Will
+          Matter</em> &mdash; what to watch at Media Days January 4&ndash;5
+          and the show floor January 6&ndash;9, from credentialed media
+          coverage. Confirm your email and the PDF arrives with your
+          welcome email, then the briefing weekday mornings by 7 AM ET.</p>
+        <form class="nl-form" data-nl-form data-source="exit-popup">
+          <input type="email" name="email" required placeholder="you@example.com"
+                 aria-label="Email address" autocomplete="email">
+          <button type="submit" class="nl-btn">Send my free guide</button>
+          <p class="nl-msg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="ces-pop-fine">Free, no spam, unsubscribe anytime. Shown once.</p>
+      </div>
+    </div>
+    <script>
+    (function () {
+      "use strict";
+      var KEY = "dtb-ces-guide-popup-v1", DAYS = 30;
+      var root = document.getElementById("ces-guide-popup");
+      if (!root) return;
+      try {
+        var seen = parseInt(localStorage.getItem(KEY) || "0", 10);
+        if (seen && Date.now() - seen < DAYS * 864e5) return;
+      } catch (e) {}
+      var shown = false, lastFocus = null;
+      function mark() { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
+      function show() {
+        if (shown) return; shown = true; mark();
+        lastFocus = document.activeElement;
+        root.hidden = false;
+        var input = root.querySelector('input[type="email"]');
+        if (input) input.focus();
+      }
+      function hide() {
+        root.hidden = true; mark();
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+      root.querySelector(".ces-pop-close").addEventListener("click", hide);
+      root.addEventListener("click", function (e) { if (e.target === root) hide(); });
+      document.addEventListener("keydown", function (e) {
+        if (root.hidden) return;
+        if (e.key === "Escape") { hide(); return; }
+        if (e.key === "Tab") {
+          var f = root.querySelectorAll("button, input");
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+      var form = root.querySelector("form[data-nl-form]");
+      if (form) form.addEventListener("submit", mark);
+      var fine = window.matchMedia && window.matchMedia("(pointer:fine)").matches;
+      if (fine) {
+        document.addEventListener("mouseleave", function (e) {
+          if (!e.relatedTarget && e.clientY <= 8) show();
+        });
+      } else {
+        var maxY = 0, deep = false;
+        window.addEventListener("scroll", function () {
+          var y = window.scrollY || 0;
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          if (h > 0 && y / h >= 0.5) deep = true;
+          if (y > maxY) maxY = y;
+          if (deep && maxY - y > 140) show();
+        }, { passive: true });
+        setTimeout(show, 45000);
+      }
+      window.__cesGuidePopupShow = show; /* test hook */
+    })();
+    </script>
+<!-- /ces-guide-popup -->
+</body>
+</html>

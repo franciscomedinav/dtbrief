@@ -2,33 +2,40 @@
  "amazon_url": "https://music.amazon.com/podcasts/08af7052-6072-4ddc-be9c-0e9483bdd651",
  "apple_url": "https://podcasts.apple.com/us/podcast/daily-tech-briefing/id6822945922",
  "daily": {
-  "badge": "Weekdays \u00b7 ~11 min",
+  "badge": "Weekdays · ~11 min",
   "cover": "/assets/logo-512.png",
   "cover_alt": "Daily Tech Briefing cover",
-  "description": "8\u201310 stories and one lesson, no noise. The morning's top tech stories, what they mean, and one concept explained plainly \u2014 in about eleven minutes.",
+  "description": "8–10 stories and one lesson, no noise. The morning's top tech stories, what they mean, and one concept explained plainly — in about eleven minutes.",
   "hosts": "Melody",
   "latest": {
-   "episode": 75,
-   "date_label": "December 31, 2026",
-   "title": "Ep. 75 \u2014 Grok trained on Claude in secret, Anthropic foils break-ins & OpenAI eyes its own chip factory",
-   "post_url": "/posts/2026-12-31-spacex-grok-claude-distillation.html",
-   "spotify_url": "https://open.spotify.com/episode/1nu3YsSS0M01RZBgQArAZb",
-   "audio_url": "/audio/2026-12-31-spacex-grok-claude-distillation-episode.mp3",
-   "duration": "12:22",
-   "note": "Plus Lesson 38: Distillation, Explained: Training One AI Model on Another's Answers."
+   "episode": 76,
+   "date_label": "January 1, 2027",
+   "title": "Ep. 76 — Anthropic sent chat titles to Sift, Grok 5 enters beta & Virginia declares cyber emergency",
+   "post_url": "/posts/2027-01-01-anthropic-chat-titles-sift.html",
+   "spotify_url": "https://open.spotify.com/episode/0DMy5OezEgDsqpLMKA8rUA",
+   "audio_url": "/audio/2027-01-01-anthropic-chat-titles-sift-episode.mp3",
+   "duration": "12:02",
+   "note": "Plus Lesson 39: Device Fingerprinting, Explained: How a Website Recognizes Your Computer Without a Cookie."
   },
   "name": "Daily Tech Briefing",
   "episodes": [
    {
+    "episode": 76,
+    "title": "Ep. 76 — Anthropic sent chat titles to Sift, Grok 5 enters beta & Virginia declares cyber emergency",
+    "date_label": "January 1, 2027",
+    "duration": "12:02",
+    "post_url": "/posts/2027-01-01-anthropic-chat-titles-sift.html"
+   },
+   {
     "episode": 75,
-    "title": "Ep. 75 \u2014 Grok trained on Claude in secret, Anthropic foils break-ins & OpenAI eyes its own chip factory",
+    "title": "Ep. 75 — Grok trained on Claude in secret, Anthropic foils break-ins & OpenAI eyes its own chip factory",
     "date_label": "December 31, 2026",
     "duration": "12:22",
     "post_url": "/posts/2026-12-31-spacex-grok-claude-distillation.html"
    },
    {
     "episode": 74,
-    "title": "Ep. 74 \u2014 Gemini code stolen over Christmas, Nvidia's grip loosens & Oracle's $16B chip loan",
+    "title": "Ep. 74 — Gemini code stolen over Christmas, Nvidia's grip loosens & Oracle's $16B chip loan",
     "date_label": "December 30, 2026",
     "duration": "11:57",
     "post_url": "/posts/2026-12-30-google-gemini-code-stolen.html"
@@ -46,21 +53,14 @@
     "date_label": "Dec 28, 2026",
     "duration": "12:03",
     "post_url": "/posts/2026-12-28-trump-wont-sign-chip-bill.html"
-   },
-   {
-    "episode": 70,
-    "title": "Trump reverses on the chip bill, Altman wants an AI agency & Dutch court bans Meta glasses sales",
-    "date_label": "Dec 25, 2026",
-    "duration": "11:19",
-    "post_url": "/posts/2026-12-25-trump-sign-chip-bill.html"
    }
   ]
  },
  "friday": {
-  "badge": "Fridays \u00b7 ~17 min",
+  "badge": "Fridays · ~17 min",
   "cover": "/assets/shows/melody-ted-cover-b.png?v=20261218-2",
-  "cover_alt": "The Week in Tech, Discussed cover \u2014 two speech bubbles, Melody and Ted",
-  "description": "The week's biggest stories, argued out loud. Melody lays out what happened; Ted pushes back. They don't always agree \u2014 that's the point.",
+  "cover_alt": "The Week in Tech, Discussed cover — two speech bubbles, Melody and Ted",
+  "description": "The week's biggest stories, argued out loud. Melody lays out what happened; Ted pushes back. They don't always agree — that's the point.",
   "hosts": "Melody & Ted",
   "latest": {
    "date_label": "Dec 25, 2026",

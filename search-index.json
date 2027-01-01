@@ -168,6 +168,26 @@
     "boost": 10
   },
   {
+    "title": "Anthropic Admits It Sent Claude Chat Titles to Outside Firm Sift for Two and a Half Years.",
+    "excerpt": "From June 2024 to December 2026, the titles of users’ chats, projects and artifacts went to a fraud-detection vendor that, in Anthropic’s own words, did not need them. On New Year’s Eve its chief technology officer apologized and promised a vendor audit.",
+    "date": "January 1, 2027",
+    "date_iso": "2027-01-01",
+    "episode": 76,
+    "spotify": "0DMy5OezEgDsqpLMKA8rUA",
+    "url": "posts/2027-01-01-anthropic-chat-titles-sift.html",
+    "type": "Briefing"
+  },
+  {
+    "title": "Device Fingerprinting, Explained",
+    "excerpt": "After this lesson you will know what a device fingerprint is, why fraud teams rely on it, and why privacy advocates distrust it.",
+    "date": "January 1, 2027",
+    "date_iso": "2027-01-01",
+    "episode": null,
+    "spotify": null,
+    "url": "learn/2027-01-01-device-fingerprinting-explained.html",
+    "type": "Lesson"
+  },
+  {
     "title": "SpaceX Engineers Secretly Used Anthropic’s Claude to Train Grok, Report Says.",
     "excerpt": "For more than a year, SpaceX teams reportedly compared Grok’s answers with Claude’s and fed Claude’s responses into Grok — a practice called distillation that Anthropic’s terms forbid. Elon Musk says the examples were microscopic.",
     "date": "December 31, 2026",
@@ -1882,6 +1902,16 @@
     "type": "Glossary"
   },
   {
+    "title": "Active fingerprinting",
+    "excerpt": "Running code on the device to measure more, such as fonts, window size, or how a hidden drawing renders.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/#active-fingerprinting",
+    "type": "Glossary"
+  },
+  {
     "title": "Active parameters",
     "excerpt": "The parameters that actually run for a given token — what sets the compute cost of answering, as opposed to the total stored in the model.",
     "date": "",
@@ -2362,6 +2392,26 @@
     "type": "Glossary"
   },
   {
+    "title": "Device fingerprint",
+    "excerpt": "An identifier computed from the combination of details a device reveals, used to recognize it across visits.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/#device-fingerprint",
+    "type": "Glossary"
+  },
+  {
+    "title": "Device Fingerprinting",
+    "excerpt": "Recognizing a computer from dozens of small details it reveals — no cookie required.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/#device-fingerprinting",
+    "type": "Glossary"
+  },
+  {
     "title": "Diff",
     "excerpt": "The list of changes the AI proposes to your code; in vibe coding, usually accepted unread.",
     "date": "",
@@ -2702,6 +2752,16 @@
     "type": "Glossary"
   },
   {
+    "title": "Hash",
+    "excerpt": "A short code computed from a set of values, so two sets can be compared without storing the full list.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/#hash",
+    "type": "Glossary"
+  },
+  {
     "title": "HBM",
     "excerpt": "High-bandwidth memory: fast memory stacked right next to the chip, so the processor spends less time waiting for data. Trainium3 carries 144 GB of it.",
     "date": "",
@@ -2939,6 +2999,16 @@
     "episode": null,
     "spotify": null,
     "url": "glossary/#least-privilege",
+    "type": "Glossary"
+  },
+  {
+    "title": "Linkage",
+    "excerpt": "Connecting accounts, cards or sessions that share one device fingerprint — the core fraud-detection use.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/#linkage",
     "type": "Glossary"
   },
   {
@@ -3249,6 +3319,16 @@
     "episode": null,
     "spotify": null,
     "url": "glossary/#parameter",
+    "type": "Glossary"
+  },
+  {
+    "title": "Passive fingerprinting",
+    "excerpt": "Using what a device sends anyway, such as network address and request headers.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/#passive-fingerprinting",
     "type": "Glossary"
   },
   {
@@ -3589,6 +3669,16 @@
     "episode": null,
     "spotify": null,
     "url": "glossary/#shor-s-algorithm",
+    "type": "Glossary"
+  },
+  {
+    "title": "Signal",
+    "excerpt": "One measured detail — screen size, time zone, fonts, graphics rendering — that contributes to a fingerprint.",
+    "date": "",
+    "date_iso": "",
+    "episode": null,
+    "spotify": null,
+    "url": "glossary/#signal",
     "type": "Glossary"
   },
   {

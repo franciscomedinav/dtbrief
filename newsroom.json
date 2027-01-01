@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-31T12:45:56+00:00",
- "latest_run": "2026-12-31-daily",
+ "generated_at": "2027-01-01T10:05:01+00:00",
+ "latest_run": "2027-01-01-daily",
  "today": {
-  "date": "2026-12-31",
-  "ep": 75,
+  "date": "2027-01-01",
+  "ep": 76,
   "kind": "daily",
-  "title": "Grok trained on Claude in secret, Anthropic foils break-ins & OpenAI eyes its own chip factory",
-  "duration": "12:23",
-  "qc_dev": null,
-  "spotify": "https://open.spotify.com/episode/1nu3YsSS0M01RZBgQArAZb",
-  "post": "https://dtbrief.com/posts/2026-12-31-spacex-grok-claude-distillation.html",
+  "title": "Anthropic sent chat titles to Sift, Grok 5 enters beta & Virginia declares cyber emergency",
+  "duration": "12:02",
+  "qc_dev": 7.1,
+  "spotify": "https://open.spotify.com/episode/0DMy5OezEgDsqpLMKA8rUA",
+  "post": "https://dtbrief.com/posts/2027-01-01-anthropic-chat-titles-sift.html",
   "lesson": {
-   "title": "Distillation, Explained: Training One AI Model on Another's Answers",
-   "url": "https://dtbrief.com/learn/2026-12-31-distillation-explained.html"
+   "title": "Device Fingerprinting, Explained: How a Website Recognizes Your Computer Without a Cookie",
+   "url": "https://dtbrief.com/learn/2027-01-01-device-fingerprinting-explained.html"
   }
  },
  "floor": [
@@ -383,6 +383,20 @@
   }
  ],
  "runs": [
+  {
+   "date": "2027-01-01",
+   "ep": 76,
+   "kind": "daily",
+   "title": "Anthropic sent chat titles to Sift, Grok 5 enters beta & Virginia declares cyber emergency",
+   "duration": "12:02",
+   "qc_dev": 7.1,
+   "spotify": "https://open.spotify.com/episode/0DMy5OezEgDsqpLMKA8rUA",
+   "post": "https://dtbrief.com/posts/2027-01-01-anthropic-chat-titles-sift.html",
+   "lesson": {
+    "title": "Device Fingerprinting, Explained: How a Website Recognizes Your Computer Without a Cookie",
+    "url": "https://dtbrief.com/learn/2027-01-01-device-fingerprinting-explained.html"
+   }
+  },
   {
    "date": "2026-12-31",
    "ep": 75,

@@ -149,7 +149,12 @@
   "technode.com": "TechNode",
   "stockanalysis.com": "StockAnalysis",
   "robotics.xiaomi.com": "Xiaomi Robotics",
-  "wvlt.tv": "Associated Press"
+  "wvlt.tv": "Associated Press",
+  "claypier.com": "Claypier",
+  "techailatest.news": "Tech AI Latest",
+  "origotech.dev": "OrigoTech",
+  "llmsranked.com": "LLMs Ranked",
+  "aiseeker.dev": "AI Seeker"
  },
  "url_replacements": {
   "2026-11-06": {

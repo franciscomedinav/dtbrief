@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://dtbrief.com/posts/2027-01-01-anthropic-chat-titles-sift.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Daily Tech Briefing</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-01T05:00:00-05:00</news:publication_date>
+      <news:title>Anthropic Admits It Sent Claude Chat Titles to Outside Firm Sift for Two and a Half Years</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://dtbrief.com/breaking/2026-12-31-virginia-declares-state-emergency-cyberattacks-national-guard.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Daily Tech Briefing</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T12:00:00-05:00</news:publication_date>
+      <news:title>Virginia declares a state of emergency over cyberattacks and activates the National Guard</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://dtbrief.com/posts/2026-12-31-spacex-grok-claude-distillation.html</loc>
     <news:news>
       <news:publication>
@@ -20,28 +42,6 @@
       </news:publication>
       <news:publication_date>2026-12-30T12:00:00-05:00</news:publication_date>
       <news:title>Snap settles with 38 state attorneys general and accepts a 90-minute daily limit for teens on Snapchat</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://dtbrief.com/posts/2026-12-30-google-gemini-code-stolen.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Daily Tech Briefing</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T05:00:00-05:00</news:publication_date>
-      <news:title>Google Says a Hacker Stole Code From Two Gemini AI Models Over Christmas</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://dtbrief.com/breaking/2026-12-29-google-says-hacker-stole-code-two-gemini.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Daily Tech Briefing</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T12:00:00-05:00</news:publication_date>
-      <news:title>Google says a hacker stole code from two Gemini AI models over Christmas</news:title>
     </news:news>
   </url>
 </urlset>

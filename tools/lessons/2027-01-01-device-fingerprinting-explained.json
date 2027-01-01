@@ -1,0 +1,200 @@
+{
+  "lesson_no": 39,
+  "date": "2027-01-01",
+  "date_long": "January 1, 2027",
+  "slug": "2027-01-01-device-fingerprinting-explained",
+  "title": "Device Fingerprinting, Explained: How a Website Recognizes Your Computer Without a Cookie",
+  "title_short": "Device Fingerprinting, Explained",
+  "seo_title": "What Is Device Fingerprinting? — Daily Tech Briefing",
+  "seo_h1": "Device Fingerprinting, Explained",
+  "deck": "Device fingerprinting is how a company recognizes the same computer or phone across visits and accounts, without storing anything on it. It catches fraud. It also follows people who never agreed to be followed. Here is how it works.",
+  "deck_short": "Recognizing a computer from dozens of small details it reveals — no cookie required.",
+  "promise": "After this lesson you will know what a device fingerprint is, why fraud teams rely on it, and why privacy advocates distrust it.",
+  "read_time": "4 min read",
+  "topic": "Security & Quantum",
+  "meta_description": "What is device fingerprinting? How dozens of small device details combine into an identifier that recognizes your computer without cookies.",
+  "og_title": "What Is Device Fingerprinting? — Daily Tech Briefing",
+  "og_description": "No cookie, no login, still recognized. How device fingerprinting works and why it is contested.",
+  "in_short": [
+    "Device fingerprinting combines dozens of small details a device reveals — screen size, time zone, fonts, graphics hardware — into one identifier.",
+    "Each detail is shared by millions of people. The combination is often unique, and it stays similar from visit to visit.",
+    "Fraud teams use it to link fake accounts to one machine. Privacy advocates object because there is nothing stored on your device to delete."
+  ],
+  "key_ideas": [
+    {
+      "fig": "Signals",
+      "lbl": "The small details a device reveals: screen, fonts, time zone, language, graphics rendering"
+    },
+    {
+      "fig": "Hash",
+      "lbl": "The signals combined into one short identifier that can be compared across visits"
+    },
+    {
+      "fig": "Linkage",
+      "lbl": "Connecting accounts, cards or sessions that share one device fingerprint"
+    }
+  ],
+  "analogy": "The everyday analogy: a cookie is a name tag someone sticks on your coat. A fingerprint is recognizing you by your height, your coat, your shoes and your walk. You can peel off the name tag. You cannot peel off how you look.",
+  "example": "A fraud ring creates fifty fake accounts with fifty different email addresses. Every account looks clean on its own. But all fifty sign up from devices with the same screen size, fonts, time zone and graphics rendering — one machine, or a rack of identical ones. The fingerprint links them, and the ring is caught by the computer it could not disguise.",
+  "compare": [
+    {
+      "who": "A cookie",
+      "label": "Stored identifier",
+      "text": "A small file a site stores in your browser and reads back later. You can see it, block it, and delete it."
+    },
+    {
+      "who": "A device fingerprint",
+      "label": "Computed identifier",
+      "text": "Nothing is stored. The site measures what your device already reveals and computes an identifier from the combination. Clearing cookies does not remove it.",
+      "agent": true
+    },
+    {
+      "who": "A login",
+      "label": "Declared identity",
+      "text": "You tell the site who you are with a password. A fingerprint works before you log in, and across accounts that claim to be different people."
+    }
+  ],
+  "stats": [
+    {
+      "fig": "83.6%",
+      "lbl": "Share of 470,161 browsers with a unique fingerprint in the EFF's 2010 Panopticlick study"
+    },
+    {
+      "fig": "0",
+      "lbl": "Files a fingerprint needs to store on your device — it is computed from what the device reveals"
+    },
+    {
+      "fig": "<10%",
+      "lbl": "Share of personal Claude accounts Anthropic says its December device-check test reached"
+    }
+  ],
+  "check_yourself": [
+    {
+      "q": "Why does clearing your cookies not stop fingerprinting?",
+      "a": "Because nothing is stored on your device. The site re-measures your screen, fonts, time zone and graphics rendering on each visit and recomputes the same identifier."
+    },
+    {
+      "q": "If each signal is shared by millions of people, how does the combination identify one device?",
+      "a": "Each signal narrows the crowd. Screen size cuts it, time zone cuts it again, fonts and rendering cut it further. After a few dozen signals, often only one device in a large sample matches."
+    }
+  ],
+  "hero": {
+    "src": "assets/device-fingerprinting-hero.webp?v=20270101-1",
+    "alt": "A laptop surrounded by glowing measurement tags for its screen, fonts, time zone and graphics chip, combining into one fingerprint pattern",
+    "caption": "No single detail identifies a computer. Dozens of ordinary details, combined, often do — that is device fingerprinting.",
+    "index_alt": "A laptop with glowing measurement tags combining into a fingerprint",
+    "index_caption": "Today&rsquo;s lesson: device fingerprinting &mdash; how a site recognizes your computer without a cookie."
+  },
+  "briefing": {
+    "episode": 76,
+    "label": "Anthropic sent chat titles to Sift — Daily Tech Briefing",
+    "summary": "Anthropic apologized for sending chat titles to a fraud vendor, Grok 5 entered beta, and Virginia declared a cyber emergency.",
+    "url": "../posts/2027-01-01-anthropic-chat-titles-sift.html"
+  },
+  "sections": [
+    {
+      "num": 1,
+      "title": "What it is",
+      "paras": [
+        "<strong>Device fingerprinting</strong> is a technique for recognizing a specific computer or phone from the details it reveals when it connects. The W3C Privacy Working Group defines browser fingerprinting as the capability of a site to identify or re-identify a visiting user, user agent, or device. Device fingerprinting is the wider term: inside a native app, software can read device-level attributes a browser cannot reach.",
+        "The signals are ordinary. Browser version, operating system, screen size, installed fonts, language, time zone, processor cores, graphics hardware, and even the exact pixels the device produces when asked to draw a hidden image. None of these is secret, and most exist for good reasons: a site needs your screen size to lay out the page and your language to pick a translation. The fingerprint is what happens when someone collects all of them at once and combines them into one identifier, usually by hashing — turning the list into a short code that can be compared across visits."
+      ]
+    },
+    {
+      "num": 2,
+      "title": "How it works",
+      "loop_after": 0,
+      "loop": {
+        "steps": [
+          {
+            "t": "Collect the signals",
+            "d": "A script in the page or app reads what the device exposes: screen, fonts, time zone, language, hardware, rendering behavior."
+          },
+          {
+            "t": "Combine and hash",
+            "d": "The signals are combined into one identifier. The same device, measured again, produces the same or a very similar code."
+          },
+          {
+            "t": "Compare with history",
+            "d": "The identifier is checked against past visits: has this device been seen, and what accounts or cards touched it?"
+          },
+          {
+            "t": "Score the risk",
+            "d": "A known device lowers friction. A device linked to many accounts, or one that looks like an emulator, raises it."
+          }
+        ]
+      },
+      "paras": [
+        "Collection comes in two kinds. <strong>Passive</strong> fingerprinting uses what the device sends anyway, such as its network address and request headers. <strong>Active</strong> fingerprinting runs code that asks for more: window size, available fonts, how a hidden drawing renders. The rendering tests are the subtle ones. A script does not ask what your graphics chip is; it asks the device to draw something and measures the result, and tiny differences in hardware and drivers change the pixels."
+      ]
+    },
+    {
+      "num": 3,
+      "title": "How it differs from the nearest familiar thing",
+      "pull": "A cookie can be deleted. A fingerprint is re-measured.",
+      "paras": [
+        "The nearest familiar thing is the <strong>cookie</strong>, and the difference is where the identifier lives. A cookie is stored on your device; you can inspect it, block it, and delete it, and in many places sites must ask before setting one for advertising. A fingerprint is computed from your device each time, so there is nothing to delete and usually no prompt. Private browsing does not help much either, because the device being measured is the same device.",
+        "It also differs from a <strong>login</strong>. A login declares an identity you chose. A fingerprint links sessions that claim to be different people: the same machine behind fifty new accounts is visible even when every email address is different. That linkage is exactly what fraud teams buy it for — and exactly what makes it a tracking tool when the purpose is advertising instead of fraud."
+      ]
+    },
+    {
+      "num": 4,
+      "title": "Why everyone's building them now",
+      "paras": [
+        "Fraud moved to scale. Fake account farms, account takeover, promotion abuse and card testing all rotate the easy identifiers — email addresses, passwords, network addresses — because those are cheap to change. The device is harder to rotate. A fingerprint that links many accounts or cards to one machine is strong evidence, and it works silently, without adding friction for genuine users. That is why anti-fraud vendors build their products around device signals, and why an A I company fighting bulk fake accounts would reach for the same tool.",
+        "That is the news peg. Anthropic says a fraud-prevention test in Claude Desktop ran from December 15 to 27, 2026, on fewer than 10 percent of personal accounts, collecting device details such as hardware serial numbers, security settings and VPN use, before being switched off; two subscribers sued over it on December 30, alleging inspection without consent. Anthropic says the test did not read chats and that collected data is being deleted. The fight is not over whether fingerprinting works. It is over whether running it silently, without telling the people whose computers were inspected, is acceptable."
+      ]
+    },
+    {
+      "num": 5,
+      "title": "The honest part",
+      "paras": [
+        "A fingerprint is a <strong>probability signal, not proof of identity</strong>. Fingerprints drift as browsers update, monitors are plugged in, and people travel across time zones. Identical corporate laptops can look alike. A determined attacker can spoof signals or use real devices in a farm. Fraud teams that treat a fingerprint as a verdict, rather than one input to a risk score, will block innocent people who share a machine or a configuration.",
+        "The privacy cost is structural. In the Electronic Frontier Foundation's 2010 Panopticlick study, 83.6 percent of 470,161 tested browsers had a fingerprint no other browser in the sample shared. Browsers have since reduced some signals, but the combination problem remains: every useful device feature is also a distinguishing feature. And because nothing is stored, the usual consent tools fit badly — there is no file to refuse, only measurement to detect. The honest summary is that fingerprinting is genuinely effective against real fraud, and genuinely hard to opt out of. Both facts have to be held at once."
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Device fingerprint",
+      "def": "An identifier computed from the combination of details a device reveals, used to recognize it across visits."
+    },
+    {
+      "term": "Signal",
+      "def": "One measured detail — screen size, time zone, fonts, graphics rendering — that contributes to a fingerprint."
+    },
+    {
+      "term": "Hash",
+      "def": "A short code computed from a set of values, so two sets can be compared without storing the full list."
+    },
+    {
+      "term": "Passive fingerprinting",
+      "def": "Using what a device sends anyway, such as network address and request headers."
+    },
+    {
+      "term": "Active fingerprinting",
+      "def": "Running code on the device to measure more, such as fonts, window size, or how a hidden drawing renders."
+    },
+    {
+      "term": "Linkage",
+      "def": "Connecting accounts, cards or sessions that share one device fingerprint — the core fraud-detection use."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Packet Guru, browser fingerprint guide",
+      "url": "https://packet.guru/blog/what-is-a-browser-fingerprint",
+      "note": "W3C definition, passive vs active fingerprinting, signal categories"
+    },
+    {
+      "label": "Merchant Fraud Journal, device fingerprinting guide",
+      "url": "https://www.merchantfraudjournal.com/device-fingerprinting/",
+      "note": "fraud uses: account takeover, multi-accounting, promotion abuse; probability signal, not proof"
+    },
+    {
+      "label": "StockAnalysis, January 1, 2027",
+      "url": "https://stockanalysis.com/news/anthropic-admits-sending-chat-titles-outside-firm/",
+      "note": "Anthropic's December device-check test, fewer than 10 percent of personal accounts, proposed class action"
+    }
+  ]
+}

@@ -1,5 +1,47 @@
 [
   {
+    "date": "2027-01-01",
+    "date_long": "January 1, 2027",
+    "slug": "2027-01-01-device-fingerprinting-explained",
+    "title": "Device Fingerprinting, Explained: How a Website Recognizes Your Computer Without a Cookie",
+    "deck_short": "Recognizing a computer from dozens of small details it reveals \u2014 no cookie required.",
+    "read_time": "4 min read",
+    "hero": {
+      "src": "assets/device-fingerprinting-hero.webp?v=20270101-1",
+      "alt": "A laptop surrounded by glowing measurement tags for its screen, fonts, time zone and graphics chip, combining into one fingerprint pattern",
+      "caption": "No single detail identifies a computer. Dozens of ordinary details, combined, often do \u2014 that is device fingerprinting.",
+      "index_alt": "A laptop with glowing measurement tags combining into a fingerprint",
+      "index_caption": "Today&rsquo;s lesson: device fingerprinting &mdash; how a site recognizes your computer without a cookie."
+    },
+    "topic": "Security & Quantum",
+    "terms": [
+      {
+        "term": "Device fingerprint",
+        "def": "An identifier computed from the combination of details a device reveals, used to recognize it across visits."
+      },
+      {
+        "term": "Signal",
+        "def": "One measured detail \u2014 screen size, time zone, fonts, graphics rendering \u2014 that contributes to a fingerprint."
+      },
+      {
+        "term": "Hash",
+        "def": "A short code computed from a set of values, so two sets can be compared without storing the full list."
+      },
+      {
+        "term": "Passive fingerprinting",
+        "def": "Using what a device sends anyway, such as network address and request headers."
+      },
+      {
+        "term": "Active fingerprinting",
+        "def": "Running code on the device to measure more, such as fonts, window size, or how a hidden drawing renders."
+      },
+      {
+        "term": "Linkage",
+        "def": "Connecting accounts, cards or sessions that share one device fingerprint \u2014 the core fraud-detection use."
+      }
+    ]
+  },
+  {
     "date": "2026-12-31",
     "date_long": "December 31, 2026",
     "slug": "2026-12-31-distillation-explained",
