@@ -99,7 +99,7 @@ def shell(title, description, url):
     top = top.replace('href="favicon.svg"', 'href="../favicon.svg"')
     # Current v3 asset token (Dec 31, 2026 search fix); archive shell lags.
     top = re.sub(r"(/assets/v3\.(?:css|js)\?v=)[0-9A-Za-z-]+",
-                 r"\g<1>20261231-search1", top)
+                 r"\g<1>20261231-9", top)
     # Per-event OG card (shared with the CES guide).
     top = top.replace("https://dtbrief.com/assets/og-card-1200x630.png",
                       "https://dtbrief.com/assets/og/events/ces-2027.jpg")

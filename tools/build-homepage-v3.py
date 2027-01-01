@@ -103,14 +103,14 @@ def esc(s):
 # no sitewide CSS changes and nothing else can be stranded festive.
 # Asset token: Dec 31 and Jan 1 builds each get a fresh never-fetched
 # token (20261231-nye2 / 20270101-1) so no phone caches festive
-# assets into Jan 1 or vice versa; other dates keep 20261229-6.
+# assets into Jan 1 or vice versa; other dates keep 20261231-9.
 # Plus (Pepe, Dec 30): full-screen fireworks splash on first open
 # Dec 31 only — ~3.2s, tap to skip, once per visitor that day,
 # reduced-motion safe. Same date gate; Jan 1 has zero splash code.
 NYE_DATE = "2026-12-31"
-ASSET_TOKENS = {"2026-12-31": "20261231-search1",
+ASSET_TOKENS = {"2026-12-31": "20261231-9",
                 "2027-01-01": "20270101-1"}
-DEFAULT_ASSET_TOKEN = "20261231-search1"
+DEFAULT_ASSET_TOKEN = "20261231-9"
 
 
 def is_nye(data):

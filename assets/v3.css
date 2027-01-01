@@ -280,7 +280,19 @@ body.sr-home .breaking-band-headlines a:hover, .breaking-band-headlines a:hover 
   background: #C1272D; border-color: #FF5A3C;
 }
 .breaking-band-label { background: #7E1518; }
-.breaking-band-time { color: rgba(255, 255, 255, .82); white-space: nowrap; }
+/* Portrait fix (Pepe, Dec 31, 2026): the nowrap time squeezed the
+   headline into a sliver column on phones (strip 1,319px tall at
+   390px). Wrap: headline takes its own line, time below it;
+   desktop keeps one line like the CES strip. */
+.breaking-band-headlines { flex-wrap: wrap; column-gap: 10px; row-gap: 2px; }
+.breaking-band-headlines a { flex: 1 1 240px; min-width: 0; }
+.breaking-band-time { color: rgba(255, 255, 255, .82); white-space: normal; flex: 0 1 auto; }
+@media (max-width: 560px) {
+  /* Stack label over headline so portrait gets full width. */
+  .breaking-band-strip { flex-direction: column; }
+  .breaking-band-label { padding: 7px 10px; }
+}
+
 
 /* ---------- 2. masthead ---------- */
 .sr-masthead { padding: 26px 0 0; position: relative; z-index: 60; }
