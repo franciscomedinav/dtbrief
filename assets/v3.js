@@ -378,3 +378,19 @@
     menu.hidden = open;
   });
 })();
+
+/* Breaking strip 12h expiry (Pepe, Dec 31, 2026): page-side hide so a
+   stale "Breaking" band never sits until the next rebuild/run. */
+(function () {
+  document.querySelectorAll("[data-breaking-expires]").forEach(function (s) {
+    var x = Date.parse(s.getAttribute("data-breaking-expires") || "");
+    if (!x) { s.remove(); return; }
+    (function check() {
+      if (Date.now() >= x) s.remove();
+      else setTimeout(check, Math.min(x - Date.now(), 2147483647));
+    })();
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && Date.now() >= x) s.remove();
+    });
+  });
+})();
